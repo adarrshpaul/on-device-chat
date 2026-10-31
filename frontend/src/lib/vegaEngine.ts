@@ -12,8 +12,9 @@
  *   Hamiltonian relaxation algorithm in TypeScript. It does NOT load the 14.3M parameter
  *   NandhaKishorM/vegaml weights (which require a frozen 0.8B reader model like Qwen3.5-0.8B).
  * 
- * Real model path: once the user enables it, `decide()` delegates every question to the on-device
- * Liquid LFM2.5-1.2B model (see liquidDecisionModel.ts) and the keyword heuristic is not used.
+ * Real model path: once the user enables it, `routeBrowserStep` (which element to act on) asks the
+ * on-device Liquid LFM2.5-1.2B model (see liquidDecisionModel.ts). Other callers of `decide()` keep
+ * the keyword heuristic until they are measured with the model; traces say which one ran.
  *
  * Single Decision Layer Policy:
  * - Exactly ONE decision layer runs at a time.
@@ -311,12 +312,17 @@ export class VegaDecisionEngine {
    */
   async decide(
     state: string | Record<string, unknown>,
-    questions: VegaQuestions
+    questions: VegaQuestions,
+    options: { useModel?: boolean } = {}
   ): Promise<VegaDecisionResult> {
     const startTime = performance.now();
     const stateText = typeof state === "string" ? state : JSON.stringify(state);
-    if (liquidDecisionModel.isReady()) {
-      return this.decideWithLiquid(stateText, questions, startTime);
+    if (options.useModel && liquidDecisionModel.isReady()) {
+      try {
+        return await this.decideWithLiquid(stateText.slice(0, 2000), questions, startTime);
+      } catch (err) {
+        console.warn("[VegaEngine] Liquid decision failed; using keyword heuristic for this step:", err);
+      }
     }
     const stateVec = hashStringToVector(stateText, this.latentDim);
 
@@ -694,7 +700,7 @@ export class VegaDecisionEngine {
     };
 
     const state = `Goal: "${userGoal}"\nHistory: ${history.slice(-3).join(" -> ") || "start"}`;
-    const vegaRes = await this.decide(state, questions);
+    const vegaRes = await this.decide(state, questions, { useModel: true });
     const usedLiquid = vegaRes.engineUsed === "liquid-lfm-local";
 
     const opAnswer = vegaRes.answers["operation"];

@@ -65,8 +65,15 @@ try {
   const after = await cartCount();
   await page.screenshot({ path: path.join(here, "..", ".e2e-profile", `result-${withModel ? "model" : "fallback"}.png`) });
 
-  const ok = after === before + 2;
-  console.log(`${ok ? "PASS" : "FAIL"} [${withModel ? "liquid model" : "keyword fallback"}] cart ${before} -> ${after} (expected ${before + 2})`);
+  // With --model, the click must have been chosen by Liquid (its name is in the confirm card and
+  // chat trace), not by the keyword heuristic or another tier.
+  const widgetText = await page.locator("[data-g4-widget]").first().innerText();
+  const decidedByLiquid = widgetText.includes("Liquid LFM2.5");
+  const ok = after === before + 2 && (!withModel || decidedByLiquid);
+  console.log(
+    `${ok ? "PASS" : "FAIL"} [${withModel ? "liquid model" : "keyword fallback"}] cart ${before} -> ${after} (expected ${before + 2})` +
+      (withModel ? `, decided by Liquid: ${decidedByLiquid}` : "")
+  );
   process.exitCode = ok ? 0 : 1;
 } finally {
   await ctx.close();

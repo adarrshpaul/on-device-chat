@@ -17,7 +17,8 @@ The user rejected the vllm-sr Decision-2.0-Vega-27B idea (29B parameters, datace
 - `frontend/src/lib/liquidDecisionModel.ts` loads `LiquidAI/LFM2.5-1.2B-Instruct-ONNX` (q4f16, about 760 MB) through transformers.js on WebGPU. It only loads after the user clicks Enable; the permission is stored in localStorage key `eo_liquid_model_permission`.
 - How a decision is made: the options are lettered A–Z and the model makes one `generate(max_new_tokens=1)` call. A LogitsProcessor captures the logits, and the probabilities are a softmax over the option-letter tokens.
 - Gotchas: calling `model(inputs)` directly gave biased logits on LFM2, so use `generate`. Mixing 1–9 and A–Z labels broke the 350M model; use letters only.
-- `VegaDecisionEngine.decide()` hands every question to the model when it is ready. Traces then say "Liquid LFM2.5-1.2B (on-device, 4-bit)" and otherwise "Keyword heuristic (no model loaded)".
+- **Scope:** only `routeBrowserStep` (choosing which element to act on) calls `decide(..., {useModel: true})`, with the state capped at 2,000 chars. Any model error falls back to the labelled heuristic for that step.
+- `routeAgentAction`, `evaluateChoice`, `evaluateBoolean`, `checkStuckLoop` and `workflowPredictor` stay on the keyword heuristic until each one is measured with the model. Traces then say "Liquid LFM2.5-1.2B (on-device, 4-bit)" and otherwise "Keyword heuristic (no model loaded)".
 - The d3-nano keyword tie-break no longer overrides the model. When the model is unsure, the user is shown its top-4 options; it does not fall back to Laya.
 
 ## Constraints found
@@ -35,6 +36,8 @@ The user rejected the vllm-sr Decision-2.0-Vega-27B idea (29B parameters, datace
 - **E2E `frontend/tests/e2e_chat_add_to_cart.mjs`** (local dev build, headless Chromium with `--enable-unsafe-webgpu`):
   - keyword fallback: FAIL, cart 0→0;
   - Liquid: PASS, cart 0→2 ("Added Mechanical Keyboard" twice).
+  - The test also asserts that the widget shows "Liquid LFM2.5" as the decider. This rules out the tier switch that Enable also triggers.
+- `npm run build` passes and rebuilds the extension bundles.
 - **Existing `npm test`:** all suites pass.
 
 ## Other fixes in the same branch
