@@ -197,7 +197,7 @@
               On-Device AI Agent & Workflow Operator
             </h1>
             <p style="color: var(--text-muted); margin: 0.5rem 0 0 0; font-size: 0.95rem; max-width: 650px;">
-              Local-first in-browser agent powered by <strong>Chrome Gemini Nano</strong>, <strong>Vega Decision Engine</strong>, and <strong>WebLLM</strong>. Zero cloud API costs. Prompts never leave the browser.
+              Local-first in-browser agent powered by <strong>Chrome Gemini Nano</strong>, <strong>Liquid LFM2.5-1.2B</strong> (4-bit, opt-in download) and <strong>WebLLM</strong>. Decisions run in your browser. Voice input uses your browser's speech service, which may be cloud-based, unless you pick on-device Whisper.
             </p>
           </div>
 
@@ -549,7 +549,7 @@
               if (hasNano) {
                 banner.innerText = '⚡ Engine: Chrome Gemini Nano (0 MB)';
               } else {
-                banner.innerText = '⚡ Engine: Vega Reflex (<5ms) & MiniLM WebGPU';
+                banner.innerText = '⚡ Decisions: Liquid LFM2.5-1.2B on-device (opt-in) · keyword fallback until enabled';
               }
             }
           }, 500);

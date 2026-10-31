@@ -37,6 +37,7 @@ import { SafetyConfirmationCard } from "./SafetyConfirmationCard";
 import { ThinkingAccordion } from "./ThinkingAccordion";
 import { stripLeadingEmoji } from "./tierBadges";
 import { VegaGuideOverlay } from "./VegaGuideOverlay";
+import { liquidDecisionModel, LIQUID_MODEL_LABEL, type LiquidProgress } from "../lib/liquidDecisionModel";
 
 export interface ChatWidgetProps {
   config?: Gemma4Config;
@@ -74,11 +75,25 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
   const [showPermissionBanner, setShowPermissionBanner] = useState<boolean>(() => {
     try {
       if (typeof window !== "undefined" && window.localStorage) {
-        return (window.localStorage.getItem("eo_ondevice_model_permission") || window.localStorage.getItem("g4_ondevice_model_permission")) === null;
+        return window.localStorage.getItem("eo_liquid_model_permission") === null;
       }
     } catch {}
     return false;
   });
+  const [liquidState, setLiquidState] = useState<LiquidProgress>(() => liquidDecisionModel.getState());
+
+  // Track the on-device decision model; reload it (from browser cache) if the user enabled it before.
+  useEffect(() => {
+    const unsubscribe = liquidDecisionModel.onProgress(setLiquidState);
+    try {
+      if (window.localStorage.getItem("eo_liquid_model_permission") === "granted") {
+        liquidDecisionModel.load().catch(() => {});
+      }
+    } catch {}
+    return () => {
+      unsubscribe();
+    };
+  }, []);
 
   // Canvas collision detection: If a canvas exists in the right or center on desktop, auto-dock to left
   useEffect(() => {
@@ -666,7 +681,7 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
                         <div className="flex items-center gap-2 min-w-0">
                           <span className="w-2 h-2 rounded-full bg-[#D4FF00] shrink-0" />
                           <span className="text-[11px] text-gray-200 truncate">
-                            Enable 1-click on-device workflow engine (0 cloud tokens)
+                            Enable on-device decision model ({LIQUID_MODEL_LABEL}, ~760 MB one-time download)
                           </span>
                         </div>
                         <div className="flex items-center gap-1.5 shrink-0">
@@ -675,8 +690,10 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
                               try {
                                 localStorage.setItem("eo_ondevice_model_permission", "granted");
                                 localStorage.setItem("g4_ondevice_model_permission", "granted");
+                                localStorage.setItem("eo_liquid_model_permission", "granted");
                               } catch {}
                               setShowPermissionBanner(false);
+                              liquidDecisionModel.load().catch(() => {});
                               setTier(ModelTier.TIER_1_MINILM_ROUTER);
                               await loadQuickWorkflows();
                             }}
@@ -689,6 +706,7 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
                               try {
                                 localStorage.setItem("eo_ondevice_model_permission", "declined");
                                 localStorage.setItem("g4_ondevice_model_permission", "declined");
+                                localStorage.setItem("eo_liquid_model_permission", "declined");
                               } catch {}
                               setShowPermissionBanner(false);
                             }}
@@ -697,6 +715,18 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
                             Dismiss
                           </button>
                         </div>
+                      </div>
+                    )}
+
+                    {liquidState.status !== "idle" && (
+                      <div
+                        role="status"
+                        className={`text-[11px] px-1 ${liquidState.status === "error" ? "text-red-300" : "text-gray-300"}`}
+                      >
+                        {liquidState.status === "loading" &&
+                          `Downloading ${LIQUID_MODEL_LABEL}: ${Math.round(liquidState.progress * 100)}% (${liquidState.device === "webgpu" ? "WebGPU" : "CPU/WASM"})`}
+                        {liquidState.status === "ready" && `Decisions: ${LIQUID_MODEL_LABEL} on ${liquidState.device === "webgpu" ? "WebGPU" : "CPU/WASM"}`}
+                        {liquidState.status === "error" && `Decision model failed to load: ${liquidState.error}. Using keyword heuristic.`}
                       </div>
                     )}
 

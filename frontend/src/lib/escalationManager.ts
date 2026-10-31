@@ -83,6 +83,19 @@ export interface ModelProgressInfo {
   percent: number;
 }
 
+/** "x3", "3 times", "twice", "three times" -> 3/2/3; defaults to 1. Capped at 20. */
+function parseRepeatCount(query: string): number {
+  const digits = query.match(/(?:x|×|\btimes\b)\s*(\d+)|\b(\d+)\s*(?:x|×|times)/i);
+  if (digits) return Math.min(20, parseInt(digits[1] || digits[2], 10));
+  const words: Record<string, number> = { once: 1, twice: 2, thrice: 3 };
+  const single = query.toLowerCase().match(/\b(once|twice|thrice)\b/);
+  if (single) return words[single[1]];
+  const numberWords = ["two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+  const spelled = query.toLowerCase().match(/\b(two|three|four|five|six|seven|eight|nine|ten)\s+times\b/);
+  if (spelled) return numberWords.indexOf(spelled[1]) + 2;
+  return 1;
+}
+
 export class EscalationManager {
   public currentTier: ModelTier = ModelTier.TIER_1_5_LAYA_DECISION;
   private tools: ToolDefinition[] = [];
@@ -1215,18 +1228,42 @@ export class EscalationManager {
           continue;
         }
 
-        const role = el.getAttribute("role") || tagName;
-        const rawText = (el.textContent || (el as HTMLInputElement).value || (el as HTMLInputElement).placeholder || el.getAttribute("aria-label") || "").trim().slice(0, 40);
-        if (!rawText && tagName !== "input") continue;
+        const isField = tagName === "input" || tagName === "select" || tagName === "textarea";
+        const inputType = tagName === "input" ? ((el as HTMLInputElement).type || "text") : "";
+        const role = el.getAttribute("role") || (inputType === "checkbox" || inputType === "radio" ? inputType : tagName);
+        const squash = (s: string | null | undefined) => (s || "").replace(/\s+/g, " ").trim();
 
-        // Extract nearby contextual parent text (e.g. item name, card title, column header)
-        const parentContainer = el.closest(".product-row, [data-testid], tr, li, .card, .item, section, article, div[id]");
-        const parentHeading = parentContainer?.querySelector("h1, h2, h3, h4, [class*='title'], [class*='name'], [class*='header']")?.textContent?.trim() || "";
-        const idHint = el.id ? el.id.replace(/^btn[-_]|[-_]btn$/i, "").replace(/[-_]/g, " ") : "";
-        const contextStr = parentHeading || idHint;
-        const text = contextStr && !rawText.toLowerCase().includes(contextStr.toLowerCase())
-          ? `${contextStr} — ${rawText}`.slice(0, 50)
-          : rawText;
+        let text: string;
+        if (isField) {
+          // Fields are described by their own label, never by the section they sit in.
+          const labelEl = (el.id && document.querySelector(`label[for="${CSS.escape(el.id)}"]`)) || el.closest("label");
+          text = squash(
+            labelEl?.textContent ||
+              el.getAttribute("aria-label") ||
+              (el as HTMLInputElement).placeholder ||
+              el.getAttribute("name") ||
+              el.id.replace(/[-_]/g, " ")
+          ).slice(0, 60);
+        } else {
+          const rawText = squash(el.textContent || el.getAttribute("aria-label")).slice(0, 40);
+          if (!rawText) continue;
+          // Identical buttons ("Add to Cart" x3) differ only by their row, so use the nearest
+          // ancestor that adds a short piece of text (e.g. "Mechanical Keyboard $129.99").
+          let contextStr = "";
+          let ancestor = el.parentElement;
+          for (let depth = 0; ancestor && depth < 4; depth++, ancestor = ancestor.parentElement) {
+            const extra = squash((ancestor.innerText || "").replace(el.innerText || "", " "));
+            if (extra) {
+              if (extra.length <= 80) contextStr = extra;
+              break;
+            }
+          }
+          if (!contextStr && el.id) contextStr = el.id.replace(/^btn[-_]|[-_]btn$/i, "").replace(/[-_]/g, " ");
+          text = contextStr && !rawText.toLowerCase().includes(contextStr.toLowerCase())
+            ? `${rawText} (${contextStr})`.slice(0, 90)
+            : rawText;
+        }
+        if (!text && tagName !== "input") continue;
 
         const sel = getCleanElementSelector(el);
 
@@ -1352,8 +1389,7 @@ export class EscalationManager {
           }
           if (decision.targetSelector && !decision.needsClarification) {
             const op = decision.operation.toLowerCase();
-            const repeatMatch = cleanQuery.match(/(?:x|×|\btimes\b)\s*(\d+)|\b(\d+)\s*(?:x|×|times)/i);
-            const repeatCount = repeatMatch ? parseInt(repeatMatch[1] || repeatMatch[2], 10) : 1;
+            const repeatCount = parseRepeatCount(cleanQuery);
 
             if (op === "click") {
               const confirmSpec: UISpec = {
@@ -1569,8 +1605,7 @@ export class EscalationManager {
           }
           if (decision.targetSelector && !decision.needsClarification) {
             const op = decision.operation.toLowerCase();
-            const repeatMatch = cleanQuery.match(/(?:x|×|\btimes\b)\s*(\d+)|\b(\d+)\s*(?:x|×|times)/i);
-            const repeatCount = repeatMatch ? parseInt(repeatMatch[1] || repeatMatch[2], 10) : 1;
+            const repeatCount = parseRepeatCount(cleanQuery);
 
             if (op === "click") {
               const confirmSpec: UISpec = {

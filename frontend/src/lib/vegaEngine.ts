@@ -12,6 +12,9 @@
  *   Hamiltonian relaxation algorithm in TypeScript. It does NOT load the 14.3M parameter
  *   NandhaKishorM/vegaml weights (which require a frozen 0.8B reader model like Qwen3.5-0.8B).
  * 
+ * Real model path: once the user enables it, `decide()` delegates every question to the on-device
+ * Liquid LFM2.5-1.2B model (see liquidDecisionModel.ts) and the keyword heuristic is not used.
+ *
  * Single Decision Layer Policy:
  * - Exactly ONE decision layer runs at a time.
  * - Vega is the PRIMARY decision engine.
@@ -23,6 +26,7 @@ import { layaDecisionEngine, LayaDecisionEngine } from "./layaEngine";
 import type { DecisionAlternative, DecisionTrace } from "./types";
 import { smartQuerySelector } from "./domUtils";
 import { decisionScorerRegistry } from "./decisionScorer";
+import { liquidDecisionModel, LIQUID_MODEL_LABEL } from "./liquidDecisionModel";
 
 export interface VegaChoiceQuestion {
   type: "choice";
@@ -66,9 +70,14 @@ export interface VegaAnswer {
 export interface VegaDecisionResult {
   answers: Record<string, VegaAnswer>;
   latencyMs: number;
-  engineUsed: "vega-hamiltonian-local" | "vega-edge-proxy" | "laya-secondary-fallback";
+  engineUsed: "vega-hamiltonian-local" | "liquid-lfm-local" | "vega-edge-proxy" | "laya-secondary-fallback";
   views: number;
   escalatedToLaya?: boolean;
+}
+
+/** Human-readable name of what actually produced a decision, for traces shown in the UI. */
+function engineLabelFor(res: VegaDecisionResult): string {
+  return res.engineUsed === "liquid-lfm-local" ? LIQUID_MODEL_LABEL : "Keyword heuristic (no model loaded)";
 }
 
 // Deterministic Pseudo-Random Generator for Reproducible 64D Projections
@@ -306,6 +315,9 @@ export class VegaDecisionEngine {
   ): Promise<VegaDecisionResult> {
     const startTime = performance.now();
     const stateText = typeof state === "string" ? state : JSON.stringify(state);
+    if (liquidDecisionModel.isReady()) {
+      return this.decideWithLiquid(stateText, questions, startTime);
+    }
     const stateVec = hashStringToVector(stateText, this.latentDim);
 
     const answers: Record<string, VegaAnswer> = {};
@@ -446,6 +458,70 @@ export class VegaDecisionEngine {
   }
 
   /**
+   * Answers each question with the on-device Liquid model. Probabilities are the model's own
+   * next-token distribution over the option letters; there is no physics simulation on this path.
+   */
+  private async decideWithLiquid(
+    stateText: string,
+    questions: VegaQuestions,
+    startTime: number
+  ): Promise<VegaDecisionResult> {
+    const answers: Record<string, VegaAnswer> = {};
+
+    for (const [qid, q] of Object.entries(questions)) {
+      let labels: string[];
+      let optionTexts: string[];
+      if (q.type === "choice") {
+        labels = Object.keys(q.criteria);
+        optionTexts = Object.values(q.criteria);
+      } else if (q.type === "score") {
+        labels = q.criteria.map((_, i) => String(i));
+        optionTexts = q.criteria;
+      } else {
+        labels = ["false", "true"];
+        optionTexts = [q.criteria?.false || "No", q.criteria?.true || "Yes"];
+      }
+
+      const probsList = await liquidDecisionModel.choose(stateText, q.instructions || qid, optionTexts);
+      const probs: Record<string, number> = {};
+      labels.forEach((l, i) => (probs[l] = Math.round(probsList[i] * 1000) / 1000));
+
+      const sorted = probsList.map((p, i) => ({ p, i })).sort((a, b) => b.p - a.p);
+      const bestIdx = sorted[0]?.i ?? 0;
+      const confidence = sorted[0]?.p ?? 0;
+      const margin = Math.round((confidence - (sorted[1]?.p ?? 0)) * 1000) / 1000;
+
+      const answer: VegaAnswer = {
+        probs,
+        confidence,
+        prediction_set: labels.filter((_, i) => probsList[i] >= 0.15 || i === bestIdx),
+        abstain: confidence < this.defaultAbstainThreshold,
+        unbound: false,
+        settle_steps: 0,
+        energy: 0,
+        tau: 1,
+        margin,
+      };
+      if (q.type === "choice") {
+        answer.choice = labels[bestIdx];
+      } else if (q.type === "score") {
+        answer.score = bestIdx;
+        answer.expected_score = Math.round(probsList.reduce((acc, p, i) => acc + i * p, 0) * 1000) / 1000;
+      } else {
+        answer.boolean = probsList[1];
+      }
+      answers[qid] = answer;
+    }
+
+    return {
+      answers,
+      latencyMs: Math.round(performance.now() - startTime),
+      engineUsed: "liquid-lfm-local",
+      views: 1,
+    };
+  }
+
+  /**
    * Fast Agent Tool Router (<25ms)
    * Evaluates canonical agent actions.
    * SINGLE DECISION LAYER: Vega runs primary. If Vega abstains or has low margin,
@@ -542,7 +618,7 @@ export class VegaDecisionEngine {
         margin: vegaAction.margin,
         primitive: "choice",
         latencyMs: vegaRes.latencyMs,
-        engineUsed: "Vega Keyword Heuristic (Hamiltonian Euler)",
+        engineUsed: engineLabelFor(vegaRes),
         distribution: alternatives.slice(0, 5),
         needsClarification: false,
         vegaMetrics: {
@@ -595,7 +671,7 @@ export class VegaDecisionEngine {
     const candidateCriteria: Record<string, string> = {};
     for (let i = 0; i < shortlisted.length; i++) {
       const c = shortlisted[i];
-      candidateCriteria[`elem_${i}`] = `<${c.role}> "${c.text.slice(0, 30)}" [${c.selector}]`;
+      candidateCriteria[`elem_${i}`] = `<${c.role}> "${c.text.slice(0, 80)}" [${c.selector}]`;
     }
     candidateCriteria["none"] = "None of the above elements match the desired action";
 
@@ -619,6 +695,7 @@ export class VegaDecisionEngine {
 
     const state = `Goal: "${userGoal}"\nHistory: ${history.slice(-3).join(" -> ") || "start"}`;
     const vegaRes = await this.decide(state, questions);
+    const usedLiquid = vegaRes.engineUsed === "liquid-lfm-local";
 
     const opAnswer = vegaRes.answers["operation"];
     const targetAnswer = vegaRes.answers["target"];
@@ -684,13 +761,13 @@ export class VegaDecisionEngine {
 
       const decisionTrace: DecisionTrace = {
         type: "system1_gate",
-        title: `Vega ${opChoice} Action Decision`,
+        title: `${opChoice} action decision`,
         selectedOption: `${opChoice} ${targetSelector || opChoice}`,
         confidence: combinedConf,
         margin: targetAnswer.margin,
         primitive: "choice",
         latencyMs: vegaRes.latencyMs,
-        engineUsed: "Vega Keyword Heuristic (Hamiltonian Euler)",
+        engineUsed: engineLabelFor(vegaRes),
         distribution: alternatives.slice(0, 5),
         needsClarification: combinedConf < 0.68 || targetAnswer.margin < 0.15,
         hallucinationShield,
@@ -703,11 +780,13 @@ export class VegaDecisionEngine {
           unbound: targetAnswer.unbound,
           tau: targetAnswer.tau,
         },
-        explanation: `Vega settled particle in ${targetAnswer.settle_steps} steps (tau: ${targetAnswer.tau}, candidate set: [${targetAnswer.prediction_set.join(", ")}]). Verified against live DOM.`,
+        explanation: usedLiquid
+          ? `${LIQUID_MODEL_LABEL} picked this element with p=${targetAnswer.confidence.toFixed(2)} (margin ${targetAnswer.margin.toFixed(2)}). Verified against live DOM.`
+          : `Keyword-overlap heuristic picked this element (candidate set: [${targetAnswer.prediction_set.join(", ")}]). Verified against live DOM.`,
       };
 
-      // Candidate 2 Integration: Escalate to d3-nano when Vega confidence margin is tight (< 0.15)
-      if (targetAnswer.margin < 0.15 && shortlisted.length > 1) {
+      // Tie-break only applies to the keyword heuristic; a real model's answer is never overridden by word matching.
+      if (!usedLiquid && targetAnswer.margin < 0.15 && shortlisted.length > 1) {
         try {
           const d3Result = await decisionScorerRegistry.scoreCandidates(
             userGoal,
@@ -741,6 +820,45 @@ export class VegaDecisionEngine {
         confidence: combinedConf,
         needsClarification: decisionTrace.needsClarification ?? (combinedConf < 0.68 || targetAnswer.margin < 0.15),
         decisionTrace,
+      };
+    }
+
+    // Model was unsure (or said none match): ask the user with the model's own ranking instead of
+    // handing the decision to another keyword scorer.
+    if (usedLiquid && targetAnswer) {
+      if (targetAnswer.choice === "none" && !targetAnswer.abstain) {
+        return { operation: "DONE", confidence: targetAnswer.confidence, needsClarification: false };
+      }
+      const distribution: DecisionAlternative[] = Object.entries(targetAnswer.probs)
+        .filter(([key]) => key.startsWith("elem_"))
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 4)
+        .map(([key, score]) => {
+          const c = shortlisted[parseInt(key.replace("elem_", ""), 10)];
+          return {
+            label: c.text || c.selector,
+            score,
+            actionPayload: { tool: "browse", args: { action: "click", selector: c.selector } },
+            isWinner: false,
+          };
+        });
+      return {
+        operation: "CLICK",
+        confidence: targetAnswer.confidence,
+        needsClarification: true,
+        decisionTrace: {
+          type: "model_decision",
+          title: "Which element did you mean?",
+          selectedOption: "ask user",
+          confidence: targetAnswer.confidence,
+          margin: targetAnswer.margin,
+          primitive: "choice",
+          latencyMs: vegaRes.latencyMs,
+          engineUsed: LIQUID_MODEL_LABEL,
+          distribution,
+          needsClarification: true,
+          explanation: `${LIQUID_MODEL_LABEL} was not confident (p=${targetAnswer.confidence.toFixed(2)}, margin ${targetAnswer.margin.toFixed(2)}), so it asks instead of guessing.`,
+        },
       };
     }
 
@@ -796,7 +914,7 @@ export class VegaDecisionEngine {
         margin: ans.margin,
         primitive: "choice",
         latencyMs: vegaRes.latencyMs,
-        engineUsed: "Vega Keyword Heuristic (Hamiltonian Euler)",
+        engineUsed: engineLabelFor(vegaRes),
         distribution: alternatives.slice(0, 5),
         needsClarification: ans.margin < 0.15 || ans.confidence < 0.65,
         vegaMetrics: {
@@ -866,7 +984,7 @@ export class VegaDecisionEngine {
         margin: ans.margin,
         primitive: "boolean",
         latencyMs: vegaRes.latencyMs,
-        engineUsed: "Vega Keyword Heuristic (Hamiltonian Euler)",
+        engineUsed: engineLabelFor(vegaRes),
         distribution: [
           { label: "Supported (True)", score: prob, isWinner: value },
           { label: "Contradicted (False)", score: Math.round((1 - prob) * 1000) / 1000, isWinner: !value },
