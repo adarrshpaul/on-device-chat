@@ -9,8 +9,8 @@
         --bg-main: #0b0f19;
         --bg-card: #131b2e;
         --border: #23304c;
-        --primary: #8b5cf6;
-        --primary-hover: #7c3aed;
+        --primary: #4f46e5;
+        --primary-hover: #4338ca;
         --text: #f8fafc;
         --text-muted: #94a3b8;
         --accent: #38bdf8;
@@ -22,6 +22,7 @@
         margin: 0;
         padding: 2rem 1.5rem;
       }
+      button, input, select, textarea { font: inherit; }
       .demo-container {
         max-width: 980px;
         margin: 0 auto;
@@ -32,7 +33,6 @@
         border: 1px solid var(--border);
         border-radius: 16px;
         padding: 2rem;
-        box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.4);
       }
       .badge-chip {
         display: inline-flex;
@@ -45,8 +45,6 @@
         border-radius: 9999px;
         font-size: 0.75rem;
         font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
       }
       .tier-banner {
         display: inline-flex;
@@ -58,7 +56,8 @@
         padding: 0.35rem 0.85rem;
         border-radius: 8px;
         font-size: 0.8rem;
-        font-family: ui-monospace, monospace;
+        max-width: 100%;
+        box-sizing: border-box;
       }
       .btn-primary {
         background: var(--primary);
@@ -94,7 +93,7 @@
       }
       .section-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
         gap: 1.5rem;
         margin-top: 1.5rem;
       }
@@ -189,11 +188,11 @@
       <div class="header-card">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
           <div>
-            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+            <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.5rem;">
               <span class="badge-chip">EdgeOperator v0.5.0</span>
               <span id="tier-badge" class="tier-banner">⚡ Engine: Initializing...</span>
             </div>
-            <h1 style="margin: 0; font-size: 2rem; font-weight: 800; background: linear-gradient(135deg, #ffffff, #a5b4fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            <h1 style="margin: 0; font-size: 2rem; font-weight: 800; color: var(--text);">
               On-Device AI Agent & Workflow Operator
             </h1>
             <p style="color: var(--text-muted); margin: 0.5rem 0 0 0; font-size: 0.95rem; max-width: 650px;">
@@ -436,7 +435,7 @@
 
       <!-- Live Telemetry State Bar -->
       <div class="state-panel">
-        <div style="color: #a855f7; font-weight: bold; margin-bottom: 0.5rem;">[Live App State Telemetry]</div>
+        <div style="color: #c4b5fd; font-weight: bold; margin-bottom: 0.5rem;">[Live App State Telemetry]</div>
         <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
           <div>Cart Items: <span id="telemetry-cart-count" style="color: var(--accent); font-weight: bold;">0</span></div>
           <div>Cart Total: <span id="cart-total" style="color: #4ade80; font-weight: bold;">$0.00</span></div>

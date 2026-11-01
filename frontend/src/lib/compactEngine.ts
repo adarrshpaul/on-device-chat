@@ -51,7 +51,7 @@ export class CompactEngine {
     if (!this.initPromise) {
       this.initPromise = (async () => {
         try {
-          onProgress?.({ text: "Loading embedding model (~15 MB)…", progress: 0.05 });
+          onProgress?.({ text: "Loading embedding model (23 MB)…", progress: 0.05 });
           const tf = await loadTransformers();
           this.featureExtractor = await tf.pipeline("feature-extraction", "Xenova/all-MiniLM-L6-v2", {
             progress_callback: (item: any) => {
@@ -93,7 +93,7 @@ export class CompactEngine {
     if (this.textGenerator) return;
     try {
       const device = await pickDevice();
-      onProgress?.({ text: `Loading SmolLM2-135M (~80 MB) on ${device}…`, progress: 0.05 });
+      onProgress?.({ text: `Loading SmolLM2-135M (182 MB) on ${device}…`, progress: 0.05 });
       const tf = await loadTransformers();
       this.textGenerator = await tf.pipeline("text-generation", "HuggingFaceTB/SmolLM2-135M-Instruct", {
         dtype: "q4",

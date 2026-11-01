@@ -1,3 +1,4 @@
+import { hasModelConsent } from "./permissions";
 /**
  * Background Downloader — Non-blocking, progressive model weight caching.
  *
@@ -30,13 +31,13 @@ class BackgroundDownloader {
         tier: 1,
         name: "MiniLM Router (Tier 1)",
         url: "https://huggingface.co/Xenova/all-MiniLM-L6-v2/resolve/main/onnx/model_quantized.onnx",
-        sizeEstimate: 16 * 1024 * 1024, // ~16MB
+        sizeEstimate: 23 * 1000 * 1000, // 23.0 MB (model_quantized.onnx)
       },
       {
         tier: 2,
         name: "SmolLM2-135M (Tier 2)",
         url: "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/resolve/main/onnx/model_q4.onnx",
-        sizeEstimate: 80 * 1024 * 1024, // ~80MB
+        sizeEstimate: 182 * 1000 * 1000, // 182.1 MB (model_q4.onnx)
       },
     ];
   }
@@ -58,10 +59,9 @@ class BackgroundDownloader {
     if (typeof window === "undefined" || this.isPrefetching) return;
     
     // Strict Air-Gap & User Consent Mandate: Never auto-fetch from external origins unless explicitly granted
-    const isAirgap = (window as any).EO_AIRGAP === true || localStorage?.getItem("eo_airgap_mode") === "true";
-    const hasPermission = localStorage?.getItem("eo_ondevice_model_permission") === "granted" ||
-      localStorage?.getItem("g4_ondevice_model_permission") === "granted";
-    if (isAirgap || !hasPermission) {
+    // Only prefetch models the user allowed one by one (hasModelConsent also enforces air-gap mode).
+    this.prefetchQueue = this.prefetchQueue.filter((q) => hasModelConsent(q.tier === 1 ? "minilm" : "smollm2"));
+    if (this.prefetchQueue.length === 0) {
       return;
     }
 

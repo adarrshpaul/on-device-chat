@@ -19,7 +19,7 @@ async function getCreateMLCEngine() {
 }
 import { extractAllJsonBlocks } from "./harnessDecisionParser";
 
-// Model ID for Gemma 4 E2B Instruct (quantized for browser)
+// Model ID: Gemma 2 2B Instruct (WebLLM q4f16; the class keeps its historical Gemma4Engine name)
 // WebLLM maintains a model registry; this uses the 4-bit quantized variant
 const DEFAULT_MODEL = "gemma-2-2b-it-q4f16_1-MLC";
 

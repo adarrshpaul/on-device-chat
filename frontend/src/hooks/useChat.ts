@@ -162,6 +162,10 @@ export function useChat(config: Gemma4Config) {
     refreshSessions();
   }, [refreshSessions]);
 
+  // Edit-and-resend / retry: messages after the edited point are dropped, and sendMessage must build its history
+  // (and the saved session) from the kept prefix, not from the stale `messages` closure.
+  const historyOverrideRef = useRef<DisplayMessage[] | null>(null);
+
   const createNewSession = useCallback(() => {
     const newId = `sess_${Date.now()}`;
     setCurrentSessionId(newId);
@@ -794,7 +798,7 @@ export function useChat(config: Gemma4Config) {
         const activeTier = escalationManagerRef.current.currentTier;
 
         // Pass prior dialogue history to prevent amnesic execution
-        const conversationHistory = messages.map((m) => ({
+        const conversationHistory = (historyOverrideRef.current ?? messages).map((m) => ({
           role: m.role,
           content: m.content || "",
         }));
@@ -854,7 +858,8 @@ export function useChat(config: Gemma4Config) {
           tokensSavedPct: harnessResult.tokensSavedPct,
         };
 
-        const updatedMessages = userMsg ? [...messages, userMsg, assistantMsg] : [...messages, assistantMsg];
+        const baseMessages = historyOverrideRef.current ?? messages;
+        const updatedMessages = userMsg ? [...baseMessages, userMsg, assistantMsg] : [...baseMessages, assistantMsg];
         setMessages((prev) => [...prev, assistantMsg]);
         await refreshEvalsData();
 
@@ -1012,6 +1017,39 @@ export function useChat(config: Gemma4Config) {
     setCurrentTierInfo(escalationManagerRef.current.currentTierInfo);
   }, []);
 
+  /** Drop everything from `index` on and send `text` as a new user turn. */
+  const resendFrom = useCallback(
+    async (index: number, text: string) => {
+      if (isLoading || index < 0 || !text.trim()) return;
+      const kept = messages.slice(0, index);
+      historyOverrideRef.current = kept;
+      setMessages(kept);
+      try {
+        await sendMessage(text);
+      } finally {
+        historyOverrideRef.current = null;
+      }
+    },
+    [isLoading, messages, sendMessage]
+  );
+
+  /** Replace a user message with edited text and answer again from there. */
+  const editAndResend = useCallback(
+    (messageId: string, text: string) => resendFrom(messages.findIndex((m) => m.id === messageId), text),
+    [messages, resendFrom]
+  );
+
+  /** Ask the same question again for a text-only answer. */
+  const retryAnswer = useCallback(
+    (assistantId: string) => {
+      const i = messages.findIndex((m) => m.id === assistantId);
+      let j = i - 1;
+      while (j >= 0 && messages[j].role !== "user") j--;
+      if (j >= 0) return resendFrom(j, messages[j].content || "");
+    },
+    [messages, resendFrom]
+  );
+
   const stopGeneration = useCallback(() => {
     setIsLoading(false);
     setActiveSteps([]);
@@ -1031,6 +1069,8 @@ export function useChat(config: Gemma4Config) {
     canEscalate,
     error,
     sendMessage,
+    editAndResend,
+    retryAnswer,
     engineStatus,
     currentTierInfo,
     prefetchStatus,

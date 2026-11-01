@@ -69,7 +69,7 @@
     "build": "vite build && tsc -p tsconfig.build.json && vite build --config vite.standalone.config.ts && node scripts/scope-css.mjs && cp dist/on-device-chat.min.js dist/gemma4-agent.min.js && cp dist/on-device-chat.min.js dist/edge-operator.min.js && node scripts/sync-extension.mjs",
     "sync:extension": "node scripts/scope-css.mjs && node scripts/sync-extension.mjs",
     "build:extension": "npm run build && node scripts/sync-extension.mjs",
-    "build:docs": "vite build --config vite.demo.config.ts && rm -f docs/assets/*.wasm",
+    "build:docs": "vite build --config vite.demo.config.ts && rm -f docs/assets/*.wasm && mkdir -p docs/widget && cp dist/on-device-chat.min.js dist/style.css docs/widget/",
     "test": "npm run test:giskard && npm run test:safety && npm run test:task117 && npm run test:task114 && npm run test:todo && npm run test:voice && npm run test:grounding && npm run test:vega && npm run test:universal && npm run test:sota && npm run test:workflows && npm run test:specialty && npm run test:extension && npm run test:consistency && npm run test:industrial && npm run test:uispec && npm run test:eval && npm run test:audit && npm run test:guide",
     "test:guide": "node tests/test_vega_realtime_guide.mjs",
     "test:e2e:chat": "node tests/e2e_chat_add_to_cart.mjs http://localhost:5199/ --model",

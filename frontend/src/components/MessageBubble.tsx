@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { marked } from "marked";
 import ToolCallCard from "./ToolCallCard";
 import { DecisionCard } from "./DecisionCard";
@@ -16,6 +16,10 @@ import {
   ChevronDown,
   ChevronRight,
   Terminal,
+  Copy,
+  Check,
+  Pencil,
+  RotateCcw,
 } from "lucide-react";
 import type { AgentStepTrace } from "../lib/expertJudge";
 
@@ -28,6 +32,43 @@ interface MessageBubbleProps {
   onSaveToWorkflow?: (title: string, actionName: string, target?: string) => void;
   onApproveBatch?: (proposal: BatchProposal) => void;
   onCancelBatch?: (proposalId: string) => void;
+  /** Edit a user message and answer again from there */
+  onEdit?: (messageId: string, text: string) => void;
+  /** Ask the question again (text-only answers) */
+  onRetry?: (messageId: string) => void;
+  isLoading?: boolean;
+  /** The answer to this user message clicked or typed on the page */
+  causedActions?: boolean;
+}
+
+/** Copy text, falling back to a hidden textarea where the async clipboard is blocked (insecure origin, policy). */
+async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+}
+
+/** Wrap rendered code blocks so each gets a copy button (handled by delegation in handleProseClick). */
+function withCodeCopy(html: string): string {
+  return html
+    .replace(/<pre>/g, '<div class="g4-code"><button type="button" class="g4-code-copy" data-g4-copy="1">Copy</button><pre>')
+    .replace(/<\/pre>/g, "</pre></div>");
 }
 
 function formatToolSummary(trace: AgentStepTrace[]): string {
@@ -52,6 +93,21 @@ function formatToolSummary(trace: AgentStepTrace[]): string {
   }
   return `executed ${trace.length} harness steps`;
 }
+
+// Steps that only look at the page. Anything not listed counts as acting (deny by default), so Retry stays
+// hidden on answers that clicked, typed, navigated or ran code: retrying those would do it again.
+const READ_ONLY_TOOLS = new Set(["read", "final", "search", "ask", "note", "update_task", "update_todo"]);
+const READ_ONLY_BROWSE = new Set([
+  "inspect", "see", "look", "find", "read", "extract", "extract_data", "scrape", "map", "overview", "sitemap",
+  "snapshot", "som", "ocr", "visual", "list_tabs", "hover", "scroll", "wait", "sleep", "pause", "jump", "teleport",
+  "tour", "guide", "explore", "badge", "badges",
+]);
+export function stepActsOnPage(st: AgentStepTrace): boolean {
+  if (st.tool === "browse") return !READ_ONLY_BROWSE.has(String(st.args?.action ?? ""));
+  return !READ_ONLY_TOOLS.has(st.tool);
+}
+
+const stripEmoji = (t: string) => t.replace(/^[\p{Emoji}\p{Symbol}\s]+/u, "").trim();
 
 export function sanitizeMarkdownHtml(html: string): string {
   if (!html || typeof html !== "string") return "";
@@ -85,10 +141,35 @@ export default function MessageBubble({
   onSaveToWorkflow,
   onApproveBatch,
   onCancelBatch,
+  onEdit,
+  onRetry,
+  isLoading,
+  causedActions,
 }: MessageBubbleProps) {
   const [showSteps, setShowSteps] = useState(false);
+  const [copyState, setCopyState] = useState<"idle" | "ok" | "fail">("idle");
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState("");
+  const editRef = useRef<HTMLTextAreaElement>(null);
+
+  const copyMessage = async () => {
+    const ok = await copyText(message.content || "");
+    setCopyState(ok ? "ok" : "fail");
+    setTimeout(() => setCopyState("idle"), 1500);
+  };
 
   const handleProseClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const copyBtn = (e.target as HTMLElement).closest("[data-g4-copy]") as HTMLButtonElement | null;
+    if (copyBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      const code = copyBtn.parentElement?.querySelector("pre")?.textContent || "";
+      copyText(code).then((ok) => {
+        copyBtn.textContent = ok ? "Copied" : "Couldn't copy";
+        setTimeout(() => (copyBtn.textContent = "Copy"), 1500);
+      });
+      return;
+    }
     const target = (e.target as HTMLElement).closest("a");
     if (!target) return;
     const href = target.getAttribute("href") || "";
@@ -144,12 +225,73 @@ export default function MessageBubble({
     );
   }
 
-  // User message: right-aligned, slightly lighter fill, full content width minus padding
+  // User message: right-aligned rounded bubble with Edit and Copy (HuggingChat pattern)
   if (message.role === "user") {
+    if (editing) {
+      const submit = () => {
+        const text = draft.trim();
+        if (!text || !message.id) return;
+        setEditing(false);
+        onEdit?.(message.id, text);
+      };
+      return (
+        <div className="flex flex-col items-end mb-4 gap-2">
+          <textarea
+            ref={editRef}
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                submit();
+              } else if (e.key === "Escape") {
+                setEditing(false);
+              }
+            }}
+            rows={Math.min(6, Math.max(2, draft.split("\n").length))}
+            className="g4-msg-edit"
+            aria-label="Edit your message"
+          />
+          {causedActions && (
+            <p className="text-[12px] text-amber-300 self-stretch">
+              The first answer already acted on the page. Sending again won't undo that.
+            </p>
+          )}
+          <div className="flex gap-2">
+            <button type="button" className="g4-msg-btn" onClick={() => setEditing(false)}>
+              Cancel
+            </button>
+            <button type="button" className="g4-msg-btn g4-msg-btn-primary" onClick={submit} disabled={!draft.trim()}>
+              Send
+            </button>
+          </div>
+        </div>
+      );
+    }
     return (
-      <div className="flex justify-end mb-3">
-        <div className="bg-white/10 text-white px-3.5 py-2.5 rounded-[8px] max-w-[85%] text-[16px] leading-[1.5] border border-white/8 select-text">
-          {message.content}
+      <div className="group flex flex-col items-end mb-4">
+        <div className="g4-msg-user select-text">{message.content}</div>
+        <div className="g4-msg-actions">
+          {onEdit && message.id && (
+            <button
+              type="button"
+              className="g4-msg-action"
+              disabled={isLoading}
+              onClick={() => {
+                setDraft(message.content || "");
+                setEditing(true);
+                requestAnimationFrame(() => editRef.current?.focus());
+              }}
+              title="Edit"
+              aria-label="Edit message"
+            >
+              <Pencil size={13} />
+            </button>
+          )}
+          <button type="button" className="g4-msg-action" onClick={copyMessage} title="Copy" aria-label="Copy message">
+            {copyState === "ok" ? <Check size={13} /> : <Copy size={13} />}
+          </button>
+          {copyState === "fail" && <span className="text-[12px] text-amber-300">Couldn't copy</span>}
         </div>
       </div>
     );
@@ -185,15 +327,18 @@ export default function MessageBubble({
           </div>
         )}
 
-        {/* Small model label + latency */}
-        <div className="text-[12px] font-medium text-gray-400 mb-1 flex items-center gap-1.5 select-none">
-          <span>{message.tierInfo?.name || "Gemini Nano"}</span>
+        {/* Who answered: the engine that actually ran (decision trace), else the tier recorded on the message.
+            No hardcoded fallback: an unknown engine gets no label. */}
+        {(message.decision?.engineUsed || message.tierInfo?.name) && (
+        <div className="text-[12px] font-medium text-gray-400 mb-1.5 flex items-center gap-1.5 select-none">
+          <span>{message.decision?.engineUsed || stripEmoji(message.tierInfo?.name || "")}</span>
           {message.durationMs && (
-            <span className="text-[11px] text-gray-500 font-mono">
+            <span className="text-[12px] text-gray-400 tabular-nums">
               · {message.durationMs}ms
             </span>
           )}
         </div>
+        )}
 
         {/* Claude Mobile App Style: Thinking Accordion Pill & Summary Modal */}
         {(message.plan || (message.stepTrace && message.stepTrace.length > 0) || message.thinking) && (
@@ -288,9 +433,9 @@ export default function MessageBubble({
         {/* Flat Text Content (No card bubble, blends into thread, 16px body floor) */}
         {message.content && (
           <div
-            className="g4-prose text-[16px] leading-[1.5] text-gray-100 w-full select-text"
+            className="g4-prose g4-msg-assistant text-[15px] leading-[1.6] text-gray-100 w-full select-text"
             onClick={handleProseClick}
-            dangerouslySetInnerHTML={{ __html: sanitizeMarkdownHtml(marked(message.content) as string) }}
+            dangerouslySetInnerHTML={{ __html: withCodeCopy(sanitizeMarkdownHtml(marked(message.content) as string)) }}
           />
         )}
 
@@ -303,47 +448,50 @@ export default function MessageBubble({
           </div>
         )}
 
-        {/* Actions under bubble: Copy, Thumbs Up, Thumbs Down (Max 3 visible actions, accessible tap targets) */}
-        <div className="flex items-center gap-1.5 mt-2 text-gray-400 select-none">
-          <button
-            onClick={() => {
-              if (message.content && typeof navigator !== "undefined") {
-                navigator.clipboard.writeText(message.content);
-              }
-            }}
-            className="g4-bubble-action-btn w-8 h-8 rounded-[6px] flex items-center justify-center transition-colors cursor-pointer"
-            title="Copy response"
-            aria-label="Copy response"
-          >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
-              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
-            </svg>
+        {/* Actions: Copy, Retry (text-only answers: retrying an answer that acted on the page would act again), feedback */}
+        <div className="flex items-center gap-1 mt-1.5 text-gray-400 select-none">
+          <button type="button" onClick={copyMessage} className="g4-msg-action" title="Copy" aria-label="Copy response">
+            {copyState === "ok" ? <Check size={13} /> : <Copy size={13} />}
           </button>
+          {onRetry && message.id && (!message.actionOutput && !message.batchProposal && !message.gameProgress && !message.isMacro &&
+          !(message.tool_calls && message.tool_calls.length > 0) &&
+          !(message.stepTrace || []).some(stepActsOnPage)) && (
+            <button
+              type="button"
+              onClick={() => onRetry(message.id!)}
+              disabled={isLoading}
+              className="g4-msg-action"
+              title="Retry"
+              aria-label="Retry this answer"
+            >
+              <RotateCcw size={13} />
+            </button>
+          )}
           <button
+            type="button"
             onClick={() => message.id && onFeedback?.(message.id, "up")}
-            className={`g4-bubble-action-btn w-8 h-8 rounded-[6px] flex items-center justify-center transition-colors cursor-pointer ${
-              message.feedback === "up" ? "text-purple-400 font-bold bg-white/10" : ""
-            }`}
+            className={`g4-msg-action ${message.feedback === "up" ? "g4-msg-action-on" : ""}`}
             title="Helpful"
             aria-label="Helpful"
+            aria-pressed={message.feedback === "up"}
           >
             <ThumbsUp size={13} />
           </button>
           <button
+            type="button"
             onClick={() => message.id && onFeedback?.(message.id, "down")}
-            className={`g4-bubble-action-btn w-8 h-8 rounded-[6px] flex items-center justify-center transition-colors cursor-pointer ${
-              message.feedback === "down" ? "text-red-400 font-bold bg-white/10" : ""
-            }`}
+            className={`g4-msg-action ${message.feedback === "down" ? "g4-msg-action-on" : ""}`}
             title="Not helpful"
             aria-label="Not helpful"
+            aria-pressed={message.feedback === "down"}
           >
             <ThumbsDown size={13} />
           </button>
+          {copyState === "fail" && <span className="text-[12px] text-amber-300">Couldn't copy</span>}
           {message.feedback === "down" && onEscalate && (
             <button
               onClick={onEscalate}
-              className="ml-auto text-[11px] text-purple-400 hover:text-purple-300 font-medium px-2 py-1 rounded hover:bg-white/5 cursor-pointer transition-colors"
+              className="ml-auto text-[12px] text-[var(--eo-accent,#a5b4fc)] hover:text-white font-medium px-2 py-1 rounded cursor-pointer"
               title="Escalate model tier"
             >
               Try stronger model

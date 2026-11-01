@@ -169,15 +169,15 @@ export const VegaGuideOverlay: React.FC<VegaGuideOverlayProps> = ({
     return (
       <aside
         aria-label="Vega Interactive Guide Escalation"
-        className="fixed bottom-24 right-6 z-[99999] max-w-sm rounded-xl border border-[#D4FF00]/40 bg-[#0c1222]/95 p-4 shadow-2xl backdrop-blur-md animate-in fade-in slide-in-from-bottom-4 duration-200"
+        className="fixed bottom-24 right-6 z-[99999] max-w-sm rounded-xl border border-[var(--eo-accent,#a5b4fc)]/40 bg-[#0c1222]/95 p-4 shadow-2xl backdrop-blur-md animate-in fade-in slide-in-from-bottom-4 duration-200"
       >
         <div className="flex items-start justify-between gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#D4FF00]/10 text-[#D4FF00] border border-[#D4FF00]/30">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--eo-accent,#a5b4fc)]/10 text-[var(--eo-accent,#a5b4fc)] border border-[var(--eo-accent,#a5b4fc)]/30">
             <Zap className="h-5 w-5" />
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-[#D4FF00] font-bold">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--eo-accent,#a5b4fc)] font-bold">
                 Vega System 1 Assist
               </span>
               <span className="text-[10px] text-zinc-400 font-mono">
@@ -205,7 +205,7 @@ export const VegaGuideOverlay: React.FC<VegaGuideOverlayProps> = ({
           </button>
           <button
             onClick={handleActionClick}
-            className="flex items-center gap-1.5 rounded-lg bg-[#D4FF00] px-3 py-1.5 text-xs font-bold text-black shadow-md hover:brightness-110 active:scale-95 transition-all"
+            className="flex items-center gap-1.5 rounded-lg bg-[var(--eo-accent,#a5b4fc)] px-3 py-1.5 text-xs font-bold text-black shadow-md hover:brightness-110 active:scale-95 transition-all"
           >
             <Play className="h-3.5 w-3.5 fill-current" />
             Start Guided Tour
@@ -227,11 +227,11 @@ export const VegaGuideOverlay: React.FC<VegaGuideOverlayProps> = ({
           top: `${targetRect.top}px`,
           left: `${targetRect.left}px`,
         }}
-        className="z-[99999] w-72 rounded-xl border border-[#D4FF00] bg-[#0c1222]/95 p-3.5 shadow-[0_0_30px_rgba(212,255,0,0.25)] backdrop-blur-md animate-in fade-in zoom-in-95 duration-150"
+        className="z-[99999] w-72 rounded-xl border border-[var(--eo-accent,#a5b4fc)] bg-[#0c1222]/95 p-3.5 backdrop-blur-md animate-in fade-in zoom-in-95 duration-150"
       >
         <div className="flex items-center justify-between gap-2 border-b border-zinc-800 pb-2 mb-2">
           <div className="flex items-center gap-1.5">
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#D4FF00] text-[11px] font-extrabold text-black">
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[var(--eo-accent,#a5b4fc)] text-[11px] font-extrabold text-black">
               {activeDirective.step || 1}
             </span>
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-200">
@@ -268,7 +268,7 @@ export const VegaGuideOverlay: React.FC<VegaGuideOverlayProps> = ({
           </span>
           <button
             onClick={handleActionClick}
-            className="inline-flex items-center gap-1 rounded bg-[#D4FF00] px-2.5 py-1 text-[11px] font-bold text-black hover:brightness-110 active:scale-95 transition-all"
+            className="inline-flex items-center gap-1 rounded bg-[var(--eo-accent,#a5b4fc)] px-2.5 py-1 text-[11px] font-bold text-black hover:brightness-110 active:scale-95 transition-all"
           >
             <span>Execute</span>
             <ArrowUpRight className="h-3 w-3" />

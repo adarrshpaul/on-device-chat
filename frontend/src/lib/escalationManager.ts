@@ -5,9 +5,11 @@
  * - Tier 0: Chrome Gemini Nano (window.ai.languageModel) — 0 MB download
  * - Tier 1: Transformers.js Router (Xenova/all-MiniLM-L6-v2) — ~15-20 MB download
  * - Tier 2: SmolLM2-135M-Instruct (Q4 ONNX via WebGPU) — ~80 MB lazy-loaded
- * - Tier 3: Gemma 4 E2B Unified Architecture (WebLLM Q4) — ~600-800 MB
+ * - Tier 3: Gemma 2 2B via WebLLM (q4f16) — about 1.5 GB
  */
 import { evaluateSafeExpression } from "./safeExpression";
+import { hasModelConsent } from "./permissions";
+import { TIER_MODEL } from "./modelRegistry";
 import { GeminiNanoEngine } from "./geminiNanoEngine";
 import { CompactEngine } from "./compactEngine";
 import { Gemma4Engine } from "./engine";
@@ -24,52 +26,52 @@ export const TIER_METADATA: Record<ModelTier, TierInfo> = {
   [ModelTier.TIER_1_5_LAYA_DECISION]: {
     tier: ModelTier.TIER_1_5_LAYA_DECISION,
     name: "⚡ Instant Actions & Workflows",
-    size: "<5ms Reflex (0 MB)",
-    description: "Vega Hamiltonian Decision Reflex",
+    size: "No download",
+    description: "Keyword reflex (no model)",
     badgeColor: "bg-cyan-500/20 text-cyan-300 border-cyan-500/40",
     specialty: "Instant 1-click page navigation, button clicks, theme toggling, and multi-step workflow automations",
-    speedProfile: "<5ms Reflex",
+    speedProfile: "No download",
     bestFor: "Navigation, UI Clicks, Tours, Workflows",
     isRecommended: true,
   },
   [ModelTier.TIER_0_GEMINI_NANO]: {
     tier: ModelTier.TIER_0_GEMINI_NANO,
     name: "💬 On-Device Page Q&A",
-    size: "0 MB (Chrome Native)",
+    size: "Built into Chrome",
     description: "Built-in Conversational Assistant",
     badgeColor: "bg-blue-500/20 text-blue-300 border-blue-500/40",
     specialty: "Zero-download conversational questions, instant page summaries, and direct explanations",
-    speedProfile: "Zero Download",
+    speedProfile: "Built into Chrome",
     bestFor: "Content Q&A, FAQ, Summaries",
   },
   [ModelTier.TIER_1_MINILM_ROUTER]: {
     tier: ModelTier.TIER_1_MINILM_ROUTER,
     name: "🔍 Semantic Search & Indexing",
-    size: "~15 MB (ONNX)",
+    size: "23 MB",
     description: "Dense Vector Embedding Engine",
     badgeColor: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
     specialty: "Deep semantic vector retrieval across extensive catalogs, documentation, and technical jargon",
-    speedProfile: "<12ms Vector",
+    speedProfile: "23 MB",
     bestFor: "Topic Search, Jargon, Catalog Lookup",
   },
   [ModelTier.TIER_2_SMOLLM_GENERATIVE]: {
     tier: ModelTier.TIER_2_SMOLLM_GENERATIVE,
     name: "🧠 Local Reasoning & Drafting",
-    size: "~80 MB (Q4 ONNX)",
+    size: "182 MB",
     description: "Compact Offline Generative LLM",
     badgeColor: "bg-purple-500/20 text-purple-300 border-purple-500/40",
     specialty: "Offline form completion, multi-field message drafting, and structured logical deduction",
-    speedProfile: "Local Generative",
+    speedProfile: "182 MB",
     bestFor: "Drafting Inquiries, Multi-Step Logic",
   },
   [ModelTier.TIER_3_GEMMA4_E2B]: {
     tier: ModelTier.TIER_3_GEMMA4_E2B,
     name: "🚀 Deep Analysis & Complex Code",
-    size: "Full Edge Model",
-    description: "Unified Multimodal Edge Architecture",
+    size: "1.5 GB",
+    description: "Gemma 2 2B via WebLLM (WebGPU)",
     badgeColor: "bg-amber-500/20 text-amber-300 border-amber-500/40",
     specialty: "Complex cross-page planning, code synthesis, mathematical analysis, and open-ended tasks",
-    speedProfile: "High Capacity",
+    speedProfile: "1.5 GB",
     bestFor: "Code Generation, Math, Deep Planning",
   },
 };
@@ -132,7 +134,7 @@ export class EscalationManager {
 
     // Start background prefetching only after 12s after page load and ONLY if explicit user consent is stored
     try {
-      if (typeof window !== "undefined" && localStorage.getItem("eo_ondevice_model_permission") === "granted" && !(window as any).EO_AIRGAP) {
+      if (typeof window !== "undefined" && (hasModelConsent("minilm") || hasModelConsent("smollm2"))) {
         backgroundDownloader.startIdlePrefetch(12000);
       }
     } catch {}
@@ -164,10 +166,7 @@ export class EscalationManager {
     }
 
     // Chrome Gemini Nano flag is not enabled or hardware check failed
-    const hasPermission = typeof window !== "undefined" && (
-      localStorage.getItem("eo_ondevice_model_permission") === "granted" ||
-      localStorage.getItem("g4_ondevice_model_permission") === "granted"
-    );
+    const hasPermission = typeof window !== "undefined" && hasModelConsent("minilm");
 
     if (hasPermission) {
       console.info(`ℹ️ Gemini Nano: ${this.nanoDiagnostic}. Starting at Tier 1 MiniLM Router.`);
@@ -180,6 +179,11 @@ export class EscalationManager {
   }
 
   public async setTier(tier: ModelTier): Promise<void> {
+    // Each model needs its own consent (see permissions.ts); without it nothing is fetched and the tier stays put.
+    const required = TIER_MODEL[tier];
+    if (required && !hasModelConsent(required)) {
+      throw new Error(`Permission needed to download ${required}`);
+    }
     this.currentTier = tier;
     this.onTierChange?.(this.currentTierInfo);
     const meta = TIER_METADATA[tier];
@@ -313,10 +317,16 @@ export class EscalationManager {
     const nextTier = Math.min(this.currentTier + 1, ModelTier.TIER_3_GEMMA4_E2B) as ModelTier;
 
     if (nextTier === this.currentTier) {
-      return "Already at the highest local model tier (Gemma 4 E2B).";
+      return "Already at the highest local model tier (Gemma 2 2B).";
     }
 
     const nextInfo = TIER_METADATA[nextTier];
+    const needed = TIER_MODEL[nextTier];
+    if (needed && !hasModelConsent(needed)) {
+      const ask = `A more capable model (**${nextInfo.name}**, ${nextInfo.size} download) could help here. Pick it from the model menu to download it; nothing is downloaded without your OK.`;
+      this.onEscalationNotice?.(ask);
+      return ask;
+    }
     const notice = `I understand this didn't meet your expectations (${reason}). I am escalating this conversation to **${nextInfo.name}** (${nextInfo.size})...`;
     this.onEscalationNotice?.(notice);
 
@@ -386,7 +396,7 @@ export class EscalationManager {
       }
     }
 
-    // Tier 3: Gemma 4 E2B Unified (600-800 MB)
+    // Tier 3: Gemma 2 2B via WebLLM (about 1.5 GB)
     if (this.currentTier === ModelTier.TIER_3_GEMMA4_E2B) {
       if (this.gemmaEngine?.isLoaded) {
         try {
@@ -404,12 +414,12 @@ export class EscalationManager {
             })),
           };
         } catch (err: any) {
-          console.warn("Tier 3 Gemma 4 execution error:", err);
-          return { content: `[Gemma 4 Error]: ${err.message}` };
+          console.warn("Tier 3 Gemma 2 execution error:", err);
+          return { content: `[Gemma 2 Error]: ${err.message}` };
         }
       }
       return {
-        content: `[Gemma 4 E2B]: Model weights are downloading into WebGPU (~600-800 MB). Please wait for initialization.`,
+        content: `[Gemma 2 2B]: Model weights are downloading into WebGPU (about 1.5 GB). Please wait for initialization.`,
       };
     }
 
@@ -1197,7 +1207,8 @@ export class EscalationManager {
         return nanoRes;
       } catch (err) {
         console.warn("Gemini Nano harness prediction failed, cascading to Tier 1 MiniLM Router:", err);
-        await this.setTier(ModelTier.TIER_1_MINILM_ROUTER);
+        // Without MiniLM consent this throws; stay on the no-download reflex instead of fetching anything.
+        await this.setTier(ModelTier.TIER_1_MINILM_ROUTER).catch(() => {});
       }
     }
 
@@ -1689,7 +1700,7 @@ export class EscalationManager {
       });
     }
 
-    // Tier 3: Gemma 4 E2B Unified (600-800 MB)
+    // Tier 3: Gemma 2 2B via WebLLM (about 1.5 GB)
     if (this.currentTier === ModelTier.TIER_3_GEMMA4_E2B) {
       if (this.gemmaEngine?.isLoaded) {
         try {
@@ -1705,12 +1716,12 @@ export class EscalationManager {
           }
           return choice?.message?.content || cleanQuery;
         } catch (err: any) {
-          console.warn("Gemma 4 generation error:", err);
-          return JSON.stringify({ final: `[Gemma 4 Error]: ${err.message}` });
+          console.warn("Gemma 2 generation error:", err);
+          return JSON.stringify({ final: `[Gemma 2 Error]: ${err.message}` });
         }
       }
       return JSON.stringify({
-        final: hasObservation ? `Observation: ${lastObservation}` : `[Gemma 4 E2B]: Model weights are downloading into WebGPU (~600-800 MB). Please wait for initialization.`,
+        final: hasObservation ? `Observation: ${lastObservation}` : `[Gemma 2 2B]: Model weights are downloading into WebGPU (about 1.5 GB). Please wait for initialization.`,
       });
     }
 

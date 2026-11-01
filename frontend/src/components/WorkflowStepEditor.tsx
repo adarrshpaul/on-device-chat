@@ -15,7 +15,7 @@ import { smartQuerySelector } from "../lib/domUtils";
 type Action = WorkflowStep["action"];
 
 const ACTIONS: { value: Action; label: string; icon: React.ElementType; activeClass: string }[] = [
-  { value: "click", label: "Click", icon: MousePointerClick, activeClass: "bg-[#D4FF00] text-black font-black shadow-[0_0_10px_rgba(212,255,0,0.25)]" },
+  { value: "click", label: "Click", icon: MousePointerClick, activeClass: "bg-[var(--eo-accent,#a5b4fc)] text-black font-black" },
   { value: "type", label: "Type", icon: Type, activeClass: "bg-cyan-400 text-black font-black shadow-[0_0_10px_rgba(6,182,212,0.25)]" },
   { value: "select", label: "Select", icon: ListChecks, activeClass: "bg-emerald-400 text-black font-black shadow-[0_0_10px_rgba(16,185,129,0.25)]" },
   { value: "scroll", label: "Scroll", icon: ArrowDownToLine, activeClass: "bg-purple-400 text-black font-black shadow-[0_0_10px_rgba(168,85,247,0.25)]" },
@@ -34,7 +34,7 @@ const TARGET_NOUN: Partial<Record<Action, string>> = {
 };
 
 const fieldCls =
-  "w-full bg-black/60 border border-white/15 rounded-lg px-2.5 py-1.5 text-[11px] text-white placeholder-gray-500 focus:outline-none focus:border-[#D4FF00] transition-colors";
+  "w-full bg-black/60 border border-white/15 rounded-lg px-2.5 py-1.5 text-[11px] text-white placeholder-gray-500 focus:outline-none focus:border-[var(--eo-accent,#a5b4fc)] transition-colors";
 
 interface StepEditorProps {
   step: WorkflowStep;
@@ -65,14 +65,14 @@ export const StepEditor: React.FC<StepEditorProps> = ({ step, index, scan, picki
   return (
     <div className={`p-3 rounded-xl bg-[#090d18] border space-y-2.5 text-[11px] shadow-sm transition-all ${missingTarget ? "border-amber-400/60 ring-1 ring-amber-400/20" : "border-white/12 hover:border-white/20"}`}>
       <div className="flex items-center gap-2">
-        <span className="w-5 h-5 rounded-full bg-black text-[#D4FF00] font-mono font-black text-[10px] flex items-center justify-center shrink-0 border border-[#D4FF00]/40 shadow-xs">
+        <span className="w-5 h-5 rounded-full bg-black text-[var(--eo-accent,#a5b4fc)] font-mono font-black text-[10px] flex items-center justify-center shrink-0 border border-[var(--eo-accent,#a5b4fc)]/40 shadow-xs">
           {index + 1}
         </span>
         <input
           value={step.title}
           onChange={(e) => onChange({ title: e.target.value })}
           placeholder={`Step ${index + 1} label (e.g. Click Headphones)`}
-          className="flex-1 min-w-0 bg-transparent text-xs font-semibold text-white placeholder-gray-500 focus:outline-none focus:text-[#D4FF00]"
+          className="flex-1 min-w-0 bg-transparent text-xs font-semibold text-white placeholder-gray-500 focus:outline-none focus:text-[var(--eo-accent,#a5b4fc)]"
         />
         <button
           onClick={onRemove}
@@ -243,8 +243,8 @@ const TargetCombobox: React.FC<TargetComboboxProps> = ({ action, value, matched,
           title={picking ? "Cancel picking" : "Pick element from page"}
           className={`shrink-0 px-2.5 rounded-lg border cursor-pointer transition-all flex items-center justify-center ${
             picking
-              ? "bg-[#D4FF00] border-[#D4FF00] text-black font-bold animate-pulse shadow-[0_0_12px_rgba(212,255,0,0.4)]"
-              : "bg-black/60 border-white/15 text-gray-400 hover:text-[#D4FF00] hover:border-[#D4FF00]/50"
+              ? "bg-[var(--eo-accent,#a5b4fc)] border-[var(--eo-accent,#a5b4fc)] text-black font-bold animate-pulse"
+              : "bg-black/60 border-white/15 text-gray-400 hover:text-[var(--eo-accent,#a5b4fc)] hover:border-[var(--eo-accent,#a5b4fc)]/50"
           }`}
         >
           <Crosshair size={13} />
@@ -426,7 +426,7 @@ const RepeatField: React.FC<RepeatFieldProps> = ({ step, onChange }) => {
   return (
     <div className="flex items-center justify-between gap-2 p-2 rounded-lg bg-black/60 border border-white/10 text-[10.5px]">
       <div className="flex items-center gap-1.5 text-gray-300 font-medium">
-        <Repeat size={12} className={count > 1 ? "text-[#D4FF00]" : "text-gray-500"} />
+        <Repeat size={12} className={count > 1 ? "text-[var(--eo-accent,#a5b4fc)]" : "text-gray-500"} />
         <span>Action Multiplier</span>
       </div>
 
@@ -441,7 +441,7 @@ const RepeatField: React.FC<RepeatFieldProps> = ({ step, onChange }) => {
           >
             <Minus size={10} />
           </button>
-          <span className="px-2 font-mono text-xs font-black text-[#D4FF00] min-w-[24px] text-center">
+          <span className="px-2 font-mono text-xs font-black text-[var(--eo-accent,#a5b4fc)] min-w-[24px] text-center">
             ×{count}
           </span>
           <button
@@ -467,7 +467,7 @@ const RepeatField: React.FC<RepeatFieldProps> = ({ step, onChange }) => {
               value={interval}
               onChange={(e) => setInterval(Number(e.target.value) || DEFAULT_REPEAT_INTERVAL_MS)}
               title="Interval between repeated clicks in milliseconds"
-              className="w-14 bg-black/80 border border-white/15 rounded px-1.5 py-0.5 text-[10.5px] font-mono text-[#D4FF00] text-center focus:outline-none focus:border-[#D4FF00]"
+              className="w-14 bg-black/80 border border-white/15 rounded px-1.5 py-0.5 text-[10.5px] font-mono text-[var(--eo-accent,#a5b4fc)] text-center focus:outline-none focus:border-[var(--eo-accent,#a5b4fc)]"
             />
             <span className="text-[10px] font-mono text-gray-400">ms</span>
           </div>

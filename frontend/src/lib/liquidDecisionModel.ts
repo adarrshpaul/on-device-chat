@@ -6,7 +6,7 @@
  * The model is asked to answer with an option letter; probabilities are the softmax of its own
  * next-token logits restricted to those letters. No text is generated and nothing leaves the device.
  *
- * Download is ~760 MB (q4f16) and only starts from an explicit user action (`load()`). WebGPU is
+ * Download is ~760 MB (q4f16) and only starts after the user allows it (permissions.ts, scope "model:liquid-lfm"). WebGPU is
  * required: onnxruntime-web's WASM backend has no GatherBlockQuantized kernel for the 4-bit
  * export, and the 8-bit WASM build is ~1.5 GB. Until the model is ready, callers must use their
  * own fallback and label it as such.
@@ -17,6 +17,7 @@
  */
 
 import { loadTransformers } from "./modelLoader";
+import { hasModelConsent } from "./permissions";
 
 export const LIQUID_MODEL_ID = "LiquidAI/LFM2.5-1.2B-Instruct-ONNX";
 export const LIQUID_MODEL_LABEL = "Liquid LFM2.5-1.2B (on-device, 4-bit)";
@@ -66,6 +67,9 @@ export class LiquidDecisionModel {
   /** Downloads (or reads from browser cache) and initialises the model. Call from a user gesture. */
   load(): Promise<void> {
     if (this.loadPromise) return this.loadPromise;
+    if (!hasModelConsent("liquid-lfm")) {
+      return Promise.reject(new Error("Permission needed to download the Liquid decision model"));
+    }
     this.loadPromise = (async () => {
       // navigator.gpu can exist with no usable adapter (headless, blocklisted GPUs); then use WASM.
       let hasWebGPU = false;

@@ -4,7 +4,6 @@ import {
   ChevronDown,
   Minus,
   ArrowLeft,
-  ArrowUp,
   MoreHorizontal,
   Compass,
   History,
@@ -17,9 +16,13 @@ import {
   EyeOff,
   Maximize2,
   Minimize2,
+  Check,
+  SquarePen,
 } from "lucide-react";
 import { ModelTier, TierInfo, TIER_METADATA } from "../lib/escalationManager";
 import { TIER_BADGES, stripLeadingEmoji } from "./tierBadges";
+import { openPermissionManager, hasModelConsent } from "../lib/permissions";
+import { MODEL_REGISTRY, TIER_MODEL, formatSize } from "../lib/modelRegistry";
 
 export type WidgetTab = "chat" | "navigator" | "history" | "evals" | "workflows";
 
@@ -38,6 +41,8 @@ interface ChatHeaderProps {
   onSelectTier: (tier: ModelTier) => void;
   onEscalate: () => void;
   onClose: () => void;
+  /** Start a new conversation (shown when the current one has messages) */
+  onNewChat?: () => void;
   onTabChange: (tab: WidgetTab) => void;
   onStartMacroRecording?: () => void;
   onStopMacroRecording?: () => void;
@@ -62,6 +67,7 @@ export const ChatHeader: React.FC<ChatHeaderProps> = ({
   onSelectTier,
   onEscalate,
   onClose,
+  onNewChat,
   onTabChange,
   onStartMacroRecording,
   onStopMacroRecording,
@@ -135,7 +141,7 @@ export const ChatHeader: React.FC<ChatHeaderProps> = ({
           className="flex items-center gap-1.5 min-w-0 cursor-help shrink-0"
           title={`EdgeOperator · 100% on-device · ${currentTierInfo.size}`}
         >
-          <span className="relative w-6 h-6 rounded-[7px] bg-[var(--g4-primary)] flex items-center justify-center shrink-0">
+          <span className="relative w-6 h-6 rounded-md bg-[var(--g4-primary)] flex items-center justify-center shrink-0">
             <Zap size={13} className="text-white fill-white" />
             <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 ring-2 ring-[#0d121f]" />
           </span>
@@ -195,6 +201,12 @@ export const ChatHeader: React.FC<ChatHeaderProps> = ({
           >
             <span className="w-2 h-2 rounded-full bg-red-500" />
             <span>REC</span>
+          </button>
+        )}
+
+        {onNewChat && (
+          <button onClick={onNewChat} className={iconBtn} title="New chat" aria-label="New chat">
+            <SquarePen size={15} />
           </button>
         )}
 
@@ -330,10 +342,18 @@ export const ChatHeader: React.FC<ChatHeaderProps> = ({
               )}
 
               <div className="my-1 border-t border-white/5" />
-              <div className="px-2.5 py-1 text-[10px] text-gray-500 flex items-center gap-1.5 font-mono">
-                <ShieldCheck size={11} className="text-emerald-400/80" />
-                <span>100% On-Device · Zero Exfiltration</span>
-              </div>
+              <button
+                onClick={() => {
+                  setShowOverflowMenu(false);
+                  openPermissionManager();
+                }}
+                className={menuItem}
+              >
+                <div className="flex items-center gap-2">
+                  <ShieldCheck size={13} className="text-[var(--eo-accent,#a5b4fc)]" />
+                  <span>Permissions</span>
+                </div>
+              </button>
             </div>
           )}
         </div>
@@ -373,35 +393,29 @@ export const ChatHeader: React.FC<ChatHeaderProps> = ({
         </button>
       </div>
 
-      {/* Cognitive Engine & Task Focus Dropdown */}
+      {/* Model picker (ChatGPT-style): name, one line, download size or status, check on the selected one */}
       {showTierMenu && (
         <div
           role="menu"
-          className="absolute top-[48px] left-2 right-2 bg-[#090d18] border border-white/12 rounded-[10px] shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 duration-100 max-h-[420px] overflow-y-auto"
+          aria-label="Choose a model"
+          className="absolute top-[48px] left-2 right-2 bg-[var(--eo-bg-raised,#121a2b)] border border-white/10 rounded-[12px] shadow-2xl p-1.5 z-50 max-h-[440px] overflow-y-auto"
         >
-          <div className="flex items-center justify-between px-2 py-1 mb-1.5 border-b border-white/8">
-            <span className="text-[10px] uppercase font-bold text-gray-400 tracking-wider">
-              Model & Cognitive Engine
-            </span>
-            {canEscalate ? (
+          <div className="flex items-center justify-between px-2.5 pt-1.5 pb-2">
+            <span className="text-[13px] font-semibold text-white">Choose a model</span>
+            {canEscalate && (
               <button
                 onClick={() => {
                   onEscalate();
                   onToggleTierMenu();
                 }}
-                className="text-[10px] font-semibold text-purple-300 hover:text-purple-200 px-1.5 py-0.5 rounded bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/30 flex items-center gap-1 cursor-pointer transition-colors"
-                title="Escalate to more capable tier"
+                className="text-[12px] text-[var(--eo-accent,#a5b4fc)] hover:text-white cursor-pointer"
+                title="Move this conversation to a more capable model"
               >
-                <ArrowUp size={10} />
-                <span>Escalate Tier</span>
+                Try a stronger model
               </button>
-            ) : (
-              <span className="text-[10px] text-cyan-400 font-mono">
-                Auto-Routing Active
-              </span>
             )}
           </div>
-          <div className="space-y-1">
+          <div className="flex flex-col gap-0.5">
             {[
               ModelTier.TIER_1_5_LAYA_DECISION,
               ModelTier.TIER_0_GEMINI_NANO,
@@ -413,52 +427,40 @@ export const ChatHeader: React.FC<ChatHeaderProps> = ({
               const b = TIER_BADGES[tierKey];
               const Icon = b.icon;
               const isSelected = tierKey === currentTierInfo.tier;
+              const modelId = TIER_MODEL[tierKey];
+              const sizeTag = modelId
+                ? hasModelConsent(modelId)
+                  ? "Downloaded"
+                  : formatSize(MODEL_REGISTRY[modelId].sizeMB)
+                : t.size;
               return (
                 <button
                   key={tierKey}
                   type="button"
                   role="menuitemradio"
                   aria-checked={isSelected}
-                  onClick={() => {
-                    onSelectTier(tierKey);
-                    onToggleTierMenu();
-                  }}
-                  className={`w-full text-left p-2.5 rounded-[9px] transition-all flex flex-col gap-1 cursor-pointer ${
-                    isSelected
-                      ? "tier-menu-item-selected"
-                      : "tier-menu-item"
+                  onClick={() => onSelectTier(tierKey)}
+                  className={`w-full text-left px-2.5 py-2 rounded-[8px] flex items-start gap-2.5 cursor-pointer ${
+                    isSelected ? "tier-menu-item-selected" : "tier-menu-item"
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2 w-full">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <Icon size={14} className={`${b.iconClass} shrink-0`} />
-                      <span className="text-xs font-bold text-white shrink-0">{b.label}</span>
-                      <span className="text-[11px] text-gray-300 font-medium truncate">{stripLeadingEmoji(t.name)}</span>
-                      {t.isRecommended && (
-                        <span className="text-[9px] px-1.5 py-0.2 rounded bg-cyan-950 text-cyan-300 font-bold border border-cyan-400/50 shrink-0">
-                          1st Choice
-                        </span>
-                      )}
-                    </div>
-                    <span className="text-[10px] text-gray-300 font-mono font-semibold shrink-0">
-                      {t.speedProfile || t.size}
+                  <Icon size={15} className={`${b.iconClass} shrink-0 mt-0.5`} />
+                  <span className="flex-1 min-w-0">
+                    <span className="block text-[14px] font-medium text-white">
+                      {stripLeadingEmoji(t.name)}
+                      {t.isRecommended && <span className="ml-2 text-[12px] font-normal text-gray-400">Recommended</span>}
                     </span>
-                  </div>
-                  {t.specialty && (
-                    <p className="text-[11px] text-gray-300 leading-snug line-clamp-2 pl-[22px]">
-                      {t.specialty}
-                    </p>
-                  )}
-                  {t.bestFor && (
-                    <div className="text-[10px] text-purple-300 font-mono font-semibold pl-[22px] flex items-center gap-1">
-                      <span className="text-gray-400 font-sans">Best for:</span>
-                      <span className="truncate text-purple-200">{t.bestFor}</span>
-                    </div>
-                  )}
+                    <span className="block text-[12px] text-gray-300 leading-snug line-clamp-2 mt-0.5">{t.description}. Best for: {t.bestFor}.</span>
+                  </span>
+                  <span className="flex flex-col items-end gap-1 shrink-0">
+                    <span className="text-[12px] text-gray-300 whitespace-nowrap">{sizeTag}</span>
+                    {isSelected && <Check size={14} className="text-[var(--eo-accent,#a5b4fc)]" />}
+                  </span>
                 </button>
               );
             })}
           </div>
+          <p className="px-2.5 pt-2 pb-1 text-[12px] text-gray-400">Models with a size are downloaded once, after you say yes.</p>
         </div>
       )}
     </div>

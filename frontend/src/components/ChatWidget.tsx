@@ -20,14 +20,14 @@ import {
 } from "lucide-react";
 import { Gemma4Config } from "../main";
 import { useChat } from "../hooks/useChat";
-import MessageBubble from "./MessageBubble";
+import MessageBubble, { stepActsOnPage } from "./MessageBubble";
 import { ChatHeader, WidgetTab } from "./ChatHeader";
 import { ChatInput } from "./ChatInput";
 import { EvalsStudio } from "./EvalsStudio";
 import { NavigationHub } from "./NavigationHub";
 import { WorkflowStudio } from "./WorkflowStudio";
 import { workflowStore } from "../lib/workflowStore";
-import { WebWorkflow, ModelTier } from "../lib/types";
+import { WebWorkflow } from "../lib/types";
 import { detectSitePersona, SitePersona } from "../lib/sitePersona";
 import { WorkflowPredictor, PredictedWorkflowCandidate } from "../lib/workflowPredictor";
 
@@ -38,6 +38,9 @@ import { ThinkingAccordion } from "./ThinkingAccordion";
 import { stripLeadingEmoji } from "./tierBadges";
 import { VegaGuideOverlay } from "./VegaGuideOverlay";
 import { liquidDecisionModel, LIQUID_MODEL_LABEL, type LiquidProgress } from "../lib/liquidDecisionModel";
+import { PermissionPrompt } from "./PermissionPrompt";
+import { ask, getStored, grantModel, hasModelConsent, isAirgap, migrateLegacyConsent } from "../lib/permissions";
+import { MODEL_REGISTRY, TIER_MODEL, formatSize, type ModelId } from "../lib/modelRegistry";
 
 export interface ChatWidgetProps {
   config?: Gemma4Config;
@@ -75,7 +78,8 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
   const [showPermissionBanner, setShowPermissionBanner] = useState<boolean>(() => {
     try {
       if (typeof window !== "undefined" && window.localStorage) {
-        return window.localStorage.getItem("eo_liquid_model_permission") === null;
+        migrateLegacyConsent();
+        return getStored("model:liquid-lfm") === null && !isAirgap();
       }
     } catch {}
     return false;
@@ -86,7 +90,7 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
   useEffect(() => {
     const unsubscribe = liquidDecisionModel.onProgress(setLiquidState);
     try {
-      if (window.localStorage.getItem("eo_liquid_model_permission") === "granted") {
+      if (hasModelConsent("liquid-lfm")) {
         liquidDecisionModel.load().catch(() => {});
       }
     } catch {}
@@ -197,6 +201,8 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
     stopGeneration,
     canEscalate,
     sendMessage,
+    editAndResend,
+    retryAnswer,
     engineStatus,
     currentTierInfo,
     modelLoadingProgress,
@@ -234,6 +240,62 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
     approveSafetyAction,
     rejectSafetyAction,
   } = useChat(config);
+  // The routine strip only mounts once a conversation starts (the home view lists the same routines),
+  // so the strip's scroll/wheel effects must re-run when it appears.
+  const showWorkflowBar = messages.length > 0;
+
+  /** True when any reply to the user message at `index` (up to the next user message) acted on the page. */
+  const repliesActed = (index: number): boolean => {
+    for (let k = index + 1; k < messages.length && messages[k].role !== "user"; k++) {
+      const n = messages[k];
+      if (n.isMacro || n.actionOutput || (n.stepTrace || []).some(stepActsOnPage)) return true;
+    }
+    return false;
+  };
+
+  /** Ask before downloading a model. Resolves true when the user allowed it (now or earlier). */
+  const askModelDownload = async (id: ModelId): Promise<boolean> => {
+    if (isAirgap()) return false;
+    if (hasModelConsent(id)) return true;
+    const m = MODEL_REGISTRY[id];
+    const res = await ask({
+      kind: "confirm",
+      scope: `model:${id}`,
+      title: `Download ${m.name}?`,
+      body: m.purpose + ".",
+      facts: [
+        { label: "Download", value: `${formatSize(m.sizeMB)}, once (then cached)` },
+        { label: "Runs", value: m.runsOn },
+        { label: "Your data", value: "Stays in this browser" },
+        { label: "From", value: m.source },
+        { label: "License", value: m.license },
+      ],
+      allowLabel: `Download (${formatSize(m.sizeMB)})`,
+      alwaysLabel: "Download, and don't ask again",
+      denyLabel: "Not now",
+    });
+    if (res.decision === "deny") return false;
+    grantModel(id, res.decision === "always" ? "always" : "once", `${m.name} download`);
+    return true;
+  };
+
+  /** Ask before running a routine on this site. "Don't ask again" covers this routine on this site only;
+   *  the irreversible-action safety gate inside the run still applies. */
+  const confirmAndRun = async (wf: WebWorkflow) => {
+    const origin = typeof window !== "undefined" ? window.location.origin : "";
+    const res = await ask({
+      kind: "confirm",
+      scope: `run:${origin}:${wf.id}`,
+      title: `Run "${stripLeadingEmoji(wf.name)}"?`,
+      body: `I'll do these steps on ${origin.replace(/^https?:\/\//, "")}. I still stop and ask before anything that can't be undone.`,
+      steps: wf.steps.map((st) => st.title),
+      allowLabel: "Run",
+      alwaysLabel: "Run, and don't ask again for this routine here",
+      denyLabel: "Cancel",
+    });
+    if (res.decision === "deny") return;
+    runSavedWorkflow(wf);
+  };
 
   const loadQuickWorkflows = async () => {
     const list = await workflowStore.getWorkflowsForOrigin();
@@ -308,7 +370,7 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
       clearTimeout(timer);
       ro?.disconnect();
     };
-  }, [quickWorkflows.length, isOpen, updateWfScrollBounds]);
+  }, [quickWorkflows.length, isOpen, updateWfScrollBounds, showWorkflowBar]);
 
   // Dedicated Workflows Bar Wheel Event Listener: hardware 120fps trackpad physics + mouse wheel horizontal translation
   useEffect(() => {
@@ -346,7 +408,7 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
     return () => {
       bar.removeEventListener("wheel", handleBarWheel);
     };
-  }, [quickWorkflows.length, isOpen, updateWfScrollBounds]);
+  }, [quickWorkflows.length, isOpen, updateWfScrollBounds, showWorkflowBar]);
 
   const handlePointerDownWf = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
@@ -567,6 +629,7 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
             isGhostMode ? "opacity-35 hover:opacity-100 transition-opacity duration-300" : ""
           }`}
         >
+          <PermissionPrompt />
           {/* Header */}
           <ChatHeader
             currentTierInfo={currentTierInfo}
@@ -579,12 +642,15 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
             isGhostMode={isGhostMode}
             isMobileExpanded={isMobileExpanded}
             onToggleTierMenu={() => setShowTierMenu(!showTierMenu)}
-            onSelectTier={(tier) => {
-              setTier(tier);
+            onSelectTier={async (tier) => {
               setShowTierMenu(false);
+              const needed = TIER_MODEL[tier];
+              if (needed && !(await askModelDownload(needed))) return;
+              setTier(tier).catch((err: unknown) => console.warn("Model switch failed:", err));
             }}
             onEscalate={triggerEscalation}
             onClose={() => setIsOpen(false)}
+            onNewChat={messages.length > 0 ? () => createNewSession() : undefined}
             onTabChange={(tab) => setActiveTab(tab)}
             isRecordingMacro={isRecordingMacro}
             onStartMacroRecording={startMacroRecording}
@@ -665,11 +731,11 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
                     <div className="flex items-center justify-between text-[12px] text-gray-400 font-medium">
                       <div className="flex items-center gap-2">
                         <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                        <span className="text-gray-200 font-semibold">Active on</span>
-                        <span className="text-purple-300 truncate max-w-[150px] font-mono text-[11px]">
+                        <span className="text-gray-200 font-semibold">Working on</span>
+                        <span className="text-[var(--eo-accent,#a5b4fc)] truncate max-w-[150px] text-[12px]">
                           {sitePersona.domain}
                         </span>
-                        <span className="px-1.5 py-0.5 rounded text-[10px] bg-purple-500/15 text-purple-300 border border-purple-500/20 font-medium">
+                        <span className="px-1.5 py-0.5 rounded-md text-[12px] bg-white/[0.06] text-gray-300 border border-white/10 font-medium">
                           {sitePersona.categoryLabel}
                         </span>
                       </div>
@@ -677,42 +743,29 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
 
                     {/* Feature Card: Autonomous Workflow Engine & One-Time Setup */}
                     {showPermissionBanner && (
-                      <div className="p-2.5 rounded-xl bg-purple-950/40 border border-purple-500/30 text-gray-200 flex items-center justify-between gap-2.5 animate-in fade-in">
-                        <div className="flex items-center gap-2 min-w-0">
-                          <span className="w-2 h-2 rounded-full bg-[#D4FF00] shrink-0" />
-                          <span className="text-[11px] text-gray-200 truncate">
-                            Enable on-device decision model ({LIQUID_MODEL_LABEL}, ~760 MB one-time download)
+                      <div className="p-3 rounded-xl bg-[var(--eo-bg-raised,#121a2b)] border border-white/10 text-gray-200 flex items-center justify-between gap-3">
+                        <div className="flex items-start gap-2 min-w-0">
+                          <span className="w-2 h-2 mt-1.5 rounded-full bg-[var(--eo-accent,#a5b4fc)] shrink-0" />
+                          <span className="text-[12px] leading-snug text-gray-200">
+                            Smarter clicks with {LIQUID_MODEL_LABEL}. One-time download of {formatSize(MODEL_REGISTRY["liquid-lfm"].sizeMB)}; it runs only in this browser.
                           </span>
                         </div>
                         <div className="flex items-center gap-1.5 shrink-0">
                           <button
                             onClick={async () => {
-                              try {
-                                localStorage.setItem("eo_ondevice_model_permission", "granted");
-                                localStorage.setItem("g4_ondevice_model_permission", "granted");
-                                localStorage.setItem("eo_liquid_model_permission", "granted");
-                              } catch {}
-                              setShowPermissionBanner(false);
-                              liquidDecisionModel.load().catch(() => {});
-                              setTier(ModelTier.TIER_1_MINILM_ROUTER);
-                              await loadQuickWorkflows();
+                              const ok = await askModelDownload("liquid-lfm");
+                              setShowPermissionBanner(getStored("model:liquid-lfm") === null && !ok);
+                              if (ok) liquidDecisionModel.load().catch(() => {});
                             }}
-                            className="px-2.5 py-1 rounded-md bg-[#D4FF00] text-black font-extrabold text-[10px] cursor-pointer shadow-sm active:scale-95"
+                            className="neo-btn-run text-[12px]"
                           >
-                            Enable
+                            Download
                           </button>
                           <button
-                            onClick={() => {
-                              try {
-                                localStorage.setItem("eo_ondevice_model_permission", "declined");
-                                localStorage.setItem("g4_ondevice_model_permission", "declined");
-                                localStorage.setItem("eo_liquid_model_permission", "declined");
-                              } catch {}
-                              setShowPermissionBanner(false);
-                            }}
-                            className="text-[10px] text-gray-400 hover:text-white px-1.5 py-1 cursor-pointer"
+                            onClick={() => setShowPermissionBanner(false)}
+                            className="text-[12px] text-gray-300 hover:text-white px-2 py-1.5 cursor-pointer"
                           >
-                            Dismiss
+                            Not now
                           </button>
                         </div>
                       </div>
@@ -734,16 +787,16 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
                     <div className="mt-1 flex flex-col gap-3">
                       <div className="flex items-baseline justify-between pt-1">
                         <div>
-                          <h2 className="text-[20px] font-black text-white tracking-tight leading-tight">
-                            What do you want to automate <span className="text-[#C084FC] font-serif italic underline decoration-wavy decoration-[#D4FF00]">today?</span>
+                          <h2 className="text-[19px] font-bold text-white tracking-tight leading-tight">
+                            What would you like to do here?
                           </h2>
-                          <p className="text-[11.5px] text-gray-300 mt-0.5 font-normal">
-                            1-click on-device browser routines physically discovered on this page.
+                          <p className="text-[13px] text-gray-300 mt-1 font-normal leading-snug">
+                            I found these routines on this page. Pick one to run it, or type a request below.
                           </p>
                         </div>
                         <div className="flex items-center gap-1.5 shrink-0 ml-2">
-                          <span className="text-[10px] font-black font-mono px-2 py-0.5 rounded-full bg-[#D4FF00] text-black shadow-sm uppercase tracking-wider">
-                            {displayWorkflows.length} ready
+                          <span className="text-[12px] font-semibold px-2 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-gray-200">
+                            {displayWorkflows.length} found
                           </span>
                         </div>
                       </div>
@@ -781,53 +834,50 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
                             </div>
                           </div>
                         ) : (
-                          displayWorkflows.map((item, idx) => {
+                          displayWorkflows.map((item) => {
                             // Cycle through high-energy tactile theme cards
-                            const themeIndex = idx % 4;
-                            const cardClass = [
-                              "neo-card-lime",
-                              "neo-card-white",
-                              "neo-card-purple",
-                              "neo-card-pink"
-                            ][themeIndex];
-                            const isDark = themeIndex === 2 || themeIndex === 3;
+                            const cardClass = "neo-card-white";
+                            const isDark = true;
 
                             return (
                               <div
                                 key={item.workflow.id}
-                                onClick={() => runSavedWorkflow(item.workflow)}
+                                onClick={() => void confirmAndRun(item.workflow)}
                                 className={`p-3.5 rounded-2xl flex items-center justify-between gap-3 cursor-pointer group active:translate-x-[1px] active:translate-y-[1px] select-none ${cardClass}`}
                               >
                                 <div className="flex items-center gap-3 min-w-0">
-                                  <div className="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center shrink-0 shadow-sm">
-                                    <Zap size={16} className={themeIndex === 0 ? "fill-[#D4FF00] text-[#D4FF00]" : "fill-white text-white"} />
+                                  <div className="w-9 h-9 rounded-full bg-[var(--eo-accent,#a5b4fc)]/15 flex items-center justify-center shrink-0">
+                                    <Zap size={15} className="fill-[var(--eo-accent,#a5b4fc)] text-[var(--eo-accent,#a5b4fc)]" />
                                   </div>
                                   <div className="min-w-0">
                                     <div className="flex items-center gap-1.5 flex-wrap">
-                                      <span className={`text-[13.5px] font-black tracking-tight leading-snug truncate ${isDark ? "text-white" : "text-black"}`}>
+                                      <span className={`text-[14px] font-semibold leading-snug truncate ${isDark ? "text-white" : "text-black"}`}>
                                         {stripLeadingEmoji(item.workflow.name)}
                                       </span>
                                       {item.isPredicted && (
-                                        <span className="text-[9px] font-black font-mono px-1.5 py-0.2 rounded-full bg-black text-[#D4FF00] uppercase tracking-wider shrink-0">
-                                          Verified
+                                        <span
+                                          className="text-[12px] font-medium px-1.5 rounded-md bg-[var(--eo-accent,#a5b4fc)]/15 text-[var(--eo-accent,#a5b4fc)] shrink-0"
+                                          title="Suggested by the decision model for this page. Check the steps before you run it."
+                                        >
+                                          Suggested
                                         </span>
                                       )}
                                     </div>
-                                    <p className={`text-[11px] truncate max-w-[210px] sm:max-w-[250px] font-medium mt-0.5 ${isDark ? "text-white/80" : "text-black/75"}`}>
+                                    <p className={`text-[12px] truncate max-w-[210px] sm:max-w-[250px] mt-0.5 ${isDark ? "text-gray-300" : "text-black/75"}`}>
                                       {item.workflow.description}
                                     </p>
                                   </div>
                                 </div>
 
                                 <div className="flex items-center gap-2 shrink-0">
-                                  <span className={`text-[9.5px] font-mono font-bold px-2 py-0.5 rounded-full ${isDark ? "bg-white text-black" : "bg-black text-white"}`}>
+                                  <span className="hidden sm:inline text-[12px] text-gray-300">
                                     {item.workflow.steps.length} {item.workflow.steps.length === 1 ? "step" : "steps"}
                                   </span>
                                   <button
                                     type="button"
                                     onClick={(e) => {
                                       e.stopPropagation();
-                                      runSavedWorkflow(item.workflow);
+                                      void confirmAndRun(item.workflow);
                                     }}
                                     className={isDark ? "neo-btn-run-light" : "neo-btn-run"}
                                     title="Run Routine"
@@ -849,13 +899,13 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
                           className="text-[11px] text-gray-300 hover:text-white flex items-center gap-1.5 font-bold cursor-pointer transition-colors"
                           title="Teach 1 item, batch replay across N items"
                         >
-                          <CircleDot size={12} className="text-[#D4FF00]" />
+                          <CircleDot size={12} className="text-[var(--eo-accent,#a5b4fc)]" />
                           <span>Teach 1 → Batch N</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => setActiveTab("workflows")}
-                          className="text-[11px] text-[#D4FF00] hover:text-white flex items-center gap-1 font-bold cursor-pointer transition-colors"
+                          className="text-[11px] text-[var(--eo-accent,#a5b4fc)] hover:text-white flex items-center gap-1 font-bold cursor-pointer transition-colors"
                         >
                           <span>Open Studio →</span>
                         </button>
@@ -884,10 +934,14 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
                     </div>
                   </div>
                 ) : (
-                  messages.map((m) => (
+                  messages.map((m, i) => (
                     <MessageBubble
                       key={m.id}
                       message={m}
+                      isLoading={isLoading}
+                      onEdit={(id, text) => void editAndResend(id, text)}
+                      onRetry={(id) => void retryAnswer(id)}
+                      causedActions={m.role === "user" && repliesActed(i)}
                       onFeedback={handleFeedback}
                       onEscalate={triggerEscalation}
                       onSelectOption={(optionLabel) => sendMessage(optionLabel)}
@@ -921,14 +975,16 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
                 )}
 
                 {/* Harness-Held Task Checklist (TASK-116) */}
-                {currentPlan && currentPlan.tasks.length > 0 && (
-                  <div className="mb-2 p-2.5 rounded-lg bg-black/60 border border-purple-500/30 backdrop-blur-md shadow-lg text-[11px] font-sans">
+                {/* Shown while a request runs; afterwards the answer's own Thinking section keeps the plan, so a stale
+                    checklist from an earlier question no longer sits under later answers. */}
+                {isLoading && currentPlan && currentPlan.tasks.length > 0 && (
+                  <div className="mb-2 p-3 rounded-xl bg-[var(--eo-bg-raised,#121a2b)] border border-white/10 text-[12px]">
                     <div className="flex items-center justify-between mb-1.5 pb-1 border-b border-white/10">
-                      <div className="flex items-center gap-1.5 text-purple-300 font-semibold truncate">
-                        <ListTodo size={13} className="text-purple-400 shrink-0" />
+                      <div className="flex items-center gap-1.5 text-gray-100 font-semibold truncate">
+                        <ListTodo size={13} className="text-[var(--eo-accent,#a5b4fc)] shrink-0" />
                         <span className="truncate">Plan: {currentPlan.goal}</span>
                       </div>
-                      <span className="text-[10px] text-gray-400 font-mono shrink-0">
+                      <span className="text-[12px] text-gray-400 tabular-nums shrink-0">
                         {currentPlan.tasks.filter((t) => t.status === "completed").length}/{currentPlan.tasks.length}
                       </span>
                     </div>
@@ -938,7 +994,7 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
                           {task.status === "completed" ? (
                             <CheckCircle2 size={13} className="text-emerald-400 shrink-0" />
                           ) : task.status === "in_progress" ? (
-                            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse shrink-0" />
+                            <span className="w-2 h-2 rounded-full bg-[var(--eo-accent,#a5b4fc)] animate-pulse shrink-0" />
                           ) : task.status === "blocked" ? (
                             <AlertCircle size={13} className="text-red-400 shrink-0" />
                           ) : (
@@ -947,16 +1003,16 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
                           <span
                             className={`truncate ${
                               task.status === "completed"
-                                ? "line-through text-gray-500"
+                                ? "line-through text-gray-400"
                                 : task.status === "in_progress"
-                                ? "text-cyan-200 font-medium"
+                                ? "text-white font-medium"
                                 : ""
                             }`}
                           >
                             {idx + 1}. {task.title}
                           </span>
                           {task.note && (
-                            <span className="text-[9px] text-gray-500 italic truncate max-w-[120px]">
+                            <span className="text-[12px] text-gray-400 italic truncate max-w-[120px]">
                               ({task.note})
                             </span>
                           )}
@@ -1025,7 +1081,7 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
               )}
 
               {/* Neo-Brutalist Tactile Workflows Carousel with Human Ergonomics */}
-              {quickWorkflows.length > 0 && (
+              {quickWorkflows.length > 0 && showWorkflowBar && (
                 <div
                   ref={workflowsBarRef}
                   className="px-3 pt-2.5 pb-2 bg-[#090d18] border-t border-white/10 shrink-0 select-none space-y-1.5"
@@ -1033,13 +1089,13 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
                   {/* Clean Header Bar */}
                   <div className="flex items-center justify-between px-0.5">
                     <div className="flex items-center gap-1.5">
-                      <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[#D4FF00] text-black shadow-sm">
+                      <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[var(--eo-accent,#a5b4fc)] text-black">
                         <Zap size={10} className="fill-black stroke-black" />
                       </span>
-                      <span className="text-[11px] font-black tracking-wider uppercase text-white">
-                        Quick Routines
+                      <span className="text-[12px] font-semibold text-white">
+                        Routines on this page
                       </span>
-                      <span className="text-[9px] font-bold font-mono px-1.5 py-0.2 rounded-full bg-white/10 text-gray-300">
+                      <span className="text-[12px] text-gray-400">
                         {quickWorkflows.length}
                       </span>
                     </div>
@@ -1080,7 +1136,7 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
                           if (hasMovedWfRef.current) return;
                           setActiveTab("workflows");
                         }}
-                        className="text-[10px] font-black text-[#D4FF00] hover:text-white flex items-center gap-0.5 cursor-pointer uppercase tracking-wider transition-colors"
+                        className="text-[12px] font-semibold text-[var(--eo-accent,#a5b4fc)] hover:text-white flex items-center gap-0.5 cursor-pointer transition-colors"
                         title="Open Workflows Studio"
                       >
                         <Plus size={11} className="stroke-[3]" />
@@ -1100,17 +1156,9 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
                     className="flex items-center gap-2 overflow-x-auto no-scrollbar g4-workflows-scroll cursor-grab active:cursor-grabbing select-none py-1 px-0.5"
                     style={{ WebkitOverflowScrolling: "touch" }}
                   >
-                    {quickWorkflows.map((wf, idx) => {
+                    {quickWorkflows.map((wf) => {
                       // Cycle through vibrant neo-brutalist theme palettes
-                      const themeIndex = idx % 4;
-                      const pillClass = [
-                        "neo-pill-lime",
-                        "neo-pill-white",
-                        "neo-pill-purple",
-                        "neo-pill-pink",
-                      ][themeIndex];
-
-                      const isLight = themeIndex === 0 || themeIndex === 1;
+                      const pillClass = "neo-pill-white";
 
                       return (
                         <button
@@ -1118,22 +1166,18 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
                           type="button"
                           onClick={() => {
                             if (hasMovedWfRef.current) return;
-                            runSavedWorkflow(wf);
+                            void confirmAndRun(wf);
                           }}
                           className={`h-[40px] rounded-xl flex items-center gap-2 cursor-pointer shrink-0 whitespace-nowrap ${pillClass}`}
                           title={wf.description}
                         >
-                          <span className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${
-                            isLight ? "bg-black text-white" : "bg-white text-black"
-                          }`}>
+                          <span className="w-5 h-5 rounded-full flex items-center justify-center shrink-0 bg-[var(--eo-accent,#a5b4fc)] text-[#0b1020]">
                             <Play size={8} className="fill-current ml-0.5" />
                           </span>
-                          <span className="font-extrabold text-[12px] truncate max-w-[150px] tracking-tight">
+                          <span className="font-semibold text-[12px] truncate max-w-[150px]">
                             {stripLeadingEmoji(wf.name)}
                           </span>
-                          <span className={`text-[9px] font-mono font-bold px-2 py-0.5 rounded-full shrink-0 shadow-xs ${
-                            isLight ? "bg-black text-white" : "bg-white text-black"
-                          }`}>
+                          <span className="text-[12px] text-gray-300 shrink-0">
                             {wf.steps.length} {wf.steps.length === 1 ? "step" : "steps"}
                           </span>
                         </button>

@@ -358,7 +358,7 @@ export const WorkflowStudio: React.FC<WorkflowStudioProps> = ({
       {/* Top Bar Banner - Tactile Neo-Brutalist Deck Header */}
       <div className="p-3 bg-black/60 border-b border-white/10 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-lg bg-black text-[#D4FF00] border border-[#D4FF00]/30 flex items-center justify-center font-bold shadow-[0_0_10px_rgba(212,255,0,0.2)]">
+          <div className="w-7 h-7 rounded-lg bg-black text-[var(--eo-accent,#a5b4fc)] border border-[var(--eo-accent,#a5b4fc)]/30 flex items-center justify-center font-bold">
             <Zap size={14} className="fill-current" />
           </div>
           <div>
@@ -376,7 +376,7 @@ export const WorkflowStudio: React.FC<WorkflowStudioProps> = ({
 
         <button
           onClick={handleOpenCreate}
-          className="px-3 py-1.5 rounded-xl bg-[#D4FF00] hover:bg-[#b8dd00] text-black text-xs font-black flex items-center gap-1.5 cursor-pointer transition-all shadow-[0_0_12px_rgba(212,255,0,0.25)] active:scale-95"
+          className="px-3 py-1.5 rounded-xl bg-[var(--eo-accent,#a5b4fc)] hover:bg-[var(--eo-accent-hover,#c7d2fe)] text-black text-xs font-black flex items-center gap-1.5 cursor-pointer transition-all active:scale-95"
         >
           <Plus size={13} strokeWidth={3} />
           <span>New Flow</span>
@@ -391,7 +391,7 @@ export const WorkflowStudio: React.FC<WorkflowStudioProps> = ({
             {/* Modal Header Toolbar */}
             <div className="flex items-center justify-between pb-3 border-b border-white/10">
               <div className="flex items-center gap-2.5">
-                <div className="w-7 h-7 rounded-lg bg-black text-[#D4FF00] border border-[#D4FF00]/40 flex items-center justify-center font-bold shadow-[0_0_10px_rgba(212,255,0,0.2)]">
+                <div className="w-7 h-7 rounded-lg bg-black text-[var(--eo-accent,#a5b4fc)] border border-[var(--eo-accent,#a5b4fc)]/40 flex items-center justify-center font-bold">
                   <Wand2 size={14} className="fill-current" />
                 </div>
                 <div>
@@ -414,8 +414,8 @@ export const WorkflowStudio: React.FC<WorkflowStudioProps> = ({
 
             {/* Stage Pipeline Breadcrumbs (Image 2 Breadcrumb Visualizer) */}
             <div className="flex items-center justify-between p-2 rounded-xl bg-black/60 border border-white/10 text-[10.5px] font-mono">
-              <div className="flex items-center gap-1.5 text-[#D4FF00] font-bold">
-                <span className="w-4 h-4 rounded-full bg-[#D4FF00] text-black text-[9px] font-black flex items-center justify-center">1</span>
+              <div className="flex items-center gap-1.5 text-[var(--eo-accent,#a5b4fc)] font-bold">
+                <span className="w-4 h-4 rounded-full bg-[var(--eo-accent,#a5b4fc)] text-black text-[9px] font-black flex items-center justify-center">1</span>
                 <span>Profile</span>
               </div>
               <span className="text-gray-600 font-bold">→</span>
@@ -448,7 +448,7 @@ export const WorkflowStudio: React.FC<WorkflowStudioProps> = ({
                   value={formName}
                   onChange={(e) => setFormName(e.target.value)}
                   placeholder="e.g. Add ANC Headphones to Cart & Verify"
-                  className="w-full bg-[#0c1222] border-2 border-white/15 focus:border-[#D4FF00] rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none transition-all font-medium"
+                  className="w-full bg-[#0c1222] border-2 border-white/15 focus:border-[var(--eo-accent,#a5b4fc)] rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none transition-all font-medium"
                 />
               </div>
 
@@ -457,7 +457,7 @@ export const WorkflowStudio: React.FC<WorkflowStudioProps> = ({
                   <label className="text-[10.5px] font-semibold text-gray-300 block mb-1">
                     Chat Trigger Keyword (Optional)
                   </label>
-                  <div className="flex items-center rounded-xl bg-[#0c1222] border-2 border-white/15 focus-within:border-[#D4FF00] px-2.5 py-1.5 transition-all">
+                  <div className="flex items-center rounded-xl bg-[#0c1222] border-2 border-white/15 focus-within:border-[var(--eo-accent,#a5b4fc)] px-2.5 py-1.5 transition-all">
                     <span className="text-gray-500 font-mono text-xs mr-1 font-bold">/</span>
                     <input
                       type="text"
@@ -478,7 +478,7 @@ export const WorkflowStudio: React.FC<WorkflowStudioProps> = ({
                     value={formDesc}
                     onChange={(e) => setFormDesc(e.target.value)}
                     placeholder="e.g. 1-click cart addition"
-                    className="w-full bg-[#0c1222] border-2 border-white/15 focus:border-[#D4FF00] rounded-xl px-3 py-1.5 text-xs text-white placeholder-gray-500 focus:outline-none transition-all"
+                    className="w-full bg-[#0c1222] border-2 border-white/15 focus:border-[var(--eo-accent,#a5b4fc)] rounded-xl px-3 py-1.5 text-xs text-white placeholder-gray-500 focus:outline-none transition-all"
                   />
                 </div>
               </div>
@@ -503,7 +503,7 @@ export const WorkflowStudio: React.FC<WorkflowStudioProps> = ({
                   <button
                     type="button"
                     onClick={() => handleAddQuickStep("click")}
-                    className="px-2 py-1 rounded-lg bg-[#D4FF00]/15 hover:bg-[#D4FF00]/25 text-[#D4FF00] border border-[#D4FF00]/30 text-[10.5px] font-bold flex items-center gap-1 cursor-pointer transition-all"
+                    className="px-2 py-1 rounded-lg bg-[var(--eo-accent,#a5b4fc)]/15 hover:bg-[var(--eo-accent,#a5b4fc)]/25 text-[var(--eo-accent,#a5b4fc)] border border-[var(--eo-accent,#a5b4fc)]/30 text-[10.5px] font-bold flex items-center gap-1 cursor-pointer transition-all"
                     title="Add click action"
                   >
                     <Plus size={11} strokeWidth={3} />
@@ -557,7 +557,7 @@ export const WorkflowStudio: React.FC<WorkflowStudioProps> = ({
                   <div>
                     <h5 className="text-xs font-bold text-white">No execution steps yet</h5>
                     <p className="text-[10.5px] text-gray-400 mt-0.5 max-w-[280px] mx-auto">
-                      Click <strong className="text-[#D4FF00]">+ Click</strong>, <strong className="text-cyan-300">+ Type</strong>, or <strong className="text-cyan-300">Pick Element</strong> to build your browser routine.
+                      Click <strong className="text-[var(--eo-accent,#a5b4fc)]">+ Click</strong>, <strong className="text-cyan-300">+ Type</strong>, or <strong className="text-cyan-300">Pick Element</strong> to build your browser routine.
                     </p>
                   </div>
                 </div>
@@ -630,7 +630,7 @@ export const WorkflowStudio: React.FC<WorkflowStudioProps> = ({
               {/* AI Auto-Generate Prompt Box */}
               <div className="p-3 rounded-xl bg-black/40 border border-white/10 space-y-2">
                 <div className="flex items-center gap-1 text-[10.5px] text-gray-300 font-semibold">
-                  <Sparkles size={12} className="text-[#D4FF00]" />
+                  <Sparkles size={12} className="text-[var(--eo-accent,#a5b4fc)]" />
                   <span>AI Prompt-to-Flow Builder</span>
                 </div>
                 <div className="flex gap-2">
@@ -639,12 +639,12 @@ export const WorkflowStudio: React.FC<WorkflowStudioProps> = ({
                     placeholder="e.g. Add headphones to cart and scroll to reviews"
                     value={aiPrompt}
                     onChange={(e) => setAiPrompt(e.target.value)}
-                    className="flex-1 bg-[#0c1222] border border-white/15 focus:border-[#D4FF00] rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-gray-500 focus:outline-none"
+                    className="flex-1 bg-[#0c1222] border border-white/15 focus:border-[var(--eo-accent,#a5b4fc)] rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-gray-500 focus:outline-none"
                   />
                   <button
                     onClick={handleAiGenerateWorkflow}
                     disabled={isGeneratingAi || !aiPrompt.trim()}
-                    className="px-3 py-1.5 rounded-lg bg-[#D4FF00] hover:bg-[#b8dd00] text-black text-xs font-black disabled:opacity-40 cursor-pointer shadow-sm transition-all"
+                    className="px-3 py-1.5 rounded-lg bg-[var(--eo-accent,#a5b4fc)] hover:bg-[var(--eo-accent-hover,#c7d2fe)] text-black text-xs font-black disabled:opacity-40 cursor-pointer shadow-sm transition-all"
                   >
                     {isGeneratingAi ? "Building..." : "Build"}
                   </button>
@@ -676,7 +676,7 @@ export const WorkflowStudio: React.FC<WorkflowStudioProps> = ({
                   type="button"
                   onClick={handleSaveWorkflow}
                   disabled={!formName.trim() || formSteps.length === 0 || invalidSteps > 0}
-                  className="px-5 py-2 rounded-xl bg-[#D4FF00] hover:bg-[#b8dd00] text-black text-xs font-black disabled:opacity-40 cursor-pointer shadow-[0_0_15px_rgba(212,255,0,0.3)] active:scale-95 transition-all"
+                  className="px-5 py-2 rounded-xl bg-[var(--eo-accent,#a5b4fc)] hover:bg-[var(--eo-accent-hover,#c7d2fe)] text-black text-xs font-black disabled:opacity-40 cursor-pointer active:scale-95 transition-all"
                 >
                   Save Automation ({formSteps.length})
                 </button>
@@ -747,7 +747,7 @@ export const WorkflowStudio: React.FC<WorkflowStudioProps> = ({
               onClick={() => setFilterCategory("all")}
               className={`px-3 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer shrink-0 ${
                 filterCategory === "all"
-                  ? "bg-[#D4FF00] text-black shadow-[0_0_10px_rgba(212,255,0,0.25)]"
+                  ? "bg-[var(--eo-accent,#a5b4fc)] text-black"
                   : "bg-white/5 text-gray-400 hover:text-white border border-white/10"
               }`}
             >
@@ -757,7 +757,7 @@ export const WorkflowStudio: React.FC<WorkflowStudioProps> = ({
               onClick={() => setFilterCategory("actions")}
               className={`px-3 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer shrink-0 ${
                 filterCategory === "actions"
-                  ? "bg-[#D4FF00] text-black shadow-[0_0_10px_rgba(212,255,0,0.25)]"
+                  ? "bg-[var(--eo-accent,#a5b4fc)] text-black"
                   : "bg-white/5 text-gray-400 hover:text-white border border-white/10"
               }`}
             >
@@ -767,7 +767,7 @@ export const WorkflowStudio: React.FC<WorkflowStudioProps> = ({
               onClick={() => setFilterCategory("forms")}
               className={`px-3 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer shrink-0 ${
                 filterCategory === "forms"
-                  ? "bg-[#D4FF00] text-black shadow-[0_0_10px_rgba(212,255,0,0.25)]"
+                  ? "bg-[var(--eo-accent,#a5b4fc)] text-black"
                   : "bg-white/5 text-gray-400 hover:text-white border border-white/10"
               }`}
             >
@@ -777,7 +777,7 @@ export const WorkflowStudio: React.FC<WorkflowStudioProps> = ({
               onClick={() => setFilterCategory("tours")}
               className={`px-3 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer shrink-0 ${
                 filterCategory === "tours"
-                  ? "bg-[#D4FF00] text-black shadow-[0_0_10px_rgba(212,255,0,0.25)]"
+                  ? "bg-[var(--eo-accent,#a5b4fc)] text-black"
                   : "bg-white/5 text-gray-400 hover:text-white border border-white/10"
               }`}
             >
@@ -804,7 +804,7 @@ export const WorkflowStudio: React.FC<WorkflowStudioProps> = ({
                 const isCurrentlyRunning = runningWorkflowId === wf.id;
                 const themeMod = wIdx % 3;
                 const cardAccent = themeMod === 0 
-                  ? "border-l-4 border-l-[#D4FF00] bg-[#0c111e]" 
+                  ? "border-l-4 border-l-[var(--eo-accent,#a5b4fc)] bg-[#0c111e]" 
                   : themeMod === 1 
                   ? "border-l-4 border-l-[#A855F7] bg-[#0c111e]" 
                   : "border-l-4 border-l-[#FF2E93] bg-[#0c111e]";
@@ -828,7 +828,7 @@ export const WorkflowStudio: React.FC<WorkflowStudioProps> = ({
                         {wf.triggerPhrase && (
                           <>
                             <span className="text-gray-600">·</span>
-                            <span className="text-[#D4FF00] font-bold">{"/" + wf.triggerPhrase}</span>
+                            <span className="text-[var(--eo-accent,#a5b4fc)] font-bold">{"/" + wf.triggerPhrase}</span>
                           </>
                         )}
                       </div>
@@ -837,14 +837,14 @@ export const WorkflowStudio: React.FC<WorkflowStudioProps> = ({
 
                     <div className="flex items-start justify-between gap-2.5">
                       <div className="flex items-start gap-2.5 min-w-0 flex-1">
-                        <div className="w-8 h-8 rounded-full bg-black text-[#D4FF00] flex items-center justify-center font-bold shrink-0 mt-0.5 shadow-sm border border-white/10">
+                        <div className="w-8 h-8 rounded-full bg-black text-[var(--eo-accent,#a5b4fc)] flex items-center justify-center font-bold shrink-0 mt-0.5 shadow-sm border border-white/10">
                           <Zap size={14} className="fill-current" />
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2 flex-wrap">
                             <span className="font-extrabold text-[13px] text-white tracking-tight truncate">{cleanTitle}</span>
                             {wf.isSystemStarter && (
-                              <span className="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-black text-[#D4FF00] font-mono border border-[#D4FF00]/30 shrink-0">
+                              <span className="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-black text-[var(--eo-accent,#a5b4fc)] font-mono border border-[var(--eo-accent,#a5b4fc)]/30 shrink-0">
                                 Verified
                               </span>
                             )}
@@ -891,7 +891,7 @@ export const WorkflowStudio: React.FC<WorkflowStudioProps> = ({
                                 <span className="w-4 h-4 rounded-full bg-white/10 text-[9px] font-bold text-gray-300 flex items-center justify-center shrink-0">
                                   {sIdx + 1}
                                 </span>
-                                <span className="text-[#D4FF00] font-black uppercase text-[9.5px] tracking-wider">
+                                <span className="text-[var(--eo-accent,#a5b4fc)] font-black uppercase text-[9.5px] tracking-wider">
                                   {stepAction}
                                 </span>
                                 {stepLabel && (

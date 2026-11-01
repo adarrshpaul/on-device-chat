@@ -47,13 +47,13 @@ export const ThinkingAccordion: React.FC<ThinkingAccordionProps> = ({
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="group inline-flex items-center gap-2 py-1 px-2.5 rounded-full text-neutral-500 hover:text-neutral-800 dark:text-neutral-400 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800/60 transition-all text-[13px] font-sans cursor-pointer select-none border border-transparent hover:border-neutral-200 dark:hover:border-neutral-700/60 my-1"
+        className="group inline-flex items-center gap-2 py-1 px-2.5 rounded-full text-gray-300 hover:text-white hover:bg-white/[0.06] transition-colors text-[13px] cursor-pointer select-none border border-transparent hover:border-white/10 my-1"
         aria-label="View thinking and execution summary"
       >
-        <span className="flex items-center justify-center text-neutral-400 dark:text-neutral-500 group-hover:text-neutral-700 dark:group-hover:text-neutral-300 transition-colors">
+        <span className="flex items-center justify-center text-gray-400 group-hover:text-gray-200 transition-colors">
           <Clock size={14} className={isLive ? "animate-spin text-sky-500" : ""} />
         </span>
-        <span className="truncate max-w-[240px] sm:max-w-[320px] text-neutral-600 dark:text-neutral-300">
+        <span className="truncate max-w-[240px] sm:max-w-[320px] text-gray-300">
           {truncated}
         </span>
         <ChevronRight

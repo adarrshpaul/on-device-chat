@@ -96,12 +96,15 @@ async function runVegaTests() {
   // Test 4: Single Decision Layer Policy - Primary Vega Execution & Seamless Fallback to Secondary Laya
   console.log("\n📌 Category 4: Single Decision Layer Policy (Primary Vega, Secondary Laya Fallback)");
   {
+    // 78007cd relabelled the primary layer honestly ("Keyword heuristic (no model loaded)" or the Liquid model
+    // label) instead of "Vega Keyword Heuristic". These checks guard "primary layer answered, not Laya".
+    const onPrimary = (trace) => !!trace?.engineUsed && !/laya/i.test(trace.engineUsed);
     // A. Confident Vega Route (Vega resolves directly without invoking secondary)
     const vegaRoute = await vega.routeAgentAction("Click the submit button to checkout");
     console.log(`  Confident action: tool=${vegaRoute.selectedTool}, engineUsed=${vegaRoute.decisionTrace?.engineUsed}`);
     assert.strictEqual(vegaRoute.selectedTool, "browse", "Should route to browse tool");
     assert.ok(
-      vegaRoute.decisionTrace?.engineUsed?.includes("Vega"),
+      onPrimary(vegaRoute.decisionTrace),
       "Should execute exclusively on Vega primary decision layer"
     );
 
@@ -110,7 +113,7 @@ async function runVegaTests() {
     console.log(`  Direct Q&A: tool=${qaRoute.selectedTool}, engineUsed=${qaRoute.decisionTrace?.engineUsed}`);
     assert.strictEqual(qaRoute.selectedTool, "final", "Questions route to final Q&A");
     assert.ok(
-      qaRoute.decisionTrace?.engineUsed?.includes("Vega"),
+      onPrimary(qaRoute.decisionTrace),
       "Vega handles question routing with 0 prompt tokens"
     );
 
@@ -123,7 +126,7 @@ async function runVegaTests() {
     assert.strictEqual(boolGuard.value, true, "Should verify button evidence as true");
     assert.ok(boolGuard.probability > 0.6, "Probability should exceed 0.6");
     assert.ok(
-      boolGuard.decisionTrace.engineUsed?.includes("Vega"),
+      onPrimary(boolGuard.decisionTrace),
       "Decision trace records Vega engine execution"
     );
 

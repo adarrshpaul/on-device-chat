@@ -1,0 +1,84 @@
+/**
+ * Model registry: the one place that names every model this widget can download, with its real download size.
+ *
+ * The permission prompt shows these values to the user, so they must match what is actually fetched.
+ * Sizes were read from the Hugging Face file listings on 2026-11-01 for the exact files each loader requests.
+ */
+
+import { ModelTier } from "./types";
+
+export type ModelId = "liquid-lfm" | "minilm" | "smollm2" | "gemma2-webllm" | "whisper-tiny";
+
+export interface ModelEntry {
+  id: ModelId;
+  /** Name shown to the user */
+  name: string;
+  /** One line: what the user gets */
+  purpose: string;
+  /** Download size in MB (decimal) of the files the loader fetches */
+  sizeMB: number;
+  /** Where it runs once downloaded */
+  runsOn: string;
+  /** Where the weights come from */
+  source: string;
+  license: string;
+}
+
+export const MODEL_REGISTRY: Record<ModelId, ModelEntry> = {
+  "liquid-lfm": {
+    id: "liquid-lfm",
+    name: "Liquid LFM2.5-1.2B",
+    purpose: "Smarter clicks: picks the right element on a page",
+    sizeMB: 760, // onnx/model_q4f16.onnx_data 760.3 MB
+    runsOn: "This browser (WebGPU)",
+    source: "Hugging Face · LiquidAI/LFM2.5-1.2B-Instruct-ONNX",
+    license: "LFM Open License v1.0",
+  },
+  minilm: {
+    id: "minilm",
+    name: "MiniLM search model",
+    purpose: "Finds matching text and links on large pages",
+    sizeMB: 23, // onnx/model_quantized.onnx 23.0 MB
+    runsOn: "This browser",
+    source: "Hugging Face · Xenova/all-MiniLM-L6-v2",
+    license: "Apache-2.0",
+  },
+  smollm2: {
+    id: "smollm2",
+    name: "SmolLM2-135M",
+    purpose: "Writes short drafts and form text offline",
+    sizeMB: 182, // onnx/model_q4.onnx 182.1 MB (compactEngine loads dtype "q4")
+    runsOn: "This browser",
+    source: "Hugging Face · HuggingFaceTB/SmolLM2-135M-Instruct",
+    license: "Apache-2.0",
+  },
+  "gemma2-webllm": {
+    id: "gemma2-webllm",
+    name: "Gemma 2 2B",
+    purpose: "Longer answers, planning and code",
+    sizeMB: 1493, // mlc-ai/gemma-2-2b-it-q4f16_1-MLC, all 50 files
+    runsOn: "This browser (WebGPU)",
+    source: "Hugging Face · mlc-ai/gemma-2-2b-it-q4f16_1-MLC",
+    license: "Gemma Terms of Use",
+  },
+  "whisper-tiny": {
+    id: "whisper-tiny",
+    name: "Whisper tiny",
+    purpose: "Turns your voice into text without sending audio anywhere",
+    sizeMB: 152, // encoder_model.onnx 32.9 MB + decoder_model_merged.onnx 118.6 MB (dtype fp32, set in voiceEngine)
+    runsOn: "This browser (WebGPU)",
+    source: "Hugging Face · onnx-community/whisper-tiny",
+    license: "MIT",
+  },
+};
+
+/** Which download a model tier needs, if any. Tiers without an entry download nothing. */
+export const TIER_MODEL: Partial<Record<ModelTier, ModelId>> = {
+  [ModelTier.TIER_1_MINILM_ROUTER]: "minilm",
+  [ModelTier.TIER_2_SMOLLM_GENERATIVE]: "smollm2",
+  [ModelTier.TIER_3_GEMMA4_E2B]: "gemma2-webllm",
+};
+
+export function formatSize(mb: number): string {
+  return mb >= 1000 ? `${(mb / 1000).toFixed(1)} GB` : `${Math.round(mb)} MB`;
+}

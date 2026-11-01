@@ -23,6 +23,14 @@
   --eo-text-faint: #64748b;
   --eo-border: rgba(255, 255, 255, 0.12);
   --eo-border-hover: rgba(99, 102, 241, 0.5);
+  /* Friendly accent (2026-11-01): soft indigo from the same brand family replaces the neon lime layer.
+     Dark text on --eo-accent is 11:1; --eo-accent as text on --eo-bg-card is 9:1. */
+  --eo-accent: #a5b4fc;
+  --eo-accent-hover: #c7d2fe;
+  --eo-accent-ink: #0b1020;
+  --eo-bg-raised: #121a2b;
+  --eo-bg-raised-hover: #172036;
+  --eo-elevation: 0 12px 32px -12px rgba(0, 0, 0, 0.7);
 
   /* Backwards-Compatible Gemma 4 Variables */
   --g4-primary: #6366f1;
@@ -210,7 +218,7 @@
 .g4-window-card {
   background: #090d18 !important;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.06) !important;
+  box-shadow: var(--eo-elevation) !important;
   overscroll-behavior: contain !important;
   overscroll-behavior-y: contain !important;
   overscroll-behavior-x: contain !important;
@@ -364,12 +372,12 @@
   margin-bottom: 0;
 }
 .g4-prose a {
-  color: #c084fc;
+  color: var(--eo-accent, #a5b4fc);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 .g4-prose a:hover {
-  color: #d8b4fe;
+  color: var(--eo-accent-hover, #c7d2fe);
 }
 .g4-prose a[href^="action:"],
 .g4-prose a[href^="workflow:"] {
@@ -379,24 +387,21 @@
   padding: 0.35rem 0.75rem;
   margin: 0.2rem 0.35rem 0.2rem 0;
   border-radius: 0.5rem;
-  background: rgba(147, 51, 234, 0.2);
-  border: 1px solid rgba(168, 85, 247, 0.4);
-  color: #f3e8ff !important;
+  background: color-mix(in srgb, var(--eo-accent, #a5b4fc) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--eo-accent, #a5b4fc) 40%, transparent);
+  color: #f8fafc !important;
   font-size: 0.8125rem;
   font-weight: 600;
   text-decoration: none !important;
   cursor: pointer;
-  transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
   vertical-align: middle;
 }
 .g4-prose a[href^="action:"]:hover,
 .g4-prose a[href^="workflow:"]:hover {
-  background: rgba(147, 51, 234, 0.35);
-  border-color: rgba(192, 132, 252, 0.7);
+  background: color-mix(in srgb, var(--eo-accent, #a5b4fc) 24%, transparent);
+  border-color: var(--eo-accent, #a5b4fc);
   color: #ffffff !important;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(168, 85, 247, 0.35);
 }
 .g4-prose a[href^="action:"]:active,
 .g4-prose a[href^="workflow:"]:active {
@@ -442,13 +447,13 @@
   gap: 0.625rem !important;
   padding: 0.875rem 1.125rem !important;
   border-radius: 1rem !important;
-  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 50%, #9333ea 100%) !important;
+  background: var(--eo-primary-hover, #4f46e5) !important;
   color: #ffffff !important;
   font-weight: 600 !important;
   font-size: 0.75rem !important;
   letter-spacing: -0.01em !important;
-  border: 1px solid rgba(255, 255, 255, 0.25) !important;
-  box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.5), 0 8px 10px -6px rgba(147, 51, 234, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: var(--eo-elevation, 0 12px 32px -12px rgba(0, 0, 0, 0.7)) !important;
   cursor: pointer !important;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
   position: relative !important;
@@ -457,8 +462,8 @@
 
 .g4-launcher-button:hover {
   background: linear-gradient(135deg, #4338ca 0%, #4f46e5 50%, #7e22ce 100%) !important;
-  transform: translateY(-2px) scale(1.02) !important;
-  box-shadow: 0 15px 30px -5px rgba(79, 70, 229, 0.6), 0 10px 12px -6px rgba(147, 51, 234, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.4) !important;
+  transform: translateY(-1px) !important;
+  background: #4338ca !important;
 }
 
 .g4-launcher-button:active {
@@ -466,192 +471,58 @@
 }
 
 /* ==========================================================================
-   Tactile Neo-Brutalist Design System (Inspired by Apple / Fintech tactile cards)
-   Guaranteed immune to host overrides with physical drop shadows and high-contrast color blocking
+   Friendly card system (2026-11-01). Replaces the neo-brutalist lime / pink / purple blocks.
+   Class names are kept so existing markup and tests keep working; every variant now renders the same calm style.
    ========================================================================== */
 
-.neo-pill-lime {
-  background-color: #D4FF00 !important;
-  color: #000000 !important;
-  border: 1.5px solid #000000 !important;
-  box-shadow: 2px 2px 0px 0px #000000 !important;
+:is(.neo-pill-lime, .neo-pill-white, .neo-pill-purple, .neo-pill-pink) {
+  background-color: var(--eo-bg-raised) !important;
+  color: var(--eo-text-main) !important;
+  border: 1px solid var(--eo-border) !important;
+  box-shadow: none !important;
   padding: 0.5rem 0.85rem !important;
-  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease !important;
 }
-.neo-pill-lime:hover {
-  background-color: #c2eb00 !important;
-}
-.neo-pill-lime:active {
-  transform: translate(1px, 1px) !important;
-  box-shadow: 0px 0px 0px 0px #000000 !important;
+:is(.neo-pill-lime, .neo-pill-white, .neo-pill-purple, .neo-pill-pink):hover {
+  background-color: var(--eo-bg-raised-hover) !important;
+  border-color: var(--eo-border-hover) !important;
 }
 
-.neo-pill-white {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-  border: 1.5px solid #000000 !important;
-  box-shadow: 2px 2px 0px 0px #000000 !important;
-  padding: 0.5rem 0.85rem !important;
-  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1) !important;
+:is(.neo-card-lime, .neo-card-white, .neo-card-purple, .neo-card-pink) {
+  background-color: var(--eo-bg-raised) !important;
+  color: var(--eo-text-main) !important;
+  border: 1px solid var(--eo-border) !important;
+  box-shadow: none !important;
+  border-radius: 12px !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease !important;
 }
-.neo-pill-white:hover {
-  background-color: #f3f4f6 !important;
-}
-.neo-pill-white:active {
-  transform: translate(1px, 1px) !important;
-  box-shadow: 0px 0px 0px 0px #000000 !important;
-}
-
-.neo-pill-purple {
-  background-color: #B388FF !important;
-  color: #000000 !important;
-  border: 1.5px solid #000000 !important;
-  box-shadow: 2px 2px 0px 0px #000000 !important;
-  padding: 0.5rem 0.85rem !important;
-  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1) !important;
-}
-.neo-pill-purple:hover {
-  background-color: #9d6fff !important;
-}
-.neo-pill-purple:active {
-  transform: translate(1px, 1px) !important;
-  box-shadow: 0px 0px 0px 0px #000000 !important;
-}
-
-.neo-pill-pink {
-  background-color: #FF2E93 !important;
-  color: #ffffff !important;
-  border: 1.5px solid #000000 !important;
-  box-shadow: 2px 2px 0px 0px #000000 !important;
-  padding: 0.5rem 0.85rem !important;
-  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1) !important;
-}
-.neo-pill-pink:hover {
-  background-color: #e02474 !important;
-}
-.neo-pill-pink:active {
-  transform: translate(1px, 1px) !important;
-  box-shadow: 0px 0px 0px 0px #000000 !important;
-}
-
-/* Tactile Neo-Brutalist Cards */
-.neo-card-lime {
-  background-color: #D4FF00 !important;
-  color: #000000 !important;
-  border: 2px solid #000000 !important;
-  box-shadow: 3px 3px 0px 0px #000000 !important;
-  border-radius: 1rem !important;
-  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1) !important;
-}
-.neo-card-lime:hover {
+:is(.neo-card-lime, .neo-card-white, .neo-card-purple, .neo-card-pink):hover {
+  background-color: var(--eo-bg-raised-hover) !important;
+  border-color: var(--eo-border-hover) !important;
   transform: translateY(-1px);
-  box-shadow: 4px 4px 0px 0px #000000 !important;
 }
 
-.neo-card-white {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-  border: 2px solid #000000 !important;
-  box-shadow: 3px 3px 0px 0px #000000 !important;
-  border-radius: 1rem !important;
-  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1) !important;
-}
-.neo-card-white:hover {
-  transform: translateY(-1px);
-  box-shadow: 4px 4px 0px 0px #000000 !important;
-}
-
-.neo-card-purple {
-  background-color: #B388FF !important;
-  color: #000000 !important;
-  border: 2px solid #000000 !important;
-  box-shadow: 3px 3px 0px 0px #000000 !important;
-  border-radius: 1rem !important;
-  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1) !important;
-}
-.neo-card-purple:hover {
-  transform: translateY(-1px);
-  box-shadow: 4px 4px 0px 0px #000000 !important;
-}
-
-.neo-card-pink {
-  background-color: #FF2E93 !important;
-  color: #ffffff !important;
-  border: 2px solid #000000 !important;
-  box-shadow: 3px 3px 0px 0px #000000 !important;
-  border-radius: 1rem !important;
-  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1) !important;
-}
-.neo-card-pink:hover {
-  transform: translateY(-1px);
-  box-shadow: 4px 4px 0px 0px #000000 !important;
-}
-
-/* Action Buttons & Badges */
-.neo-btn-run {
-  background-color: #000000 !important;
-  color: #ffffff !important;
-  border: 1.5px solid #000000 !important;
-  border-radius: 0.75rem !important;
-  padding: 0.35rem 0.75rem !important;
-  font-weight: 800 !important;
-  box-shadow: 1.5px 1.5px 0px 0px rgba(0,0,0,0.4) !important;
-  transition: all 0.15s ease !important;
+:is(.neo-btn-run, .neo-btn-run-light, .neo-btn-lime-hero, .neo-btn-send-active) {
+  background-color: var(--eo-accent) !important;
+  color: var(--eo-accent-ink) !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  font-weight: 700 !important;
+  transition: background-color 0.15s ease, transform 0.15s ease !important;
   cursor: pointer !important;
 }
-.neo-btn-run:hover {
-  background-color: #1f2937 !important;
+:is(.neo-btn-run, .neo-btn-run-light) { padding: 0.35rem 0.75rem !important; }
+.neo-btn-lime-hero { padding: 0.45rem 0.95rem !important; }
+:is(.neo-btn-run, .neo-btn-run-light, .neo-btn-lime-hero, .neo-btn-send-active):hover {
+  background-color: var(--eo-accent-hover) !important;
 }
-.neo-btn-run:active {
-  transform: translate(1px, 1px) !important;
-  box-shadow: 0px 0px 0px 0px #000000 !important;
+:is(.neo-btn-run, .neo-btn-run-light, .neo-btn-lime-hero, .neo-btn-send-active):active {
+  transform: translateY(1px) !important;
 }
-
-.neo-btn-run-light {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-  border: 1.5px solid #000000 !important;
-  border-radius: 0.75rem !important;
-  padding: 0.35rem 0.75rem !important;
-  font-weight: 800 !important;
-  box-shadow: 1.5px 1.5px 0px 0px #000000 !important;
-  transition: all 0.15s ease !important;
-  cursor: pointer !important;
-}
-.neo-btn-run-light:hover {
-  background-color: #f3f4f6 !important;
-}
-.neo-btn-run-light:active {
-  transform: translate(1px, 1px) !important;
-  box-shadow: 0px 0px 0px 0px #000000 !important;
-}
-
-.neo-btn-lime-hero {
-  background-color: #D4FF00 !important;
-  color: #000000 !important;
-  border: 2px solid #000000 !important;
-  box-shadow: 2px 2px 0px 0px #000000 !important;
-  border-radius: 0.75rem !important;
-  padding: 0.45rem 0.95rem !important;
-  font-weight: 900 !important;
-  transition: all 0.15s ease !important;
-  cursor: pointer !important;
-}
-.neo-btn-lime-hero:active {
-  transform: translate(1px, 1px) !important;
-  box-shadow: 0px 0px 0px 0px #000000 !important;
-}
-
-.neo-btn-send-active {
-  background-color: #D4FF00 !important;
-  color: #000000 !important;
-  border: 2px solid #000000 !important;
-  box-shadow: 2px 2px 0px 0px #000000 !important;
-  cursor: pointer !important;
-}
-.neo-btn-send-active:active {
-  transform: translate(1px, 1px) !important;
-  box-shadow: 0px 0px 0px 0px #000000 !important;
+@media (prefers-reduced-motion: reduce) {
+  :is(.neo-card-lime, .neo-card-white, .neo-card-purple, .neo-card-pink):hover,
+  :is(.neo-btn-run, .neo-btn-run-light, .neo-btn-lime-hero, .neo-btn-send-active):active { transform: none !important; }
 }
 
 .neo-dot-grid {
@@ -780,6 +651,202 @@
   color: #475569 !important;
   opacity: 0.3 !important;
 }
+
+/* ==========================================================================
+   Permission prompt (2026-11-01): one dialog for downloads, voice mode, routine runs and the Permissions list.
+   Centred on desktop, bottom sheet on phones. Class names start with g4- so the host-immunity button resets skip them.
+   ========================================================================== */
+.g4-perm-backdrop {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 60 !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
+  padding: 12px !important;
+  background: rgba(3, 6, 12, 0.6) !important;
+}
+@media (min-width: 640px) {
+  .g4-perm-backdrop { align-items: center !important; }
+}
+.g4-perm-dialog {
+  width: 100% !important;
+  max-width: 400px !important;
+  max-height: calc(100% - 8px) !important;
+  overflow-y: auto !important;
+  background: var(--eo-bg-raised) !important;
+  border: 1px solid var(--eo-border) !important;
+  border-radius: 12px !important;
+  padding: 16px !important;
+  box-shadow: var(--eo-elevation) !important;
+  color: var(--eo-text-main) !important;
+}
+.g4-perm-icon {
+  width: 32px !important; height: 32px !important; flex-shrink: 0 !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  border-radius: 9999px !important;
+  background: color-mix(in srgb, var(--eo-accent) 15%, transparent) !important;
+  color: var(--eo-accent) !important;
+}
+.g4-perm-close {
+  width: 28px !important; height: 28px !important; flex-shrink: 0 !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  border-radius: 8px !important; background: transparent !important; border: none !important;
+  color: #9ca3af !important; cursor: pointer !important;
+}
+.g4-perm-close:hover { background: rgba(255, 255, 255, 0.06) !important; color: #fff !important; }
+.g4-perm-facts {
+  margin: 12px 0 0 !important; padding: 8px 12px !important; list-style: none !important;
+  border: 1px solid var(--eo-border) !important; border-radius: 8px !important;
+  background: rgba(255, 255, 255, 0.03) !important; font-size: 13px !important;
+}
+.g4-perm-steps {
+  margin: 12px 0 0 !important; padding: 0 !important; list-style: none !important;
+  display: flex !important; flex-direction: column !important; gap: 4px !important;
+  font-size: 13px !important; color: #e5e7eb !important;
+}
+.g4-perm-btn {
+  display: flex !important; align-items: center !important; gap: 10px !important;
+  width: 100% !important; min-height: 40px !important; padding: 8px 12px !important;
+  border-radius: 8px !important; border: 1px solid var(--eo-border) !important;
+  background: rgba(255, 255, 255, 0.04) !important; color: var(--eo-text-main) !important;
+  font-size: 14px !important; font-weight: 500 !important; cursor: pointer !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease !important;
+}
+.g4-perm-btn:hover { background: rgba(255, 255, 255, 0.08) !important; border-color: var(--eo-border-hover) !important; }
+.g4-perm-btn:focus-visible, .g4-perm-option:focus-visible, .g4-perm-close:focus-visible {
+  outline: 2px solid var(--eo-accent) !important; outline-offset: 2px !important;
+}
+.g4-perm-btn-primary {
+  background: var(--eo-accent) !important; color: var(--eo-accent-ink) !important;
+  border-color: transparent !important; font-weight: 600 !important;
+}
+.g4-perm-btn-primary:hover { background: var(--eo-accent-hover) !important; }
+.g4-perm-btn-primary:disabled { opacity: 0.5 !important; cursor: default !important; }
+.g4-perm-btn-inline { width: auto !important; justify-content: center !important; padding: 8px 14px !important; }
+.g4-perm-key {
+  min-width: 20px !important; height: 20px !important; padding: 0 5px !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  border-radius: 6px !important; font-size: 12px !important; font-weight: 600 !important;
+  background: rgba(0, 0, 0, 0.25) !important; color: inherit !important;
+}
+.g4-perm-option {
+  display: flex !important; align-items: flex-start !important; gap: 10px !important; width: 100% !important;
+  padding: 10px 12px !important; border-radius: 8px !important; border: 1px solid var(--eo-border) !important;
+  background: rgba(255, 255, 255, 0.03) !important; cursor: pointer !important; color: var(--eo-text-main) !important;
+}
+.g4-perm-option:disabled { opacity: 0.8 !important; cursor: default !important; }
+.g4-perm-option-selected { border-color: var(--eo-accent) !important; background: color-mix(in srgb, var(--eo-accent) 10%, transparent) !important; }
+.g4-perm-radio {
+  width: 16px !important; height: 16px !important; margin-top: 2px !important; flex-shrink: 0 !important;
+  border-radius: 9999px !important; border: 2px solid #6b7280 !important;
+}
+.g4-perm-radio-on { border-color: var(--eo-accent) !important; background: var(--eo-accent) !important; box-shadow: inset 0 0 0 3px var(--eo-bg-raised) !important; }
+.g4-perm-badge {
+  font-size: 12px !important; padding: 0 6px !important; border-radius: 6px !important;
+  background: rgba(255, 255, 255, 0.06) !important; color: #d1d5db !important;
+}
+:is(.eo-widget-container, .g4-widget-container, [data-eo-widget], [data-g4-widget], #edge-operator-root) input.g4-perm-check {
+  -webkit-appearance: checkbox !important; appearance: auto !important;
+  width: 16px !important; height: 16px !important; margin: 0 !important; flex-shrink: 0 !important;
+  opacity: 1 !important; position: static !important; accent-color: var(--eo-accent) !important;
+}
+
+/* Voice recording bar (replaces the text field while dictating) */
+.g4-voice-bar {
+  display: flex !important; align-items: center !important; gap: 10px !important;
+  min-height: 52px !important; padding: 6px 8px !important; border-radius: 16px !important;
+  background: #090d18 !important; border: 2px solid var(--eo-accent) !important;
+}
+.g4-voice-btn {
+  width: 40px !important; height: 40px !important; flex-shrink: 0 !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  border-radius: 12px !important; border: 1px solid var(--eo-border) !important;
+  background: rgba(255, 255, 255, 0.06) !important; color: #e5e7eb !important; cursor: pointer !important;
+}
+.g4-voice-btn:hover { background: rgba(255, 255, 255, 0.12) !important; }
+.g4-voice-btn-done { background: var(--eo-accent) !important; color: var(--eo-accent-ink) !important; border-color: transparent !important; }
+.g4-voice-btn-done:hover { background: var(--eo-accent-hover) !important; }
+.g4-voice-level {
+  display: flex !important; align-items: center !important; gap: 3px !important; height: 24px !important;
+}
+.g4-voice-level span {
+  width: 3px !important; border-radius: 2px !important; background: var(--eo-accent) !important;
+  transition: height 0.08s linear !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .g4-voice-level span { transition: none !important; }
+}
+
+/* ==========================================================================
+   Chat thread (2026-11-01), HuggingChat-style patterns on the widget's tokens:
+   answers in a soft raised card, the user's turns in a rounded bubble, quiet icon actions under each turn,
+   code blocks with a copy button, inline edit-and-resend.
+   ========================================================================== */
+.g4-msg-assistant {
+  background: var(--eo-bg-raised) !important;
+  border: 1px solid var(--eo-border) !important;
+  border-radius: 16px !important;
+  padding: 12px 14px !important;
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+}
+.g4-msg-user {
+  max-width: 85% !important;
+  padding: 10px 14px !important;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f8fafc !important;
+  font-size: 15px !important;
+  line-height: 1.55 !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+}
+.g4-msg-actions {
+  display: flex !important; align-items: center !important; gap: 2px !important; margin-top: 4px !important;
+  opacity: 0.55 !important; transition: opacity 0.15s ease !important;
+}
+.group:hover > .g4-msg-actions, .g4-msg-actions:focus-within { opacity: 1 !important; }
+@media (hover: none) { .g4-msg-actions { opacity: 1 !important; } }
+.g4-msg-action {
+  width: 30px !important; height: 30px !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  border-radius: 8px !important; border: none !important; background: transparent !important;
+  color: #9ca3af !important; cursor: pointer !important;
+}
+.g4-msg-action:hover { background: rgba(255, 255, 255, 0.07) !important; color: #f8fafc !important; }
+.g4-msg-action:focus-visible, .g4-msg-btn:focus-visible, .g4-code-copy:focus-visible {
+  outline: 2px solid var(--eo-accent) !important; outline-offset: 1px !important;
+}
+.g4-msg-action:disabled { opacity: 0.4 !important; cursor: default !important; }
+.g4-msg-action-on { color: var(--eo-accent) !important; background: rgba(255, 255, 255, 0.06) !important; }
+/* Scoped like the host-immunity input reset (which uses an id inside :is), or that reset wins. */
+:is(.eo-widget-container, .g4-widget-container, [data-eo-widget], [data-g4-widget], #edge-operator-root) textarea.g4-msg-edit,
+:is(.eo-widget-container, .g4-widget-container, [data-eo-widget], [data-g4-widget], #edge-operator-root) textarea.g4-msg-edit:focus {
+  width: 100% !important; box-sizing: border-box !important; resize: vertical !important;
+  padding: 10px 14px !important; border-radius: 16px !important;
+  background: #090d18 !important; color: #f8fafc !important;
+  border: 2px solid var(--eo-accent) !important; outline: none !important;
+  font: inherit !important; font-size: 15px !important; line-height: 1.55 !important;
+}
+.g4-msg-btn {
+  padding: 6px 14px !important; border-radius: 8px !important; font-size: 13px !important; font-weight: 500 !important;
+  border: 1px solid var(--eo-border) !important; background: rgba(255, 255, 255, 0.04) !important;
+  color: #f8fafc !important; cursor: pointer !important;
+}
+.g4-msg-btn:hover { background: rgba(255, 255, 255, 0.08) !important; }
+.g4-msg-btn-primary { background: var(--eo-accent) !important; color: var(--eo-accent-ink) !important; border-color: transparent !important; font-weight: 600 !important; }
+.g4-msg-btn-primary:hover { background: var(--eo-accent-hover) !important; }
+.g4-msg-btn-primary:disabled { opacity: 0.5 !important; cursor: default !important; }
+.g4-prose .g4-code { position: relative; margin: 0.65rem 0; }
+.g4-prose .g4-code pre { margin: 0 !important; padding-top: 2rem !important; max-width: 100%; overflow-x: auto; }
+.g4-prose .g4-code-copy {
+  position: absolute; top: 6px; right: 6px; z-index: 1;
+  padding: 2px 8px !important; border-radius: 6px !important; font-size: 12px !important;
+  border: 1px solid var(--eo-border) !important; background: rgba(255, 255, 255, 0.06) !important;
+  color: #e5e7eb !important; cursor: pointer !important;
+}
+.g4-prose .g4-code-copy:hover { background: rgba(255, 255, 255, 0.12) !important; }
 
 /* Vega Ambient Real-Time Target Highlight */
 .vega-highlight-target {

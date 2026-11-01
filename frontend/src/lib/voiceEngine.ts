@@ -16,6 +16,7 @@
  */
 
 import { VoicePolishEngine } from "./voicePolish.ts";
+import { hasModelConsent } from "./permissions.ts";
 import type { TargetTone } from "./voicePolish.ts";
 import { TextInjector } from "./textInjector.ts";
 import { loadTransformers } from "./modelLoader.ts";
@@ -303,6 +304,37 @@ export class VoiceEngine {
     return true;
   }
 
+  /**
+   * Download (or read from cache) the Whisper model. Needs the user's consent for "whisper-tiny"
+   * (permissions.ts); without it this throws and nothing is fetched. dtype is fixed to fp32 so the size shown in the
+   * permission prompt (modelRegistry: 152 MB) matches the files requested.
+   */
+  async preloadWhisper(onProgress?: (fraction: number) => void): Promise<void> {
+    if (this.whisperPipeline) return;
+    if (!hasModelConsent("whisper-tiny")) {
+      throw new Error("Permission needed to download the on-device voice model");
+    }
+    const transformers = await loadTransformers();
+    const modelId = this.config.whisperModelId || "onnx-community/whisper-tiny";
+    const files = new Map<string, { loaded: number; total: number }>();
+    this.whisperPipeline = await transformers.pipeline("automatic-speech-recognition", modelId, {
+      device: "webgpu",
+      dtype: "fp32",
+      progress_callback: (e: any) => {
+        if (e?.status !== "progress" || !e.file) return;
+        files.set(e.file, { loaded: e.loaded || 0, total: e.total || 0 });
+        let loaded = 0;
+        let total = 0;
+        for (const f of files.values()) {
+          loaded += f.loaded;
+          total += f.total;
+        }
+        if (total > 0) onProgress?.(Math.min(0.99, loaded / total));
+      },
+    });
+    onProgress?.(1);
+  }
+
   private async finishWhisperRecording(): Promise<string> {
     if (this.scriptProcessorNode) {
       try {
@@ -313,15 +345,7 @@ export class VoiceEngine {
 
     this.setState("transcribing", "Transcribing with on-device Whisper WebGPU...");
     try {
-      const transformers = await loadTransformers();
-      if (!this.whisperPipeline) {
-        const modelId = this.config.whisperModelId || "onnx-community/whisper-tiny";
-        this.whisperPipeline = await transformers.pipeline(
-          "automatic-speech-recognition",
-          modelId,
-          { device: "webgpu" }
-        );
-      }
+      await this.preloadWhisper();
 
       // Concatenate captured audio samples
       const length = this.audioChunks.reduce((acc, c) => acc + c.length, 0);

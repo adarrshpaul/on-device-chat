@@ -1,7 +1,9 @@
 import React, { useState, useRef, useEffect } from "react";
-import { ArrowUp, Square, X, Mic } from "lucide-react";
+import { ArrowUp, Square, X, Mic, Check } from "lucide-react";
 import { TierInfo } from "../lib/escalationManager";
 import { VoiceEngine } from "../lib/voiceEngine";
+import { ask, grantModel, hasModelConsent, resetDecision } from "../lib/permissions";
+import { MODEL_REGISTRY, formatSize } from "../lib/modelRegistry";
 
 interface ChatInputProps {
   inputValue: string;
@@ -14,6 +16,10 @@ interface ChatInputProps {
   onVoiceTranscribed?: (text: string) => void;
 }
 
+type VoicePhase = "idle" | "downloading" | "listening" | "transcribing";
+
+const LEVEL_BARS = 14;
+
 export const ChatInput: React.FC<ChatInputProps> = ({
   inputValue,
   isReady,
@@ -24,99 +30,172 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   onVoiceTranscribed,
 }) => {
   const [isContextDismissed, setIsContextDismissed] = useState(false);
-  const [isListening, setIsListening] = useState(false);
-  const [useWhisper, setUseWhisper] = useState(false);
+  const [phase, setPhase] = useState<VoicePhase>("idle");
+  const [onDevice, setOnDevice] = useState(false);
   const [hasWebGPU, setHasWebGPU] = useState(false);
-  const [audioLevel, setAudioLevel] = useState(0);
+  const [levels, setLevels] = useState<number[]>(() => Array(LEVEL_BARS).fill(0));
+  const [downloadPct, setDownloadPct] = useState(0);
+  const [elapsed, setElapsed] = useState(0);
   const [voiceError, setVoiceError] = useState<string | null>(null);
   const voiceEngineRef = useRef<VoiceEngine | null>(null);
 
   useEffect(() => {
-    VoiceEngine.hasWebGPU().then((supported) => {
-      setHasWebGPU(supported);
-      if (supported) {
-        setUseWhisper(true);
-        if (voiceEngineRef.current) {
-          voiceEngineRef.current.setUseWhisperWebGPU(true);
-        }
-      }
-    });
+    VoiceEngine.hasWebGPU().then(setHasWebGPU);
   }, []);
 
+  // One engine for the lifetime of the input. The voice mode is switched on it, so a preloaded Whisper model survives.
   useEffect(() => {
     voiceEngineRef.current = new VoiceEngine({
       outputMode: "agent_command",
-      useWhisperWebGPU: useWhisper,
+      useWhisperWebGPU: false,
       onStateChange: (state, details) => {
-        setIsListening(state === "listening");
-        if (state === "error") {
-          setVoiceError(details || "Voice recording failed");
-        } else {
-          setVoiceError(null);
-        }
+        if (state === "listening") setPhase("listening");
+        else if (state === "transcribing" || state === "polishing") setPhase("transcribing");
+        else setPhase("idle");
+        setVoiceError(state === "error" ? details || "Voice input failed" : null);
       },
-      onAudioLevel: (lvl) => setAudioLevel(lvl),
-      onInterimTranscript: (text) => {
-        onInputChange(text);
-      },
+      onAudioLevel: (lvl) => setLevels((prev) => [...prev.slice(1), Math.min(1, lvl)]),
+      onInterimTranscript: (text) => onInputChange(text),
       onFinalTranscript: (_raw, polished) => {
         if (polished) {
           onInputChange(polished);
-          if (onVoiceTranscribed) {
-            onVoiceTranscribed(polished);
-          }
+          onVoiceTranscribed?.(polished);
         }
       },
     });
     return () => {
       voiceEngineRef.current?.cancelRecording();
     };
-  }, [onInputChange, onVoiceTranscribed, useWhisper]);
+  }, [onInputChange, onVoiceTranscribed]);
 
-  const toggleVoiceRecording = async () => {
-    if (!voiceEngineRef.current) return;
-    if (isListening) {
-      await voiceEngineRef.current.stopRecording();
-    } else {
-      setVoiceError(null);
-      await voiceEngineRef.current.startRecording();
+  // Recording timer
+  useEffect(() => {
+    if (phase !== "listening") return;
+    setElapsed(0);
+    const started = Date.now();
+    const id = setInterval(() => setElapsed(Math.floor((Date.now() - started) / 1000)), 250);
+    return () => clearInterval(id);
+  }, [phase]);
+
+  const whisper = MODEL_REGISTRY["whisper-tiny"];
+
+  const startVoice = async (): Promise<void> => {
+    const engine = voiceEngineRef.current;
+    if (!engine) return;
+    setVoiceError(null);
+    const request = () =>
+      ask({
+        kind: "choose",
+        scope: "voice:mode",
+        title: "How should I listen?",
+        body: "Choose how your voice becomes text. You can change this later under Permissions in the ••• menu.",
+        options: [
+          {
+            id: "on-device",
+            label: "On this device",
+            badge: formatSize(whisper.sizeMB),
+            description: `Private: audio never leaves your browser. One-time download of ${whisper.name}.`,
+            disabled: !hasWebGPU,
+            disabledReason: "Needs WebGPU, which this browser doesn't have.",
+          },
+          {
+            id: "browser",
+            label: "Browser speech",
+            badge: "No download",
+            description: "Uses your browser's speech service. Audio is sent to Google to be transcribed.",
+          },
+        ],
+        defaultId: hasWebGPU ? "on-device" : "browser",
+        confirmLabel: "Start",
+        denyLabel: "Cancel",
+        rememberable: true,
+      });
+
+    let res = await request();
+    if (res.decision === "deny") return;
+    if (res.choice === "on-device" && !hasWebGPU) {
+      // A remembered on-device choice can't work in this browser: forget it and ask again.
+      resetDecision("voice:mode");
+      res = await request();
+      if (res.decision === "deny") return;
     }
+
+    const useOnDevice = res.choice === "on-device";
+    if (useOnDevice && !hasModelConsent("whisper-tiny")) {
+      // Picking "On this device" in the prompt, with its size shown, is the download consent.
+      grantModel("whisper-tiny", res.decision === "always" ? "always" : "once", `${whisper.name} download (voice)`);
+    }
+    setOnDevice(useOnDevice);
+    engine.setUseWhisperWebGPU(useOnDevice);
+
+    if (useOnDevice) {
+      setPhase("downloading");
+      setDownloadPct(0);
+      try {
+        await engine.preloadWhisper((f) => setDownloadPct(Math.round(f * 100)));
+      } catch (e) {
+        setPhase("idle");
+        setVoiceError(`Couldn't load the voice model: ${e instanceof Error ? e.message : String(e)}`);
+        return;
+      }
+    }
+    setLevels(Array(LEVEL_BARS).fill(0));
+    await engine.startRecording();
+  };
+
+  const finishVoice = async () => {
+    await voiceEngineRef.current?.stopRecording();
+  };
+
+  const cancelVoice = () => {
+    voiceEngineRef.current?.cancelRecording();
+    setPhase("idle");
   };
 
   const hasInput = inputValue.trim().length > 0;
+  const voiceActive = phase !== "idle";
 
-  // Derives clean page context path or host
   const getContextLabel = (): string => {
     if (typeof window === "undefined") return "/";
     const path = window.location.pathname;
     if (path && path !== "/") return path;
     return window.location.hostname.replace(/^www\./, "");
   };
-
   const contextLabel = getContextLabel();
+
+  const timer = `${Math.floor(elapsed / 60)}:${String(elapsed % 60).padStart(2, "0")}`;
+  const providerLabel = onDevice ? "On-device" : "Google speech";
+  const statusText =
+    phase === "downloading"
+      ? `Downloading voice model… ${downloadPct}%`
+      : phase === "transcribing"
+        ? "Turning speech into text…"
+        : `${timer} · ${providerLabel}`;
 
   return (
     <div className="px-4 py-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-[var(--g4-bg-panel)] border-t border-[var(--g4-border)] shrink-0">
       {voiceError && (
-        <div className="mb-2 px-2.5 py-1 rounded bg-amber-950/60 border border-amber-500/40 text-amber-200 text-[11px] flex items-center justify-between">
-          <span className="truncate">{voiceError}</span>
+        <div
+          role="alert"
+          className="mb-2 px-2.5 py-1.5 rounded-lg bg-amber-950/60 border border-amber-500/40 text-amber-200 text-[12px] flex items-center justify-between gap-2"
+        >
+          <span>{voiceError}</span>
           <button
             type="button"
             onClick={() => setVoiceError(null)}
-            className="text-amber-400 hover:text-white ml-1.5 cursor-pointer"
+            className="text-amber-300 hover:text-white cursor-pointer"
+            aria-label="Dismiss"
           >
-            ✕
+            <X size={12} />
           </button>
         </div>
       )}
 
-      {/* Status & Ergonomics Shelf: Page Context on Left, Voice Engine on Right */}
-      <div className="flex items-center justify-between text-[11px] mb-2 px-0.5 gap-2">
-        {/* Dismissible Left Page-Context Pill */}
-        {!isContextDismissed && contextLabel ? (
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[10.5px] font-mono text-gray-300 shadow-xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0 shadow-[0_0_6px_#34d399]" />
-            <span className="truncate max-w-[140px] font-semibold">{contextLabel}</span>
+      {!isContextDismissed && contextLabel && !voiceActive && (
+        <div className="flex items-center mb-2 px-0.5">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[12px] text-gray-300">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+            <span className="truncate max-w-[180px] font-semibold">{contextLabel}</span>
             <button
               type="button"
               onClick={() => setIsContextDismissed(true)}
@@ -127,131 +206,95 @@ export const ChatInput: React.FC<ChatInputProps> = ({
               <X size={10} />
             </button>
           </div>
-        ) : (
-          <div />
-        )}
-
-        {/* Voice Provider Disclosure & Switcher Pill */}
-        <button
-          type="button"
-          onClick={() => {
-            const next = !useWhisper;
-            if (next && !hasWebGPU) {
-              setVoiceError("WebGPU is not supported in this browser. Falling back to Browser speech (sent to Google).");
-              return;
-            }
-            setUseWhisper(next);
-            voiceEngineRef.current?.setUseWhisperWebGPU(next);
-          }}
-          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold tracking-wide uppercase transition-all cursor-pointer border shadow-sm ${
-            useWhisper
-              ? "bg-emerald-950/80 text-emerald-300 border-emerald-500/50 hover:bg-emerald-900/80"
-              : "bg-amber-950/80 text-amber-300 border-amber-500/50 hover:bg-amber-900/80"
-          }`}
-          title={
-            useWhisper
-              ? "On-device Whisper: 100% private, zero cloud egress via WebGPU. Click to switch to Browser speech."
-              : "Browser speech: Transmits audio to Google cloud servers for transcription. Click to switch to On-device Whisper."
-          }
-        >
-          <span className={`w-2 h-2 rounded-full ${useWhisper ? "bg-[#D4FF00] shadow-[0_0_8px_#D4FF00]" : "bg-amber-400 shadow-[0_0_8px_#F59E0B]"}`} />
-          <span>{useWhisper ? "On-Device Whisper (100% Private)" : "Browser Speech (Cloud)"}</span>
-          <span className="text-[9px] opacity-75 font-mono underline ml-0.5">{hasWebGPU ? "switch" : "info"}</span>
-        </button>
-      </div>
-
-      {/* Active Listening Indicator Banner */}
-      {isListening && (
-        <div className={`mb-2 px-3 py-1.5 rounded-xl text-[11px] flex items-center justify-between shadow-sm animate-pulse ${
-          useWhisper
-            ? "bg-emerald-950/90 border-2 border-emerald-500/60 text-emerald-200"
-            : "bg-amber-950/90 border-2 border-amber-500/60 text-amber-200"
-        }`}>
-          <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping" />
-            <span className="font-bold">
-              {useWhisper
-                ? "Listening with On-Device Whisper (Zero Egress)..."
-                : "Recording with Browser speech (Sent to Google)..."}
-            </span>
-          </div>
-          <span className="text-[10px] font-mono opacity-80">Tap mic to finish</span>
         </div>
       )}
 
-      {/* Spacious, Inviting Composer Field with Human-Grade Proportions */}
-      <form onSubmit={onSubmit} className="flex items-center gap-2 p-1.5 sm:p-2 rounded-2xl bg-[#090d18] border-2 border-white/15 focus-within:border-[#D4FF00] focus-within:shadow-[0_0_22px_rgba(212,255,0,0.22)] transition-all">
-        <div className="flex-1 flex items-center px-2 py-0.5 min-w-0">
-          <input
-            type="text"
-            value={inputValue}
-            onChange={(e) => onInputChange(e.target.value)}
-            placeholder={
-              isReady ? "Ask about anything, run an action, or speak..." : "Initializing local engine..."
-            }
-            disabled={!isReady}
-            style={{
-              backgroundColor: "transparent",
-              color: "#f8fafc",
-              border: "none",
-              outline: "none",
-              boxShadow: "none",
-              WebkitAppearance: "none",
-            }}
-            className="w-full bg-transparent text-white placeholder-gray-400 py-2 text-[15px] sm:text-[16px] leading-[1.5] focus:outline-none disabled:opacity-50 min-w-0 font-medium"
-          />
-        </div>
-
-        {/* Push-to-Talk Mic Button */}
-        <button
-          type="button"
-          onClick={toggleVoiceRecording}
-          disabled={!isReady || isLoading}
-          className={`w-[44px] h-[44px] min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center transition-all shrink-0 shadow-sm g4-mic-btn ${
-            isListening ? "listening" : ""
-          }`}
-          style={isListening ? { transform: `scale(${1 + audioLevel * 0.15})` } : undefined}
-          title={
-            isListening
-              ? `Listening with ${useWhisper ? "On-device Whisper" : "Browser speech (sent to Google)"}... Click to finish voice input`
-              : `Voice input: ${useWhisper ? "On-device Whisper" : "Browser speech (sent to Google)"}`
-          }
-          aria-label={
-            isListening
-              ? `Stop voice input (${useWhisper ? "On-device Whisper" : "Browser speech (sent to Google)"})`
-              : `Start voice input (${useWhisper ? "On-device Whisper" : "Browser speech (sent to Google)"})`
-          }
-        >
-          <Mic size={19} className={isListening ? "text-white animate-bounce" : "text-gray-200"} />
-        </button>
-
-        {/* Right Action: Stop or Send (High-Contrast Tactile Button) */}
-        {isLoading ? (
+      {voiceActive ? (
+        <div className="g4-voice-bar" role="group" aria-label="Voice input">
+          <button type="button" onClick={cancelVoice} className="g4-voice-btn" aria-label="Cancel voice input" title="Cancel">
+            <X size={18} />
+          </button>
+          <div className="flex-1 min-w-0 flex items-center gap-3">
+            <div className="g4-voice-level" aria-hidden="true">
+              {levels.map((l, i) => (
+                <span key={i} style={{ height: `${phase === "listening" ? 4 + Math.round(l * 20) : 4}px` }} />
+              ))}
+            </div>
+            <span className="text-[13px] text-gray-200 truncate" aria-live="polite">
+              {statusText}
+            </span>
+          </div>
           <button
             type="button"
-            onClick={onStop}
-            className="w-[44px] h-[44px] min-w-[44px] min-h-[44px] rounded-xl bg-white/20 hover:bg-white/30 text-white flex items-center justify-center cursor-pointer transition-colors shrink-0 shadow-sm active:scale-95"
-            title="Stop generation"
-            aria-label="Stop generation"
+            onClick={finishVoice}
+            disabled={phase !== "listening"}
+            className="g4-voice-btn g4-voice-btn-done"
+            aria-label="Finish and use this text"
+            title="Done"
           >
-            <Square size={14} className="fill-current text-gray-100" />
+            <Check size={18} />
           </button>
-        ) : (
+        </div>
+      ) : (
+        <form
+          onSubmit={onSubmit}
+          className="flex items-center gap-2 p-1.5 sm:p-2 rounded-2xl bg-[#090d18] border-2 border-white/15 focus-within:border-[var(--eo-accent,#a5b4fc)] transition-all"
+        >
+          <div className="flex-1 flex items-center px-2 py-0.5 min-w-0">
+            <input
+              type="text"
+              value={inputValue}
+              onChange={(e) => onInputChange(e.target.value)}
+              placeholder={isReady ? "Ask about anything, or tap the mic to talk" : "Starting up…"}
+              disabled={!isReady}
+              style={{
+                backgroundColor: "transparent",
+                color: "#f8fafc",
+                border: "none",
+                outline: "none",
+                boxShadow: "none",
+                WebkitAppearance: "none",
+              }}
+              className="w-full bg-transparent text-white placeholder-gray-400 py-2 text-[15px] sm:text-[16px] leading-[1.5] focus:outline-none disabled:opacity-50 min-w-0 font-medium"
+            />
+          </div>
+
           <button
-            type="submit"
-            disabled={!isReady || !hasInput}
-            className={`w-[44px] h-[44px] min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center transition-all shrink-0 ${
-              hasInput
-                ? "neo-btn-send-active active:translate-x-[1px] active:translate-y-[1px]"
-                : "g4-send-btn-disabled"
-            }`}
-            title="Send"
-            aria-label="Send message"
+            type="button"
+            onClick={() => void startVoice()}
+            disabled={!isReady || isLoading}
+            className="w-[44px] h-[44px] min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center transition-all shrink-0 g4-mic-btn"
+            title="Talk instead of typing"
+            aria-label="Start voice input"
           >
-            <ArrowUp size={20} className={hasInput ? "stroke-[3] text-black" : "text-gray-500"} />
+            <Mic size={19} className="text-gray-200" />
           </button>
-        )}
-      </form>
+
+          {isLoading ? (
+            <button
+              type="button"
+              onClick={onStop}
+              className="w-[44px] h-[44px] min-w-[44px] min-h-[44px] rounded-xl bg-white/20 hover:bg-white/30 text-white flex items-center justify-center cursor-pointer transition-colors shrink-0 active:scale-95"
+              title="Stop generation"
+              aria-label="Stop generation"
+            >
+              <Square size={14} className="fill-current text-gray-100" />
+            </button>
+          ) : (
+            <button
+              type="submit"
+              disabled={!isReady || !hasInput}
+              className={`w-[44px] h-[44px] min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center transition-all shrink-0 ${
+                hasInput ? "neo-btn-send-active" : "g4-send-btn-disabled"
+              }`}
+              title="Send"
+              aria-label="Send message"
+            >
+              <ArrowUp size={20} className={hasInput ? "stroke-[3] text-[#0b1020]" : "text-gray-500"} />
+            </button>
+          )}
+        </form>
+      )}
     </div>
   );
 };
