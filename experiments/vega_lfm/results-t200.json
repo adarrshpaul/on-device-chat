@@ -1,0 +1,81 @@
+{
+ "lfm_id": "LiquidAI/LFM2.5-1.2B-Instruct",
+ "n_attach_texts": 200,
+ "n_calib": 400,
+ "n_test": 200,
+ "attach_minutes": 8.1,
+ "attach_report": {
+  "out_dir": "/Users/adarrsh/.gemini/antigravity/scratch/gemma4-chat-agent/experiments/vega_lfm/vega-u-lfm25-1.2b-t200",
+  "backbone": "LiquidAI/LFM2.5-1.2B-Instruct",
+  "texts": 200,
+  "items": 1200,
+  "d_model": 2048,
+  "d_shared": 1024,
+  "ridge_cosines": [
+   0.6791,
+   0.8501
+  ],
+  "refine_steps": 300,
+  "calibration": {
+   "n": 1200,
+   "per_type": {
+    "choice": 400,
+    "score": 400,
+    "boolean": 400
+   },
+   "temperature": {
+    "choice": "plain temperature",
+    "score": "physics-conditioned",
+    "boolean": "plain temperature"
+   },
+   "ece_before": 0.1173,
+   "ece_after": 0.0721,
+   "accuracy": 0.51,
+   "written_to": "/Users/adarrsh/.gemini/antigravity/scratch/gemma4-chat-agent/experiments/vega_lfm/vega-u-lfm25-1.2b-t200/vega_config.json"
+  }
+ },
+ "lfm25_1.2b": {
+  "complaint": {
+   "n": 200,
+   "accuracy": 0.705,
+   "abstain_rate": 0.39,
+   "accuracy_when_answered": 0.82
+  },
+  "category": {
+   "n": 200,
+   "accuracy": 0.33,
+   "abstain_rate": 0.93,
+   "accuracy_when_answered": 1.0
+  },
+  "urgency": {
+   "n": 200,
+   "accuracy": 0.41,
+   "abstain_rate": 1.0,
+   "accuracy_when_answered": null
+  },
+  "latency_ms_p50": 347.0,
+  "latency_ms_p95": 387.7
+ },
+ "qwen35_0.8b": {
+  "complaint": {
+   "n": 200,
+   "accuracy": 0.73,
+   "abstain_rate": 0.35,
+   "accuracy_when_answered": 0.831
+  },
+  "category": {
+   "n": 200,
+   "accuracy": 0.365,
+   "abstain_rate": 0.91,
+   "accuracy_when_answered": 0.944
+  },
+  "urgency": {
+   "n": 200,
+   "accuracy": 0.425,
+   "abstain_rate": 1.0,
+   "accuracy_when_answered": null
+  },
+  "latency_ms_p50": 215.9,
+  "latency_ms_p95": 258.3
+ }
+}
