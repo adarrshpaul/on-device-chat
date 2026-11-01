@@ -1,0 +1,63 @@
+[
+ {
+  "site": "en.wikipedia.org",
+  "chrome_ax_interactive": 508,
+  "chrome_ax_hidden_or_collapsed": 4,
+  "ours_default_scan": 36,
+  "ours_full_page_scan": 1051,
+  "dom_interactive_any_visibility": 1269,
+  "collapsed_triggers": 14,
+  "same_origin_links": 422,
+  "coverage_default_pct": 7.1
+ },
+ {
+  "site": "github.com",
+  "chrome_ax_interactive": 291,
+  "chrome_ax_hidden_or_collapsed": 10,
+  "ours_default_scan": 36,
+  "ours_full_page_scan": 291,
+  "dom_interactive_any_visibility": 411,
+  "collapsed_triggers": 15,
+  "same_origin_links": 182,
+  "coverage_default_pct": 12.4
+ },
+ {
+  "site": "developer.mozilla.org",
+  "chrome_ax_interactive": 147,
+  "chrome_ax_hidden_or_collapsed": 10,
+  "ours_default_scan": 36,
+  "ours_full_page_scan": 400,
+  "dom_interactive_any_visibility": 476,
+  "collapsed_triggers": 19,
+  "same_origin_links": 349,
+  "coverage_default_pct": 24.5
+ },
+ {
+  "site": "www.python.org",
+  "chrome_ax_interactive": 149,
+  "chrome_ax_hidden_or_collapsed": 0,
+  "ours_default_scan": 28,
+  "ours_full_page_scan": 159,
+  "dom_interactive_any_visibility": 294,
+  "collapsed_triggers": 0,
+  "same_origin_links": 73,
+  "coverage_default_pct": 18.8
+ },
+ {
+  "site": "demo.opencart.com",
+  "chrome_ax_interactive": 2,
+  "chrome_ax_hidden_or_collapsed": 0,
+  "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'scan')\n    at eval (eval at evaluate (:302:30), "
+ },
+ {
+  "site": "www.bbc.com",
+  "chrome_ax_interactive": 120,
+  "chrome_ax_hidden_or_collapsed": 1,
+  "ours_default_scan": 33,
+  "ours_full_page_scan": 121,
+  "dom_interactive_any_visibility": 188,
+  "collapsed_triggers": 1,
+  "same_origin_links": 113,
+  "coverage_default_pct": 27.5
+ }
+]

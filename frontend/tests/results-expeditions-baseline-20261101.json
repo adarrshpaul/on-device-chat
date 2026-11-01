@@ -1,0 +1,54 @@
+{
+ "solved": 0,
+ "total": 6,
+ "results": [
+  {
+   "task": "archive",
+   "solved": false,
+   "seconds": 45.3,
+   "final_url": "archive.html",
+   "last_reply": "\ud83d\udccd Navigated with human gaze to 1987 field report about the kessock lighthouse (button.prompt-card 'Open the 1987 field report abo'). Section is spotlighted on your screen.",
+   "page_errors": []
+  },
+  {
+   "task": "labyrinth",
+   "solved": false,
+   "seconds": 46.0,
+   "final_url": "labyrinth.html",
+   "last_reply": "\ud83d\udccd Navigated with human gaze to lighthouse keepers (`li 'Services\n\nCopy\n  '`). Section is spotlighted on your screen.\n",
+   "page_errors": []
+  },
+  {
+   "task": "vault",
+   "solved": false,
+   "seconds": 45.0,
+   "final_url": "vault.html",
+   "last_reply": "\ud83d\udccd Navigated with human gaze to warranty terms for the model k (button.prompt-card 'Show me the warranty terms for'). Section is spotlighted on your screen.",
+   "page_errors": []
+  },
+  {
+   "task": "atlas",
+   "solved": false,
+   "seconds": 45.0,
+   "final_url": "atlas.html",
+   "last_reply": "\ud83d\udccd Navigated with human gaze to how do i start a return for my ticket? (button.prompt-card 'How do I start a return for my'). Section is spotlighted on your screen.",
+   "page_errors": []
+  },
+  {
+   "task": "signal",
+   "solved": false,
+   "seconds": 46.0,
+   "final_url": "signal.html",
+   "last_reply": "\ud83d\udccd Navigated with human gaze to switch the beacon to night mode (button.prompt-card 'Switch the beacon to night mod'). Section is spotlighted on your screen.",
+   "page_errors": []
+  },
+  {
+   "task": "customs",
+   "solved": false,
+   "seconds": 46.0,
+   "final_url": "customs.html",
+   "last_reply": "I dynamically scanned the page and formulated Customs declaration (5 fields) into an interactive OpenUI component below. You can edit parameters directly and click Continue.",
+   "page_errors": []
+  }
+ ]
+}

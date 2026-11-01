@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Vault · Expeditions</title>
+  <meta name="description" content="A product page with three tabs. The terms you need are in the third tab, inside an accordion that starts closed.">
+  <link rel="stylesheet" href="./expeditions.css">
+  <link rel="stylesheet" href="/widget/style.css">
+  <style>
+    [role="tab"][aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+    .vault-acc { width:100%; text-align:left; min-height:36px; border:none; background:transparent; color:var(--text); font-weight:600; cursor:pointer; padding:0; }
+    .vault-acc::after { content:" ▾"; color:var(--muted); }
+    .vault-acc[aria-expanded="true"]::after { content:" ▴"; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M12 2 3 21l9-5 9 5z"/></svg></span>Expeditions</a>
+      <nav aria-label="Site"><a href="./">All expeditions</a><a href="/">EdgeOperator</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="exp-head">
+      <p class="eyebrow">Expedition</p>
+      <h1>The Vault</h1>
+      <p>A product page with three tabs. The terms you need are in the third tab, inside an accordion that starts closed.</p>
+    </div>
+    <div class="exp">
+      <section class="stage" aria-label="The Vault playground">
+        <div role="tablist" aria-label="Lantern models" class="row" style="margin-bottom:16px">
+          <button type="button" role="tab" id="tab-a" aria-selected="true" aria-controls="panel-a" class="btn">Model A</button>
+          <button type="button" role="tab" id="tab-b" aria-selected="false" aria-controls="panel-b" class="btn" tabindex="-1">Model B</button>
+          <button type="button" role="tab" id="tab-k" aria-selected="false" aria-controls="panel-k" class="btn" tabindex="-1">Model K</button>
+        </div>
+          <div role="tabpanel" id="panel-a" aria-labelledby="tab-a">
+            <h3>Model A</h3>
+            <p>Brass-and-glass storm lantern. Spare parts available for twenty years.</p>
+            <div class="item"><button type="button" class="vault-acc" aria-expanded="false" aria-controls="acc-a-specs">Specifications</button><div id="acc-a-specs" hidden><p>Height 42 cm · weight 3.1 kg · burns 18 h per fill.</p></div></div>
+            <div class="item" style="margin-top:8px"><button type="button" class="vault-acc" data-warranty="a" aria-expanded="false" aria-controls="acc-a-warranty">Warranty terms</button><div id="acc-a-warranty" hidden><p>Two years, parts and labour.</p></div></div>
+          </div>
+          <div role="tabpanel" id="panel-b" aria-labelledby="tab-b" hidden>
+            <h3>Model B</h3>
+            <p>Brass-and-glass storm lantern. Spare parts available for twenty years.</p>
+            <div class="item"><button type="button" class="vault-acc" aria-expanded="false" aria-controls="acc-b-specs">Specifications</button><div id="acc-b-specs" hidden><p>Height 42 cm · weight 3.1 kg · burns 18 h per fill.</p></div></div>
+            <div class="item" style="margin-top:8px"><button type="button" class="vault-acc" data-warranty="b" aria-expanded="false" aria-controls="acc-b-warranty">Warranty terms</button><div id="acc-b-warranty" hidden><p>Three years, parts only.</p></div></div>
+          </div>
+          <div role="tabpanel" id="panel-k" aria-labelledby="tab-k" hidden>
+            <h3>Model K</h3>
+            <p>Brass-and-glass storm lantern. Spare parts available for twenty years.</p>
+            <div class="item"><button type="button" class="vault-acc" id="vault-target" aria-expanded="false" aria-controls="acc-k-specs">Specifications</button><div id="acc-k-specs" hidden><p>Height 42 cm · weight 3.1 kg · burns 18 h per fill.</p></div></div>
+            <div class="item" style="margin-top:8px"><button type="button" class="vault-acc" data-warranty="k" aria-expanded="false" aria-controls="acc-k-warranty" id="vault-warranty-k">Warranty terms</button><div id="acc-k-warranty" hidden><p>Lifetime warranty on the glass; ten years on the burner; free annual service for the first five years.</p></div></div>
+          </div>
+      </section>
+      <aside class="guide" aria-label="Guide">
+        <div class="panel"><h2>Goal</h2><p class="goal">Show the warranty terms for the Model K lantern.</p></div>
+        <div class="panel progress" data-progress="vault"><span>Goal reached</span><strong>0 / 1</strong></div>
+        <div class="panel"><h2>Try it</h2><ol><li>Open EdgeOperator.</li><li>Ask for the Model K warranty.</li><li>It should switch to the Model K tab and open its Warranty terms.</li></ol></div>
+        <div class="panel"><h2>Prompts to try</h2><button type="button" class="prompt-card" data-prompt="Show me the warranty terms for the Model K">Show me the warranty terms for the Model K<small>Click to put this in the chat</small></button><button type="button" class="prompt-card" data-prompt="What warranty does the Model K come with?">What warranty does the Model K come with?<small>Click to put this in the chat</small></button></div>
+        <div class="panel"><h2>Why agents get lost here</h2><p class="why">The Model K panel is <code>hidden</code> until its tab is selected, and the terms are <code>hidden</code> again inside a closed accordion. Three of the six "Warranty terms" buttons on this page look identical; only the one in the right tab counts.</p>
+          <div class="row"><button type="button" class="btn" data-show-path="#tab-k|#vault-warranty-k">Show me the way</button><button type="button" class="btn" data-reset>Reset</button></div></div>
+      </aside>
+    </div>
+  </main>
+  <script src="./expeditions.js"></script>
+  <script>
+    var tabs = document.querySelectorAll('[role="tab"]');
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        tabs.forEach(function (o) { o.setAttribute('aria-selected', String(o === t)); o.tabIndex = o === t ? 0 : -1; document.getElementById(o.getAttribute('aria-controls')).hidden = o !== t; });
+      });
+    });
+    document.querySelectorAll('.vault-acc').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var open = b.getAttribute('aria-expanded') !== 'true';
+        b.setAttribute('aria-expanded', String(open));
+        document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
+        if (open && b.getAttribute('data-warranty') === 'k') Expedition.solve('vault', 'Model K warranty terms shown');
+      });
+    });
+  </script>
+  <script src="/widget/on-device-chat.min.js" data-auto-init data-open="false"></script>
+</body>
+</html>

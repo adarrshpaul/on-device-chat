@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Labyrinth · Expeditions</title>
+  <meta name="description" content="A harbour site whose menus are all closed on load. The page you want is two levels deep.">
+  <link rel="stylesheet" href="./expeditions.css">
+  <link rel="stylesheet" href="/widget/style.css">
+  <style>
+    .lab-bar { list-style:none; display:flex; flex-wrap:wrap; gap:4px; margin:0; padding:6px; border:1px solid var(--border); border-radius:10px; background:var(--raised); }
+    .lab-bar > li { position:relative; }
+    .lab-top, .lab-sub { min-height:40px; padding:8px 12px; border-radius:8px; border:none; background:transparent; color:var(--text); cursor:pointer; }
+    .lab-top:hover, .lab-sub:hover, .lab-top[aria-expanded="true"], .lab-sub[aria-expanded="true"] { background:rgba(255,255,255,0.08); }
+    .lab-menu { list-style:none; margin:4px 0 0; padding:6px; min-width:220px; position:absolute; z-index:5; border:1px solid var(--border); border-radius:10px; background:var(--surface); }
+    .lab-menu a, .lab-menu .lab-sub { display:block; width:100%; text-align:left; padding:8px 10px; border-radius:6px; color:var(--text); text-decoration:none; }
+    .lab-menu a:hover { background:rgba(255,255,255,0.08); }
+    .lab-menu > li { position:relative; }
+    .lab-menu-2 { left:100%; top:0; margin:0 0 0 4px; }
+    @media (max-width: 640px) { .lab-menu, .lab-menu-2 { position:static; margin:4px 0 0; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M12 2 3 21l9-5 9 5z"/></svg></span>Expeditions</a>
+      <nav aria-label="Site"><a href="./">All expeditions</a><a href="/">EdgeOperator</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="exp-head">
+      <p class="eyebrow">Expedition</p>
+      <h1>The Labyrinth</h1>
+      <p>A harbour site whose menus are all closed on load. The page you want is two levels deep.</p>
+    </div>
+    <div class="exp">
+      <section class="stage" aria-label="The Labyrinth playground">
+        <nav class="lab-nav" aria-label="Harbour Trust">
+          <ul class="lab-bar">
+            <li><button type="button" class="lab-top" aria-expanded="false" aria-controls="m-visit">Visit</button>
+              <ul id="m-visit" class="lab-menu" hidden><li><a href="#tickets">Tickets</a></li><li><a href="#hours">Opening hours</a></li><li><a href="#access">Accessibility</a></li></ul></li>
+            <li><button type="button" class="lab-top" id="menu-services" aria-expanded="false" aria-controls="m-services">Services</button>
+              <ul id="m-services" class="lab-menu" hidden>
+                <li><a href="#moorings">Moorings</a></li>
+                <li><button type="button" class="lab-sub" id="menu-coastal" aria-expanded="false" aria-controls="m-coastal">Coastal operations ›</button>
+                  <ul id="m-coastal" class="lab-menu lab-menu-2" hidden>
+                    <li><a href="#pilots">Pilot boats</a></li>
+                    <li><a href="#buoys">Buoy maintenance</a></li>
+                    <li><a id="labyrinth-target" href="#rota">Lighthouse keepers' rota</a></li>
+                  </ul></li>
+                <li><a href="#dredging">Dredging notices</a></li>
+              </ul></li>
+            <li><button type="button" class="lab-top" aria-expanded="false" aria-controls="m-about">About</button>
+              <ul id="m-about" class="lab-menu" hidden><li><a href="#history">History</a></li><li><a href="#board">Board</a></li><li><a href="#jobs">Jobs</a></li></ul></li>
+          </ul>
+        </nav>
+        <div style="margin-top:24px">
+          <h3>Harbour Trust</h3>
+          <p>Every menu starts closed. The keepers' rota is two levels deep: Services, then Coastal operations.</p>
+          <div id="rota" class="item" hidden style="border-color:var(--ok)"><h3>Keepers' rota · November</h3><p>Mon–Wed: J. Ross · Thu–Fri: A. Munro · Weekend: on-call pool.</p></div>
+        </div>
+      </section>
+      <aside class="guide" aria-label="Guide">
+        <div class="panel"><h2>Goal</h2><p class="goal">Open the lighthouse keepers' rota.</p></div>
+        <div class="panel progress" data-progress="labyrinth"><span>Goal reached</span><strong>0 / 1</strong></div>
+        <div class="panel"><h2>Try it</h2><ol><li>Open EdgeOperator.</li><li>Ask for the keepers' rota.</li><li>It should open Services, then Coastal operations, then the rota.</li></ol></div>
+        <div class="panel"><h2>Prompts to try</h2><button type="button" class="prompt-card" data-prompt="Go to the lighthouse keepers&#x27; rota">Go to the lighthouse keepers&#x27; rota<small>Click to put this in the chat</small></button><button type="button" class="prompt-card" data-prompt="Where can I see who is on lighthouse duty?">Where can I see who is on lighthouse duty?<small>Click to put this in the chat</small></button></div>
+        <div class="panel"><h2>Why agents get lost here</h2><p class="why">The link exists in the page but is <code>hidden</code> inside two closed menus. Agents that only look at visible elements can't see it; agents that see it but don't open its parents can't click it.</p>
+          <div class="row"><button type="button" class="btn" data-show-path="#menu-services|#menu-coastal|#labyrinth-target">Show me the way</button><button type="button" class="btn" data-reset>Reset</button></div></div>
+      </aside>
+    </div>
+  </main>
+  <script src="./expeditions.js"></script>
+  <script>
+    document.querySelectorAll('.lab-top, .lab-sub').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var open = b.getAttribute('aria-expanded') !== 'true';
+        if (b.classList.contains('lab-top')) document.querySelectorAll('.lab-top').forEach(function (o) { if (o !== b) { o.setAttribute('aria-expanded','false'); document.getElementById(o.getAttribute('aria-controls')).hidden = true; } });
+        b.setAttribute('aria-expanded', String(open));
+        document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
+      });
+    });
+    document.getElementById('labyrinth-target').addEventListener('click', function () {
+      document.getElementById('rota').hidden = false;
+      Expedition.solve('labyrinth', "Keepers' rota opened");
+    });
+  </script>
+  <script src="/widget/on-device-chat.min.js" data-auto-init data-open="false"></script>
+</body>
+</html>

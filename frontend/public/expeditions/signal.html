@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signal Tower · Expeditions</title>
+  <meta name="description" content="A control desk built from a web component and an embedded frame, the way many modern apps are.">
+  <link rel="stylesheet" href="./expeditions.css">
+  <link rel="stylesheet" href="/widget/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M12 2 3 21l9-5 9 5z"/></svg></span>Expeditions</a>
+      <nav aria-label="Site"><a href="./">All expeditions</a><a href="/">EdgeOperator</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="exp-head">
+      <p class="eyebrow">Expedition</p>
+      <h1>Signal Tower</h1>
+      <p>A control desk built from a web component and an embedded frame, the way many modern apps are.</p>
+    </div>
+    <div class="exp">
+      <section class="stage" aria-label="Signal Tower playground">
+        <h3>Signal Tower control desk</h3>
+        <p>The beacon panel is a web component (its buttons live in a shadow root). The antenna panel is an embedded frame.</p>
+        <signal-beacon id="beacon"></signal-beacon>
+        <iframe id="antenna" title="Antenna panel" style="width:100%;height:150px;margin-top:16px;border:1px solid var(--border);border-radius:10px;background:var(--raised)"
+          srcdoc="<!doctype html><html><body style='margin:0;font-family:system-ui;background:#121a2b;color:#f8fafc;padding:14px'><p style='margin:0 0 8px'>Antenna tilt</p><button type='button' style='padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:#0d121f;color:#f8fafc'>Tilt +5°</button> <button type='button' style='padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:#0d121f;color:#f8fafc'>Tilt −5°</button></body></html>"></iframe>
+      </section>
+      <aside class="guide" aria-label="Guide">
+        <div class="panel"><h2>Goal</h2><p class="goal">Switch the beacon to night mode.</p></div>
+        <div class="panel progress" data-progress="signal"><span>Goal reached</span><strong>0 / 1</strong></div>
+        <div class="panel"><h2>Try it</h2><ol><li>Open EdgeOperator.</li><li>Ask it to switch the beacon to night mode.</li><li>The button is inside the component's shadow root, out of reach of normal page selectors.</li></ol></div>
+        <div class="panel"><h2>Prompts to try</h2><button type="button" class="prompt-card" data-prompt="Switch the beacon to night mode">Switch the beacon to night mode<small>Click to put this in the chat</small></button><button type="button" class="prompt-card" data-prompt="Turn on the beacon&#x27;s night mode">Turn on the beacon&#x27;s night mode<small>Click to put this in the chat</small></button></div>
+        <div class="panel"><h2>Why agents get lost here</h2><p class="why">The mode buttons live inside an open shadow root, so <code>document.querySelector</code> can't see them, and the antenna controls live in a separate frame document. The agent has to look inside both.</p>
+          <div class="row"><button type="button" class="btn" data-show-path="#beacon">Show me the way</button><button type="button" class="btn" data-reset>Reset</button></div></div>
+      </aside>
+    </div>
+  </main>
+  <script src="./expeditions.js"></script>
+  <script>
+    customElements.define('signal-beacon', class extends HTMLElement {
+      connectedCallback() {
+        var root = this.attachShadow({ mode: 'open' });
+        root.innerHTML = '<style>:host{display:block}.box{padding:16px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:#121a2b}.row{display:flex;gap:8px;flex-wrap:wrap}button{min-height:40px;padding:8px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:#0d121f;color:#f8fafc;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#a5b4fc;color:#0b1020;border-color:transparent}p{margin:0 0 10px;color:#a3acbd}</style>' +
+          '<div class="box"><p>Beacon mode: <strong id="mode">Day</strong></p><div class="row" role="group" aria-label="Beacon mode">' +
+          '<button type="button" id="day" aria-pressed="true">Day mode</button><button type="button" id="night" aria-pressed="false">Night mode</button><button type="button" id="fog" aria-pressed="false">Fog mode</button></div></div>';
+        var self = this;
+        ['day','night','fog'].forEach(function (m) {
+          root.getElementById(m).addEventListener('click', function () {
+            ['day','night','fog'].forEach(function (o) { root.getElementById(o).setAttribute('aria-pressed', String(o === m)); });
+            root.getElementById('mode').textContent = m.charAt(0).toUpperCase() + m.slice(1);
+            if (m === 'night') Expedition.solve('signal', 'Beacon switched to night mode');
+          });
+        });
+      }
+    });
+  </script>
+  <script src="/widget/on-device-chat.min.js" data-auto-init data-open="false"></script>
+</body>
+</html>

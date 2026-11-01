@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Atlas: Guides · Expeditions</title>
+  <meta name="description" content="Guides page of the Atlas Rail site.">
+  <link rel="stylesheet" href="./expeditions.css">
+  <link rel="stylesheet" href="/widget/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M12 2 3 21l9-5 9 5z"/></svg></span>Expeditions</a>
+      <nav aria-label="Site"><a href="./">All expeditions</a><a href="/">EdgeOperator</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="exp-head">
+      <p class="eyebrow">Expedition</p>
+      <h1>The Atlas: Guides</h1>
+      <p>Guides page of the Atlas Rail site.</p>
+    </div>
+    <div class="exp">
+      <section class="stage" aria-label="The Atlas: Guides playground">
+        <nav aria-label="Atlas Rail" class="row" style="margin-bottom:16px">
+          <a class="btn" href="./atlas.html">Home</a><a class="btn" href="./atlas-routes.html">Routes</a><a class="btn" href="./atlas-guides.html">Travel guides</a><a class="btn" href="./atlas-help.html">Help centre</a>
+        </nav>
+        <h3>Travel guides</h3><ul class="list-plain"><li class="item">Bringing a bike on board</li><li class="item">Travelling with dogs</li><li class="item">Best seats for the viaduct</li></ul>
+      </section>
+      <aside class="guide" aria-label="Guide">
+        <div class="panel"><h2>Goal</h2><p class="goal">Start a return for an unused ticket.</p></div>
+        <div class="panel progress" data-progress="atlas"><span>Goal reached</span><strong>0 / 1</strong></div>
+        <div class="panel"><h2>Try it</h2><ol><li>Open EdgeOperator on this page.</li><li>Ask how to return a ticket.</li><li>The answer isn't on this page: it should go to the Help centre and press Start a return.</li></ol></div>
+        <div class="panel"><h2>Prompts to try</h2><button type="button" class="prompt-card" data-prompt="How do I start a return for my ticket?">How do I start a return for my ticket?<small>Click to put this in the chat</small></button><button type="button" class="prompt-card" data-prompt="I want to return an unused ticket">I want to return an unused ticket<small>Click to put this in the chat</small></button></div>
+        <div class="panel"><h2>Why agents get lost here</h2><p class="why">The return form lives on another page of the site. An agent that only knows the current page can't answer; one that knows the site's pages (links and <code>sitemap.xml</code>) can go there.</p>
+          <div class="row"><button type="button" class="btn" data-show-path="./atlas-help.html">Show me the way</button><button type="button" class="btn" data-reset>Reset</button></div></div>
+      </aside>
+    </div>
+  </main>
+  <script src="./expeditions.js"></script>
+  <script src="/widget/on-device-chat.min.js" data-auto-init data-open="false"></script>
+</body>
+</html>
