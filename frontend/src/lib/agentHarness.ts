@@ -199,6 +199,9 @@ export class AgentHarness {
       const selector = target.replace("dom:", "");
       const el = smartQuerySelector(selector);
       if (!el) return `Element ${selector} not found on page.`;
+      if (el instanceof HTMLInputElement && el.type === "password") {
+        return `Security block: Reading password input values is prohibited.`;
+      }
       return `Element <${el.tagName.toLowerCase()}> text: "${(el.textContent || "").trim().slice(0, 500)}"`;
     }
     const val = this.memoryStore.get(target);
@@ -304,7 +307,7 @@ export class AgentHarness {
           `Bounds: ${Math.round(rect.width)}x${Math.round(rect.height)} at (x:${Math.round(rect.left)}, y:${Math.round(rect.top)})`,
           inputEl.type ? `Type: ${inputEl.type}` : "",
           inputEl.placeholder ? `Placeholder: "${inputEl.placeholder}"` : "",
-          inputEl.value !== undefined ? `Current Value: "${inputEl.value}"` : "",
+          inputEl.value !== undefined ? `Current Value: "${inputEl.type === "password" ? "••••••••" : inputEl.value}"` : "",
           el.textContent ? `Text: "${el.textContent.trim().slice(0, 150)}"` : "",
           el.getAttribute("role") ? `ARIA Role: "${el.getAttribute("role")}"` : "",
           el.getAttribute("aria-label") ? `ARIA Label: "${el.getAttribute("aria-label")}"` : "",
@@ -752,6 +755,9 @@ export class AgentHarness {
   private async primitiveOpenTab(args: Record<string, unknown> = {}): Promise<string> {
     const url = String(args.url || "").trim();
     if (!url) return "Error: url is required for openTab.";
+    if (!isSafeNavigationUrl(url)) {
+      return `Error: Blocked openTab to unsafe scheme in "${url}". Only http:, https:, and relative routes are allowed.`;
+    }
 
     if (typeof chrome !== "undefined" && chrome.runtime?.sendMessage) {
       const res = await new Promise<any>((resolve) => {

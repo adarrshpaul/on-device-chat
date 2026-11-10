@@ -129,6 +129,18 @@ export class ActionClassifier {
       }
     }
 
+    // Security Gate: Password input fields are strictly protected authentication credentials
+    if (element && (element as HTMLInputElement).type === "password") {
+      return {
+        isIrreversible: true,
+        category: "destructive",
+        reason: "Sensitive authentication credential input detected (password field)",
+        targetDescription: target.targetDescription || "Password Input Field",
+        actionType: target.actionType,
+        origin,
+      };
+    }
+
     // 3. Extract all relevant semantic text from element and target descriptor
     const textPieces: string[] = [];
 
