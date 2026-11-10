@@ -1,0 +1,417 @@
+/**
+ * Hands-Free Siri-Style Voice Conversation Loop & Speech Synthesis (TTS)
+ *
+ * Implements continuous conversational voice mode (TASK-135 / Siri-style loop):
+ * 1. End-of-Speech Auto-Send:
+ *    - Automatically sends the query after user finishes speaking (~800ms silence detection).
+ * 2. Agent Spoken Replies (TTS):
+ *    - Speaks assistant responses using on-device `window.speechSynthesis`.
+ *    - Prefers `voice.localService === true` (100% on-device private speech synthesis).
+ *    - Strips markdown formatting, code fences, and links for natural spoken delivery.
+ * 3. Barge-In Interruption:
+ *    - If user starts speaking while the assistant is talking, immediately cancels TTS
+ *      and re-engages the microphone.
+ * 4. Continuous Conversation Loop:
+ *    - Listening -> Auto-Send -> Thinking -> Speaking -> Listening.
+ *    - Can be stopped at any time by saying "stop" or clicking the ✕ button.
+ *
+ * Follows Rule §7: Never pretends a cloud voice is on-device; localService flag is checked and surfaced.
+ */
+
+export type VoiceLoopState = "idle" | "listening" | "thinking" | "speaking" | "error";
+
+export interface VoiceConversationConfig {
+  onStateChange?: (state: VoiceLoopState, details?: string) => void;
+  onAudioLevel?: (level: number) => void;
+  onInterimTranscript?: (text: string) => void;
+  onUserSpoke?: (finalQuery: string) => Promise<string | void>; // Triggered on auto-send; returns assistant response
+}
+
+export class VoiceConversationManager {
+  private state: VoiceLoopState = "idle";
+  private config: VoiceConversationConfig;
+
+  private recognition: any = null;
+  private silenceTimer: any = null;
+  private currentTranscript: string = "";
+  private isLoopActive: boolean = false;
+
+  // Audio level monitoring
+  private audioContext: AudioContext | null = null;
+  private analyser: AnalyserNode | null = null;
+  private mediaStream: MediaStream | null = null;
+  private animFrameId: number | null = null;
+
+  // Speech Synthesis
+  private currentUtterance: SpeechSynthesisUtterance | null = null;
+  private preferredVoice: SpeechSynthesisVoice | null = null;
+  private isVoiceLocal: boolean = false;
+
+  constructor(config: VoiceConversationConfig = {}) {
+    this.config = config;
+    this.initVoices();
+  }
+
+  public updateConfig(newConfig: Partial<VoiceConversationConfig>): void {
+    this.config = { ...this.config, ...newConfig };
+  }
+
+  public getState(): VoiceLoopState {
+    return this.state;
+  }
+
+  public isRunning(): boolean {
+    return this.isLoopActive;
+  }
+
+  public isLocalTTS(): boolean {
+    return this.isVoiceLocal;
+  }
+
+  private setState(state: VoiceLoopState, details?: string) {
+    this.state = state;
+    if (this.config.onStateChange) {
+      this.config.onStateChange(state, details);
+    }
+  }
+
+  private initVoices() {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+
+    const pickBestVoice = () => {
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices || voices.length === 0) return;
+
+      // Prefer local on-device English voices
+      const localEn = voices.find((v) => v.lang.startsWith("en") && (v as any).localService === true);
+      const anyEn = voices.find((v) => v.lang.startsWith("en"));
+
+      this.preferredVoice = localEn || anyEn || voices[0] || null;
+      this.isVoiceLocal = Boolean((this.preferredVoice as any)?.localService);
+    };
+
+    pickBestVoice();
+    window.speechSynthesis.onvoiceschanged = pickBestVoice;
+  }
+
+  /**
+   * Start hands-free continuous voice conversation loop
+   */
+  public async startLoop(): Promise<boolean> {
+    if (typeof window === "undefined") return false;
+    this.isLoopActive = true;
+    this.currentTranscript = "";
+
+    await this.setupMicrophoneAnalysis();
+    this.startListening();
+    return true;
+  }
+
+  /**
+   * Stop voice conversation loop
+   */
+  public stopLoop(): void {
+    this.isLoopActive = false;
+    this.clearSilenceTimer();
+    this.cancelSpeaking();
+
+    if (this.recognition) {
+      try {
+        this.recognition.abort();
+      } catch {}
+      this.recognition = null;
+    }
+
+    this.cleanupAudioAnalysis();
+    this.setState("idle");
+  }
+
+  // ---------------------------------------------------------------------------
+  // Speech Recognition & Silence Auto-Send
+  // ---------------------------------------------------------------------------
+
+  private startListening() {
+    if (!this.isLoopActive) return;
+    this.clearSilenceTimer();
+    this.currentTranscript = "";
+    this.setState("listening");
+
+    const SpeechRecognition =
+      (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+      this.setState("error", "Web Speech API not supported in this browser.");
+      return;
+    }
+
+    try {
+      this.recognition = new SpeechRecognition();
+      this.recognition.continuous = true;
+      this.recognition.interimResults = true;
+      this.recognition.lang = "en-US";
+
+      this.recognition.onresult = (event: any) => {
+        let interim = "";
+        let finalChunk = "";
+
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          if (event.results[i].isFinal) {
+            finalChunk += event.results[i][0].transcript;
+          } else {
+            interim += event.results[i][0].transcript;
+          }
+        }
+
+        const candidate = (this.currentTranscript + " " + finalChunk + " " + interim).trim();
+
+        if (this.config.onInterimTranscript) {
+          this.config.onInterimTranscript(candidate);
+        }
+
+        if (candidate.length > 0) {
+          // Reset silence timer on every spoken word
+          this.resetSilenceTimer(candidate);
+        }
+      };
+
+      this.recognition.onerror = (event: any) => {
+        if (event.error === "no-speech") {
+          // Continue listening
+          return;
+        }
+        if (event.error === "aborted") return;
+        console.warn("[VoiceConversation] Speech recognition error:", event.error);
+      };
+
+      this.recognition.onend = () => {
+        // If loop is active and not thinking or speaking, restart listening
+        if (this.isLoopActive && this.state === "listening") {
+          try {
+            this.recognition?.start();
+          } catch {}
+        }
+      };
+
+      this.recognition.start();
+    } catch (err: any) {
+      this.setState("error", `Could not start speech recognition: ${err.message}`);
+    }
+  }
+
+  private resetSilenceTimer(textToSubmit: string) {
+    this.clearSilenceTimer();
+
+    // After 800ms of user silence, automatically submit query (Siri behavior)
+    this.silenceTimer = setTimeout(async () => {
+      if (!this.isLoopActive) return;
+      const clean = textToSubmit.trim();
+      if (!clean) return;
+
+      // Check if user said "stop" or "cancel"
+      if (/^(stop|cancel|exit|goodbye|bye)$/i.test(clean)) {
+        this.stopLoop();
+        return;
+      }
+
+      await this.handleAutoSend(clean);
+    }, 850);
+  }
+
+  private clearSilenceTimer() {
+    if (this.silenceTimer) {
+      clearTimeout(this.silenceTimer);
+      this.silenceTimer = null;
+    }
+  }
+
+  private async handleAutoSend(query: string) {
+    if (this.recognition) {
+      try {
+        this.recognition.stop();
+      } catch {}
+    }
+
+    this.setState("thinking");
+
+    try {
+      let assistantReplyText: string | void = undefined;
+      if (this.config.onUserSpoke) {
+        assistantReplyText = await this.config.onUserSpoke(query);
+      }
+
+      if (this.isLoopActive) {
+        if (typeof assistantReplyText === "string" && assistantReplyText.trim()) {
+          await this.speak(assistantReplyText);
+        } else {
+          // If no reply text returned or empty, resume listening
+          this.startListening();
+        }
+      }
+    } catch (err: any) {
+      this.setState("error", `Error processing response: ${err.message}`);
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Speech Synthesis (TTS) & Barge-In
+  // ---------------------------------------------------------------------------
+
+  /**
+   * Speak a response aloud with barge-in interruption capability
+   */
+  public async speak(text: string): Promise<void> {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+      if (this.isLoopActive) this.startListening();
+      return;
+    }
+
+    this.cancelSpeaking();
+    this.setState("speaking");
+
+    const cleanText = this.sanitizeTextForSpeech(text);
+    if (!cleanText) {
+      if (this.isLoopActive) this.startListening();
+      return;
+    }
+
+    return new Promise((resolve) => {
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      this.currentUtterance = utterance;
+
+      if (this.preferredVoice) {
+        utterance.voice = this.preferredVoice;
+      }
+      utterance.rate = 1.05; // Slightly conversational pace
+      utterance.pitch = 1.0;
+
+      utterance.onend = () => {
+        this.currentUtterance = null;
+        resolve();
+        // Conversation loop: automatically resume listening after speaking
+        if (this.isLoopActive) {
+          setTimeout(() => {
+            if (this.isLoopActive && this.state !== "listening") {
+              this.startListening();
+            }
+          }, 300);
+        } else {
+          this.setState("idle");
+        }
+      };
+
+      utterance.onerror = (e) => {
+        console.warn("[VoiceConversation] TTS error:", e);
+        this.currentUtterance = null;
+        resolve();
+        if (this.isLoopActive) {
+          this.startListening();
+        } else {
+          this.setState("idle");
+        }
+      };
+
+      window.speechSynthesis.speak(utterance);
+    });
+  }
+
+  public cancelSpeaking(): void {
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      if (this.currentUtterance) {
+        window.speechSynthesis.cancel();
+      }
+    }
+    this.currentUtterance = null;
+  }
+
+  /**
+   * Strip markdown, code fences, JSON, and links for natural human-sounding speech
+   */
+  private sanitizeTextForSpeech(text: string): string {
+    return text
+      .replace(/```[\s\S]*?```/g, "Code block omitted.") // strip code blocks
+      .replace(/`([^`]+)`/g, "$1") // inline code
+      .replace(/https?:\/\/\S+/g, "") // URLs
+      .replace(/\*\*([^*]+)\*\*/g, "$1") // bold
+      .replace(/\*([^*]+)\*/g, "$1") // italic
+      .replace(/^#+\s+/gm, "") // headers
+      .replace(/^[\s*•-]+\s+/gm, "") // bullet points
+      .replace(/\n+/g, " ") // newlines
+      .trim();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Web Audio Level Analysis (for Barge-in & Animated HUD)
+  // ---------------------------------------------------------------------------
+
+  private async setupMicrophoneAnalysis(): Promise<void> {
+    try {
+      if (!navigator.mediaDevices?.getUserMedia) return;
+      this.mediaStream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true },
+      });
+
+      const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+      if (!AudioCtx) return;
+
+      this.audioContext = new AudioCtx();
+      const source = this.audioContext.createMediaStreamSource(this.mediaStream);
+      this.analyser = this.audioContext.createAnalyser();
+      this.analyser.fftSize = 256;
+      source.connect(this.analyser);
+
+      const bufferLength = this.analyser.frequencyBinCount;
+      const dataArray = new Uint8Array(bufferLength);
+
+      const checkAudioLevel = () => {
+        if (!this.analyser || !this.isLoopActive) return;
+        this.analyser.getByteFrequencyData(dataArray);
+
+        let sum = 0;
+        for (let i = 0; i < bufferLength; i++) {
+          sum += dataArray[i];
+        }
+        const avg = sum / bufferLength;
+        const normalized = Math.min(1.0, avg / 128.0);
+
+        if (this.config.onAudioLevel) {
+          this.config.onAudioLevel(normalized);
+        }
+
+        // Barge-In Interruption Check:
+        // If agent is speaking and user begins speaking loudly (>0.18 energy), interrupt TTS
+        if (this.state === "speaking" && normalized > 0.18) {
+          this.cancelSpeaking();
+          this.startListening();
+        }
+
+        this.animFrameId = requestAnimationFrame(checkAudioLevel);
+      };
+
+      this.animFrameId = requestAnimationFrame(checkAudioLevel);
+    } catch (err: any) {
+      console.warn("[VoiceConversation] Could not initialize Web Audio analyzer:", err.message);
+    }
+  }
+
+  private cleanupAudioAnalysis(): void {
+    if (this.animFrameId) {
+      cancelAnimationFrame(this.animFrameId);
+      this.animFrameId = null;
+    }
+    if (this.mediaStream) {
+      for (const track of this.mediaStream.getTracks()) {
+        track.stop();
+      }
+      this.mediaStream = null;
+    }
+    if (this.audioContext) {
+      try {
+        this.audioContext.close();
+      } catch {}
+      this.audioContext = null;
+    }
+    this.analyser = null;
+  }
+}
+
+export const voiceConversationManager = new VoiceConversationManager();

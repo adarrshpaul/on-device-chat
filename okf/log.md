@@ -1,5 +1,29 @@
 # OKF Transition Log
 
+## 2026-11-10T18:15:00+05:30 - Siri-Style Conversational Assistant & Hands-Free Voice Mode (TASK-135)
+- **Multi-Turn Coreference Resolution (`frontend/src/lib/coreferenceResolver.ts`)**:
+  - Implemented anaphora detection and antecedent recovery across multi-turn dialogues and action memory.
+  - Contextually rewrites pronouns ("it", "that", "another one", "remove it", "what is its price?") into concrete entities without user repetition.
+  - Zero-fraud defense (Rule §7): leaves queries untouched when no antecedent is found.
+- **On-Screen Spatial Perception (`frontend/src/lib/onScreenPerception.ts`)**:
+  - Filters DOM candidates to physical viewport bounding boxes.
+  - Synthesizes natural visual scene descriptions ("what's on my screen?") highlighting headlines and actions without raw selector dumps.
+  - Resolves spatial commands ("click the top button", "click the first card") to verified ordered selectors.
+- **Hands-Free Siri Voice Conversation Loop (`frontend/src/lib/voiceConversation.ts`)**:
+  - Continuous conversation loop (`Listening` -> 850ms silence auto-send -> `Thinking` -> `Speaking` -> `Listening`).
+  - Spoken reply delivery using on-device `window.speechSynthesis` (prefers and surfaces `localService === true` voices).
+  - Web Audio barge-in cancellation: user speaking ($>0.18$ energy) cancels TTS immediately and re-engages mic.
+  - Siri HUD with pulsating waveform, state labels, and 1-tap exit in `ChatInput.tsx`.
+- **HuggingChat-Style Session Threads (`frontend/src/lib/sessionStore.ts` & `ChatWidget.tsx`)**:
+  - Added session pinning (`togglePinSession`) with pinned threads sorted to top.
+  - Added inline session renaming (`renameSession`) with Save/Cancel keyboard controls.
+  - Added instant search filter (`searchSessions`) across titles and message transcripts in IndexedDB.
+- **Verification & Deployment**:
+  - 13/13 tests passed in `test_siri_conversational_assistant.mjs`; all 20 test suites passed in `npm test`.
+  - TypeScript `tsc --noEmit` and production `npm run build` / `npm run build:docs` compile cleanly.
+  - Deployed to Cloudflare Pages `local-agent-harness` via `npx wrangler pages deploy` (`https://agent.paulcreates.online`, HTTP/2 200 OK).
+  - Fact recorded: `okf/facts/fact_siri_style_conversational_assistant_20261110.md`.
+
 ## 2026-10-25T12:43:00+05:30 - Vega System One Real-Time UI Guide & Edge Telemetry Bridge
 - **Telemetry Ingestion Engine (`frontend/src/lib/telemetryTracker.ts`)**:
   - Implemented passive non-blocking interaction tracker capturing route, dwell time, cursor `(x, y)`, and behavior patterns (`hovering_without_clicking`, `idle_on_canvas`, `rapid_tab_switching`).
@@ -1376,3 +1400,5 @@
 - 2026-10-31 (claude-code): CHECKED user question 'are we using vllm-sr/Decision-2.0-Vega-27B?': NO. Not referenced in code. Live decisions come from vegaEngine.ts (keyword heuristic). The guide overlay's /api/vega/route returns 405 on Pages, so it runs 'local-reflex-fallback' (this is the stray 'Next Action / Local Reflex' card). D3NanoDecisionScorer only calls a server when window.EO_D3_ENDPOINT is set (not set live). Decision-2.0-Vega-27B = 29.37B Qwen-based, Apache-2.0, needs a datacenter GPU (~59 GB bf16), no ONNX/WebGPU, so it cannot be on-device; it is unrelated to NandhaKishorM vegaml despite the name.
 - 2026-10-31 (claude-code): IMPLEMENTED TASK-121 on branch feat/task-121-liquid-decision: Liquid LFM2.5-1.2B-Instruct q4f16 (WebGPU, opt-in) is now the decision model behind decide(); e2e chat 'add keyboard twice' FAIL→PASS (cart 0→2); WASM can't run the q4 model; license is LFM1.0 (<$10M revenue). Not deployed. See facts/fact_liquid_lfm_on_device_decision_model_20261031.md
 - 2026-10-31 (claude-code): TASK-121 follow-up: Liquid limited to routeBrowserStep (other decide() callers stay heuristic until measured); e2e asserts Liquid was the decider (PASS); full build OK.
+- 2026-11-01T23:59+0530 (claude-code): USER DECISION runtime = embedded widget only (no extension). TASK-121 + TASK-134 approved by user, closed (121 not deployed; LFM1.0 licence caveat). facts/fact_runtime_scope_embed_widget_only_20261101.md
+- 2026-11-02T00:25+0530 (claude-code): USER DECISIONS: model 100% on-device only (no cloud); first milestone = Siri-like chat UX (threads, multi-turn context, voice, on-screen understanding) before eval suite. Same fact file.

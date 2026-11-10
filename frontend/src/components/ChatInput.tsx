@@ -1,7 +1,8 @@
 import React, { useState, useRef, useEffect } from "react";
-import { ArrowUp, Square, X, Mic, Check } from "lucide-react";
+import { ArrowUp, Square, X, Mic, Check, Volume2 } from "lucide-react";
 import { TierInfo } from "../lib/escalationManager";
 import { VoiceEngine } from "../lib/voiceEngine";
+import { VoiceLoopState } from "../lib/voiceConversation";
 import { ask, grantModel, hasModelConsent, resetDecision } from "../lib/permissions";
 import { MODEL_REGISTRY, formatSize } from "../lib/modelRegistry";
 
@@ -14,6 +15,13 @@ interface ChatInputProps {
   onSubmit: (e: React.FormEvent) => void;
   onStop?: () => void;
   onVoiceTranscribed?: (text: string) => void;
+  // Hands-free Siri-style voice conversation mode
+  voiceLoopState?: VoiceLoopState;
+  voiceTranscript?: string;
+  voiceAudioLevel?: number;
+  onStartVoiceLoop?: () => Promise<boolean>;
+  onStopVoiceLoop?: () => void;
+  isLocalTTS?: boolean;
 }
 
 type VoicePhase = "idle" | "downloading" | "listening" | "transcribing";
@@ -28,6 +36,12 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   onSubmit,
   onStop,
   onVoiceTranscribed,
+  voiceLoopState = "idle",
+  voiceTranscript = "",
+  voiceAudioLevel = 0,
+  onStartVoiceLoop,
+  onStopVoiceLoop,
+  isLocalTTS = true,
 }) => {
   const [isContextDismissed, setIsContextDismissed] = useState(false);
   const [phase, setPhase] = useState<VoicePhase>("idle");
@@ -209,7 +223,69 @@ export const ChatInput: React.FC<ChatInputProps> = ({
         </div>
       )}
 
-      {voiceActive ? (
+      {voiceLoopState !== "idle" ? (
+        <div className="flex items-center gap-2 p-2 sm:p-2.5 rounded-2xl bg-[#090d18] border-2 border-[var(--eo-accent,#a5b4fc)]/50 shadow-lg shadow-[var(--eo-accent,#a5b4fc)]/10 transition-all">
+          <button
+            type="button"
+            onClick={onStopVoiceLoop}
+            className="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-gray-300 hover:text-white flex items-center justify-center transition-all cursor-pointer shrink-0"
+            title="Exit voice mode"
+            aria-label="Exit voice mode"
+          >
+            <X size={16} />
+          </button>
+
+          <div className="flex-1 min-w-0 flex items-center gap-2.5 px-1">
+            {voiceLoopState === "listening" && (
+              <div className="flex items-center gap-1 shrink-0" aria-hidden="true">
+                {[0, 1, 2, 3, 4].map((idx) => {
+                  const h = Math.max(4, Math.round((voiceAudioLevel || 0.1) * 22 * (idx % 2 === 0 ? 1 : 0.7)));
+                  return (
+                    <span
+                      key={idx}
+                      className="w-1 rounded-full bg-[var(--eo-accent,#a5b4fc)] transition-all duration-75"
+                      style={{ height: `${h}px` }}
+                    />
+                  );
+                })}
+              </div>
+            )}
+
+            {voiceLoopState === "thinking" && (
+              <div className="w-2.5 h-2.5 rounded-full bg-[var(--eo-accent,#a5b4fc)] animate-ping shrink-0" />
+            )}
+
+            {voiceLoopState === "speaking" && (
+              <div className="flex items-center gap-1 shrink-0 text-emerald-400">
+                <Volume2 size={16} className="animate-pulse" />
+              </div>
+            )}
+
+            <div className="flex-1 min-w-0 flex flex-col">
+              <span className="text-[13px] font-medium text-white truncate">
+                {voiceLoopState === "listening"
+                  ? voiceTranscript || "Listening… speak naturally"
+                  : voiceLoopState === "thinking"
+                  ? "Thinking & grounding actions…"
+                  : "Speaking response…"}
+              </span>
+              <div className="text-[10px] text-gray-400 flex items-center gap-1.5 truncate">
+                <span>Auto-sends on silence</span>
+                <span>•</span>
+                <span>Say "stop" to exit</span>
+                {voiceLoopState === "speaking" && (
+                  <>
+                    <span>•</span>
+                    <span className="text-emerald-400 font-medium">
+                      {isLocalTTS ? "100% On-Device Voice" : "Speech Synthesis"}
+                    </span>
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : voiceActive ? (
         <div className="g4-voice-bar" role="group" aria-label="Voice input">
           <button type="button" onClick={cancelVoice} className="g4-voice-btn" aria-label="Cancel voice input" title="Cancel">
             <X size={18} />
@@ -261,11 +337,17 @@ export const ChatInput: React.FC<ChatInputProps> = ({
 
           <button
             type="button"
-            onClick={() => void startVoice()}
+            onClick={() => {
+              if (onStartVoiceLoop) {
+                void onStartVoiceLoop();
+              } else {
+                void startVoice();
+              }
+            }}
             disabled={!isReady || isLoading}
-            className="w-[44px] h-[44px] min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center transition-all shrink-0 g4-mic-btn"
-            title="Talk instead of typing"
-            aria-label="Start voice input"
+            className="w-[44px] h-[44px] min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center transition-all shrink-0 g4-mic-btn cursor-pointer hover:bg-white/10 active:scale-95"
+            title="Hands-free Siri-style voice conversation"
+            aria-label="Start voice conversation"
           >
             <Mic size={19} className="text-gray-200" />
           </button>

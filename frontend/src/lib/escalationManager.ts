@@ -19,6 +19,8 @@ import { backgroundDownloader } from "./backgroundDownloader";
 import { ToolDefinition, EngineChatResponse, ModelTier, TierInfo, DEFAULT_BROWSER_TOOLS, DecisionTrace, UISpec } from "./types";
 import { smartQuerySelector, getCleanElementSelector, spotlightElement, smoothScrollTo, isWidgetElement } from "./domUtils";
 import { ActionDispatcher } from "./actionDispatcher";
+import { CoreferenceResolver } from "./coreferenceResolver";
+import { OnScreenPerception } from "./onScreenPerception";
 export { ModelTier };
 export type { TierInfo };
 
@@ -465,6 +467,21 @@ export class EscalationManager {
 
     if (!hasObservation) {
       this.lastUiSpecs = null;
+    }
+
+    // Siri-Style Multi-Turn Coreference Resolution
+    if (!hasObservation && messages && messages.length > 0 && CoreferenceResolver.hasAnaphora(cleanQuery)) {
+      const historyTurns = messages.map((m) => ({ role: m.role, content: m.content }));
+      const resolved = CoreferenceResolver.resolveAnaphora(cleanQuery, historyTurns);
+      if (resolved.modified) {
+        cleanQuery = resolved.resolvedQuery;
+      }
+    }
+
+    // Siri-Style On-Screen Scene Understanding ("what's on my screen?")
+    if (!hasObservation && OnScreenPerception.isScreenQuery(cleanQuery)) {
+      const sceneSummary = OnScreenPerception.describeCurrentScreen();
+      return JSON.stringify({ final: sceneSummary.naturalSummary });
     }
 
     // 1. Interactive Guided Site Tour & Human-Like Browsing

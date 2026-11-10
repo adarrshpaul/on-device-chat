@@ -17,6 +17,10 @@ import {
   ListTodo,
   CheckCircle2,
   AlertCircle,
+  Pin,
+  Edit2,
+  Search,
+  Check,
 } from "lucide-react";
 import { Gemma4Config } from "../main";
 import { useChat } from "../hooks/useChat";
@@ -72,6 +76,9 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
   const [activeTab, setActiveTab] = useState<WidgetTab>("chat");
   const [expandedTraceId, setExpandedTraceId] = useState<string | null>(null);
   const [showGuide, setShowGuide] = useState(false);
+  const [sessionSearchQuery, setSessionSearchQuery] = useState("");
+  const [editingSessionId, setEditingSessionId] = useState<string | null>(null);
+  const [editingSessionTitle, setEditingSessionTitle] = useState("");
   const [quickWorkflows, setQuickWorkflows] = useState<WebWorkflow[]>([]);
   const [predictedWorkflows, setPredictedWorkflows] = useState<PredictedWorkflowCandidate[]>([]);
   const [sitePersona, setSitePersona] = useState<SitePersona>(() => detectSitePersona());
@@ -226,6 +233,15 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
     createNewSession,
     switchSession,
     deleteSession,
+    togglePinSession,
+    renameSession,
+    searchSessions,
+    voiceLoopState,
+    voiceTranscript,
+    voiceAudioLevel,
+    startVoiceLoop,
+    stopVoiceLoop,
+    isLocalTTS,
     executeDirectAction,
     runSavedWorkflow,
     executeBatchProposal,
@@ -1205,6 +1221,12 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
                 onInputChange={setInputValue}
                 onSubmit={handleSubmit}
                 onStop={stopGeneration}
+                voiceLoopState={voiceLoopState}
+                voiceTranscript={voiceTranscript}
+                voiceAudioLevel={voiceAudioLevel}
+                onStartVoiceLoop={startVoiceLoop}
+                onStopVoiceLoop={stopVoiceLoop}
+                isLocalTTS={isLocalTTS}
               />
             </>
           )}
@@ -1258,51 +1280,152 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
                 </button>
               </div>
 
+              {/* Instant Search Filter */}
+              <div className="relative mb-3">
+                <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+                <input
+                  type="text"
+                  value={sessionSearchQuery}
+                  onChange={(e) => {
+                    const q = e.target.value;
+                    setSessionSearchQuery(q);
+                    searchSessions(q);
+                  }}
+                  placeholder="Search threads & chats…"
+                  className="w-full bg-white/5 border border-white/10 rounded-xl pl-8 pr-7 py-1.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[var(--eo-accent,#a5b4fc)]/50 transition-all"
+                />
+                {sessionSearchQuery && (
+                  <button
+                    onClick={() => {
+                      setSessionSearchQuery("");
+                      searchSessions("");
+                    }}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white p-0.5"
+                    title="Clear search"
+                  >
+                    <X size={12} />
+                  </button>
+                )}
+              </div>
+
               {sessionsList.length === 0 ? (
                 <div className="flex-1 flex flex-col items-center justify-center text-center p-6 text-gray-400 space-y-2">
                   <Clock size={28} className="text-gray-500 opacity-60" />
-                  <p className="text-xs">No saved chat sessions yet.</p>
-                  <p className="text-[10px] text-gray-500">Conversations are automatically archived here after each prompt.</p>
+                  <p className="text-xs">No saved chat sessions found.</p>
+                  <p className="text-[10px] text-gray-500">
+                    {sessionSearchQuery ? "Try a different search query." : "Conversations are automatically archived here after each prompt."}
+                  </p>
                 </div>
               ) : (
                 <div className="space-y-2">
                   {sessionsList.map((s) => {
                     const isCurrent = s.id === currentSessionId;
+                    const isEditing = editingSessionId === s.id;
                     const dateStr = new Date(s.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
                     return (
                       <div
                         key={s.id}
                         className={`p-2.5 rounded-xl border flex items-center justify-between gap-2 transition-all cursor-pointer ${
                           isCurrent
                             ? "bg-indigo-950/40 border-indigo-500/40 text-white"
+                            : s.pinned
+                            ? "bg-amber-950/20 border-amber-500/30 text-gray-200"
                             : "bg-white/5 border-white/5 text-gray-300 hover:bg-white/10"
                         }`}
                         onClick={() => {
-                          switchSession(s.id);
-                          setActiveTab("chat");
+                          if (!isEditing) {
+                            switchSession(s.id);
+                            setActiveTab("chat");
+                          }
                         }}
                       >
                         <div className="flex-1 min-w-0">
-                          <div className="font-medium text-xs truncate flex items-center gap-1.5">
-                            {isCurrent && <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />}
-                            <span>{s.title}</span>
-                          </div>
-                          <div className="text-[10px] text-gray-400 flex items-center gap-2 mt-0.5">
-                            <span>{s.messages?.length || 0} messages</span>
-                            <span>•</span>
-                            <span>{dateStr}</span>
-                          </div>
+                          {isEditing ? (
+                            <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
+                              <input
+                                type="text"
+                                value={editingSessionTitle}
+                                onChange={(e) => setEditingSessionTitle(e.target.value)}
+                                onKeyDown={(e) => {
+                                  if (e.key === "Enter") {
+                                    renameSession(s.id, editingSessionTitle);
+                                    setEditingSessionId(null);
+                                  } else if (e.key === "Escape") {
+                                    setEditingSessionId(null);
+                                  }
+                                }}
+                                className="bg-black/80 border border-[var(--eo-accent,#a5b4fc)] rounded-lg px-2 py-1 text-xs text-white focus:outline-none w-full"
+                                autoFocus
+                              />
+                              <button
+                                onClick={() => {
+                                  renameSession(s.id, editingSessionTitle);
+                                  setEditingSessionId(null);
+                                }}
+                                className="text-emerald-400 hover:text-emerald-300 p-1 rounded hover:bg-white/10"
+                                title="Save title"
+                              >
+                                <Check size={13} />
+                              </button>
+                              <button
+                                onClick={() => setEditingSessionId(null)}
+                                className="text-gray-400 hover:text-white p-1 rounded hover:bg-white/10"
+                                title="Cancel"
+                              >
+                                <X size={13} />
+                              </button>
+                            </div>
+                          ) : (
+                            <>
+                              <div className="font-medium text-xs truncate flex items-center gap-1.5">
+                                {isCurrent && <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />}
+                                {s.pinned && (
+                                  <span className="text-amber-400 flex items-center shrink-0" title="Pinned session">
+                                    <Pin size={10} className="fill-amber-400" />
+                                  </span>
+                                )}
+                                <span className="truncate">{s.title}</span>
+                              </div>
+                              <div className="text-[10px] text-gray-400 flex items-center gap-2 mt-0.5">
+                                <span>{s.messages?.length || 0} messages</span>
+                                <span>•</span>
+                                <span>{dateStr}</span>
+                              </div>
+                            </>
+                          )}
                         </div>
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            deleteSession(s.id);
-                          }}
-                          className="text-gray-500 hover:text-rose-400 p-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
-                          title="Delete Session"
-                        >
-                          <Trash2 size={13} />
-                        </button>
+
+                        {!isEditing && (
+                          <div className="flex items-center gap-0.5 shrink-0" onClick={(e) => e.stopPropagation()}>
+                            <button
+                              onClick={() => togglePinSession(s.id)}
+                              className={`p-1.5 rounded-lg hover:bg-white/10 transition-colors cursor-pointer ${
+                                s.pinned ? "text-amber-400" : "text-gray-500 hover:text-gray-300"
+                              }`}
+                              title={s.pinned ? "Unpin session" : "Pin session to top"}
+                            >
+                              <Pin size={12} className={s.pinned ? "fill-amber-400" : ""} />
+                            </button>
+                            <button
+                              onClick={() => {
+                                setEditingSessionId(s.id);
+                                setEditingSessionTitle(s.title);
+                              }}
+                              className="text-gray-500 hover:text-[var(--eo-accent,#a5b4fc)] p-1.5 rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
+                              title="Rename Session"
+                            >
+                              <Edit2 size={12} />
+                            </button>
+                            <button
+                              onClick={() => deleteSession(s.id)}
+                              className="text-gray-500 hover:text-rose-400 p-1.5 rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
+                              title="Delete Session"
+                            >
+                              <Trash2 size={12} />
+                            </button>
+                          </div>
+                        )}
                       </div>
                     );
                   })}

@@ -26,6 +26,9 @@ import { CanvasInspector } from "../lib/canvasInspector";
 import { UISpecEngine } from "../lib/uiSpecEngine";
 import { globalTodoManager, PlanState } from "../lib/todoManager";
 import { SafetyGate, type SafetyClassification } from "../lib/safetyGate";
+import { CoreferenceResolver } from "../lib/coreferenceResolver";
+import { OnScreenPerception } from "../lib/onScreenPerception";
+import { voiceConversationManager, type VoiceLoopState } from "../lib/voiceConversation";
 import type { Gemma4Config } from "../main";
 
 export interface PendingSafetyConfirmation {
@@ -90,6 +93,12 @@ export function useChat(config: Gemma4Config) {
     plan: PlanState;
     resolve: (approved: boolean) => void;
   } | null>(null);
+
+  // Hands-Free Siri Voice Conversation State
+  const [voiceLoopState, setVoiceLoopState] = useState<VoiceLoopState>("idle");
+  const [voiceTranscript, setVoiceTranscript] = useState<string>("");
+  const [voiceAudioLevel, setVoiceAudioLevel] = useState<number>(0);
+  const [voiceLoopError, setVoiceLoopError] = useState<string | null>(null);
 
   useEffect(() => {
     const unsub = globalTodoManager.onPlanChange((plan) => {
@@ -197,6 +206,33 @@ export function useChat(config: Gemma4Config) {
       console.error("Failed to delete session:", e);
     }
   }, [currentSessionId, createNewSession, refreshSessions]);
+
+  const togglePinSession = useCallback(async (sessionId: string) => {
+    try {
+      await sessionStore.togglePinSession(sessionId);
+      await refreshSessions();
+    } catch (e) {
+      console.error("Failed to toggle pin session:", e);
+    }
+  }, [refreshSessions]);
+
+  const renameSession = useCallback(async (sessionId: string, newTitle: string) => {
+    try {
+      await sessionStore.renameSession(sessionId, newTitle);
+      await refreshSessions();
+    } catch (e) {
+      console.error("Failed to rename session:", e);
+    }
+  }, [refreshSessions]);
+
+  const searchSessions = useCallback(async (query: string) => {
+    try {
+      const results = await sessionStore.searchSessions(query);
+      setSessionsList(results);
+    } catch (e) {
+      console.error("Failed to search sessions:", e);
+    }
+  }, []);
 
   const reanalyzePage = useCallback(() => {
     return pageActionInferer.analyzePage(config.tools || []);
@@ -803,9 +839,55 @@ export function useChat(config: Gemma4Config) {
           content: m.content || "",
         }));
 
+        // Siri-Style Coreference Resolution
+        const corefResult = CoreferenceResolver.resolveAnaphora(content, conversationHistory);
+        const effectiveGoal = corefResult.modified ? corefResult.resolvedQuery : content;
+
+        // Siri-Style On-Screen Scene Understanding ("what's on my screen right now?")
+        if (OnScreenPerception.isScreenQuery(effectiveGoal)) {
+          const sceneSummary = OnScreenPerception.describeCurrentScreen();
+          const assistantMsg: DisplayMessage = {
+            id: `asst_${Date.now()}`,
+            role: "assistant",
+            content: sceneSummary.naturalSummary,
+            tierInfo: escalationManagerRef.current?.currentTierInfo,
+          };
+
+          const baseMessages = historyOverrideRef.current ?? messages;
+          const updatedMessages = userMsg ? [...baseMessages, userMsg, assistantMsg] : [...baseMessages, assistantMsg];
+          setMessages((prev) => [...prev, assistantMsg]);
+
+          if (voiceConversationManager.isRunning()) {
+            voiceConversationManager.speak(sceneSummary.naturalSummary);
+          }
+
+          const siteOrigin = typeof window !== "undefined" ? window.location.origin : "web";
+          const existingSession = await sessionStore.getSession(currentSessionId);
+          await sessionStore.saveSession({
+            id: currentSessionId,
+            title: existingSession?.title || (userMsg?.content || content).slice(0, 35),
+            siteOrigin,
+            createdAt: existingSession?.createdAt || Date.now(),
+            updatedAt: Date.now(),
+            pinned: existingSession?.pinned,
+            messages: updatedMessages,
+          });
+          await refreshSessions();
+          return sceneSummary.naturalSummary;
+        }
+
+        // Relative spatial target resolution ("click the top button", "click first item")
+        let targetGoal = effectiveGoal;
+        if (OnScreenPerception.isSpatialAction(effectiveGoal)) {
+          const spatial = OnScreenPerception.resolveSpatialTarget(effectiveGoal);
+          if (spatial.selector) {
+            targetGoal = `click ${spatial.selector}`;
+          }
+        }
+
         // Run the universal harness loop wrapping the text function
         const harnessResult = await harnessRef.current.runLoop(
-          content,
+          targetGoal,
           async (msgs) => {
             const prompt = msgs.map((m) => `${m.role}: ${m.content}`).join("\n");
             return await escalationManagerRef.current!.predictText(prompt, msgs);
@@ -863,30 +945,42 @@ export function useChat(config: Gemma4Config) {
         setMessages((prev) => [...prev, assistantMsg]);
         await refreshEvalsData();
 
+        // Siri-Style Spoken Assistant Voice Delivery
+        if (voiceConversationManager.isRunning() && assistantMsg.content) {
+          voiceConversationManager.speak(assistantMsg.content);
+        }
+
         // Persist session to IndexedDB
         const siteOrigin = typeof window !== "undefined" ? window.location.origin : "web";
-        const title = (userMsg?.content || content).slice(0, 35);
+        const existingSession = await sessionStore.getSession(currentSessionId);
         await sessionStore.saveSession({
           id: currentSessionId,
-          title,
+          title: existingSession?.title || (userMsg?.content || content).slice(0, 35),
           siteOrigin,
-          createdAt: Date.now(),
+          createdAt: existingSession?.createdAt || Date.now(),
           updatedAt: Date.now(),
+          pinned: existingSession?.pinned,
           messages: updatedMessages,
         });
         await refreshSessions();
+        return harnessResult.final;
       } catch (err: unknown) {
         const msg = err instanceof Error ? err.message : "Failed to execute request";
         console.error("[useChat] Error executing harness loop:", err);
+        const errMsg = `⚠️ I encountered an issue processing your request: ${msg}. Please try asking about specific sections, features, or actions on this page.`;
         setMessages((prev) => [
           ...prev,
           {
             id: `err_${Date.now()}`,
             role: "assistant",
-            content: `⚠️ I encountered an issue processing your request: ${msg}. Please try asking about specific sections, features, or actions on this page.`,
+            content: errMsg,
           },
         ]);
+        if (voiceConversationManager.isRunning()) {
+          voiceConversationManager.speak(`Error: ${msg}`);
+        }
         setError(msg);
+        return errMsg;
       } finally {
         setIsLoading(false);
         setActiveSteps([]);
@@ -1050,9 +1144,45 @@ export function useChat(config: Gemma4Config) {
     [messages, resendFrom]
   );
 
+  /** Hands-Free Siri Voice Conversation Loop Controls */
+  const startVoiceLoop = useCallback(async (): Promise<boolean> => {
+    setVoiceLoopError(null);
+    voiceConversationManager.updateConfig({
+      onStateChange: (state, details) => {
+        setVoiceLoopState(state);
+        if (state === "error") {
+          setVoiceLoopError(details || "Voice conversation error");
+        }
+      },
+      onAudioLevel: (lvl) => setVoiceAudioLevel(lvl),
+      onInterimTranscript: (text) => setVoiceTranscript(text),
+      onUserSpoke: async (query) => {
+        setVoiceTranscript("");
+        const reply = await sendMessage(query);
+        return reply || undefined;
+      },
+    });
+
+    const success = await voiceConversationManager.startLoop();
+    if (!success) {
+      setVoiceLoopState("error");
+    }
+    return success;
+  }, [sendMessage]);
+
+  const stopVoiceLoop = useCallback(() => {
+    voiceConversationManager.stopLoop();
+    setVoiceLoopState("idle");
+    setVoiceTranscript("");
+    setVoiceAudioLevel(0);
+  }, []);
+
   const stopGeneration = useCallback(() => {
     setIsLoading(false);
     setActiveSteps([]);
+    if (voiceConversationManager.isRunning()) {
+      voiceConversationManager.cancelSpeaking();
+    }
   }, []);
 
   const lastMsg = messages[messages.length - 1];
@@ -1097,6 +1227,16 @@ export function useChat(config: Gemma4Config) {
     createNewSession,
     switchSession,
     deleteSession,
+    togglePinSession,
+    renameSession,
+    searchSessions,
+    voiceLoopState,
+    voiceTranscript,
+    voiceAudioLevel,
+    voiceLoopError,
+    startVoiceLoop,
+    stopVoiceLoop,
+    isLocalTTS: voiceConversationManager.isLocalTTS(),
     executeDirectAction,
     runSavedWorkflow,
     evaluateEnsembleDecision,

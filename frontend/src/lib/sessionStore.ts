@@ -9,7 +9,7 @@
  * Follows zero-cloud data residency principles (all transcripts remain on-device).
  */
 
-import { DisplayMessage } from "../hooks/useChat";
+import type { DisplayMessage } from "../hooks/useChat.ts";
 
 export interface ChatSession {
   id: string;
@@ -17,6 +17,7 @@ export interface ChatSession {
   siteOrigin: string;
   createdAt: number;
   updatedAt: number;
+  pinned?: boolean;
   messages: DisplayMessage[];
 }
 
@@ -83,7 +84,12 @@ class SessionStoreImpl {
 
       req.onsuccess = () => {
         const list = (req.result || []) as ChatSession[];
-        list.sort((a, b) => b.updatedAt - a.updatedAt);
+        list.sort((a, b) => {
+          const pinA = a.pinned ? 1 : 0;
+          const pinB = b.pinned ? 1 : 0;
+          if (pinA !== pinB) return pinB - pinA;
+          return b.updatedAt - a.updatedAt;
+        });
         resolve(list);
       };
       req.onerror = () => resolve([]);
@@ -136,6 +142,46 @@ class SessionStoreImpl {
       store.delete(id);
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  /**
+   * Toggle pinned state of a session
+   */
+  async togglePinSession(id: string): Promise<boolean> {
+    const session = await this.getSession(id);
+    if (!session) return false;
+    session.pinned = !session.pinned;
+    session.updatedAt = Date.now();
+    await this.saveSession(session);
+    return session.pinned;
+  }
+
+  /**
+   * Rename a session title
+   */
+  async renameSession(id: string, newTitle: string): Promise<boolean> {
+    const trimmed = newTitle.trim();
+    if (!trimmed) return false;
+    const session = await this.getSession(id);
+    if (!session) return false;
+    session.title = trimmed;
+    session.updatedAt = Date.now();
+    await this.saveSession(session);
+    return true;
+  }
+
+  /**
+   * Search sessions by keyword query across title and message text
+   */
+  async searchSessions(query: string, siteOrigin?: string): Promise<ChatSession[]> {
+    const all = await this.listSessions(siteOrigin);
+    const q = query.trim().toLowerCase();
+    if (!q) return all;
+
+    return all.filter((s) => {
+      if (s.title.toLowerCase().includes(q)) return true;
+      return s.messages.some((m) => (m.content || "").toLowerCase().includes(q));
     });
   }
 }
