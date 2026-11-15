@@ -1,0 +1,92 @@
+[
+  {
+    "arm": "live",
+    "viewport": "desktop",
+    "task": "P1",
+    "goal": "Try it here opens widget",
+    "pass": true,
+    "note": "opened=true api=true",
+    "errors": []
+  },
+  {
+    "arm": "live",
+    "viewport": "desktop",
+    "task": "P2",
+    "goal": "go to work",
+    "pass": true,
+    "note": "url=/ scrollY=93",
+    "errors": []
+  },
+  {
+    "arm": "live",
+    "viewport": "desktop",
+    "task": "P3",
+    "goal": "open gemma explorer",
+    "pass": false,
+    "note": "runner error: locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByPlaceholder(/^Ask about anything/).first()\n",
+    "errors": []
+  },
+  {
+    "arm": "live",
+    "viewport": "desktop",
+    "task": "P4",
+    "goal": "open the openplc showcase",
+    "pass": false,
+    "note": "runner error: page.goto: net::ERR_NETWORK_CHANGED at https://paulcreates.online/\nCall log:\n  - navigating to \"https://paulcreates.onli",
+    "errors": []
+  },
+  {
+    "arm": "live",
+    "viewport": "desktop",
+    "task": "P5",
+    "goal": "graph memory engine loads from the portfolio asset path",
+    "pass": true,
+    "note": "GrafeoDB lite 0.6.2 (WASM): ready (opened in 769 ms)",
+    "errors": []
+  },
+  {
+    "arm": "live",
+    "viewport": "mobile",
+    "task": "P1",
+    "goal": "Try it here opens widget",
+    "pass": true,
+    "note": "opened=true api=true",
+    "errors": []
+  },
+  {
+    "arm": "live",
+    "viewport": "mobile",
+    "task": "P2",
+    "goal": "go to work",
+    "pass": true,
+    "note": "url=/ scrollY=523",
+    "errors": []
+  },
+  {
+    "arm": "live",
+    "viewport": "mobile",
+    "task": "P3",
+    "goal": "open gemma explorer",
+    "pass": true,
+    "note": "url=/gemma-explorer scrollY=0",
+    "errors": []
+  },
+  {
+    "arm": "live",
+    "viewport": "mobile",
+    "task": "P4",
+    "goal": "open the openplc showcase",
+    "pass": true,
+    "note": "url=/showcase/openplc/ scrollY=0",
+    "errors": []
+  },
+  {
+    "arm": "live",
+    "viewport": "mobile",
+    "task": "P5",
+    "goal": "graph memory engine loads from the portfolio asset path",
+    "pass": true,
+    "note": "GrafeoDB lite 0.6.2 (WASM): ready (opened in 547 ms)",
+    "errors": []
+  }
+]
