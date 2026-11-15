@@ -145,6 +145,19 @@ EdgeOperator.destroy();
 
 ---
 
+## 🧠 Graph memory and profiles (GrafeoDB)
+
+Profiles, the site map and saved routines stay in the browser (IndexedDB of the site that embeds the widget).
+The graph engine is [GrafeoDB](https://github.com/GrafeoDB/grafeo) lite 0.6.2 (Apache-2.0, WebAssembly,
+4.1 MB, about 1.4 MB gzip). It is **not** in the widget bundle: it loads from a `grafeo/` folder on first use.
+
+- Script tag / CDN: ship `dist/grafeo/` next to `on-device-chat.min.js`. The widget finds it from its own
+  script URL and copies the script's `?v=` cache buster onto the engine URLs.
+- npm / ESM: set the folder before the widget starts, e.g.
+  `window.EO_GRAFEO_BASE = "/assets/grafeo/";` and serve `node_modules/on-device-chat/dist/grafeo/` there.
+- A strict Content-Security-Policy needs `script-src 'wasm-unsafe-eval'`. If the engine cannot load, the
+  Profiles panel shows "Graph memory unavailable" with the reason; nothing falls back silently.
+
 ## 🧪 Verification & Testing
 
 EdgeOperator includes 17 automated test suites with real browser validation:

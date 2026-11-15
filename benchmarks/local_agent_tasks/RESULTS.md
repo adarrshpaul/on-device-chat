@@ -158,3 +158,11 @@ node test_mobile.mjs http://127.0.0.1:4322 after
 (cd ~/code/web-apps/portfolio-showcase/dist/browser && python3 -m http.server 4330 --bind 127.0.0.1) &
 node test_portfolio.mjs http://127.0.0.1:4330 after ../../frontend/dist
 ```
+
+## Staged portfolio deploy (2026-11-15, not deployed)
+`frontend/scripts/stage-portfolio.mjs` applied to a scratch copy of portfolio-showcase (claude/portfolio-showcase @ 11d1e07),
+then `npm run build` there and `stage-portfolio.mjs --verify-dist`. The first try found that `src/assets/on-device-chat/0.5.0`
+overrides `public/assets/...` in the Angular build: the output had the OLD widget under the NEW `?v=` hash. The script now
+writes both folders, and `--verify-dist` compares the bytes in `dist/cloudflare`. Served as-is (no route swap), widget
+d2f1411f6f82: P1-P5 pass on desktop and mobile (10/10). Engine requests:
+`grafeo/grafeo_wasm_bg.{js,wasm}?v=0.5.0-d2f1411f6f82&grafeo=0.6.2`, all 200. The live site sends no CSP header, so WASM may run.

@@ -37,14 +37,24 @@ export function grafeoAssetBase(): string {
   return new URL("/grafeo/", typeof location !== "undefined" ? location.href : "http://localhost/").href;
 }
 
+export function grafeoCacheBuster(): string {
+  const params = new URLSearchParams();
+  if (capturedScriptSrc) { try { const v = new URL(capturedScriptSrc).searchParams.get("v"); if (v) params.set("v", v); } catch { /* bad src */ } }
+  params.set("grafeo", GRAFEO_VERSION);
+  return "?" + params.toString();
+}
+
 let loading: Promise<GrafeoModule> | null = null;
 
 export function loadGrafeo(base = grafeoAssetBase()): Promise<GrafeoModule> {
   if (loading) return loading;
   loading = (async () => {
     if (typeof WebAssembly === "undefined") throw new Error("WebAssembly is not available in this browser");
-    const glueUrl = new URL("grafeo_wasm_bg.js", base).href;
-    const wasmUrl = new URL("grafeo_wasm_bg.wasm", base).href;
+    // Carry the widget script's cache buster (?v=...) plus the engine version, so a new deploy never pairs a new
+    // widget with an engine file that a browser or edge cache still holds from an older deploy.
+    const bust = grafeoCacheBuster();
+    const glueUrl = new URL("grafeo_wasm_bg.js" + bust, base).href;
+    const wasmUrl = new URL("grafeo_wasm_bg.wasm" + bust, base).href;
     // Native dynamic import of the wasm-bindgen glue (an ES module). Kept out of the bundle on purpose.
     const glue = (await import(/* @vite-ignore */ glueUrl)) as Record<string, unknown> & {
       __wbg_set_wasm(exports: unknown): void;
