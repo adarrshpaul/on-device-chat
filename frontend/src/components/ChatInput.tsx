@@ -331,7 +331,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                 boxShadow: "none",
                 WebkitAppearance: "none",
               }}
-              className="w-full bg-transparent text-white placeholder-gray-400 py-2 text-[15px] sm:text-[16px] leading-[1.5] focus:outline-none disabled:opacity-50 min-w-0 font-medium"
+              className="w-full bg-transparent text-white placeholder-gray-400 py-2 text-[16px] leading-[1.5] focus:outline-none disabled:opacity-50 min-w-0 font-medium"
             />
           </div>
 

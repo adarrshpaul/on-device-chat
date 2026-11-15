@@ -1,0 +1,14 @@
+65425aba69d8f2db867402e8bc87704f15de16fb53e2fd371adfa2e70a31e9b6  tasks.json
+2cfb8eeb9f30761060bb34a871dc76b721471c2b46a1a00690c4687fc863d677  tasks_holdout.json
+28f03263d4b198613c12b4e56c6013a3f585ad56630a0357e42f0ff500297fdf  run_tasks.mjs
+e5002fe2c05d020da91b23bac775dff403d4f50ccc0e50ce15a5df5bb8141568  fixtures/shop/cart.html
+83c01ec787545155dc75d81687ba22a42993db945140c8dcc5625a10f86ae81d  fixtures/shop/checkout.html
+f417f1e6d5d5c8d2298997ceb719857b024d43666a137a2c9559acfffcc7e64f  fixtures/shop/deals.html
+6ca55329272b4f794d1aa58b6b7f8e40907310845beafc3ccef1a5bb7afb2245  fixtures/shop/index.html
+2921ed28f3447600b76e4c7bf7dceb728e9d4d84de21a415e1e5734b5d6607f5  fixtures/shop/product.html
+73efd5e4ae1eb14230e16ace90df37644610dfb3344aad55bbe8a4b19b2bd692  fixtures/shop/search.html
+033b0d416a45b61cc61f6dbeebc4f5dbb1520dfc3cdc595386812d8310d6ca9f  fixtures/shop/shop.js
+9a18c359819df96b9202cf580bd92367d6e0c5f7ecb945f8640a1d10bfb9cb82  fixtures/shop/style.css
+e234ff826f3ad773e5e0338a3598a6a64650162a717448d2bf0e1ad309feb88d  fixtures/ide/index.html
+bec0b374796eb755cb297ad364e52e6bba5c49a370dcb08d3df05cd1c74db081  fixtures/widget.js
+# 2026-11-15: re-frozen. Changes after the first freeze: run_tasks.mjs gained decider labels for the rule planner (report only), the --tasks option and the H checks; tasks_holdout.json added before any holdout run. tasks.json and fixtures unchanged.

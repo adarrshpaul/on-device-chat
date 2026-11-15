@@ -1,0 +1,67 @@
+{
+  "pass": 12,
+  "fail": 0,
+  "out": [
+    {
+      "ok": true,
+      "m": "M1a Grafeo engine loads in the browser",
+      "extra": "GrafeoDB lite 0.6.2 (WASM): ready (opened in 12 ms)"
+    },
+    {
+      "ok": true,
+      "m": "M1b new profile Alex is active",
+      "extra": ""
+    },
+    {
+      "ok": true,
+      "m": "M1c pages recorded across reloads (from links in the live DOM)",
+      "extra": "7 pages · 8 links · 0 routines"
+    },
+    {
+      "ok": true,
+      "m": "M1d successful 2-step goal saved as a routine in profile Alex",
+      "extra": ""
+    },
+    {
+      "ok": true,
+      "m": "M1e routine runs again from the Profiles panel (steps re-found on the live page)",
+      "extra": ""
+    },
+    {
+      "ok": true,
+      "m": "M2 profile Default does not see Alex's routine",
+      "extra": "6 pages · 5 links · 0 routines"
+    },
+    {
+      "ok": true,
+      "m": "M3a export has profile + signed graph snapshot",
+      "extra": "1736 b64 chars"
+    },
+    {
+      "ok": true,
+      "m": "M3b card number refused in profile notes",
+      "extra": ""
+    },
+    {
+      "ok": true,
+      "m": "M3c delete-all removes widget IndexedDB + eo_/g4_ keys, keeps host keys",
+      "extra": "before=[\"eo_graph_memory\",\"eo_profiles\",\"gemma4_agent_evals\",\"gemma4_agent_recipes\",\"gemma4_chat_sessions\",\"gemma4_web_workflows\"] after=[] ls=[]"
+    },
+    {
+      "ok": true,
+      "m": "M3d site's own data (fx_cart) not touched",
+      "extra": ""
+    },
+    {
+      "ok": true,
+      "m": "M4 missing engine shows 'unavailable' with the reason",
+      "extra": "GrafeoDB lite 0.6.2 (WASM): unavailable: Failed to fetch dynamically imported module: http://127.0.0.1:4322/widget/grafeo/grafeo_wasm_bg.js"
+    },
+    {
+      "ok": true,
+      "m": "M4b 'go to checkout' says graph memory is unavailable and does not pretend",
+      "extra": ""
+    }
+  ],
+  "errs": []
+}

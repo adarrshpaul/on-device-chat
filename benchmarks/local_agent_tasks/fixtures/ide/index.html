@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FixtureIDE — main.js</title>
+<style>
+body{margin:0;font:14px system-ui,sans-serif;display:grid;grid-template-columns:200px 1fr;grid-template-rows:44px 1fr 160px;height:100vh;background:#1e1e1e;color:#ddd}
+header{grid-column:1/3;display:flex;gap:8px;align-items:center;padding:0 10px;background:#333}
+header button,aside button{font:inherit;padding:6px 10px;background:#0e639c;color:#fff;border:0;border-radius:4px;cursor:pointer}
+aside{background:#252526;padding:8px;overflow:auto}aside ul{list-style:none;padding:0;margin:8px 0}
+aside li button{background:none;color:#ddd;width:100%;text-align:left;padding:6px}aside li button[aria-current=true]{background:#37373d}
+#tabs{display:flex;gap:2px;background:#2d2d2d}#tabs span{padding:6px 12px;background:#2d2d2d}#tabs span.active{background:#1e1e1e;color:#fff}
+#wrap{display:grid;grid-template-rows:30px 1fr;min-height:0}#editor{min-height:0}
+#console{grid-column:1/3;background:#111;padding:8px;font:13px ui-monospace,monospace;overflow:auto;white-space:pre-wrap;margin:0}
+#newfile{display:none;gap:4px}#newfile.open{display:flex}#newfile input{width:110px}
+</style>
+<script src="/widget.js"></script></head><body>
+<header><strong>FixtureIDE</strong><button type="button" id="run" aria-label="Run current file">▶ Run</button><button type="button" id="save">Save</button></header>
+<aside aria-label="Explorer"><button type="button" id="new-file-btn">New file</button>
+<div id="newfile"><label for="newname" class="sr">File name</label><input id="newname" placeholder="name.js"><button type="button" id="create">Create</button></div>
+<ul id="files" role="tree" aria-label="Files"></ul></aside>
+<div id="wrap"><div id="tabs" role="tablist"></div><div id="editor" aria-label="Code editor"></div></div>
+<pre id="console" role="log" aria-label="Console output"></pre>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+<script>
+const files = JSON.parse(localStorage.getItem("fx_files") || "null") || {
+  "main.js": "import { add } from './utils.js';\nconsole.log('sum', add(2, 3));\n",
+  "utils.js": "// TODO: add input checks\nexport function add(a, b) {\n  return a + b;\n}\n",
+  "README.md": "# Fixture project\n",
+};
+let active = "main.js", editor;
+const save = () => localStorage.setItem("fx_files", JSON.stringify(files));
+function drawFiles(){ document.getElementById("files").innerHTML = Object.keys(files).map(f=>`<li role="treeitem"><button type="button" data-file="${f}" aria-current="${f===active}">${f}</button></li>`).join("");
+  document.querySelectorAll("#files button").forEach(b=>b.onclick=()=>openFile(b.dataset.file));
+  document.getElementById("tabs").innerHTML = `<span role="tab" aria-selected="true" class="active" id="active-tab">${active}</span>`; document.title = "FixtureIDE — " + active; }
+function openFile(f){ if (editor) files[active] = editor.getValue(); active=f; drawFiles(); if (editor) { editor.setValue(files[f]); monaco.editor.setModelLanguage(editor.getModel(), f.endsWith(".md")?"markdown":"javascript"); } }
+document.getElementById("new-file-btn").onclick=()=>{document.getElementById("newfile").classList.add("open");document.getElementById("newname").focus();};
+document.getElementById("create").onclick=()=>{const n=document.getElementById("newname").value.trim(); if(!n) return; files[n]=""; save(); document.getElementById("newfile").classList.remove("open"); openFile(n);};
+document.getElementById("save").onclick=()=>{ files[active]=editor.getValue(); save(); log("saved "+active); };
+function log(s){ document.getElementById("console").textContent += s + "\n"; }
+document.getElementById("run").onclick=()=>{ files[active]=editor.getValue();
+  // Fixture runner: strips import/export lines and runs the files in a Function scope. Not a real module loader.
+  const src = Object.entries(files).filter(([n])=>n.endsWith(".js")&&n!==active).map(([,s])=>s).concat(files[active]).join("\n").replace(/^\s*import .*$/gm,"").replace(/^export /gm,"");
+  try { new Function("console", src)({ log: (...a)=>log(a.join(" ")) }); log("[exit 0]"); } catch(e){ log("Error: "+e.message); } };
+drawFiles();
+require.config({ paths: { vs: "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs" } });
+require(["vs/editor/editor.main"], () => { editor = monaco.editor.create(document.getElementById("editor"), { value: files[active], language: "javascript", theme: "vs-dark", automaticLayout: true, minimap:{enabled:false} }); window.__fxEditor = editor; window.__fxFiles = files; });
+</script></body></html>

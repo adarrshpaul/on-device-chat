@@ -47,7 +47,11 @@ class PersonalDictionaryStore {
               db.createObjectStore(STORE_NAME, { keyPath: "phrase" });
             }
           };
-          req.onsuccess = () => resolve(req.result);
+          req.onsuccess = () => {
+            // Close when "delete all my data" (or another tab) deletes or upgrades this database.
+            req.result.onversionchange = () => { req.result.close(); this.dbPromise = null; };
+            resolve(req.result);
+          };
           req.onerror = () => resolve(null);
         } catch {
           resolve(null);

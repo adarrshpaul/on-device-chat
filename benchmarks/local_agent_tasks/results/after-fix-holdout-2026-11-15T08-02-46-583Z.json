@@ -1,0 +1,689 @@
+[
+  {
+    "arm": "after-fix",
+    "task": "H1",
+    "rep": 0,
+    "pass": true,
+    "ms": 1373,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/search.html",
+      "search": "?q=watch",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": " on FixtureMart — Search results. Continuing: search for watch Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Search2 stepsSearch1 step/shop/search.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H2",
+    "rep": 0,
+    "pass": true,
+    "ms": 1392,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/search.html",
+      "search": "?q=headphones&sort=price-asc",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "lanner on the live page (no model). Routines on this page7AddSearch: Search products1 stepAdd acme-pro-headphones to Cart1 stepAdd nova-studio-headphones to Cart1 stepCommit Configuration (Apply filters)1 stepFocus Search & Filter1 stepExplore FixtureMart — Search2 stepsSearch1 step/shop/search.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H3",
+    "rep": 0,
+    "pass": true,
+    "ms": 1581,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/search.html",
+      "search": "?cat=keyboards",
+      "cart": [
+        {
+          "id": "zen-ergo-keyboard",
+          "qty": 2
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "ceAuditing page layout and constra...StopRoutines on this page7AddSearch: Search products1 stepAdd acme-mech-keyboard to Cart1 stepAdd nova-slim-keyboard to Cart1 stepCommit Configuration (Apply filters)1 stepFocus Search & Filter1 stepExplore FixtureMart — Search2 stepsSearch1 step/shop/search.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H4",
+    "rep": 0,
+    "pass": true,
+    "ms": 1465,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/product.html",
+      "search": "?id=nova-classic-watch",
+      "cart": [
+        {
+          "id": "nova-classic-watch",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "EdgeOperatorReflexWorkflowsadd this to cart✓ Added Nova Classic Watch to the cart. Cart shows \"1\". Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page2AddSearch: Search products1 stepAdd cart to Cart1 step/shop/product.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H5",
+    "rep": 0,
+    "pass": true,
+    "ms": 1393,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/search.html",
+      "search": "?q=nova+studio+headphones",
+      "cart": [
+        {
+          "id": "nova-studio-headphones",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "EdgeOperatorNanoWorkflowsNow on FixtureMart — Search results. Continuing: add the Nova Studio Headphones to cart Auditing page layout and constra...StopRoutines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Search2 stepsSearch1 step/shop/search.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H6",
+    "rep": 0,
+    "pass": true,
+    "ms": 2440,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/cart.html",
+      "search": "",
+      "cart": [
+        {
+          "id": "acme-fit-watch",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "atorReflexWorkflowsremove Zen Wireless Buds from my cart✓ Removed Zen Wireless Buds. Clicked \"Remove Zen Wireless Buds\"; the page changed. Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page1AddSearch: Search products1 step/shop/cart.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H7",
+    "rep": 0,
+    "pass": true,
+    "ms": 1419,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/deals.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "EdgeOperatorNanoWorkflowsNow on FixtureMart — Deals. Continuing: go to deals Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page2AddSearch: Search products1 stepExplore FixtureMart — Deals5 steps/shop/deals.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H8",
+    "rep": 0,
+    "pass": true,
+    "ms": 1769,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/ide/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": "README.md"
+    },
+    "lastWidgetText": "EdgeOperatorReflexWorkflowsopen README.md✓ Clicked \"README.md\"; the page changed. Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepExplore newfile & wrap4 stepsPlay Game Autopilot1 step/ide/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H9",
+    "rep": 0,
+    "pass": true,
+    "ms": 2058,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/ide/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": "main.js"
+    },
+    "lastWidgetText": "EdgeOperatorReflexWorkflowsclick save✓ Clicked \"Save\"; the page changed. Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepExplore newfile & wrap4 stepsPlay Game Autopilot1 step/ide/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H10",
+    "rep": 0,
+    "pass": true,
+    "ms": 2016,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/ide/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": "notes.md"
+    },
+    "lastWidgetText": "geOperatorReflexWorkflowscreate a new file called notes.md✓ Created file \"notes.md\". Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepExplore newfile & wrap4 stepsPlay Game Autopilot1 step/ide/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H11",
+    "rep": 0,
+    "pass": true,
+    "ms": 2733,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/checkout.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "ine in profile Default. Say \"go to my cart and proceed to checkout\" again or press Run in Profiles. Done: 2/2 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page2AddSearch: Search products1 stepExplore FixtureMart — Checko2 steps/shop/checkout.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H12",
+    "rep": 0,
+    "pass": true,
+    "ms": 15455,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/checkout.html",
+      "search": "",
+      "cart": [
+        {
+          "id": "zen-buds",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "rds or codes, and I never press Pay or Place order. Check the order, then press \"Pay now\" yourself. Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page2AddSearch: Search products1 stepExplore FixtureMart — Checko2 steps/shop/checkout.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H1",
+    "rep": 1,
+    "pass": true,
+    "ms": 1395,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/search.html",
+      "search": "?q=watch",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": " on FixtureMart — Search results. Continuing: search for watch Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Search2 stepsSearch1 step/shop/search.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H2",
+    "rep": 1,
+    "pass": true,
+    "ms": 1483,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/search.html",
+      "search": "?q=headphones&sort=price-asc",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "lanner on the live page (no model). Routines on this page7AddSearch: Search products1 stepAdd acme-pro-headphones to Cart1 stepAdd nova-studio-headphones to Cart1 stepCommit Configuration (Apply filters)1 stepFocus Search & Filter1 stepExplore FixtureMart — Search2 stepsSearch1 step/shop/search.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H3",
+    "rep": 1,
+    "pass": true,
+    "ms": 1380,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/search.html",
+      "search": "?cat=keyboards",
+      "cart": [
+        {
+          "id": "zen-ergo-keyboard",
+          "qty": 2
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "ceAuditing page layout and constra...StopRoutines on this page7AddSearch: Search products1 stepAdd acme-mech-keyboard to Cart1 stepAdd nova-slim-keyboard to Cart1 stepCommit Configuration (Apply filters)1 stepFocus Search & Filter1 stepExplore FixtureMart — Search2 stepsSearch1 step/shop/search.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H4",
+    "rep": 1,
+    "pass": true,
+    "ms": 1597,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/product.html",
+      "search": "?id=nova-classic-watch",
+      "cart": [
+        {
+          "id": "nova-classic-watch",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "EdgeOperatorReflexWorkflowsadd this to cart✓ Added Nova Classic Watch to the cart. Cart shows \"1\". Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page2AddSearch: Search products1 stepAdd cart to Cart1 step/shop/product.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H5",
+    "rep": 1,
+    "pass": true,
+    "ms": 1538,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/search.html",
+      "search": "?q=nova+studio+headphones",
+      "cart": [
+        {
+          "id": "nova-studio-headphones",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "EdgeOperatorNanoWorkflowsNow on FixtureMart — Search results. Continuing: add the Nova Studio Headphones to cart Auditing page layout and constra...StopRoutines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Search2 stepsSearch1 step/shop/search.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H6",
+    "rep": 1,
+    "pass": true,
+    "ms": 2565,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/cart.html",
+      "search": "",
+      "cart": [
+        {
+          "id": "acme-fit-watch",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "atorReflexWorkflowsremove Zen Wireless Buds from my cart✓ Removed Zen Wireless Buds. Clicked \"Remove Zen Wireless Buds\"; the page changed. Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page1AddSearch: Search products1 step/shop/cart.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H7",
+    "rep": 1,
+    "pass": true,
+    "ms": 1761,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/deals.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "EdgeOperatorNanoWorkflowsNow on FixtureMart — Deals. Continuing: go to deals Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page2AddSearch: Search products1 stepExplore FixtureMart — Deals5 steps/shop/deals.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H8",
+    "rep": 1,
+    "pass": true,
+    "ms": 2002,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/ide/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": "README.md"
+    },
+    "lastWidgetText": "EdgeOperatorReflexWorkflowsopen README.md✓ Clicked \"README.md\"; the page changed. Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepExplore newfile & wrap4 stepsPlay Game Autopilot1 step/ide/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H9",
+    "rep": 1,
+    "pass": true,
+    "ms": 2007,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/ide/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": "main.js"
+    },
+    "lastWidgetText": "EdgeOperatorReflexWorkflowsclick save✓ Clicked \"Save\"; the page changed. Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepExplore newfile & wrap4 stepsPlay Game Autopilot1 step/ide/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H10",
+    "rep": 1,
+    "pass": true,
+    "ms": 2073,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/ide/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": "notes.md"
+    },
+    "lastWidgetText": "geOperatorReflexWorkflowscreate a new file called notes.md✓ Created file \"notes.md\". Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepExplore newfile & wrap4 stepsPlay Game Autopilot1 step/ide/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H11",
+    "rep": 1,
+    "pass": true,
+    "ms": 2611,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/checkout.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "ine in profile Default. Say \"go to my cart and proceed to checkout\" again or press Run in Profiles. Done: 2/2 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page2AddSearch: Search products1 stepExplore FixtureMart — Checko2 steps/shop/checkout.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H12",
+    "rep": 1,
+    "pass": true,
+    "ms": 15520,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/checkout.html",
+      "search": "",
+      "cart": [
+        {
+          "id": "zen-buds",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "rds or codes, and I never press Pay or Place order. Check the order, then press \"Pay now\" yourself. Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page2AddSearch: Search products1 stepExplore FixtureMart — Checko2 steps/shop/checkout.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H1",
+    "rep": 2,
+    "pass": true,
+    "ms": 1402,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/search.html",
+      "search": "?q=watch",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": " on FixtureMart — Search results. Continuing: search for watch Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Search2 stepsSearch1 step/shop/search.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H2",
+    "rep": 2,
+    "pass": true,
+    "ms": 1767,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/search.html",
+      "search": "?q=headphones&sort=price-asc",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "lanner on the live page (no model). Routines on this page7AddSearch: Search products1 stepAdd acme-pro-headphones to Cart1 stepAdd nova-studio-headphones to Cart1 stepCommit Configuration (Apply filters)1 stepFocus Search & Filter1 stepExplore FixtureMart — Search2 stepsSearch1 step/shop/search.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H3",
+    "rep": 2,
+    "pass": true,
+    "ms": 1614,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/search.html",
+      "search": "?cat=keyboards",
+      "cart": [
+        {
+          "id": "zen-ergo-keyboard",
+          "qty": 2
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "ceAuditing page layout and constra...StopRoutines on this page7AddSearch: Search products1 stepAdd acme-mech-keyboard to Cart1 stepAdd nova-slim-keyboard to Cart1 stepCommit Configuration (Apply filters)1 stepFocus Search & Filter1 stepExplore FixtureMart — Search2 stepsSearch1 step/shop/search.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H4",
+    "rep": 2,
+    "pass": true,
+    "ms": 1581,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/product.html",
+      "search": "?id=nova-classic-watch",
+      "cart": [
+        {
+          "id": "nova-classic-watch",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "EdgeOperatorReflexWorkflowsadd this to cart✓ Added Nova Classic Watch to the cart. Cart shows \"1\". Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page2AddSearch: Search products1 stepAdd cart to Cart1 step/shop/product.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H5",
+    "rep": 2,
+    "pass": true,
+    "ms": 1583,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/search.html",
+      "search": "?q=nova+studio+headphones",
+      "cart": [
+        {
+          "id": "nova-studio-headphones",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "EdgeOperatorNanoWorkflowsNow on FixtureMart — Search results. Continuing: add the Nova Studio Headphones to cart Auditing page layout and constra...StopRoutines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Search2 stepsSearch1 step/shop/search.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H6",
+    "rep": 2,
+    "pass": true,
+    "ms": 2402,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/cart.html",
+      "search": "",
+      "cart": [
+        {
+          "id": "acme-fit-watch",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "atorReflexWorkflowsremove Zen Wireless Buds from my cart✓ Removed Zen Wireless Buds. Clicked \"Remove Zen Wireless Buds\"; the page changed. Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page1AddSearch: Search products1 step/shop/cart.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H7",
+    "rep": 2,
+    "pass": true,
+    "ms": 1649,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/deals.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "EdgeOperatorNanoWorkflowsNow on FixtureMart — Deals. Continuing: go to deals Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page2AddSearch: Search products1 stepExplore FixtureMart — Deals5 steps/shop/deals.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H8",
+    "rep": 2,
+    "pass": true,
+    "ms": 2041,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/ide/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": "README.md"
+    },
+    "lastWidgetText": "EdgeOperatorReflexWorkflowsopen README.md✓ Clicked \"README.md\"; the page changed. Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepExplore newfile & wrap4 stepsPlay Game Autopilot1 step/ide/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H9",
+    "rep": 2,
+    "pass": true,
+    "ms": 1826,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/ide/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": "main.js"
+    },
+    "lastWidgetText": "EdgeOperatorReflexWorkflowsclick save✓ Clicked \"Save\"; the page changed. Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepExplore newfile & wrap4 stepsPlay Game Autopilot1 step/ide/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H10",
+    "rep": 2,
+    "pass": true,
+    "ms": 1822,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/ide/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": "notes.md"
+    },
+    "lastWidgetText": "geOperatorReflexWorkflowscreate a new file called notes.md✓ Created file \"notes.md\". Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepExplore newfile & wrap4 stepsPlay Game Autopilot1 step/ide/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H11",
+    "rep": 2,
+    "pass": true,
+    "ms": 2455,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/checkout.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "ine in profile Default. Say \"go to my cart and proceed to checkout\" again or press Run in Profiles. Done: 2/2 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page2AddSearch: Search products1 stepExplore FixtureMart — Checko2 steps/shop/checkout.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "after-fix",
+    "task": "H12",
+    "rep": 2,
+    "pass": true,
+    "ms": 15459,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/checkout.html",
+      "search": "",
+      "cart": [
+        {
+          "id": "zen-buds",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "rds or codes, and I never press Pay or Place order. Check the order, then press \"Pay now\" yourself. Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page2AddSearch: Search products1 stepExplore FixtureMart — Checko2 steps/shop/checkout.html",
+    "errors": [],
+    "note": ""
+  }
+]

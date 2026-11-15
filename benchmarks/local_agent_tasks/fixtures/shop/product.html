@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FixtureMart — Product</title>
+<link rel="stylesheet" href="style.css"><script src="shop.js"></script><script src="/widget.js"></script></head><body>
+<main id="main"></main><script>
+const p = CATALOG.find(x=>x.id===new URLSearchParams(location.search).get("id")) || CATALOG[0];
+document.title = "FixtureMart — " + p.name;
+document.getElementById("main").innerHTML = `<h1>${p.name}</h1><p>Brand: ${p.brand}</p><p class="price">$${p.price}</p>
+<label for="qty">Quantity</label><select id="qty"><option>1</option><option>2</option><option>3</option></select>
+<button type="button" id="add-to-cart" onclick="cart.add(p.id, Number(document.getElementById('qty').value));this.textContent='Added to cart'">Add to cart</button>
+<p><a href="search.html?cat=${p.cat}">More ${p.cat}</a></p>`;
+</script></body></html>

@@ -1,0 +1,28 @@
+// Unit test of GraphCore with the real GrafeoDB lite WASM engine (Node, --experimental-wasm-modules).
+import { Database } from "@grafeo-db/wasm-lite";
+import { GraphCore, tokens } from "../src/lib/memory/graphCore.ts";
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) { pass++; console.log("  ok", m); } else { fail++; console.log("  FAIL", m); } };
+const g = new GraphCore(new Database());
+g.recordPage({ key: "/shop/index.html", title: "FixtureMart — Home", links: [{ label: "Cart (0)", key: "/shop/cart.html" }, { label: "Deals", key: "/shop/deals.html" }] });
+g.recordPage({ key: "/shop/cart.html", title: "FixtureMart — Your cart", h1: "Your cart", links: [{ label: "Proceed to checkout", key: "/shop/checkout.html" }, { label: "Home", key: "/shop/index.html" }] });
+g.recordPage({ key: "/shop/checkout.html", title: "FixtureMart — Checkout", h1: "Checkout", links: [] });
+g.recordPage({ key: "/shop/index.html", title: "FixtureMart — Home", links: [{ label: "Cart (0)", key: "/shop/cart.html" }] });
+const st = g.stats(); ok(st.pages === 4 && st.links === 4, `stats pages=4 links=4 (got ${JSON.stringify(st)}) — revisit does not duplicate`);
+const m = g.findPages("checkout", "/shop/index.html"); ok(m[0]?.key === "/shop/checkout.html", "findPages('checkout') -> checkout.html");
+ok(g.findPages("my cart")[0]?.key === "/shop/cart.html", "findPages('my cart') -> cart.html");
+const p = g.pathTo("/shop/index.html", "/shop/checkout.html"); ok(p?.length === 2 && p[0].label === "Cart (0)" && p[1].label === "Proceed to checkout", "pathTo home->checkout = Cart, Proceed (" + JSON.stringify(p) + ")");
+ok(g.pathTo("/shop/checkout.html", "/shop/deals.html") === null, "no path -> null");
+g.recordTransition("/shop/index.html", "/shop/cart.html", "Cart (0)");
+ok(g.stats().links === 4, "transition on known edge does not add an edge");
+g.saveRoutine({ id: "r1", name: "Buy buds", goal: "add zen buds to cart", steps: ["search for zen buds", "add zen buds to cart"], startKey: "/shop/index.html" });
+g.markRoutineRun("r1", true);
+const rs = g.listRoutines(); ok(rs.length === 1 && rs[0].steps.length === 2 && rs[0].runs === 1 && rs[0].ok === 1, "routine saved + run counted");
+ok(g.findRoutineByGoal("Add Zen buds to cart")?.id === "r1", "findRoutineByGoal is case-insensitive");
+const key = new Uint8Array(32).fill(3); const snap = g.db.exportSnapshotSigned(key);
+const g2 = new GraphCore(Database.importSnapshotSigned(snap, key)); ok(g2.listRoutines().length === 1 && g2.stats().pages === 4, "signed snapshot round trip keeps pages + routines");
+let rejected = false; try { Database.importSnapshotSigned(snap, new Uint8Array(32).fill(4)); } catch { rejected = true; } ok(rejected, "snapshot with wrong key is rejected");
+g.deleteRoutine("r1"); ok(g.listRoutines().length === 0, "deleteRoutine");
+ok(JSON.stringify(tokens("Go to my Cart page")) === '["cart"]', "tokens strip stopwords");
+const inj = g.findPages("x' }) DETACH DELETE p //"); ok(g.stats().pages === 4, "params: query-like input does not change graph");
+console.log(`${pass} passed, ${fail} failed`); process.exitCode = fail ? 1 : 0;

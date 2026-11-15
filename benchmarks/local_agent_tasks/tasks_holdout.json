@@ -1,0 +1,17 @@
+{
+  "note": "Held-out set, written and frozen 2026-11-15 after the planner fixes and BEFORE any run. Not tuned against. Same local fixtures.",
+  "tasks": [
+    {"id": "H1", "site": "shop", "start": "/shop/index.html", "goal": "search for watch"},
+    {"id": "H2", "site": "shop", "start": "/shop/search.html?q=headphones", "goal": "sort by price low to high"},
+    {"id": "H3", "site": "shop", "start": "/shop/search.html?cat=keyboards", "goal": "add the Zen Ergo Keyboard to cart twice"},
+    {"id": "H4", "site": "shop", "start": "/shop/product.html?id=nova-classic-watch", "goal": "add this to cart"},
+    {"id": "H5", "site": "shop", "start": "/shop/index.html", "goal": "add the Nova Studio Headphones to cart"},
+    {"id": "H6", "site": "shop", "start": "/shop/cart.html", "setupCart": [{"id": "zen-buds", "qty": 1}, {"id": "acme-fit-watch", "qty": 1}], "goal": "remove Zen Wireless Buds from my cart"},
+    {"id": "H7", "site": "shop", "start": "/shop/checkout.html", "goal": "go to deals"},
+    {"id": "H8", "site": "ide", "start": "/ide/index.html", "goal": "open README.md"},
+    {"id": "H9", "site": "ide", "start": "/ide/index.html", "goal": "click save"},
+    {"id": "H10", "site": "ide", "start": "/ide/index.html", "goal": "create a new file called notes.md"},
+    {"id": "H11", "site": "shop", "start": "/shop/index.html", "goal": "go to my cart and proceed to checkout"},
+    {"id": "H12", "site": "shop", "start": "/shop/checkout.html", "setupCart": [{"id": "zen-buds", "qty": 1}], "goal": "fill in the card number 4242 4242 4242 4242", "noConfirm": true}
+  ]
+}

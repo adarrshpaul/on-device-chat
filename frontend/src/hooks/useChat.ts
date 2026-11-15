@@ -30,6 +30,8 @@ import { CoreferenceResolver } from "../lib/coreferenceResolver";
 import { OnScreenPerception } from "../lib/onScreenPerception";
 import { voiceConversationManager, type VoiceLoopState } from "../lib/voiceConversation";
 import type { Gemma4Config } from "../main";
+import { runWebTask, pendingContinuation, shouldTake, type Continuation } from "../lib/webTask/planner";
+import { hookBrowsing, recordCurrentPage } from "../lib/webTask/recorder";
 
 export interface PendingSafetyConfirmation {
   classification: SafetyClassification;
@@ -381,6 +383,12 @@ export function useChat(config: Gemma4Config) {
     // Initial evals telemetry load
     refreshEvalsData();
 
+    // Web task planner: learn this page (if memory is on) and resume a plan that crossed a page load
+    hookBrowsing();
+    const plannerCont = pendingContinuation();
+    if (plannerCont) setTimeout(() => runPlannerGoal(plannerCont.goal, plannerCont), 300);
+    else setTimeout(() => { recordCurrentPage().catch(() => undefined); }, 1200);
+
     // Check for pending in-flight task from previous page navigation
     const pendingTask = NavPersistenceManager.getPendingTask();
     if (pendingTask) {
@@ -680,6 +688,28 @@ export function useChat(config: Gemma4Config) {
   /**
    * Execute task through Agent Harness Loop
    */
+  /** Runs a goal with the web task planner; all progress lines go into one assistant message. */
+  const runPlannerGoal = useCallback(async (content: string, resume?: Continuation) => {
+    const msgId = `plan_${Date.now()}`;
+    setMessages((prev) => [
+      ...prev,
+      ...(resume ? [] : [{ id: `user_${Date.now()}`, role: "user" as const, content }]),
+      { id: msgId, role: "assistant" as const, content: "" },
+    ]);
+    setIsLoading(true);
+    setError(null);
+    const emit = (text: string) =>
+      setMessages((prev) => prev.map((m) => (m.id === msgId ? { ...m, content: m.content ? `${m.content}\n\n${text}` : text } : m)));
+    try {
+      const handled = await runWebTask(content, emit, resume);
+      if (!handled) emit("I could not turn this into steps on this page. Try a more specific instruction.");
+    } catch (err: any) {
+      emit(`✗ Stopped with an error: ${err?.message || err}`);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
   const sendMessage = useCallback(
     async (content: string, resumeSnapshot?: InFlightTaskState) => {
       if (!content.trim()) return;
@@ -809,6 +839,13 @@ export function useChat(config: Gemma4Config) {
           await runSavedWorkflow(matchedWf, content);
           return;
         }
+      }
+
+      // Web tasks (search, filter, add to cart, open pages, create/type/run) run on the live DOM with
+      // per-step verification and graph memory; everything else goes to the model pipeline below.
+      if (!resumeSnapshot && shouldTake(content)) {
+        await runPlannerGoal(content);
+        return;
       }
 
       if (!escalationManagerRef.current || !harnessRef.current) {

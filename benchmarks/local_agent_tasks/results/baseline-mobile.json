@@ -1,0 +1,84 @@
+[
+  {
+    "arm": "baseline",
+    "viewport": "375x812",
+    "open": {
+      "vw": 375,
+      "vh": 812,
+      "pageOverflowX": false,
+      "card": {
+        "left": 0,
+        "right": 375,
+        "top": 203,
+        "bottom": 812
+      },
+      "cardInside": true,
+      "inputVisible": true,
+      "inputFontPx": 14,
+      "buttonsUnder32px": 20,
+      "buttons": 24
+    },
+    "panelHeightPctWhileRunning": 75,
+    "afterTask": {
+      "vw": 375,
+      "vh": 812,
+      "pageOverflowX": false,
+      "card": {
+        "left": 0,
+        "right": 375,
+        "top": 203,
+        "bottom": 812
+      },
+      "cardInside": true,
+      "inputVisible": true,
+      "inputFontPx": 14,
+      "buttonsUnder32px": 29,
+      "buttons": 43
+    },
+    "taskAdded": false,
+    "profiles": {
+      "error": "locator.tap: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-g4-widget]').getByRole('button', { name:"
+    }
+  },
+  {
+    "arm": "baseline",
+    "viewport": "360x640",
+    "open": {
+      "vw": 360,
+      "vh": 640,
+      "pageOverflowX": false,
+      "card": {
+        "left": 0,
+        "right": 360,
+        "top": 160,
+        "bottom": 640
+      },
+      "cardInside": true,
+      "inputVisible": true,
+      "inputFontPx": 14,
+      "buttonsUnder32px": 21,
+      "buttons": 25
+    },
+    "panelHeightPctWhileRunning": 75,
+    "afterTask": {
+      "vw": 360,
+      "vh": 640,
+      "pageOverflowX": false,
+      "card": {
+        "left": 0,
+        "right": 360,
+        "top": 160,
+        "bottom": 640
+      },
+      "cardInside": true,
+      "inputVisible": true,
+      "inputFontPx": 14,
+      "buttonsUnder32px": 29,
+      "buttons": 44
+    },
+    "taskAdded": false,
+    "profiles": {
+      "error": "locator.tap: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-g4-widget]').getByRole('button', { name:"
+    }
+  }
+]

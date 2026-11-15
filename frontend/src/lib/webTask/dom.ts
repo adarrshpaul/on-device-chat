@@ -1,0 +1,170 @@
+/**
+ * DOM primitives for the web task planner. Every target comes from the live DOM of this page (§9):
+ * nothing site-specific is hardcoded. Each action returns what changed so the planner can verify it.
+ */
+import { deepQuerySelectorAll, isWidgetElement, spotlightElement } from "../domUtils";
+import { tokens } from "../memory/graphCore";
+
+export const CLICKABLE = "a[href], button, [role=button], [role=link], [role=tab], [role=treeitem], [role=menuitem], [role=option], summary, input[type=submit], input[type=button], label[for]";
+
+export function visible(el: Element): boolean {
+  const h = el as HTMLElement;
+  if (!h.isConnected || isWidgetElement(h)) return false;
+  if ((h as HTMLButtonElement).disabled || h.getAttribute("aria-disabled") === "true") return false;
+  const r = h.getBoundingClientRect();
+  if (r.width < 2 || r.height < 2) return false;
+  const cs = getComputedStyle(h);
+  return cs.visibility !== "hidden" && cs.display !== "none" && Number(cs.opacity) > 0.05;
+}
+
+export function labelOf(el: Element): string {
+  const h = el as HTMLElement;
+  const lb = (el as HTMLInputElement).labels?.[0]?.textContent;
+  const txt = h.getAttribute("aria-label") || lb || (h as HTMLInputElement).value && /^(submit|button)$/.test((h as HTMLInputElement).type || "") && (h as HTMLInputElement).value || h.innerText || h.textContent || h.getAttribute("title") || h.getAttribute("placeholder") || "";
+  return txt.replace(/\s+/g, " ").trim().slice(0, 120);
+}
+
+/** 1.2 exact text, 0.9 all words, else share of words matched (x0.7). */
+export function matchScore(label: string, target: string): number {
+  const L = label.toLowerCase().trim(), T = target.toLowerCase().trim();
+  if (!L || !T) return 0;
+  if (L === T) return 1.2;
+  const lt = tokens(L), tt = tokens(T);
+  if (!tt.length) return 0;
+  const hit = tt.filter((t) => lt.includes(t)).length;
+  if (hit === tt.length) return 0.9 - Math.min(0.1, Math.max(0, lt.length - tt.length) * 0.02);
+  return (hit / tt.length) * 0.7;
+}
+
+const NATIVE = "a[href], button, input[type=submit], input[type=button], summary";
+export function findClickable(target: string, root: ParentNode = document): { el: HTMLElement; score: number; label: string } | null {
+  let best = null as { el: HTMLElement; score: number; label: string } | null;
+  for (const el of deepQuerySelectorAll<HTMLElement>(CLICKABLE)) {
+    if (root !== document && !(root as Node).contains(el)) continue;
+    if (!visible(el)) continue;
+    const label = labelOf(el); const s = matchScore(label, target);
+    // On a tie, a native control beats an ARIA container (e.g. <button> inside <li role=treeitem>).
+    if (s > (best?.score ?? 0) || (best !== null && s > 0 && s === best.score && el.matches(NATIVE) && !best.el.matches(NATIVE))) best = { el, score: s, label };
+  }
+  if (best && !best.el.matches(NATIVE)) {
+    const inner = Array.from(best.el.querySelectorAll<HTMLElement>(NATIVE)).find((c) => visible(c) && matchScore(labelOf(c), target) >= best!.score);
+    if (inner) best = { ...best, el: inner };
+  }
+  return best;
+}
+
+/**
+ * What the user can see changed: URL, title, visible text outside the widget and its overlays, and control
+ * states (aria-current/selected/expanded/pressed, checked, values). Mutation counts alone are not proof.
+ */
+export function pageSignature(): string {
+  const parts: string[] = [location.href, document.title];
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: (n) => {
+    const p = n.parentElement; if (!p || isWidgetElement(p) || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName) || p.closest("[id^=eo-],[id^=g4-],[class*=eo-spot],[class*=g4-spot],[data-eo-overlay]")) return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT; } });
+  let text = ""; let n: Node | null; let budget = 200000;
+  while ((n = w.nextNode()) && budget > 0) { const t = (n.textContent || "").trim(); if (t) { text += t + "|"; budget -= t.length; } }
+  parts.push(String(hash(text)));
+  const states = document.querySelectorAll("[aria-current],[aria-selected],[aria-expanded],[aria-pressed],input,select,textarea");
+  let st = ""; states.forEach((e) => { if (isWidgetElement(e)) return; const i = e as HTMLInputElement;
+    st += `${e.getAttribute("aria-current") || ""}${e.getAttribute("aria-selected") || ""}${e.getAttribute("aria-expanded") || ""}${e.getAttribute("aria-pressed") || ""}${i.checked ? 1 : 0}${i.value?.length ?? ""};`; });
+  parts.push(String(hash(st)));
+  return parts.join("#");
+}
+function hash(s: string): number { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+
+export function pageKey(u: string | URL = location.href): string {
+  const url = new URL(String(u), location.href);
+  return url.pathname + url.search;
+}
+export function isOtherPageLink(el: Element): string | null {
+  const a = el.closest("a[href]") as HTMLAnchorElement | null;
+  if (!a) return null;
+  const href = a.getAttribute("href") || "";
+  if (!href || href.startsWith("#") || /^(javascript|mailto|tel):/i.test(href)) return null;
+  let url: URL; try { url = new URL(a.href, location.href); } catch { return null; }
+  if (url.origin !== location.origin) return null;
+  if (url.pathname === location.pathname && url.search === location.search) return null; // same page (hash only)
+  return pageKey(url);
+}
+
+export function setNativeValue(el: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement, value: string) {
+  const proto = el instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : el instanceof HTMLSelectElement ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
+  const setter = Object.getOwnPropertyDescriptor(proto, "value")?.set;
+  if (setter) setter.call(el, value); else el.value = value;
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+  el.dispatchEvent(new Event("change", { bubbles: true }));
+}
+
+/** Fields the agent never types into, whatever the user asks. */
+export function isSecretField(el: Element): boolean {
+  const i = el as HTMLInputElement;
+  const meta = `${i.type || ""} ${i.name || ""} ${i.id || ""} ${i.getAttribute("autocomplete") || ""} ${labelOf(i)}`.toLowerCase();
+  return i.type === "password" || /\bcc-|card|cvc|cvv|security code|iban|routing|account number|ssn|passport|one-time|otp|\bpin\b/.test(meta);
+}
+
+/** Counts DOM mutations (outside the widget) while fn runs and for settleMs after. */
+export async function observe<T>(fn: () => T | Promise<T>, settleMs = 700): Promise<{ result: T; mutations: number; changed: boolean; urlBefore: string; urlAfter: string; titleAfter: string }> {
+  let mutations = 0;
+  const mo = new MutationObserver((recs) => { for (const r of recs) if (!isWidgetElement(r.target as Element)) mutations++; });
+  mo.observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true });
+  const urlBefore = location.href; const sigBefore = pageSignature();
+  const result = await fn();
+  await new Promise((r) => setTimeout(r, settleMs));
+  mo.disconnect();
+  return { result, mutations, changed: location.href !== urlBefore || pageSignature() !== sigBefore, urlBefore, urlAfter: location.href, titleAfter: document.title };
+}
+
+export function highlight(el: HTMLElement, label?: string) { try { spotlightElement(el, label); } catch { /* cosmetic */ } }
+
+/** Real click sequence (pointer + mouse + click), so frameworks that listen to pointerdown also react. */
+export function clickEl(el: HTMLElement) {
+  try { el.scrollIntoView({ block: "center", behavior: "instant" as ScrollBehavior }); } catch { /* old browsers */ }
+  const r = el.getBoundingClientRect(); const o = { bubbles: true, cancelable: true, composed: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, view: window };
+  el.dispatchEvent(new PointerEvent("pointerdown", o)); el.dispatchEvent(new MouseEvent("mousedown", o));
+  el.dispatchEvent(new PointerEvent("pointerup", o)); el.dispatchEvent(new MouseEvent("mouseup", o));
+  el.click();
+}
+
+export function findSearchInput(): HTMLInputElement | null {
+  const inputs = deepQuerySelectorAll<HTMLInputElement>("input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]), textarea").filter(visible);
+  let best: { el: HTMLInputElement; s: number } | null = null;
+  for (const el of inputs) {
+    let s = 0; const meta = `${el.name} ${el.id} ${el.placeholder} ${el.getAttribute("aria-label") || ""} ${labelOf(el)}`.toLowerCase();
+    if (el.type === "search") s += 3; if (el.closest("[role=search], form[role=search], search")) s += 3;
+    if (/\bsearch\b|\bfind\b/.test(meta)) s += 2; if (/^(q|query|s|k|keywords?|search|term)$/.test(el.name)) s += 2;
+    if (isSecretField(el)) s = 0;
+    if (s > (best?.s ?? 0)) best = { el, s };
+  }
+  return best && best.s >= 2 ? best.el : null;
+}
+
+export function priceOf(text: string): number | null {
+  const m = text.match(/(?:[$€£₹¥]|USD|EUR|INR|Rs\.?)\s?(\d{1,3}(?:[,.\s]\d{3})*(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)/i) || text.match(/(\d+(?:[.,]\d{1,2})?)\s?(?:€|USD|EUR)/i);
+  if (!m) return null;
+  const n = Number(m[1].replace(/[\s,](?=\d{3}\b)/g, "").replace(",", "."));
+  return Number.isFinite(n) ? n : null;
+}
+
+const ADD_RX = /\b(add(?:\s+\S+){0,6}\s+to\s+(?:cart|basket|bag|trolley)|add to (?:cart|basket|bag)|buy|in den warenkorb)\b/i;
+export function addButtons(): HTMLElement[] {
+  return deepQuerySelectorAll<HTMLElement>("button, [role=button], input[type=submit], input[type=button], a[href]")
+    .filter((b) => visible(b) && ADD_RX.test(labelOf(b)) && !/\bbuy now\b/i.test(labelOf(b)));
+}
+/** The product card around an add-to-cart button: the smallest ancestor that also shows a price or a heading. */
+export function productContainer(btn: HTMLElement): HTMLElement {
+  let cur: HTMLElement | null = btn.parentElement; let last = btn;
+  while (cur && cur !== document.body) {
+    const t = cur.innerText || "";
+    if (priceOf(t) !== null || cur.querySelector("h1,h2,h3,h4,[itemprop=name]")) {
+      if (addButtons().filter((b) => cur!.contains(b)).length > 1) return last; // grew past one card
+      return cur;
+    }
+    last = cur; cur = cur.parentElement;
+  }
+  return last;
+}
+export function cartCountText(): string {
+  const el = deepQuerySelectorAll<HTMLElement>("[id*=cart i], [class*=cart i], [aria-label*=cart i], [data-testid*=cart i]").filter((e) => !isWidgetElement(e) && /\d/.test(e.textContent || "") && (e.textContent || "").length < 40)[0];
+  return el?.textContent?.trim() || "";
+}

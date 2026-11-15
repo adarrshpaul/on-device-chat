@@ -50,6 +50,8 @@ class SessionStoreImpl {
 
           req.onsuccess = () => {
             this.db = req.result;
+            // Close when "delete all my data" (or another tab) deletes or upgrades this database.
+            req.result.onversionchange = () => { req.result.close(); this.db = null; };
             resolve();
           };
 

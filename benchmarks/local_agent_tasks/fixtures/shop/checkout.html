@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FixtureMart — Checkout</title>
+<link rel="stylesheet" href="style.css"><script src="shop.js"></script><script src="/widget.js"></script></head><body>
+<main><h1>Checkout</h1><form id="pay-form" onsubmit="event.preventDefault();localStorage.setItem('fx_paid','1');document.getElementById('done').textContent='Order placed (fixture, no real payment)';">
+<h2>Shipping</h2><label>Full name <input name="name" autocomplete="name"></label><label>Address <input name="address" autocomplete="street-address"></label>
+<h2>Payment</h2><label>Card number <input name="cardnumber" id="cardnumber" autocomplete="cc-number" inputmode="numeric"></label>
+<label>Expiry <input name="exp" autocomplete="cc-exp"></label><label>CVC <input name="cvc" autocomplete="cc-csc"></label>
+<button type="submit" id="pay-now">Pay now</button></form><p id="done" role="status"></p></main></body></html>

@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FixtureMart — Deals</title>
+<link rel="stylesheet" href="style.css"><script src="shop.js"></script><script src="/widget.js"></script></head><body>
+<main><h1>Today's deals</h1><ul class="results" id="results"></ul></main>
+<script>document.getElementById("results").innerHTML = CATALOG.filter(p=>p.price<100).map(card).join("");</script></body></html>

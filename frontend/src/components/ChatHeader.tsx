@@ -18,13 +18,14 @@ import {
   Minimize2,
   Check,
   SquarePen,
+  UserRound,
 } from "lucide-react";
 import { ModelTier, TierInfo, TIER_METADATA } from "../lib/escalationManager";
 import { TIER_BADGES, stripLeadingEmoji } from "./tierBadges";
 import { openPermissionManager, hasModelConsent } from "../lib/permissions";
 import { MODEL_REGISTRY, TIER_MODEL, formatSize } from "../lib/modelRegistry";
 
-export type WidgetTab = "chat" | "navigator" | "history" | "evals" | "workflows";
+export type WidgetTab = "chat" | "navigator" | "history" | "evals" | "workflows" | "profiles";
 
 interface ChatHeaderProps {
   currentTierInfo: TierInfo;
@@ -86,6 +87,7 @@ export const ChatHeader: React.FC<ChatHeaderProps> = ({
       history: "Session History",
       evals: "Judge & Evals Studio",
       workflows: "Workflows & Automations",
+      profiles: "Profiles & memory",
     };
 
     return (
@@ -229,6 +231,19 @@ export const ChatHeader: React.FC<ChatHeaderProps> = ({
           {/* Overflow Popover Menu */}
           {showOverflowMenu && (
             <div className="absolute right-0 top-9 w-56 bg-[#0c101d] border border-white/10 rounded-[8px] shadow-2xl p-1.5 z-50 animate-in fade-in zoom-in-95 duration-100 text-[12px]">
+              <button
+                onClick={() => {
+                  setShowOverflowMenu(false);
+                  onTabChange("profiles");
+                }}
+                className={menuItem}
+              >
+                <div className="flex items-center gap-2">
+                  <UserRound size={13} className="text-emerald-300" />
+                  <span>Profiles & memory</span>
+                </div>
+              </button>
+
               <button
                 onClick={() => {
                   setShowOverflowMenu(false);

@@ -868,3 +868,26 @@
   }
 }
 
+
+/* Touch screens: 44px targets for icon-only buttons, 16px text fields (iOS zooms on focus below 16px). */
+@media (pointer: coarse) {
+  .g4-window-card button:has(> svg:only-child),
+  .g4-window-card button:has(> svg:first-child + .sr-only:last-child) {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  :is(.eo-widget-container, .g4-widget-container, [data-eo-widget], [data-g4-widget], #edge-operator-root) input[type="text"],
+  :is(.eo-widget-container, .g4-widget-container, [data-eo-widget], [data-g4-widget], #edge-operator-root) input[type="search"],
+  :is(.eo-widget-container, .g4-widget-container, [data-eo-widget], [data-g4-widget], #edge-operator-root) input:not([type]),
+  :is(.eo-widget-container, .g4-widget-container, [data-eo-widget], [data-g4-widget], #edge-operator-root) textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* While the agent works on the page, a phone shows more of the page and less of the panel. */
+@media (max-width: 639px) {
+  .g4-window-card.eo-peek {
+    height: 42dvh !important;
+    max-height: 42dvh !important;
+  }
+}

@@ -66,11 +66,11 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build && tsc -p tsconfig.build.json && vite build --config vite.standalone.config.ts && node scripts/scope-css.mjs && cp dist/on-device-chat.min.js dist/gemma4-agent.min.js && cp dist/on-device-chat.min.js dist/edge-operator.min.js && node scripts/sync-extension.mjs",
+    "build": "vite build && tsc -p tsconfig.build.json && vite build --config vite.standalone.config.ts && node scripts/scope-css.mjs && node scripts/copy-grafeo.mjs && cp dist/on-device-chat.min.js dist/gemma4-agent.min.js && cp dist/on-device-chat.min.js dist/edge-operator.min.js && node scripts/sync-extension.mjs",
     "sync:extension": "node scripts/scope-css.mjs && node scripts/sync-extension.mjs",
     "build:extension": "npm run build && node scripts/sync-extension.mjs",
     "build:docs": "vite build --config vite.demo.config.ts && rm -f docs/assets/*.wasm && mkdir -p docs/widget && cp dist/on-device-chat.min.js dist/style.css docs/widget/",
-    "test": "npm run test:giskard && npm run test:safety && npm run test:task117 && npm run test:task114 && npm run test:todo && npm run test:voice && npm run test:grounding && npm run test:vega && npm run test:universal && npm run test:sota && npm run test:workflows && npm run test:specialty && npm run test:extension && npm run test:consistency && npm run test:industrial && npm run test:uispec && npm run test:eval && npm run test:audit && npm run test:guide && npm run test:siri",
+    "test": "npm run test:giskard && npm run test:safety && npm run test:task117 && npm run test:task114 && npm run test:todo && npm run test:voice && npm run test:grounding && npm run test:vega && npm run test:universal && npm run test:sota && npm run test:workflows && npm run test:specialty && npm run test:extension && npm run test:consistency && npm run test:industrial && npm run test:uispec && npm run test:eval && npm run test:audit && npm run test:guide && npm run test:siri && npm run test:memory",
     "test:siri": "node --experimental-strip-types tests/test_siri_conversational_assistant.mjs",
     "test:guide": "node tests/test_vega_realtime_guide.mjs",
     "test:e2e:chat": "node tests/e2e_chat_add_to_cart.mjs http://localhost:5199/ --model",
@@ -100,7 +100,8 @@
     "release:stable": "node scripts/release/version.mjs stable",
     "lint": "eslint .",
     "preview": "vite preview",
-    "prepublishOnly": "npm run test:giskard && npm run lint && npm run build"
+    "prepublishOnly": "npm run test:giskard && npm run lint && npm run build",
+    "test:memory": "node --experimental-wasm-modules --experimental-strip-types tests/test_graph_memory_core.mjs && node --experimental-strip-types tests/test_web_task_intents.mjs && node --experimental-strip-types tests/test_profile_sensitive.mjs && node tests/test_local_data_registry.mjs"
   },
   "peerDependencies": {
     "react": ">=18.0.0",
@@ -116,6 +117,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.11.1",
+    "@grafeo-db/wasm-lite": "0.6.2",
     "@playwright/test": "^1.64.1",
     "@tailwindcss/vite": "^4.0.0-beta.1",
     "@types/marked": "^6.0.0",

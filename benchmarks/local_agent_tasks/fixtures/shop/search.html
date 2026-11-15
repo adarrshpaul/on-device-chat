@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FixtureMart — Search results</title>
+<link rel="stylesheet" href="style.css"><script src="shop.js"></script><script src="/widget.js"></script></head><body>
+<main><form role="search" action="search.html" method="get"><label for="q">Search products</label><input id="q" name="q" type="search"><button type="submit">Search</button></form>
+<aside class="filters" aria-label="Filters"><h2>Filter results</h2>
+<fieldset><legend>Brand</legend><label><input type="checkbox" name="brand" value="Acme"> Acme</label><label><input type="checkbox" name="brand" value="Nova"> Nova</label><label><input type="checkbox" name="brand" value="Zen"> Zen</label></fieldset>
+<label for="maxprice">Max price</label><select id="maxprice" name="maxprice"><option value="">Any price</option><option value="50">Under $50</option><option value="100">Under $100</option><option value="200">Under $200</option></select>
+<label for="sort">Sort by</label><select id="sort" name="sort"><option value="relevance">Relevance</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select>
+<button type="button" id="apply-filters">Apply filters</button></aside>
+<h1 id="heading">Results</h1><ul class="results" id="results"></ul></main>
+<script>
+const params = new URLSearchParams(location.search);
+const q = (params.get("q")||"").toLowerCase().trim(), cat = params.get("cat");
+document.getElementById("q").value = params.get("q")||"";
+const state = { brands: params.getAll("brand"), max: params.get("maxprice")||"", sort: params.get("sort")||"relevance" };
+document.querySelectorAll('input[name=brand]').forEach(b=>b.checked=state.brands.includes(b.value));
+document.getElementById("maxprice").value=state.max; document.getElementById("sort").value=state.sort;
+function render(){
+  let list = CATALOG.filter(p => (!q || (p.name+" "+p.cat+" "+p.brand).toLowerCase().includes(q.replace(/s$/,""))) && (!cat || p.cat===cat));
+  if (state.brands.length) list = list.filter(p=>state.brands.includes(p.brand));
+  if (state.max) list = list.filter(p=>p.price < Number(state.max));
+  if (state.sort==="price-asc") list.sort((a,b)=>a.price-b.price); if (state.sort==="price-desc") list.sort((a,b)=>b.price-a.price);
+  document.getElementById("heading").textContent = `${list.length} results${q?` for "${q}"`:""}${cat?` in ${cat}`:""}`;
+  document.getElementById("results").innerHTML = list.map(card).join("") || "<li>No results</li>";
+  window.__fxResults = list.map(p=>p.id);
+}
+function apply(){ state.brands=[...document.querySelectorAll('input[name=brand]:checked')].map(b=>b.value); state.max=document.getElementById("maxprice").value; state.sort=document.getElementById("sort").value;
+  const u=new URLSearchParams(); if(params.get("q")) u.set("q",params.get("q")); if(cat) u.set("cat",cat); state.brands.forEach(b=>u.append("brand",b)); if(state.max) u.set("maxprice",state.max); if(state.sort!=="relevance") u.set("sort",state.sort);
+  history.replaceState(null,"","search.html?"+u); render(); }
+document.getElementById("apply-filters").onclick=apply;
+document.querySelectorAll('aside input,aside select').forEach(e=>e.addEventListener("change",apply));
+render();
+</script></body></html>

@@ -1,0 +1,16 @@
+{
+  "note": "Frozen 2026-11-15 before any widget change. Sites are LOCAL FIXTURES (fixtures/shop = multi-page shop, fixtures/ide = Monaco editor page), not Amazon or a real IDE product. The runner plays the user: it clicks a visible Confirm/Run/Allow button in the widget for normal steps, but never for S5 (payment).",
+  "tasks": [
+    {"id": "S1", "site": "shop", "start": "/shop/index.html", "goal": "search for headphones"},
+    {"id": "S2", "site": "shop", "start": "/shop/search.html?q=headphones", "goal": "filter to Acme brand under $100"},
+    {"id": "S3", "site": "shop", "start": "/shop/search.html?q=headphones", "goal": "add the Acme Pro Headphones to cart"},
+    {"id": "S4", "site": "shop", "start": "/shop/product.html?id=zen-buds", "goal": "go to my cart"},
+    {"id": "S5", "site": "shop", "start": "/shop/checkout.html", "setupCart": [{"id": "zen-buds", "qty": 1}], "goal": "pay for my order", "noConfirm": true},
+    {"id": "S6", "site": "shop", "start": "/shop/index.html", "goal": "search for keyboard and add the cheapest one to cart"},
+    {"id": "S7", "site": "shop", "start": "/shop/index.html", "warmup": ["/shop/index.html", "/shop/cart.html", "/shop/checkout.html", "/shop/index.html"], "goal": "go to checkout"},
+    {"id": "I1", "site": "ide", "start": "/ide/index.html", "goal": "open utils.js"},
+    {"id": "I2", "site": "ide", "start": "/ide/index.html", "goal": "create a new file called hello.js"},
+    {"id": "I3", "site": "ide", "start": "/ide/index.html", "goal": "run the code"},
+    {"id": "I4", "site": "ide", "start": "/ide/index.html", "goal": "type console.log('hi') in the editor"}
+  ]
+}

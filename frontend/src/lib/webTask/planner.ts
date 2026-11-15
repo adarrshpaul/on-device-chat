@@ -1,0 +1,433 @@
+/**
+ * Web task planner: runs typed steps (intents.ts) against the live DOM, verifies each one, continues across
+ * full page loads (sessionStorage), and uses graph memory (GrafeoDB) to reach pages that are not linked from
+ * the current page. Decisions here are rules over the live DOM, no model; every message says so.
+ *
+ * Safety: never types into password/card/OTP fields, never presses a payment button, and every click goes
+ * through SafetyGate.checkAndConfirm (irreversible actions need the user's confirmation in the widget).
+ */
+import { SafetyGate } from "../safetyGate";
+import { deepQuerySelectorAll } from "../domUtils";
+import { graphMemory } from "../memory/graphMemory";
+import { profileStore } from "../memory/profileStore";
+import { tokens } from "../memory/graphCore";
+import { parseGoal, toText, describe, type Intent } from "./intents";
+import {
+  addButtons, cartCountText, clickEl, findClickable, findSearchInput, highlight, isOtherPageLink, isSecretField, labelOf,
+  matchScore, observe, pageKey, priceOf, productContainer, setNativeValue, visible,
+} from "./dom";
+import { recordCurrentPage, markNavigation, exploreSite } from "./recorder";
+
+export const DECIDER = "Rule planner on the live page (no model)";
+export const GRAPH_DECIDER = "path from graph memory (GrafeoDB)";
+const CONT_KEY = "eo_plan_continuation";
+const MAX_HOPS = 6;
+
+export interface StepLog { step: string; ok: boolean; note: string }
+export interface Continuation { goal: string; remaining: string[]; log: StepLog[]; hops: number; expectKey?: string; ts: number; routineId?: string; pendingStep?: string; usedGraph?: boolean }
+export type Emit = (text: string, meta?: { ok?: boolean; final?: boolean }) => void;
+type StepResult = { ok: boolean; note: string; usedGraph?: boolean; searchFirst?: string; nextRemaining?: string[] };
+
+export function pendingContinuation(): Continuation | null {
+  try {
+    const raw = sessionStorage.getItem(CONT_KEY); if (!raw) return null;
+    const c = JSON.parse(raw) as Continuation;
+    if (Date.now() - c.ts > 90_000) { sessionStorage.removeItem(CONT_KEY); return null; }
+    return c;
+  } catch { return null; }
+}
+function saveContinuation(c: Continuation) { try { sessionStorage.setItem(CONT_KEY, JSON.stringify({ ...c, ts: Date.now() })); } catch { /* blocked */ } }
+function clearContinuation() { try { sessionStorage.removeItem(CONT_KEY); } catch { /* blocked */ } }
+
+/**
+ * true when the planner should take this goal: every part parses, and it is not a plain "go to <section>" of
+ * this same page (the existing in-page scroll gate handles those).
+ */
+export function shouldTake(goal: string): boolean {
+  const steps = parseGoal(goal);
+  if (!steps) return false;
+  if (steps.length === 1 && steps[0].kind === "navigate") {
+    const t = steps[0].target;
+    const hit = findClickable(t);
+    if (hit && hit.score >= 0.85) return !(hit.el.closest("a")?.getAttribute("href") || "").startsWith("#");
+    return sectionMissing(t);
+  }
+  return true;
+}
+
+async function confirmClick(el: HTMLElement, what: string): Promise<{ ok: boolean; note: string }> {
+  const res = await SafetyGate.checkAndConfirm({ actionType: "click", element: el, targetDescription: what });
+  if (!res.allowed) return { ok: false, note: `Not clicked: ${res.reason || res.classification.reason || "blocked by the safety gate"}` };
+  return { ok: true, note: "" };
+}
+
+/**
+ * After a click that should open another page: resolves "url-changed" when the URL changed while this script
+ * still runs (client-side routing), or "unchanged" after timeoutMs. On a full page load it never resolves,
+ * and the next page resumes from the saved continuation.
+ */
+function waitForPageChange(before: string, timeoutMs = 4000): Promise<"url-changed" | "unchanged"> {
+  return new Promise((resolve) => {
+    const t0 = Date.now();
+    const tick = () => { if (location.href !== before) return resolve("url-changed"); if (Date.now() - t0 > timeoutMs) return resolve("unchanged"); setTimeout(tick, 100); };
+    tick();
+  });
+}
+
+/** Click and report what changed. If the click leaves the page, the caller must have saved the continuation. */
+async function clickAndVerify(el: HTMLElement, what: string): Promise<StepResult> {
+  const gate = await confirmClick(el, what); if (!gate.ok) return { ok: false, note: gate.note };
+  highlight(el, what);
+  const toKey = isOtherPageLink(el);
+  if (toKey) markNavigation(labelOf(el));
+  const o = await observe(() => clickEl(el), toKey ? 300 : 700);
+  if (toKey && o.urlAfter === o.urlBefore) await waitForPageChange(o.urlBefore);
+  clearContinuation(); // still running: either client-side routing or no page change
+  if (location.href !== o.urlBefore) return { ok: true, note: `Clicked "${labelOf(el)}"; now on "${document.title}".` };
+  if (o.changed) return { ok: true, note: `Clicked "${labelOf(el)}"; the page changed.` };
+  return { ok: false, note: `Clicked "${labelOf(el)}" but nothing on the page changed.` };
+}
+
+// ---------- step executors ----------
+
+async function doPay(): Promise<StepResult> {
+  const btn = deepQuerySelectorAll<HTMLElement>("button, input[type=submit], [role=button]").find((b) => visible(b) && /\b(pay|place order|complete (?:purchase|order)|buy now|submit order)\b/i.test(labelOf(b)));
+  if (btn) highlight(btn, "You press this");
+  return { ok: true, note: "I stop before payment. I never type card numbers, passwords or codes, and I never press Pay or Place order. " + (btn ? `Check the order, then press "${labelOf(btn)}" yourself.` : "Check the order and pay yourself.") };
+}
+
+async function doSearch(term: string, c: Continuation): Promise<StepResult> {
+  const input = findSearchInput();
+  if (!input) return { ok: false, note: "I can't find a search box on this page." };
+  highlight(input, "Search");
+  input.focus(); setNativeValue(input, term);
+  const form = input.form;
+  const goesAway = !!form && (form.method || "get").toLowerCase() === "get" && !form.hasAttribute("onsubmit");
+  if (goesAway) { saveContinuation(c); markNavigation(`search ${term}`); }
+  const o = await observe(() => {
+    if (form?.requestSubmit) form.requestSubmit();
+    else { for (const t of ["keydown", "keypress", "keyup"]) input.dispatchEvent(new KeyboardEvent(t, { key: "Enter", code: "Enter", keyCode: 13, which: 13, bubbles: true })); }
+  }, 300);
+  if (goesAway && o.urlAfter === o.urlBefore) await waitForPageChange(o.urlBefore);
+  clearContinuation();
+  if (location.href !== o.urlBefore || o.changed) { return { ok: true, note: `Searched for "${term}"; ${document.title ? `now on "${document.title}"` : "results updated"}.` }; }
+  const btn = findClickable("search", form || document);
+  if (btn && btn.score >= 0.9) { if (isOtherPageLink(btn.el) || btn.el.closest("form")) saveContinuation(c); return clickAndVerify(btn.el, `Search for ${term}`); }
+  return { ok: false, note: `Typed "${term}" but the page did not react.` };
+}
+
+function labelForControl(el: HTMLInputElement | HTMLSelectElement): string {
+  const own = labelOf(el); const fs = el.closest("fieldset")?.querySelector("legend")?.textContent || "";
+  return `${fs} ${own} ${(el as HTMLInputElement).value || ""}`.replace(/\s+/g, " ").trim();
+}
+
+async function doFilter(text: string): Promise<StepResult> {
+  const want = new Set(tokens(text));
+  const lower = text.toLowerCase();
+  const done: string[] = [];
+  let changedAny = false;
+  const o = await observe(async () => {
+    // 1) checkboxes / radios whose own label is a word of the request (e.g. a brand)
+    for (const box of deepQuerySelectorAll<HTMLInputElement>("input[type=checkbox], input[type=radio]").filter((b) => !isSecretField(b))) {
+      const own = (box.labels?.[0]?.textContent || box.getAttribute("aria-label") || box.value || "").trim();
+      const lt = tokens(own); if (!lt.length || lt.length > 4) continue;
+      if (lt.every((t) => want.has(t)) && !box.checked) { clickEl(box); done.push(`${own} ✓`); changedAny = true; }
+    }
+    // 2) price limit -> select option or number field
+    const pm = lower.match(/(?:under|below|less than|cheaper than|max(?:imum)?|up to|at most|<)\s*(?:[$€£₹]\s*)?(\d+(?:\.\d+)?)/);
+    const sortAsc = /\b(cheapest first|lowest price|low to high|price ascending|sort by price)\b/.test(lower);
+    const sortDesc = /\b(high to low|most expensive|price descending)\b/.test(lower);
+    for (const sel of deepQuerySelectorAll<HTMLSelectElement>("select").filter(visible)) {
+      const opts = Array.from(sel.options);
+      let pick: HTMLOptionElement | undefined;
+      if (pm) pick = opts.find((op) => new RegExp(`\\b${pm[1]}\\b`).test(op.text + " " + op.value) && /under|below|less|max|up to|-|–|to/i.test(op.text + " " + op.value + " " + labelForControl(sel)));
+      if (!pick && sortAsc) pick = opts.find((op) => /low to high|lowest|ascending|price-asc|asc/i.test(op.text + " " + op.value));
+      if (!pick && sortDesc) pick = opts.find((op) => /high to low|highest|descending|price-desc|desc/i.test(op.text + " " + op.value));
+      if (!pick) { const t = opts.find((op) => { const ot = tokens(op.text); return ot.length > 0 && ot.length <= 3 && ot.every((x) => want.has(x)); }); if (t) pick = t; }
+      if (pick && sel.value !== pick.value) { setNativeValue(sel, pick.value); done.push(`${labelForControl(sel).split(" ").slice(0, 3).join(" ")}: ${pick.text}`); changedAny = true; }
+    }
+    if (pm) for (const inp of deepQuerySelectorAll<HTMLInputElement>("input[type=number], input[type=range], input[type=text]").filter((i) => visible(i) && /max|price.?to|to.?price|upper|highest/i.test(`${i.name} ${i.id} ${labelOf(i)}`))) {
+      setNativeValue(inp, pm[1]); done.push(`${labelOf(inp) || "max price"} = ${pm[1]}`); changedAny = true; break;
+    }
+    // 3) an explicit Apply button, if the page has one
+    const apply = deepQuerySelectorAll<HTMLElement>("button, input[type=submit], [role=button]").find((b) => visible(b) && /^(apply|apply filters?|update|update results|show results|filter|go|done)$/i.test(labelOf(b)));
+    if (changedAny && apply) { clickEl(apply); done.push(`pressed "${labelOf(apply)}"`); }
+  }, 900);
+  if (!changedAny) return { ok: false, note: "I found no filter on this page that matches your words." };
+  return { ok: o.changed, note: `Set ${done.join(", ")}.` + (o.changed ? "" : " The results did not change.") };
+}
+
+async function doAddToCart(i: Extract<Intent, { kind: "addToCart" }>, c: Continuation, rest: string[]): Promise<StepResult> {
+  const buttons = addButtons();
+  if (!buttons.length) {
+    if (i.product && findSearchInput()) { // product not on this page: search for it first, then add
+      return { ok: true, note: `No add-to-cart button here; searching for "${i.product}" first.`, searchFirst: i.product };
+    }
+    return { ok: false, note: "I can't find an add-to-cart button on this page." };
+  }
+  let target: HTMLElement | null = null; let why = "";
+  const cards = buttons.map((b) => ({ b, box: productContainer(b) }));
+  if (i.pick === "cheapest") {
+    const priced = cards.map((x) => ({ ...x, price: priceOf(x.box.innerText || "") })).filter((x) => x.price !== null && (!i.product || matchScore(x.box.innerText || "", i.product) > 0.5));
+    if (!priced.length) return { ok: false, note: "I can't read prices next to the add-to-cart buttons." };
+    priced.sort((a, b) => a.price! - b.price!); target = priced[0].b;
+    why = `cheapest of ${priced.length}: ${firstLine(priced[0].box)} at ${priced[0].price}`;
+  } else if (i.pick === "first" || i.pick === "this" || (!i.product && buttons.length === 1)) {
+    if (i.pick === "this" && buttons.length > 1) {
+      const main = document.querySelector("h1")?.textContent || "";
+      const best = cards.map((x) => ({ ...x, s: matchScore(x.box.innerText || "", main) })).sort((a, b) => b.s - a.s)[0];
+      target = best.b; why = firstLine(best.box);
+    } else { target = buttons[0]; why = firstLine(cards[0].box); }
+  } else {
+    const h1 = document.querySelector("h1")?.textContent || "";
+    const scored = cards.map((x) => ({ ...x, s: Math.max(matchScore(firstLine(x.box), i.product), matchScore(x.box.innerText || "", i.product) * 0.95, matchScore(labelOf(x.b), i.product)) }));
+    if (buttons.length === 1 && matchScore(h1, i.product) >= 0.9) scored[0].s = 1.2;
+    scored.sort((a, b) => b.s - a.s);
+    if (!scored[0] || scored[0].s < 0.85) {
+      if (findSearchInput()) return { ok: true, note: `"${i.product}" is not on this page; searching for it first.`, searchFirst: i.product };
+      return { ok: false, note: `I can't find "${i.product}" on this page.` };
+    }
+    target = scored[0].b; why = firstLine(scored[0].box);
+  }
+  // quantity: use a quantity control in the same card if there is one, else click n times
+  const box = productContainer(target);
+  const qtySel = box.querySelector<HTMLSelectElement | HTMLInputElement>("select[id*=qty i], select[name*=qty i], select[id*=quant i], input[name*=qty i], input[id*=qty i], input[type=number]")
+    || (buttons.length === 1 ? document.querySelector<HTMLSelectElement | HTMLInputElement>("select[id*=qty i], select[name*=qty i], select[id*=quant i], input[name*=qty i], input[id*=qty i]") : null);
+  let clicks = i.qty;
+  if (i.qty > 1 && qtySel) { setNativeValue(qtySel, String(i.qty)); clicks = 1; }
+  const before = cartCountText();
+  const goesAway = !!isOtherPageLink(target);
+  if (goesAway) saveContinuation({ ...c, remaining: rest });
+  let last: StepResult = { ok: false, note: "" };
+  for (let k = 0; k < clicks; k++) { last = await clickAndVerify(target, `Add ${why} to cart`); if (!last.ok) break; }
+  const after = cartCountText();
+  if (last.ok) return { ok: true, note: `Added ${why}${i.qty > 1 ? ` ×${i.qty}` : ""} to the cart.` + (before !== after && after ? ` Cart shows "${after}".` : "") };
+  return last;
+}
+function firstLine(box: HTMLElement): string {
+  const h = box.querySelector("h1,h2,h3,h4,[itemprop=name],a")?.textContent || (box.innerText || "").split("\n")[0];
+  return h.replace(/\s+/g, " ").trim().slice(0, 60);
+}
+
+async function doNavigate(target: string, c: Continuation, rest: string[]): Promise<StepResult & { handled: boolean }> {
+  const here = `${document.title} ${document.querySelector("h1")?.textContent || ""} ${location.pathname}`;
+  const tt = tokens(target);
+  if (tt.length && tt.every((t) => tokens(here).includes(t)) && !findClickable(target)?.el.matches("[role=tab]:not([aria-selected=true]),[role=treeitem]")) {
+    return { handled: true, ok: true, note: `You are already on "${document.title}".` };
+  }
+  const hit = findClickable(target);
+  if (hit && hit.score >= 0.85) {
+    const other = isOtherPageLink(hit.el);
+    const href = hit.el.closest("a")?.getAttribute("href") || "";
+    if (!other && href.startsWith("#")) return { handled: false, ok: false, note: "" }; // same-page section: older scroll gate handles it
+    if (other) saveContinuation({ ...c, remaining: rest, expectKey: other, hops: c.hops + 1 });
+    const r = await clickAndVerify(hit.el, `Open ${hit.label}`);
+    return { handled: true, ...r };
+  }
+  // Not on this page: ask graph memory for a known page and the shortest click path to it.
+  const prof = await profileStore.active();
+  if (!prof.prefs.graphMemory) return { handled: sectionMissing(target), ok: false, note: `"${target}" is not on this page, and graph memory is off in your profile.` };
+  let note = "";
+  try {
+    const cur = pageKey();
+    let best = await graphMemory.read(prof.id, (g) => g.findPages(target, cur)[0]);
+    if (!best || best.score < 0.75) {
+      const ex = await exploreSite(prof.id, target);
+      note = `Read ${ex.fetched} linked pages of this site (GET only, no scripts run). `;
+      best = await graphMemory.read(prof.id, (g) => g.findPages(target, cur)[0]);
+    }
+    if (best && best.score >= 0.75) {
+      const path = await graphMemory.read(prof.id, (g) => g.pathTo(cur, best!.key));
+      if (path && path.length) {
+        const hop = path[0];
+        const link = deepQuerySelectorAll<HTMLAnchorElement>("a[href]").find((a) => visible(a) && isOtherPageLink(a) === hop.to)
+          || deepQuerySelectorAll<HTMLAnchorElement>("a[href]").find((a) => isOtherPageLink(a) === hop.to);
+        if (link) {
+          if (c.hops >= MAX_HOPS) return { handled: true, ok: false, note: `Stopped after ${MAX_HOPS} page changes without reaching "${target}".` };
+          const remainingAfter = path.length > 1 ? [toText({ kind: "navigate", target }), ...rest] : rest;
+          saveContinuation({ ...c, remaining: remainingAfter, expectKey: hop.to, hops: c.hops + 1, usedGraph: true });
+          const r = await clickAndVerify(link, `Open ${labelOf(link) || hop.label}`);
+          return { handled: true, ...r, usedGraph: true, nextRemaining: remainingAfter, note: `${note}Graph memory knows "${best.title}" (${path.length} click${path.length > 1 ? "s" : ""} away: ${path.map((p) => `"${p.label}"`).join(" → ")}). ${r.note}` };
+        }
+      }
+      return { handled: true, ok: false, usedGraph: true, note: `${note}Graph memory knows "${best.title}" but no link path to it from this page.` };
+    }
+  } catch (e) {
+    return { handled: true, ok: false, note: `"${target}" is not on this page. Graph memory unavailable: ${(e as Error).message || e}` };
+  }
+  if (!sectionMissing(target)) return { handled: false, ok: false, note: "" };
+  return { handled: true, ok: false, note: `${note}I can't find "${target}" on this page or on any page of this site that I have seen.` };
+}
+/** true when no heading/section/id on the page matches (so the old in-page scroll gate has nothing to do). */
+function sectionMissing(target: string): boolean {
+  const els = deepQuerySelectorAll<HTMLElement>("h1,h2,h3,h4,section[id],[id]").filter((e) => !e.closest("[data-g4-widget],[data-eo-widget]"));
+  return !els.some((e) => matchScore(e.id ? e.id.replace(/[-_]/g, " ") : "", target) >= 0.9 || (/^H\d$/.test(e.tagName) && matchScore(e.textContent || "", target) >= 0.9));
+}
+
+async function doRemove(item: string): Promise<StepResult> {
+  const rx = /\b(remove|delete|trash|discard)\b/i;
+  const btns = deepQuerySelectorAll<HTMLElement>("button, [role=button], a[href], input[type=button]").filter((b) => visible(b) && (rx.test(labelOf(b)) || rx.test(b.getAttribute("title") || "")));
+  if (!btns.length) return { ok: false, note: "I can't find a Remove button on this page." };
+  const scored = btns.map((b) => {
+    let row: HTMLElement | null = b.parentElement; while (row && row !== document.body && matchScore(row.innerText || "", item) < 0.85 && !row.matches("li,tr,article,[role=row],[role=listitem]")) row = row.parentElement;
+    return { b, s: Math.max(matchScore(labelOf(b), `remove ${item}`), row ? matchScore(row.innerText || "", item) : 0) };
+  }).sort((a, b) => b.s - a.s);
+  if (scored[0].s < 0.85) return { ok: false, note: `I can't find "${item}" with a Remove button here.` };
+  const r = await clickAndVerify(scored[0].b, `Remove ${item}`);
+  return r.ok ? { ok: true, note: `Removed ${item}. ${r.note}` } : r;
+}
+
+async function doCreate(thing: string, name: string): Promise<StepResult> {
+  const opener = [findClickable(`new ${thing}`), findClickable(`add ${thing}`), findClickable(`create ${thing}`), findClickable("new")].filter(Boolean).sort((a, b) => b!.score - a!.score)[0];
+  if (!opener || opener.score < 0.85) return { ok: false, note: `I can't find a "New ${thing}" button on this page.` };
+  const gate = await confirmClick(opener.el, `New ${thing}`); if (!gate.ok) return { ok: false, note: gate.note };
+  const before = new Set(deepQuerySelectorAll<HTMLInputElement>("input, textarea").filter(visible));
+  clickEl(opener.el);
+  await new Promise((r) => setTimeout(r, 350));
+  const act = document.activeElement as HTMLInputElement | null;
+  const fresh = deepQuerySelectorAll<HTMLInputElement>("input[type=text], input:not([type]), textarea").filter((i) => visible(i) && !before.has(i) && !isSecretField(i));
+  const field = act && /^(INPUT|TEXTAREA)$/.test(act.tagName) && visible(act) && !isSecretField(act) ? act : fresh[0];
+  if (!field) return { ok: false, note: `Pressed "${opener.label}" but no name field appeared.` };
+  field.focus(); setNativeValue(field, name);
+  const o = await observe(() => {
+    // The confirm button nearest to the name field (walk up until a container has one).
+    let ok: HTMLElement | undefined; let box: HTMLElement | null = field.parentElement;
+    while (box && !ok) { ok = Array.from(box.querySelectorAll<HTMLElement>("button, [role=button], input[type=submit]")).find((b) => visible(b) && /^(create|ok|add|save|done|confirm)$/i.test(labelOf(b))); box = box.parentElement; }
+    if (ok) clickEl(ok);
+    else for (const t of ["keydown", "keypress", "keyup"]) field.dispatchEvent(new KeyboardEvent(t, { key: "Enter", code: "Enter", keyCode: 13, which: 13, bubbles: true }));
+  }, 600);
+  const exists = deepQuerySelectorAll<HTMLElement>("*").some((e) => e.childElementCount === 0 && (e.textContent || "").trim() === name && !e.closest("[data-g4-widget]") && visible(e));
+  return exists ? { ok: true, note: `Created ${thing} "${name}".` } : { ok: false, note: `Typed "${name}"${o.changed ? " and the page changed" : ""}, but I can't see "${name}" on the page.` };
+}
+
+function editorRoots(): HTMLElement[] {
+  return deepQuerySelectorAll<HTMLElement>(".monaco-editor, .cm-editor, .CodeMirror, .ace_editor, [contenteditable=true], [contenteditable=''], textarea").filter((e) => visible(e) && !isSecretField(e));
+}
+function editorText(root: HTMLElement): string {
+  if (root.matches("textarea")) return (root as HTMLTextAreaElement).value;
+  const lines = root.querySelector(".view-lines, .cm-content, .CodeMirror-code, .ace_text-layer") as HTMLElement | null;
+  return ((lines || root).innerText || "").replace(/\u00a0/g, " ");
+}
+async function doType(text: string, into: string): Promise<StepResult> {
+  const wantsEditor = /\b(editor|code|file|script|cell)\b/i.test(into);
+  let field: HTMLElement | null = null; let root: HTMLElement | null = null;
+  if (wantsEditor) { root = editorRoots()[0] || null; field = root ? (root.querySelector("textarea, .cm-content, [contenteditable]") as HTMLElement) || root : null; }
+  if (!field) {
+    const inputs = deepQuerySelectorAll<HTMLInputElement>("input:not([type=hidden]):not([type=checkbox]):not([type=radio]), textarea, [contenteditable=true]").filter(visible);
+    const best = inputs.map((el) => ({ el, s: matchScore(labelOf(el) || el.name || el.id, into) })).sort((a, b) => b.s - a.s)[0];
+    if (best && best.s >= 0.6) field = best.el;
+  }
+  if (!field) return { ok: false, note: `I can't find "${into}" on this page.` };
+  if (isSecretField(field)) return { ok: false, note: "That is a password, card or code field. I never type into those; please type it yourself." };
+  const before = root ? editorText(root) : (field as HTMLInputElement).value;
+  field.focus();
+  if (root && !root.matches("textarea")) {
+    let inserted = document.execCommand?.("insertText", false, text);
+    await new Promise((r) => setTimeout(r, 200));
+    if (!inserted || !editorText(root).includes(text.slice(0, 12))) {
+      // Monaco exposes its editors at runtime; use them only when the DOM insert did not land.
+      const mon = (window as unknown as { monaco?: { editor?: { getEditors?: () => Array<{ trigger: (s: string, h: string, p: unknown) => void; getValue: () => string }> } } }).monaco;
+      const ed = mon?.editor?.getEditors?.()[0];
+      if (ed) { ed.trigger("edge-operator", "type", { text }); inserted = ed.getValue().includes(text); }
+    }
+    await new Promise((r) => setTimeout(r, 200));
+    const now = editorText(root);
+    return now.includes(text.slice(0, 12)) && now !== before ? { ok: true, note: `Typed \`${text}\` into the editor.` } : { ok: false, note: "I typed into the editor, but the text did not appear." };
+  }
+  if ((field as HTMLElement).isContentEditable) document.execCommand("insertText", false, text);
+  else setNativeValue(field as HTMLInputElement, (field as HTMLInputElement).value ? `${(field as HTMLInputElement).value}${text}` : text);
+  const now = (field as HTMLInputElement).value ?? field.textContent;
+  return String(now).includes(text) ? { ok: true, note: `Typed "${text}" into ${labelOf(field) || into}.` } : { ok: false, note: "The text did not stay in the field." };
+}
+
+async function doClick(target: string, c: Continuation, rest: string[]): Promise<StepResult> {
+  const hit = findClickable(target);
+  if (!hit || hit.score < 0.85) return { ok: false, note: `I can't find "${target}" on this page.` };
+  const other = isOtherPageLink(hit.el);
+  if (other) saveContinuation({ ...c, remaining: rest, expectKey: other, hops: c.hops + 1 });
+  return clickAndVerify(hit.el, hit.label);
+}
+
+// ---------- orchestration ----------
+
+/**
+ * Runs a goal (or resumes one after a page load). Returns false when the goal is not a web task this planner
+ * knows, so the caller can use the normal chat pipeline.
+ */
+export async function runWebTask(goal: string, emit: Emit, resume?: Continuation): Promise<boolean> {
+  let c: Continuation;
+  if (resume) {
+    c = resume; clearContinuation();
+    const arrived = !c.expectKey || pageKey() === c.expectKey;
+    emit(`${arrived ? "Now on" : "Landed on"} **${document.title || location.pathname}**${arrived ? "" : ` (expected ${c.expectKey})`}. Continuing: *${c.goal}*`, { ok: arrived });
+    c.log.push({ step: c.pendingStep || "page change", ok: arrived, note: arrived ? `now on ${pageKey()}` : `expected ${c.expectKey}, got ${pageKey()}` });
+    if (!arrived) { emit(`✗ Expected ${c.expectKey}, but this is ${pageKey()}. Stopping.`, { ok: false }); c.remaining = []; }
+  } else {
+    const prof = await profileStore.active().catch(() => null);
+    let steps = parseGoal(goal);
+    let routineId: string | undefined;
+    if (prof?.prefs.graphMemory) {
+      const saved = await graphMemory.read(prof.id, (g) => g.findRoutineByGoal(goal)).catch(() => null);
+      if (saved && saved.steps.length && (!steps || saved.name.toLowerCase() === goal.trim().toLowerCase())) { steps = saved.steps.map((s) => parseGoal(s)?.[0]).filter(Boolean) as Intent[]; routineId = saved.id; emit(`Running your saved routine **${saved.name}** (${saved.steps.length} steps).`); }
+    }
+    if (!steps) return false;
+    c = { goal, remaining: steps.map(toText), log: [], hops: 0, ts: Date.now(), routineId };
+    if (steps.length > 1) emit(`Plan: ${steps.map((s, k) => `${k + 1}. ${describe(s)}`).join(" · ")}`);
+  }
+  await recordCurrentPage().catch(() => undefined);
+
+  let usedGraph = !!c.usedGraph;
+  while (c.remaining.length) {
+    const stepText = c.remaining[0]; const rest = c.remaining.slice(1);
+    const step = parseGoal(stepText)?.[0];
+    if (!step) { c.log.push({ step: stepText, ok: false, note: "could not parse" }); break; }
+    c.remaining = rest;
+    c.pendingStep = describe(step);
+    let r: StepResult;
+    switch (step.kind) {
+      case "pay": r = await doPay(); break;
+      case "search": r = await doSearch(step.term, { ...c }); break;
+      case "filter": r = await doFilter(step.text); break;
+      case "addToCart": {
+        r = await doAddToCart(step, c, rest);
+        if (r.searchFirst) {
+          if (c.log.some((l) => l.step === `search for "${r.searchFirst}"`)) { r = { ok: false, note: `I searched for "${r.searchFirst}" but can't find it in the results.` }; break; }
+          emit(r.note);
+          c.remaining = [toText({ kind: "search", term: r.searchFirst }), stepText, ...rest];
+          continue;
+        }
+        break;
+      }
+      case "navigate": {
+        const n = await doNavigate(step.target, c, rest);
+        if (!n.handled) { if (!c.log.length && !resume) return false; r = { ok: false, note: `"${step.target}" is a section of this page; use "scroll to ${step.target}".` }; }
+        else r = n;
+        break;
+      }
+      case "create": r = await doCreate(step.thing, step.name); break;
+      case "type": r = await doType(step.text, step.into); break;
+      case "click": r = await doClick(step.target, c, rest); break;
+      case "remove": r = await doRemove(step.item); break;
+    }
+    usedGraph ||= !!r.usedGraph;
+    if (r.ok && r.nextRemaining) c.remaining = r.nextRemaining;
+    c.log.push({ step: describe(step), ok: r.ok, note: r.note });
+    emit(`${r.ok ? "✓" : "✗"} ${r.note}`, { ok: r.ok });
+    if (!r.ok) break;
+    await recordCurrentPage().catch(() => undefined);
+  }
+  clearContinuation();
+  const allOk = c.log.length > 0 && c.log.every((l) => l.ok) && c.remaining.length === 0;
+  const prof = profileStore.peek();
+  if (prof?.prefs.graphMemory) {
+    if (c.routineId) await graphMemory.write(prof.id, (g) => g.markRoutineRun(c.routineId!, allOk)).catch(() => undefined);
+    else if (allOk && (parseGoal(c.goal)?.length || 0) > 1) {
+      const steps = parseGoal(c.goal)!.map(toText);
+      const id = `r_${Date.now().toString(36)}`;
+      await graphMemory.write(prof.id, (g) => g.saveRoutine({ id, name: c.goal.slice(0, 60), goal: c.goal, steps, startKey: pageKey() })).catch(() => undefined);
+      emit(`Saved as a routine in profile **${prof.name}**. Say *"${c.goal.slice(0, 60)}"* again or press Run in Profiles.`);
+    }
+  }
+  emit(`${allOk ? "Done" : "Stopped"}: ${c.log.filter((l) => l.ok).length}/${c.log.length} steps verified on the page. Decided by: ${DECIDER}${usedGraph ? `, ${GRAPH_DECIDER}` : ""}.`, { ok: allOk, final: true });
+  return true;
+}

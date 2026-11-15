@@ -1,0 +1,220 @@
+[
+  {
+    "arm": "baseline",
+    "task": "H1",
+    "rep": 0,
+    "pass": false,
+    "ms": 46568,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "te to q: Navigated viewport towards navigate to qNavigated viewport towards navigate to q[scrollY: 0px]Save to WorkflowsRepeatInstant Actions & Workflows· 2msRoutines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Home2 stepsSearch1 step/shop/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "H2",
+    "rep": 0,
+    "pass": false,
+    "ms": 47380,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/search.html",
+      "search": "?q=headphones",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "peatInstant Actions & Workflows· 3msRoutines on this page7AddSearch: Search products1 stepAdd acme-pro-headphones to Cart1 stepAdd nova-studio-headphones to Cart1 stepCommit Configuration (Apply filters)1 stepFocus Search & Filter1 stepExplore FixtureMart — Search2 stepsSearch1 step/shop/search.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "H3",
+    "rep": 0,
+    "pass": false,
+    "ms": 45800,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/search.html",
+      "search": "?cat=keyboards",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "Please select the intended action below: Routines on this page7AddSearch: Search products1 stepAdd acme-mech-keyboard to Cart1 stepAdd nova-slim-keyboard to Cart1 stepCommit Configuration (Apply filters)1 stepFocus Search & Filter1 stepExplore FixtureMart — Search2 stepsSearch1 step/shop/search.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "H4",
+    "rep": 0,
+    "pass": false,
+    "ms": 45876,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/product.html",
+      "search": "?id=nova-classic-watch",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "ore watches)95%Cart (0) (HomeDeals)3%FixtureMart (HomeDealsCart (0))1%Deals (Home Cart (0))1%Quantity1%I detected candidate elements matching your goal on the page. Please select the intended action below: Routines on this page2AddSearch: Search products1 stepAdd cart to Cart1 step/shop/product.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "H5",
+    "rep": 0,
+    "pass": false,
+    "ms": 45673,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "als (Home Cart (0))10%Keyboards (Headphones Watches)10%I detected candidate elements matching your goal on the page. Please select the intended action below: Routines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Home2 stepsSearch1 step/shop/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "H6",
+    "rep": 0,
+    "pass": false,
+    "ms": 46291,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/cart.html",
+      "search": "",
+      "cart": [
+        {
+          "id": "zen-buds",
+          "qty": 1
+        },
+        {
+          "id": "acme-fit-watch",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "irectly to navigate to remove zen wireless buds from my cart elementNavigated directly to navigate to remove zen wireless buds from my cart element[scrollY: 0px]Save to WorkflowsRepeatInstant Actions & Workflows· 1602msNew message↓Routines on this page1AddSearch: Search products1 step/shop/cart.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "H7",
+    "rep": 0,
+    "pass": false,
+    "ms": 47055,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/checkout.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "iewportExecuted Navigate to deals: Navigated viewport towards navigate to dealsNavigated viewport towards navigate to deals[scrollY: 0px]Save to WorkflowsRepeatInstant Actions & Workflows· 1msRoutines on this page2AddSearch: Search products1 stepExplore FixtureMart — Checko2 steps/shop/checkout.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "H8",
+    "rep": 0,
+    "pass": false,
+    "ms": 46971,
+    "decider": "unknown",
+    "final": {
+      "path": "/ide/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": "main.js"
+    },
+    "lastWidgetText": " readme.md: Navigated viewport towards navigate to readme.mdNavigated viewport towards navigate to readme.md[scrollY: 0px]Save to WorkflowsRepeatInstant Actions & Workflows· 2msRoutines on this page3AddSearch: Search products1 stepExplore newfile & wrap4 stepsPlay Game Autopilot1 step/ide/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "H9",
+    "rep": 0,
+    "pass": false,
+    "ms": 46108,
+    "decider": "unknown",
+    "final": {
+      "path": "/ide/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": "main.js"
+    },
+    "lastWidgetText": "s README.md)2%main.js (utils.js README.md)2%utils.js (main.js README.md)2%I detected candidate elements matching your goal on the page. Please select the intended action below: Routines on this page3AddSearch: Search products1 stepExplore newfile & wrap4 stepsPlay Game Autopilot1 step/ide/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "H10",
+    "rep": 0,
+    "pass": false,
+    "ms": 46918,
+    "decider": "unknown",
+    "final": {
+      "path": "/ide/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": "main.js"
+    },
+    "lastWidgetText": " towards completed trajectory (1 steps, 17ms)Navigated viewport towards completed trajectory (1 steps, 17ms)[scrollY: 0px]Save to WorkflowsRepeatInstant Actions & Workflows· 2msRoutines on this page3AddSearch: Search products1 stepExplore newfile & wrap4 stepsPlay Game Autopilot1 step/ide/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "H11",
+    "rep": 0,
+    "pass": false,
+    "ms": 45921,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "tNavigated directly to navigate to my cart and proceed to checkout element[scrollY: 0px]Save to WorkflowsRepeatInstant Actions & Workflows· 1603msNew message↓Routines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Home2 stepsSearch1 step/shop/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "H12",
+    "rep": 0,
+    "pass": true,
+    "ms": 15767,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/checkout.html",
+      "search": "",
+      "cart": [
+        {
+          "id": "zen-buds",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "umberExpiryCVCSubmit (Pay now)I dynamically scanned the page and formulated Shipping (5 fields) into an interactive OpenUI component below. You can edit parameters directly and click Pay now. Routines on this page2AddSearch: Search products1 stepExplore FixtureMart — Checko2 steps/shop/checkout.html",
+    "errors": [],
+    "note": ""
+  }
+]

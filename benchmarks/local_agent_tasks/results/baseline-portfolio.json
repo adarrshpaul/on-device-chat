@@ -1,0 +1,74 @@
+[
+  {
+    "arm": "baseline",
+    "viewport": "desktop",
+    "task": "P1",
+    "goal": "Try it here opens widget",
+    "pass": true,
+    "note": "opened=true api=true",
+    "errors": []
+  },
+  {
+    "arm": "baseline",
+    "viewport": "desktop",
+    "task": "P2",
+    "goal": "go to work",
+    "pass": true,
+    "note": "url=/ scrollY=93",
+    "errors": []
+  },
+  {
+    "arm": "baseline",
+    "viewport": "desktop",
+    "task": "P3",
+    "goal": "open gemma explorer",
+    "pass": false,
+    "note": "url=/ scrollY=1468",
+    "errors": []
+  },
+  {
+    "arm": "baseline",
+    "viewport": "desktop",
+    "task": "P4",
+    "goal": "open the openplc showcase",
+    "pass": false,
+    "note": "url=/ scrollY=0",
+    "errors": []
+  },
+  {
+    "arm": "baseline",
+    "viewport": "mobile",
+    "task": "P1",
+    "goal": "Try it here opens widget",
+    "pass": true,
+    "note": "opened=true api=true",
+    "errors": []
+  },
+  {
+    "arm": "baseline",
+    "viewport": "mobile",
+    "task": "P2",
+    "goal": "go to work",
+    "pass": true,
+    "note": "url=/ scrollY=523",
+    "errors": []
+  },
+  {
+    "arm": "baseline",
+    "viewport": "mobile",
+    "task": "P3",
+    "goal": "open gemma explorer",
+    "pass": false,
+    "note": "url=/ scrollY=2878",
+    "errors": []
+  },
+  {
+    "arm": "baseline",
+    "viewport": "mobile",
+    "task": "P4",
+    "goal": "open the openplc showcase",
+    "pass": false,
+    "note": "url=/ scrollY=1312",
+    "errors": []
+  }
+]

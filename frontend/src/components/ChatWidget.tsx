@@ -30,6 +30,9 @@ import { ChatInput } from "./ChatInput";
 import { EvalsStudio } from "./EvalsStudio";
 import { NavigationHub } from "./NavigationHub";
 import { WorkflowStudio } from "./WorkflowStudio";
+import { ProfilePanel } from "./ProfilePanel";
+import { pendingContinuation } from "../lib/webTask/planner";
+import { activateMemory, recordCurrentPage } from "../lib/webTask/recorder";
 import { workflowStore } from "../lib/workflowStore";
 import { WebWorkflow } from "../lib/types";
 import { detectSitePersona, SitePersona } from "../lib/sitePersona";
@@ -53,7 +56,7 @@ export interface ChatWidgetProps {
 export default function ChatWidget({ config = {} }: ChatWidgetProps) {
   const [isOpen, setIsOpen] = useState(() => {
     try {
-      return (config.defaultOpen ?? false) || Boolean(NavPersistenceManager.getPendingTask());
+      return (config.defaultOpen ?? false) || Boolean(NavPersistenceManager.getPendingTask()) || Boolean(pendingContinuation());
     } catch {
       return config.defaultOpen ?? false;
     }
@@ -67,6 +70,12 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
     } catch {}
     return "right";
   });
+  // Graph memory starts recording this site only after the user opens the widget here once.
+  useEffect(() => {
+    if (!isOpen) return;
+    activateMemory();
+    recordCurrentPage().catch(() => undefined);
+  }, [isOpen]);
   const [isCompactMode, setIsCompactMode] = useState<boolean>(false);
   const [isGhostMode, setIsGhostMode] = useState<boolean>(false);
   const [isMobileExpanded, setIsMobileExpanded] = useState<boolean>(false);
@@ -641,7 +650,7 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
           }
           className={`w-full ${
             isMobileExpanded ? "h-[92dvh] max-h-[92dvh]" : "h-[75dvh] max-h-[85dvh]"
-          } sm:w-[440px] sm:h-[650px] sm:max-h-[88vh] sm:max-w-[calc(100vw-32px)] g4-window-card rounded-t-[14px] sm:rounded-[8px] shadow-2xl flex flex-col sm:mb-3 overflow-hidden transition-all duration-300 animate-in fade-in slide-in-from-bottom-5 overscroll-contain relative ${
+          } ${isLoading ? "eo-peek" : ""} sm:w-[440px] sm:h-[650px] sm:max-h-[88vh] sm:max-w-[calc(100vw-32px)] g4-window-card rounded-t-[14px] sm:rounded-[8px] shadow-2xl flex flex-col sm:mb-3 overflow-hidden transition-all duration-300 animate-in fade-in slide-in-from-bottom-5 overscroll-contain relative ${
             isGhostMode ? "opacity-35 hover:opacity-100 transition-opacity duration-300" : ""
           }`}
         >
@@ -1432,6 +1441,10 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
                 </div>
               )}
             </div>
+          )}
+
+          {activeTab === "profiles" && (
+            <ProfilePanel onRunRoutine={(goal) => { setActiveTab("chat"); sendMessage(goal); }} />
           )}
 
           {/* Tab 5: Workflows & Automations Studio */}

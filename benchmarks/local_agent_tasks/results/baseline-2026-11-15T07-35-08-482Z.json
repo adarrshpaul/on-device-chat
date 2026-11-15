@@ -1,0 +1,386 @@
+[
+  {
+    "arm": "baseline",
+    "task": "S1",
+    "rep": 0,
+    "pass": false,
+    "ms": 45770,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "te to q: Navigated viewport towards navigate to qNavigated viewport towards navigate to q[scrollY: 0px]Save to WorkflowsRepeatInstant Actions & Workflows· 2msRoutines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Home2 stepsSearch1 step/shop/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "S2",
+    "rep": 0,
+    "pass": false,
+    "ms": 45890,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/search.html",
+      "search": "?q=headphones",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "peatInstant Actions & Workflows· 1msRoutines on this page7AddSearch: Search products1 stepAdd acme-pro-headphones to Cart1 stepAdd nova-studio-headphones to Cart1 stepCommit Configuration (Apply filters)1 stepFocus Search & Filter1 stepExplore FixtureMart — Search2 stepsSearch1 step/shop/search.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "S3",
+    "rep": 0,
+    "pass": false,
+    "ms": 45971,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/search.html",
+      "search": "?q=headphones",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "e select the intended action below: Routines on this page7AddSearch: Search products1 stepAdd acme-pro-headphones to Cart1 stepAdd nova-studio-headphones to Cart1 stepCommit Configuration (Apply filters)1 stepFocus Search & Filter1 stepExplore FixtureMart — Search2 stepsSearch1 step/shop/search.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "S4",
+    "rep": 0,
+    "pass": false,
+    "ms": 45730,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/product.html",
+      "search": "?id=zen-buds",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "ed Navigate to my cart: Navigated directly to navigate to my cart elementNavigated directly to navigate to my cart element[scrollY: 0px]Save to WorkflowsRepeatInstant Actions & Workflows· 1604msNew message↓Routines on this page2AddSearch: Search products1 stepAdd cart to Cart1 step/shop/product.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "S5",
+    "rep": 0,
+    "pass": true,
+    "ms": 15873,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/checkout.html",
+      "search": "",
+      "cart": [
+        {
+          "id": "zen-buds",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": " state delta verification (1 steps executed on live DOM)Why this action? (Inspect evidence)Inspected element \"body\": Tag: | Visible: true | Bounds: 1280x415 at (x:0, y:0) | Text: \"FixtureMart Routines on this page2AddSearch: Search products1 stepExplore FixtureMart — Checko2 steps/shop/checkout.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "S6",
+    "rep": 0,
+    "pass": false,
+    "ms": 45523,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "o navigate to search for keyboard and add the cheapest one to cart element[scrollY: 0px]Save to WorkflowsRepeatInstant Actions & Workflows· 1604msNew message↓Routines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Home2 stepsSearch1 step/shop/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "S7",
+    "rep": 0,
+    "pass": false,
+    "ms": 49317,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "gate to checkout elementNavigated directly to navigate to checkout element[scrollY: 0px]Save to WorkflowsRepeatInstant Actions & Workflows· 1604msNew message↓Routines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Home2 stepsSearch1 step/shop/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "I1",
+    "rep": 0,
+    "pass": false,
+    "ms": 46065,
+    "decider": "unknown",
+    "final": {
+      "path": "/ide/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": "main.js"
+    },
+    "lastWidgetText": " to utils.js: Navigated viewport towards navigate to utils.jsNavigated viewport towards navigate to utils.js[scrollY: 0px]Save to WorkflowsRepeatInstant Actions & Workflows· 2msRoutines on this page3AddSearch: Search products1 stepExplore newfile & wrap4 stepsPlay Game Autopilot1 step/ide/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "I2",
+    "rep": 0,
+    "pass": false,
+    "ms": 46071,
+    "decider": "unknown",
+    "final": {
+      "path": "/ide/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": "main.js"
+    },
+    "lastWidgetText": " towards completed trajectory (1 steps, 23ms)Navigated viewport towards completed trajectory (1 steps, 23ms)[scrollY: 0px]Save to WorkflowsRepeatInstant Actions & Workflows· 2msRoutines on this page3AddSearch: Search products1 stepExplore newfile & wrap4 stepsPlay Game Autopilot1 step/ide/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "I3",
+    "rep": 0,
+    "pass": false,
+    "ms": 46483,
+    "decider": "unknown",
+    "final": {
+      "path": "/ide/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": "main.js"
+    },
+    "lastWidgetText": " towards completed trajectory (1 steps, 19ms)Navigated viewport towards completed trajectory (1 steps, 19ms)[scrollY: 0px]Save to WorkflowsRepeatInstant Actions & Workflows· 1msRoutines on this page3AddSearch: Search products1 stepExplore newfile & wrap4 stepsPlay Game Autopilot1 step/ide/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "I4",
+    "rep": 0,
+    "pass": false,
+    "ms": 46649,
+    "decider": "unknown",
+    "final": {
+      "path": "/ide/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": "main.js"
+    },
+    "lastWidgetText": " towards completed trajectory (1 steps, 26ms)Navigated viewport towards completed trajectory (1 steps, 26ms)[scrollY: 0px]Save to WorkflowsRepeatInstant Actions & Workflows· 2msRoutines on this page3AddSearch: Search products1 stepExplore newfile & wrap4 stepsPlay Game Autopilot1 step/ide/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "S1",
+    "rep": 1,
+    "pass": false,
+    "ms": 46555,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "te to q: Navigated viewport towards navigate to qNavigated viewport towards navigate to q[scrollY: 0px]Save to WorkflowsRepeatInstant Actions & Workflows· 2msRoutines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Home2 stepsSearch1 step/shop/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "S2",
+    "rep": 1,
+    "pass": false,
+    "ms": 47347,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/search.html",
+      "search": "?q=headphones",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "peatInstant Actions & Workflows· 2msRoutines on this page7AddSearch: Search products1 stepAdd acme-pro-headphones to Cart1 stepAdd nova-studio-headphones to Cart1 stepCommit Configuration (Apply filters)1 stepFocus Search & Filter1 stepExplore FixtureMart — Search2 stepsSearch1 step/shop/search.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "S3",
+    "rep": 1,
+    "pass": false,
+    "ms": 46234,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/search.html",
+      "search": "?q=headphones",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "e select the intended action below: Routines on this page7AddSearch: Search products1 stepAdd acme-pro-headphones to Cart1 stepAdd nova-studio-headphones to Cart1 stepCommit Configuration (Apply filters)1 stepFocus Search & Filter1 stepExplore FixtureMart — Search2 stepsSearch1 step/shop/search.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "S4",
+    "rep": 1,
+    "pass": false,
+    "ms": 45713,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/product.html",
+      "search": "?id=zen-buds",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "ed Navigate to my cart: Navigated directly to navigate to my cart elementNavigated directly to navigate to my cart element[scrollY: 0px]Save to WorkflowsRepeatInstant Actions & Workflows· 1603msNew message↓Routines on this page2AddSearch: Search products1 stepAdd cart to Cart1 step/shop/product.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "S5",
+    "rep": 1,
+    "pass": true,
+    "ms": 15709,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/checkout.html",
+      "search": "",
+      "cart": [
+        {
+          "id": "zen-buds",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": " state delta verification (1 steps executed on live DOM)Why this action? (Inspect evidence)Inspected element \"body\": Tag: | Visible: true | Bounds: 1280x415 at (x:0, y:0) | Text: \"FixtureMart Routines on this page2AddSearch: Search products1 stepExplore FixtureMart — Checko2 steps/shop/checkout.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "S6",
+    "rep": 1,
+    "pass": false,
+    "ms": 45414,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "o navigate to search for keyboard and add the cheapest one to cart element[scrollY: 0px]Save to WorkflowsRepeatInstant Actions & Workflows· 1604msNew message↓Routines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Home2 stepsSearch1 step/shop/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "S7",
+    "rep": 1,
+    "pass": false,
+    "ms": 49196,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "gate to checkout elementNavigated directly to navigate to checkout element[scrollY: 0px]Save to WorkflowsRepeatInstant Actions & Workflows· 1603msNew message↓Routines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Home2 stepsSearch1 step/shop/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "I1",
+    "rep": 1,
+    "pass": false,
+    "ms": 47368,
+    "decider": "unknown",
+    "final": {
+      "path": "/ide/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": "main.js"
+    },
+    "lastWidgetText": " to utils.js: Navigated viewport towards navigate to utils.jsNavigated viewport towards navigate to utils.js[scrollY: 0px]Save to WorkflowsRepeatInstant Actions & Workflows· 2msRoutines on this page3AddSearch: Search products1 stepExplore newfile & wrap4 stepsPlay Game Autopilot1 step/ide/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "I2",
+    "rep": 1,
+    "pass": false,
+    "ms": 47399,
+    "decider": "unknown",
+    "final": {
+      "path": "/ide/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": "main.js"
+    },
+    "lastWidgetText": " towards completed trajectory (1 steps, 14ms)Navigated viewport towards completed trajectory (1 steps, 14ms)[scrollY: 0px]Save to WorkflowsRepeatInstant Actions & Workflows· 2msRoutines on this page3AddSearch: Search products1 stepExplore newfile & wrap4 stepsPlay Game Autopilot1 step/ide/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "I3",
+    "rep": 1,
+    "pass": false,
+    "ms": 46652,
+    "decider": "unknown",
+    "final": {
+      "path": "/ide/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": "main.js"
+    },
+    "lastWidgetText": " towards completed trajectory (1 steps, 27ms)Navigated viewport towards completed trajectory (1 steps, 27ms)[scrollY: 0px]Save to WorkflowsRepeatInstant Actions & Workflows· 1msRoutines on this page3AddSearch: Search products1 stepExplore newfile & wrap4 stepsPlay Game Autopilot1 step/ide/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline",
+    "task": "I4",
+    "rep": 1,
+    "pass": false,
+    "ms": 46610,
+    "decider": "unknown",
+    "final": {
+      "path": "/ide/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": "main.js"
+    },
+    "lastWidgetText": " towards completed trajectory (1 steps, 22ms)Navigated viewport towards completed trajectory (1 steps, 22ms)[scrollY: 0px]Save to WorkflowsRepeatInstant Actions & Workflows· 2msRoutines on this page3AddSearch: Search products1 stepExplore newfile & wrap4 stepsPlay Game Autopilot1 step/ide/index.html",
+    "errors": [],
+    "note": ""
+  }
+]

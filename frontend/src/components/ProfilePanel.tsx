@@ -1,0 +1,173 @@
+import React, { useCallback, useEffect, useState } from "react";
+import { profileStore, looksSensitive, type Profile } from "../lib/memory/profileStore";
+import { graphMemory, type GraphStatus } from "../lib/memory/graphMemory";
+import type { RoutineRecord } from "../lib/memory/graphCore";
+import { deleteAllLocalData, deleteProfile, exportAllLocalData, exportProfile, importProfile } from "../lib/memory/localData";
+import { activateMemory } from "../lib/webTask/recorder";
+
+interface Props { onRunRoutine: (goal: string) => void }
+
+function download(name: string, data: unknown) {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+  const a = document.createElement("a"); a.href = url; a.download = name; a.style.display = "none";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+const btn = "min-h-[44px] px-3 rounded-[8px] text-[13px] font-medium border border-white/10 bg-white/5 hover:bg-white/10 text-gray-100 cursor-pointer disabled:opacity-40";
+const danger = "min-h-[44px] px-3 rounded-[8px] text-[13px] font-medium border border-red-500/40 bg-red-950/40 hover:bg-red-900/50 text-red-100 cursor-pointer";
+const card = "rounded-[10px] border border-white/10 bg-white/[0.03] p-3 space-y-2";
+
+export const ProfilePanel: React.FC<Props> = ({ onRunRoutine }) => {
+  const [profiles, setProfiles] = useState<Profile[]>([]);
+  const [active, setActive] = useState<Profile | null>(null);
+  const [status, setStatus] = useState<GraphStatus>(graphMemory.status);
+  const [stats, setStats] = useState<{ pages: number; links: number; routines: number } | null>(null);
+  const [routines, setRoutines] = useState<RoutineRecord[]>([]);
+  const [newName, setNewName] = useState("");
+  const [notes, setNotes] = useState("");
+  const [msg, setMsg] = useState<string>("");
+  const [confirmWipe, setConfirmWipe] = useState<"" | "profile" | "all">("");
+  const [withModels, setWithModels] = useState(false);
+  const [wiped, setWiped] = useState<string>("");
+
+  const refresh = useCallback(async () => {
+    try {
+      const a = await profileStore.active();
+      setActive(a); setNotes(a.prefs.notes); setProfiles(await profileStore.list());
+      if (a.prefs.graphMemory) {
+        activateMemory();
+        const [s, r] = await graphMemory.read(a.id, (g) => [g.stats(), g.listRoutines()] as const);
+        setStats(s); setRoutines(r);
+      } else { setStats(null); setRoutines([]); }
+    } catch (e) { setMsg(`Error: ${(e as Error).message || e}`); }
+  }, []);
+
+  useEffect(() => { const u = graphMemory.onStatus(setStatus); refresh(); return u; }, [refresh]);
+
+  const act = (fn: () => Promise<unknown>, ok: string) => async () => {
+    try { await fn(); setMsg(ok); await refresh(); } catch (e) { setMsg(`Error: ${(e as Error).message || e}`); }
+  };
+
+  const statusLine =
+    status.state === "ready" ? `ready${status.loadMs !== undefined ? ` (opened in ${status.loadMs} ms)` : ""}`
+    : status.state === "loading" ? "loading the engine (about 1.4 MB, once per visit)…"
+    : status.state === "error" ? `unavailable: ${status.error}`
+    : "not loaded yet (loads on first use)";
+
+  if (wiped) return (
+    <div className="flex-1 overflow-y-auto p-3 space-y-3 text-[13px] text-gray-200" data-testid="profile-panel">
+      <p role="status" className="text-emerald-300">{wiped}</p>
+      <button className={btn} onClick={() => { setWiped(""); refresh(); }}>Start again with a new profile</button>
+    </div>
+  );
+
+  return (
+    <div className="flex-1 overflow-y-auto overscroll-contain p-3 space-y-3 text-[13px] text-gray-200" data-testid="profile-panel">
+      <p className="text-[12px] text-gray-400">Profiles, the site map and routines stay in this browser for this site only. Nothing is uploaded.</p>
+
+      <section className={card} aria-label="Profiles">
+        <h3 className="text-[13px] font-semibold text-white">Profile</h3>
+        <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Active profile">
+          {profiles.map((p) => (
+            <button key={p.id} role="radio" aria-checked={active?.id === p.id} className={`${btn} ${active?.id === p.id ? "!border-emerald-400/70 !bg-emerald-900/30" : ""}`}
+              onClick={act(() => profileStore.setActive(p.id), `Switched to ${p.name}.`)}>{p.name}</button>
+          ))}
+        </div>
+        <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (!newName.trim()) return;
+          act(async () => { const p = await profileStore.create(newName); await profileStore.setActive(p.id); setNewName(""); }, `Created profile ${newName.trim()}.`)(); }}>
+          <label className="sr-only" htmlFor="eo-new-profile">New profile name</label>
+          <input id="eo-new-profile" value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="New profile name" maxLength={40}
+            className="flex-1 min-w-0 min-h-[44px] px-3 rounded-[8px] bg-black/30 border border-white/15 text-[14px] text-white" />
+          <button type="submit" className={btn} disabled={!newName.trim()}>Create</button>
+        </form>
+      </section>
+
+      {active && (
+        <section className={card} aria-label="Graph memory">
+          <h3 className="text-[13px] font-semibold text-white">Graph memory</h3>
+          <p className="text-[12px] text-gray-300" data-testid="graph-status">{status.engine}: {statusLine}</p>
+          {stats && <p className="text-[12px] text-gray-400" data-testid="graph-stats">{stats.pages} pages · {stats.links} links · {stats.routines} routines</p>}
+          <label className="flex items-center gap-3 min-h-[44px]">
+            <input type="checkbox" className="w-5 h-5" checked={active.prefs.graphMemory}
+              onChange={(e) => act(() => profileStore.update(active.id, { prefs: { graphMemory: e.target.checked } }), e.target.checked ? "Graph memory on." : "Graph memory off. Saved memory is kept until you delete it.")()} />
+            <span>Remember this site's pages and links</span>
+          </label>
+          <label className="flex items-center gap-3 min-h-[44px]">
+            <input type="checkbox" className="w-5 h-5" checked={active.prefs.learnFromBrowsing} disabled={!active.prefs.graphMemory}
+              onChange={(e) => act(() => profileStore.update(active.id, { prefs: { learnFromBrowsing: e.target.checked } }), "Saved.")()} />
+            <span>Also learn from links I click myself</span>
+          </label>
+          <label className="block text-[12px] text-gray-400" htmlFor="eo-notes">Notes for the agent (no passwords or card numbers)</label>
+          <textarea id="eo-notes" rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={500}
+            className="w-full px-3 py-2 rounded-[8px] bg-black/30 border border-white/15 text-[14px] text-white" />
+          <button className={btn} onClick={() => { if (looksSensitive(notes)) { setMsg("Not saved: this looks like a password or card number."); return; }
+            act(() => profileStore.update(active.id, { prefs: { notes } }), "Notes saved.")(); }}>Save notes</button>
+        </section>
+      )}
+
+      {active?.prefs.graphMemory && (
+        <section className={card} aria-label="Routines">
+          <h3 className="text-[13px] font-semibold text-white">Routines</h3>
+          {!routines.length && <p className="text-[12px] text-gray-400">No routines yet. A goal with two or more steps that all succeed is saved here.</p>}
+          <ul className="space-y-2">
+            {routines.map((r) => (
+              <li key={r.id} className="flex flex-wrap items-center gap-2 justify-between">
+                <div className="min-w-0 flex-1">
+                  <div className="text-white text-[13px] break-words">{r.name}</div>
+                  <div className="text-[11px] text-gray-400">{r.steps.length} steps · ran {r.runs}× ({r.ok} ok, {r.fail} failed)</div>
+                </div>
+                <div className="flex gap-2">
+                  <button className={btn} onClick={() => onRunRoutine(r.name)}>Run</button>
+                  <button className={btn} aria-label={`Delete routine ${r.name}`} onClick={act(() => graphMemory.write(active.id, (g) => g.deleteRoutine(r.id)), "Routine deleted.")}>Delete</button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {active && (
+        <section className={card} aria-label="Your data">
+          <h3 className="text-[13px] font-semibold text-white">Your data</h3>
+          <div className="flex flex-wrap gap-2">
+            <button className={btn} onClick={act(async () => download(`edgeoperator-profile-${active.name}.json`, await exportProfile(active.id)), "Profile exported.")}>Export profile</button>
+            <label className={`${btn} inline-flex items-center`}>
+              Import profile
+              <input type="file" accept="application/json,.json" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; if (!f) return;
+                act(async () => { const p = await importProfile(JSON.parse(await f.text())); await profileStore.setActive(p.id); }, "Profile imported.")(); e.target.value = ""; }} />
+            </label>
+            <button className={btn} onClick={act(async () => download("edgeoperator-all-local-data.json", await exportAllLocalData()), "All local data exported.")}>Export all data</button>
+          </div>
+          {confirmWipe === "" && (
+            <div className="flex flex-wrap gap-2 pt-1">
+              <button className={danger} onClick={() => setConfirmWipe("profile")}>Delete this profile…</button>
+              <button className={danger} onClick={() => setConfirmWipe("all")}>Delete all my data on this site…</button>
+            </div>
+          )}
+          {confirmWipe === "profile" && (
+            <div className="rounded-[8px] border border-red-500/40 p-2 space-y-2" role="alertdialog" aria-label="Confirm profile delete">
+              <p>Delete profile <b>{active.name}</b>, its site map and its {routines.length} routines? This cannot be undone. Chats and workflows are shared by all profiles and stay.</p>
+              <div className="flex gap-2"><button className={danger} onClick={act(async () => { await deleteProfile(active.id); setConfirmWipe(""); }, "Profile deleted.")}>Delete profile</button>
+                <button className={btn} onClick={() => setConfirmWipe("")}>Cancel</button></div>
+            </div>
+          )}
+          {confirmWipe === "all" && (
+            <div className="rounded-[8px] border border-red-500/40 p-2 space-y-2" role="alertdialog" aria-label="Confirm delete all data">
+              <p>Delete every profile, site map, routine, chat, workflow, voice word and permission the agent stored on this site? This cannot be undone. Data of the site itself is not touched.</p>
+              <label className="flex items-center gap-3 min-h-[44px]"><input type="checkbox" className="w-5 h-5" checked={withModels} onChange={(e) => setWithModels(e.target.checked)} />Also delete downloaded AI models</label>
+              <div className="flex gap-2"><button className={danger} onClick={async () => {
+                // No refresh afterwards: reading the active profile would create a new one and write again.
+                try { const r = await deleteAllLocalData({ includeModels: withModels }); setConfirmWipe("");
+                  setWiped(`Deleted ${r.idbDeleted.length} databases, ${r.localKeys + r.sessionKeys} stored keys${r.caches.length ? `, ${r.caches.length} model caches` : ""}.` +
+                    (r.idbNotDeleted.length ? ` NOT deleted yet (still open in another tab of this site?): ${r.idbNotDeleted.join(", ")}. Close other tabs and try again.` : "") +
+                    " Nothing new is stored until you use the agent again.");
+                } catch (e) { setMsg(`Error: ${(e as Error).message || e}`); } }}>Delete everything</button>
+                <button className={btn} onClick={() => setConfirmWipe("")}>Cancel</button></div>
+            </div>
+          )}
+        </section>
+      )}
+      {msg && <p role="status" className="text-[12px] text-emerald-300">{msg}</p>}
+    </div>
+  );
+};
