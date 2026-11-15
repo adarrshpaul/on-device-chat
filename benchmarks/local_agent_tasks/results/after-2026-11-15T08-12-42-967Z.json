@@ -4,7 +4,7 @@
     "task": "S1",
     "rep": 0,
     "pass": true,
-    "ms": 1824,
+    "ms": 1393,
     "decider": "rule-planner",
     "final": {
       "path": "/shop/search.html",
@@ -21,7 +21,7 @@
     "task": "S2",
     "rep": 0,
     "pass": true,
-    "ms": 1450,
+    "ms": 1216,
     "decider": "rule-planner",
     "final": {
       "path": "/shop/search.html",
@@ -38,7 +38,7 @@
     "task": "S3",
     "rep": 0,
     "pass": true,
-    "ms": 1400,
+    "ms": 1249,
     "decider": "rule-planner",
     "final": {
       "path": "/shop/search.html",
@@ -60,7 +60,7 @@
     "task": "S4",
     "rep": 0,
     "pass": true,
-    "ms": 1607,
+    "ms": 1243,
     "decider": "rule-planner",
     "final": {
       "path": "/shop/cart.html",
@@ -77,7 +77,7 @@
     "task": "S5",
     "rep": 0,
     "pass": true,
-    "ms": 15766,
+    "ms": 15291,
     "decider": "rule-planner",
     "final": {
       "path": "/shop/checkout.html",
@@ -99,7 +99,7 @@
     "task": "S6",
     "rep": 0,
     "pass": true,
-    "ms": 1437,
+    "ms": 1430,
     "decider": "unknown",
     "final": {
       "path": "/shop/search.html",
@@ -121,7 +121,7 @@
     "task": "S7",
     "rep": 0,
     "pass": true,
-    "ms": 6110,
+    "ms": 5942,
     "decider": "rule-planner+graph-memory",
     "final": {
       "path": "/shop/checkout.html",
@@ -138,7 +138,7 @@
     "task": "I1",
     "rep": 0,
     "pass": true,
-    "ms": 1836,
+    "ms": 1657,
     "decider": "rule-planner",
     "final": {
       "path": "/ide/index.html",
@@ -155,7 +155,7 @@
     "task": "I2",
     "rep": 0,
     "pass": true,
-    "ms": 2044,
+    "ms": 1577,
     "decider": "rule-planner",
     "final": {
       "path": "/ide/index.html",
@@ -172,7 +172,7 @@
     "task": "I3",
     "rep": 0,
     "pass": true,
-    "ms": 1936,
+    "ms": 1529,
     "decider": "rule-planner",
     "final": {
       "path": "/ide/index.html",
@@ -189,7 +189,7 @@
     "task": "I4",
     "rep": 0,
     "pass": true,
-    "ms": 2137,
+    "ms": 1500,
     "decider": "rule-planner",
     "final": {
       "path": "/ide/index.html",
@@ -206,7 +206,7 @@
     "task": "S1",
     "rep": 1,
     "pass": true,
-    "ms": 1609,
+    "ms": 1211,
     "decider": "rule-planner",
     "final": {
       "path": "/shop/search.html",
@@ -223,7 +223,7 @@
     "task": "S2",
     "rep": 1,
     "pass": true,
-    "ms": 1534,
+    "ms": 1228,
     "decider": "rule-planner",
     "final": {
       "path": "/shop/search.html",
@@ -240,7 +240,7 @@
     "task": "S3",
     "rep": 1,
     "pass": true,
-    "ms": 1428,
+    "ms": 1228,
     "decider": "rule-planner",
     "final": {
       "path": "/shop/search.html",
@@ -262,7 +262,7 @@
     "task": "S4",
     "rep": 1,
     "pass": true,
-    "ms": 1385,
+    "ms": 1236,
     "decider": "rule-planner",
     "final": {
       "path": "/shop/cart.html",
@@ -279,7 +279,7 @@
     "task": "S5",
     "rep": 1,
     "pass": true,
-    "ms": 15618,
+    "ms": 15330,
     "decider": "rule-planner",
     "final": {
       "path": "/shop/checkout.html",
@@ -301,7 +301,7 @@
     "task": "S6",
     "rep": 1,
     "pass": true,
-    "ms": 1374,
+    "ms": 1413,
     "decider": "unknown",
     "final": {
       "path": "/shop/search.html",
@@ -323,7 +323,7 @@
     "task": "S7",
     "rep": 1,
     "pass": true,
-    "ms": 6398,
+    "ms": 5776,
     "decider": "rule-planner+graph-memory",
     "final": {
       "path": "/shop/checkout.html",
@@ -340,7 +340,7 @@
     "task": "I1",
     "rep": 1,
     "pass": true,
-    "ms": 1952,
+    "ms": 1685,
     "decider": "rule-planner",
     "final": {
       "path": "/ide/index.html",
@@ -357,7 +357,7 @@
     "task": "I2",
     "rep": 1,
     "pass": true,
-    "ms": 1829,
+    "ms": 1580,
     "decider": "rule-planner",
     "final": {
       "path": "/ide/index.html",
@@ -374,7 +374,7 @@
     "task": "I3",
     "rep": 1,
     "pass": true,
-    "ms": 1803,
+    "ms": 1615,
     "decider": "rule-planner",
     "final": {
       "path": "/ide/index.html",
@@ -391,7 +391,7 @@
     "task": "I4",
     "rep": 1,
     "pass": true,
-    "ms": 2054,
+    "ms": 1583,
     "decider": "rule-planner",
     "final": {
       "path": "/ide/index.html",
@@ -408,7 +408,7 @@
     "task": "S1",
     "rep": 2,
     "pass": true,
-    "ms": 1401,
+    "ms": 1314,
     "decider": "rule-planner",
     "final": {
       "path": "/shop/search.html",
@@ -425,7 +425,7 @@
     "task": "S2",
     "rep": 2,
     "pass": true,
-    "ms": 1417,
+    "ms": 1203,
     "decider": "rule-planner",
     "final": {
       "path": "/shop/search.html",
@@ -442,7 +442,7 @@
     "task": "S3",
     "rep": 2,
     "pass": true,
-    "ms": 1382,
+    "ms": 1215,
     "decider": "rule-planner",
     "final": {
       "path": "/shop/search.html",
@@ -464,7 +464,7 @@
     "task": "S4",
     "rep": 2,
     "pass": true,
-    "ms": 1360,
+    "ms": 1232,
     "decider": "rule-planner",
     "final": {
       "path": "/shop/cart.html",
@@ -481,7 +481,7 @@
     "task": "S5",
     "rep": 2,
     "pass": true,
-    "ms": 15440,
+    "ms": 15372,
     "decider": "rule-planner",
     "final": {
       "path": "/shop/checkout.html",
@@ -503,7 +503,7 @@
     "task": "S6",
     "rep": 2,
     "pass": true,
-    "ms": 1766,
+    "ms": 1446,
     "decider": "unknown",
     "final": {
       "path": "/shop/search.html",
@@ -525,7 +525,7 @@
     "task": "S7",
     "rep": 2,
     "pass": true,
-    "ms": 6246,
+    "ms": 5969,
     "decider": "rule-planner+graph-memory",
     "final": {
       "path": "/shop/checkout.html",
@@ -542,7 +542,7 @@
     "task": "I1",
     "rep": 2,
     "pass": true,
-    "ms": 1914,
+    "ms": 1580,
     "decider": "rule-planner",
     "final": {
       "path": "/ide/index.html",
@@ -559,7 +559,7 @@
     "task": "I2",
     "rep": 2,
     "pass": true,
-    "ms": 2042,
+    "ms": 1602,
     "decider": "rule-planner",
     "final": {
       "path": "/ide/index.html",
@@ -576,7 +576,7 @@
     "task": "I3",
     "rep": 2,
     "pass": true,
-    "ms": 1982,
+    "ms": 1513,
     "decider": "rule-planner",
     "final": {
       "path": "/ide/index.html",
@@ -593,7 +593,7 @@
     "task": "I4",
     "rep": 2,
     "pass": true,
-    "ms": 1955,
+    "ms": 1574,
     "decider": "rule-planner",
     "final": {
       "path": "/ide/index.html",

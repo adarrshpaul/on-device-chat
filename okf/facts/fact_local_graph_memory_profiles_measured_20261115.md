@@ -45,7 +45,20 @@ evidence: benchmarks/local_agent_tasks/RESULTS.md, benchmarks/local_agent_tasks/
   `assets/on-device-chat/0.5.0/grafeo/` (P5). `loadOnDeviceChat()` + `EdgeOperator.open()` unchanged.
 - Existing `npm test` suite passes. New `npm run test:memory` (graph core 13, intents 22, sensitive 12, registry) passes.
 
+## Review fixes (second commit, same day)
+- The planner never takes phrases that the older gates own (theme, tour, scroll top/bottom, on-screen questions, help).
+  Bare "find X" is no longer a search step. 11 old phrases: planner took 0, page effects same as the deployed build.
+- Every planner action now runs `SafetyGate.runPreHooks` (permission mode) and `checkAndConfirm` (irreversible gate).
+  plan_only blocked add-to-cart, filter, create file and search, with the reason shown.
+- The explorer fetches only links with no query string and no action words (add, buy, order, subscribe, confirm ...).
+  Page keys drop parameters that can carry secrets (token, session, code, email, reset ...).
+- Golden-path e2e on the demo page still passes (cart 0 -> 2). All suites re-run on the final build: same numbers.
+
 ## Limits (do not overclaim)
+- The profile export holds the snapshot key. The signature detects a damaged file. It does not stop a person who edits it.
+- An imported routine whose name equals a typed goal runs instead of the planner's own parse of that goal.
+- Mobile numbers come from Chromium with iPhone emulation. WebKit/iOS Safari was not run (Playwright needs webkit-2370).
+- Planner turns are not saved to sessionStore, so they do not show in Session History.
 - No model decided any of these steps: rule planner over the live DOM. Liquid/Nano were not in the runs.
 - Fixtures are mine. Amazon.com and a real IDE product were NOT tested (embed-only scope. Cross-origin impossible).
 - Continuation is lost if a page load takes > 4 s after the click (the plan then stops. It does not fake success).

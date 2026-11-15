@@ -7,6 +7,12 @@ import { deepQuerySelectorAll, isWidgetElement } from "../domUtils";
 import { graphMemory } from "../memory/graphMemory";
 import { profileStore } from "../memory/profileStore";
 import { matchScore, pageKey } from "./dom";
+
+/** The explorer reads only plain pages: no query string and no action words, so a GET cannot add, buy or subscribe. */
+const ACTION_PATH = /(^|[/_\-.])(add|buy|order|cart\/add|checkout\/|subscribe|confirm|vote|follow|apply|redeem|like|share|claim|join|accept|approve|send|pay)([/_\-.]|$)/i;
+function safeToFetch(l: { key: string; label: string }): boolean {
+  return !l.key.includes("?") && !RISKY.test(l.key) && !RISKY.test(l.label) && !ACTION_PATH.test(l.key);
+}
 import type { PageObservation } from "../memory/graphCore";
 
 const ON_KEY = "eo_memory_on";
@@ -27,7 +33,7 @@ function linksOf(root: ParentNode, base: string): Array<{ label: string; key: st
     let u: URL; try { u = new URL(href, base); } catch { continue; }
     if (u.origin !== location.origin) continue;
     const label = (a.getAttribute("aria-label") || a.textContent || a.getAttribute("title") || "").replace(/\s+/g, " ").trim();
-    out.push({ label, key: u.pathname + u.search });
+    out.push({ label, key: pageKey(u) });
   }
   return out;
 }
@@ -75,7 +81,7 @@ export function hookBrowsing() {
  */
 export async function exploreSite(profileId: string, target: string, budget = 20, depth = 2): Promise<{ fetched: number; found: boolean }> {
   const seen = new Set<string>([pageKey()]);
-  let frontier = observeCurrentPage().links.filter((l) => !RISKY.test(l.key) && !RISKY.test(l.label));
+  let frontier = observeCurrentPage().links.filter(safeToFetch);
   let fetched = 0; let found = false;
   for (let d = 0; d < depth && !found && frontier.length; d++) {
     const next: typeof frontier = [];
@@ -90,14 +96,14 @@ export async function exploreSite(profileId: string, target: string, budget = 20
           if (!res.ok || !(res.headers.get("content-type") || "").includes("text/html")) return null;
           const html = await res.text(); const doc = new DOMParser().parseFromString(html, "text/html");
           const url = new URL(res.url || l.key, location.href);
-          return { key: url.pathname + url.search, title: doc.title || l.label, h1: doc.querySelector("h1")?.textContent?.trim() || "", links: linksOf(doc, url.href) } as PageObservation;
+          return { key: pageKey(url), title: doc.title || l.label, h1: doc.querySelector("h1")?.textContent?.trim() || "", links: linksOf(doc, url.href) } as PageObservation;
         } catch { return null; }
       }));
       fetched += group.length;
       await graphMemory.write(profileId, (g) => { for (const p of pages) if (p) g.recordPage(p); });
       for (const p of pages) if (p) {
         if (Math.max(matchScore(p.title, target), matchScore(p.h1 || "", target)) >= 0.85) found = true;
-        next.push(...p.links.filter((l) => !RISKY.test(l.key) && !RISKY.test(l.label)));
+        next.push(...p.links.filter(safeToFetch));
       }
     }
     frontier = next;

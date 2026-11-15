@@ -41,7 +41,7 @@
     "task": "P5",
     "goal": "graph memory engine loads from the portfolio asset path",
     "pass": true,
-    "note": "GrafeoDB lite 0.6.2 (WASM): ready (opened in 59 ms)",
+    "note": "GrafeoDB lite 0.6.2 (WASM): ready (opened in 57 ms)",
     "errors": []
   },
   {
@@ -86,7 +86,7 @@
     "task": "P5",
     "goal": "graph memory engine loads from the portfolio asset path",
     "pass": true,
-    "note": "GrafeoDB lite 0.6.2 (WASM): ready (opened in 47 ms)",
+    "note": "GrafeoDB lite 0.6.2 (WASM): ready (opened in 45 ms)",
     "errors": []
   }
 ]

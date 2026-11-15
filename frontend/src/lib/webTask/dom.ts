@@ -73,8 +73,11 @@ export function pageSignature(): string {
 }
 function hash(s: string): number { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 
+const SECRET_PARAM = /token|session|sess|sid|auth|key|code|email|mail|reset|pass|otp|sig|signature|nonce|ticket|jwt/i;
+/** pathname + search, without parameters that can carry secrets (they would end up in IndexedDB and exports). */
 export function pageKey(u: string | URL = location.href): string {
   const url = new URL(String(u), location.href);
+  for (const k of Array.from(url.searchParams.keys())) if (SECRET_PARAM.test(k)) url.searchParams.delete(k);
   return url.pathname + url.search;
 }
 export function isOtherPageLink(el: Element): string | null {

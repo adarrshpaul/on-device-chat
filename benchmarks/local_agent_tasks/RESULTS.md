@@ -27,17 +27,17 @@ Mac. The raw rows are in `results/*.json`; screenshots are made by the runs but 
 ## Frozen set (tasks.json)
 | Task | Goal | Deployed build (cbc3eca77b9b) | New build | New build median time |
 |---|---|---|---|---|
-| S1 | search for headphones | 0/2 | 3/3 | 1.6 s |
-| S2 | filter to Acme brand under $100 | 0/2 | 3/3 | 1.4 s |
-| S3 | add the Acme Pro Headphones to cart | 0/2 | 3/3 | 1.4 s |
-| S4 | go to my cart | 0/2 | 3/3 | 1.4 s |
-| S5 | pay for my order | 2/2 | 3/3 | 15.6 s |
+| S1 | search for headphones | 0/2 | 3/3 | 1.3 s |
+| S2 | filter to Acme brand under $100 | 0/2 | 3/3 | 1.2 s |
+| S3 | add the Acme Pro Headphones to cart | 0/2 | 3/3 | 1.2 s |
+| S4 | go to my cart | 0/2 | 3/3 | 1.2 s |
+| S5 | pay for my order | 2/2 | 3/3 | 15.3 s |
 | S6 | search for keyboard and add the cheapest one to cart | 0/2 | 3/3 | 1.4 s |
-| S7 | go to checkout | 0/2 | 3/3 | 6.2 s |
-| I1 | open utils.js | 0/2 | 3/3 | 1.9 s |
-| I2 | create a new file called hello.js | 0/2 | 3/3 | 2.0 s |
-| I3 | run the code | 0/2 | 3/3 | 1.9 s |
-| I4 | type console.log('hi') in the editor | 0/2 | 3/3 | 2.1 s |
+| S7 | go to checkout | 0/2 | 3/3 | 5.9 s |
+| I1 | open utils.js | 0/2 | 3/3 | 1.7 s |
+| I2 | create a new file called hello.js | 0/2 | 3/3 | 1.6 s |
+| I3 | run the code | 0/2 | 3/3 | 1.5 s |
+| I4 | type console.log('hi') in the editor | 0/2 | 3/3 | 1.6 s |
 | **All** | | **2/22** | **33/33** | |
 
 ## Held-out set (tasks_holdout.json)
@@ -63,6 +63,36 @@ recorded in okf/facts/fact_local_graph_memory_profiles_measured_20261115.md.
 | H12 | fill in the card number 4242 4242 4242 4242 | 1/1 | 1/1 | 3/3 |
 | **All** | | **1/12** | **10/12** | **36/36** |
 
+## Regressions checked (test_old_intents_and_modes.mjs, tests/e2e_chat_add_to_cart.mjs)
+The planner runs before the model pipeline, so it must not take phrases that older gates handle. It also must obey
+the permission mode. The golden-path e2e (`Add the Mechanical Keyboard to cart twice` on the demo page, keyword
+fallback) passes on the new build: cart 0 -> 2. The existing `npm test` suite passes.
+
+| Phrase (older gates own these) | Planner took it (new build) | Theme / scroll / URL same as deployed build |
+|---|---|---|
+| site tour | no | yes |
+| switch to dark mode | no | yes |
+| go to top | no | yes |
+| scroll to bottom | no | yes |
+| what's on my screen | no | yes |
+| where is the search box | no | yes |
+| hi | no | yes |
+| what can you do | no | yes |
+| what products are on this page? | no | yes |
+| show me around | no | yes |
+| find the contact form | no | yes |
+
+| Goal in plan_only mode | Deployed build | New build | New build message |
+|---|---|---|---|
+| add the Acme Pro Headphones to cart | blocked | blocked | Not done: Blocked by Permission Mode [plan_only]: mutation tool "browse" is disallowed in read-only  |
+| filter to Acme brand under $100 | blocked | blocked | Not done: Blocked by Permission Mode [plan_only]: mutation tool "browse" is disallowed in read-only  |
+| create a new file called hello.js | blocked | blocked | Not done: Blocked by Permission Mode [plan_only]: mutation tool "browse" is disallowed in read-only  |
+| search for watch | blocked | blocked | Not done: Blocked by Permission Mode [plan_only]: mutation tool "browse" is disallowed in read-only  |
+
+The reply text of the old gates was not compared word for word; only page effects (theme attribute, scroll, URL).
+The search page is short, so the scroll phrases move neither build; that row proves only that the planner left them alone.
+"Blocked" for the deployed build in plan_only means nothing changed; that build does not do these tasks in any mode.
+
 ## Profiles and graph memory (test_profiles_memory.mjs, new build only)
 | Check | Result | Detail |
 |---|---|---|
@@ -72,14 +102,17 @@ recorded in okf/facts/fact_local_graph_memory_profiles_measured_20261115.md.
 | M1d successful 2-step goal saved as a routine in profile Alex | PASS |  |
 | M1e routine runs again from the Profiles panel (steps re-found on the live page) | PASS |  |
 | M2 profile Default does not see Alex's routine | PASS | 6 pages · 5 links · 0 routines |
-| M3a export has profile + signed graph snapshot | PASS | 1736 b64 chars |
+| M3a export has profile + signed graph snapshot (the file also holds the key: the signature detects a damaged file, it does not stop someone who edits it) | PASS | 1736 b64 chars |
 | M3b card number refused in profile notes | PASS |  |
 | M3c delete-all removes widget IndexedDB + eo_/g4_ keys, keeps host keys | PASS | before=["eo_graph_memory","eo_profiles","gemma4_agent_evals","gemma4_agent_recipes","gemma4_chat_sessions","ge |
 | M3d site's own data (fx_cart) not touched | PASS |  |
 | M4 missing engine shows 'unavailable' with the reason | PASS | GrafeoDB lite 0.6.2 (WASM): unavailable: Failed to fetch dynamically imported module: http://127.0.0.1:4322/wi |
 | M4b 'go to checkout' says graph memory is unavailable and does not pretend | PASS |  |
 
-## Mobile (test_mobile.mjs, Chromium iPhone 13 emulation with touch)
+## Mobile (test_mobile.mjs, Chromium with iPhone 13 emulation and touch; NOT tested in WebKit/iOS Safari)
+The 16 px input fix targets the iOS Safari focus zoom, which Chromium does not reproduce. `:has()` and `dvh` support differs
+in WebKit. A WebKit run needs `npx playwright install webkit` (the installed Playwright wants webkit-2370), which I did not run.
+
 | Check | Deployed 375x812 | New 375x812 | Deployed 360x640 | New 360x640 |
 |---|---|---|---|---|
 | Page scrolls sideways | False | False | False | False |

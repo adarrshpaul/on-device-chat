@@ -23,4 +23,5 @@ eq("go to my cart and proceed to checkout", [{ kind: "navigate", target: "cart" 
 eq("fill in the card number 4242 4242 4242 4242", [{ kind: "pay", text: "fill in the card number 4242 4242 4242 4242" }]);
 eq("remove Zen Wireless Buds from my cart", [{ kind: "remove", item: "Zen Wireless Buds" }]);
 eq("go to pricing and tell me the cheapest plan", null);
+for (const g of ["switch to dark mode", "show me around", "go to top", "scroll to bottom", "show me what's on my screen", "what's on this page", "site tour", "hi", "what can you do", "find the contact form", "take me to the top", "summarize this page"]) eq(g, null);
 console.log(`${pass} passed, ${fail} failed`); process.exitCode = fail ? 1 : 0;

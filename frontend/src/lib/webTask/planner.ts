@@ -55,11 +55,18 @@ export function shouldTake(goal: string): boolean {
   return true;
 }
 
-async function confirmClick(el: HTMLElement, what: string): Promise<{ ok: boolean; note: string }> {
-  const res = await SafetyGate.checkAndConfirm({ actionType: "click", element: el, targetDescription: what });
-  if (!res.allowed) return { ok: false, note: `Not clicked: ${res.reason || res.classification.reason || "blocked by the safety gate"}` };
+/**
+ * The same two checks the agent harness runs before a tool: the permission mode (plan_only blocks, ask_all asks)
+ * and the irreversible-action gate (pay, delete, send … need the user's confirmation in the widget).
+ */
+async function gate(action: "click" | "type" | "select" | "submit", el: HTMLElement | null, what: string, value?: string): Promise<{ ok: boolean; note: string }> {
+  const pre = await SafetyGate.runPreHooks("browse", { action, target: what, ...(value !== undefined ? { text: value } : {}) });
+  if (!pre.proceed) return { ok: false, note: `Not done: ${pre.reason || "blocked by the permission mode"}` };
+  const res = await SafetyGate.checkAndConfirm({ actionType: action, element: el, targetDescription: what, value });
+  if (!res.allowed) return { ok: false, note: `Not done: ${res.reason || res.classification.reason || "blocked by the safety gate"}` };
   return { ok: true, note: "" };
 }
+const confirmClick = (el: HTMLElement, what: string) => gate("click", el, what);
 
 /**
  * After a click that should open another page: resolves "url-changed" when the URL changed while this script
@@ -76,7 +83,7 @@ function waitForPageChange(before: string, timeoutMs = 4000): Promise<"url-chang
 
 /** Click and report what changed. If the click leaves the page, the caller must have saved the continuation. */
 async function clickAndVerify(el: HTMLElement, what: string): Promise<StepResult> {
-  const gate = await confirmClick(el, what); if (!gate.ok) return { ok: false, note: gate.note };
+  const go = await confirmClick(el, what); if (!go.ok) return { ok: false, note: go.note };
   highlight(el, what);
   const toKey = isOtherPageLink(el);
   if (toKey) markNavigation(labelOf(el));
@@ -99,6 +106,7 @@ async function doPay(): Promise<StepResult> {
 async function doSearch(term: string, c: Continuation): Promise<StepResult> {
   const input = findSearchInput();
   if (!input) return { ok: false, note: "I can't find a search box on this page." };
+  const g = await gate("type", input, `Search box: ${term}`, term); if (!g.ok) return { ok: false, note: g.note };
   highlight(input, "Search");
   input.focus(); setNativeValue(input, term);
   const form = input.form;
@@ -126,6 +134,8 @@ async function doFilter(text: string): Promise<StepResult> {
   const lower = text.toLowerCase();
   const done: string[] = [];
   let changedAny = false;
+  const g = await gate("select", null, `Filters: ${text}`); if (!g.ok) return { ok: false, note: g.note };
+  let applyBlocked = "";
   const o = await observe(async () => {
     // 1) checkboxes / radios whose own label is a word of the request (e.g. a brand)
     for (const box of deepQuerySelectorAll<HTMLInputElement>("input[type=checkbox], input[type=radio]").filter((b) => !isSecretField(b))) {
@@ -151,9 +161,13 @@ async function doFilter(text: string): Promise<StepResult> {
     }
     // 3) an explicit Apply button, if the page has one
     const apply = deepQuerySelectorAll<HTMLElement>("button, input[type=submit], [role=button]").find((b) => visible(b) && /^(apply|apply filters?|update|update results|show results|filter|go|done)$/i.test(labelOf(b)));
-    if (changedAny && apply) { clickEl(apply); done.push(`pressed "${labelOf(apply)}"`); }
+    if (changedAny && apply) {
+      const ga = await gate("click", apply, labelOf(apply));
+      if (ga.ok) { clickEl(apply); done.push(`pressed "${labelOf(apply)}"`); } else applyBlocked = ga.note;
+    }
   }, 900);
   if (!changedAny) return { ok: false, note: "I found no filter on this page that matches your words." };
+  if (applyBlocked) return { ok: false, note: `Set ${done.join(", ")}. ${applyBlocked}` };
   return { ok: o.changed, note: `Set ${done.join(", ")}.` + (o.changed ? "" : " The results did not change.") };
 }
 
@@ -280,7 +294,7 @@ async function doRemove(item: string): Promise<StepResult> {
 async function doCreate(thing: string, name: string): Promise<StepResult> {
   const opener = [findClickable(`new ${thing}`), findClickable(`add ${thing}`), findClickable(`create ${thing}`), findClickable("new")].filter(Boolean).sort((a, b) => b!.score - a!.score)[0];
   if (!opener || opener.score < 0.85) return { ok: false, note: `I can't find a "New ${thing}" button on this page.` };
-  const gate = await confirmClick(opener.el, `New ${thing}`); if (!gate.ok) return { ok: false, note: gate.note };
+  const go = await confirmClick(opener.el, `New ${thing}`); if (!go.ok) return { ok: false, note: go.note };
   const before = new Set(deepQuerySelectorAll<HTMLInputElement>("input, textarea").filter(visible));
   clickEl(opener.el);
   await new Promise((r) => setTimeout(r, 350));
@@ -288,12 +302,15 @@ async function doCreate(thing: string, name: string): Promise<StepResult> {
   const fresh = deepQuerySelectorAll<HTMLInputElement>("input[type=text], input:not([type]), textarea").filter((i) => visible(i) && !before.has(i) && !isSecretField(i));
   const field = act && /^(INPUT|TEXTAREA)$/.test(act.tagName) && visible(act) && !isSecretField(act) ? act : fresh[0];
   if (!field) return { ok: false, note: `Pressed "${opener.label}" but no name field appeared.` };
+  const gt = await gate("type", field, `${thing} name`, name); if (!gt.ok) return { ok: false, note: gt.note };
   field.focus(); setNativeValue(field, name);
+  let okBtn: HTMLElement | undefined;
+  { let box: HTMLElement | null = field.parentElement;
+    while (box && !okBtn) { okBtn = Array.from(box.querySelectorAll<HTMLElement>("button, [role=button], input[type=submit]")).find((b) => visible(b) && /^(create|ok|add|save|done)$/i.test(labelOf(b))); box = box.parentElement; } }
+  if (okBtn) { const gc = await gate("click", okBtn, `${labelOf(okBtn)} ${thing} "${name}"`); if (!gc.ok) return { ok: false, note: gc.note }; }
   const o = await observe(() => {
-    // The confirm button nearest to the name field (walk up until a container has one).
-    let ok: HTMLElement | undefined; let box: HTMLElement | null = field.parentElement;
-    while (box && !ok) { ok = Array.from(box.querySelectorAll<HTMLElement>("button, [role=button], input[type=submit]")).find((b) => visible(b) && /^(create|ok|add|save|done|confirm)$/i.test(labelOf(b))); box = box.parentElement; }
-    if (ok) clickEl(ok);
+    // The confirm button nearest to the name field (found and gated above); else Enter.
+    if (okBtn) clickEl(okBtn);
     else for (const t of ["keydown", "keypress", "keyup"]) field.dispatchEvent(new KeyboardEvent(t, { key: "Enter", code: "Enter", keyCode: 13, which: 13, bubbles: true }));
   }, 600);
   const exists = deepQuerySelectorAll<HTMLElement>("*").some((e) => e.childElementCount === 0 && (e.textContent || "").trim() === name && !e.closest("[data-g4-widget]") && visible(e));
@@ -319,6 +336,7 @@ async function doType(text: string, into: string): Promise<StepResult> {
   }
   if (!field) return { ok: false, note: `I can't find "${into}" on this page.` };
   if (isSecretField(field)) return { ok: false, note: "That is a password, card or code field. I never type into those; please type it yourself." };
+  const gty = await gate("type", field, `Type into ${into}`, text); if (!gty.ok) return { ok: false, note: gty.note };
   const before = root ? editorText(root) : (field as HTMLInputElement).value;
   field.focus();
   if (root && !root.matches("textarea")) {

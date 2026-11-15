@@ -1,8 +1,8 @@
 // Mobile checks at 375x812 (iPhone-size, touch) and 360x640 (small Android). Usage: node test_mobile.mjs <base> <arm>
-import { chromium, devices } from "playwright";
+import { chromium, webkit, devices } from "playwright";
 import fs from "node:fs";
 const base = process.argv[2] || "http://127.0.0.1:4322"; const arm = process.argv[3] || "after";
-const browser = await chromium.launch(); const rows = [];
+const engine = process.argv[4] === "webkit" ? webkit : chromium; const browser = await engine.launch(); const rows = [];
 for (const vp of [{ width: 375, height: 812 }, { width: 360, height: 640 }]) {
   const ctx = await browser.newContext({ ...devices["iPhone 13"], viewport: vp, deviceScaleFactor: 2 });
   const page = await ctx.newPage();

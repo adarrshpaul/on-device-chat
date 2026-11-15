@@ -17,6 +17,20 @@ const NUM: Record<string, number> = { once: 1, one: 1, a: 1, an: 1, twice: 2, tw
 
 function unquote(s: string): string { return s.trim().replace(/^["'“‘`](.*)["'”’`]$/s, "$1").trim(); }
 
+/**
+ * Phrases the older, tested gates own (theme switch, site tour, scroll, on-screen questions, help). The planner
+ * never takes these, so those gates stay reachable.
+ */
+export function reservedForOtherGates(goal: string): boolean {
+  const l = goal.toLowerCase().trim();
+  return /\b(dark|light)\s*(mode|theme)\b|\b(theme|appearance)\b/.test(l)
+    || /\b(site\s+tour|tour|show\s+me\s+around|walk\s+me\s+through|guide\s+me|explore\s+(the\s+)?(site|website|page))\b/.test(l)
+    || /^(?:go|scroll|jump|move|take\s+me)\s+(?:back\s+)?(?:to\s+)?(?:the\s+)?(top|bottom|up|down|start|end)\b/.test(l)
+    || /\b(what'?s|what\s+is|what\s+do\s+you\s+see|describe|summari[sz]e|read)\b.*\b(screen|page|here|this)\b/.test(l)
+    || /^(?:show|tell)\s+me\s+(?:what|how|why|who|where|when)\b/.test(l)
+    || /^(hi|hello|hey|help|what can you do)\b/.test(l);
+}
+
 export function parseStep(raw: string): Intent | null {
   const s = raw.trim().replace(/[.!]+$/, "").replace(/^(?:please|can you|could you|now)\s+/i, "").trim();
   const l = s.toLowerCase();
@@ -43,7 +57,7 @@ export function parseStep(raw: string): Intent | null {
     return { kind: "addToCart", product, pick, qty: Math.max(1, Math.min(qty, 10)) };
   }
   if (/^(?:filter|show only|only show|narrow|refine|limit (?:it |results )?to|sort)\b/.test(l)) return { kind: "filter", text: s };
-  m = s.match(/^(?:search(?:\s+for)?|look\s+(?:up|for)|find)\s+(.+?)(?:\s+on\s+(?:this|the)\s+(?:site|page|store|shop))?$/i);
+  m = s.match(/^(?:search(?:\s+for)?|look\s+(?:up|for))\s+(.+?)(?:\s+on\s+(?:this|the)\s+(?:site|page|store|shop))?$/i);
   if (m && !/^(?:out|where|how|what|why|the (?:button|link))\b/i.test(m[1])) return { kind: "search", term: unquote(m[1]) };
   m = s.match(/^(?:run|execute|start)\s*(?:the\s+)?(code|file|program|script|tests?|it|this|project)?$/i);
   if (m) return { kind: "click", target: /tests?/i.test(m[1] || "") ? "run tests" : "run" };
@@ -58,6 +72,7 @@ export function parseStep(raw: string): Intent | null {
 
 /** Splits "search for X and add the cheapest one to cart" into parts; null when any part is not a known step. */
 export function parseGoal(goal: string): Intent[] | null {
+  if (reservedForOtherGates(goal)) return null;
   const whole = parseStep(goal);
   const parts = goal.split(/\s*(?:,\s*)?\b(?:and then|then|and|after that)\b\s*/i).map((p) => p.trim()).filter(Boolean);
   if (parts.length > 1) {
