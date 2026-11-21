@@ -30,6 +30,8 @@ export interface Continuation { goal: string; remaining: string[]; log: StepLog[
 export type Emit = (text: string, meta?: { ok?: boolean; final?: boolean }) => void;
 type StepResult = { ok: boolean; note: string; usedGraph?: boolean; searchFirst?: string; nextRemaining?: string[]; needsChoice?: boolean; usedModel?: boolean };
 
+/** Ad scripts and widgets add #fragments to the URL. A hash-only change is not a page change (text changes still count). */
+const noHash = (u: string) => u.split("#")[0];
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 /** Lessons: what this page needed before. Stored in graph memory of the active profile; never blocks a step. */
@@ -103,7 +105,11 @@ export function shouldTake(goal: string): boolean {
   if (steps.length === 1 && steps[0].kind === "navigate") {
     const t = steps[0].target;
     const hit = findClickable(t);
-    if (hit && hit.score >= 0.85) return !(hit.el.closest("a")?.getAttribute("href") || "").startsWith("#");
+    if (hit && hit.score >= 0.85) {
+      const href = hit.el.closest("a")?.getAttribute("href") || "";
+      const id = href.length > 1 && href.startsWith("#") ? decodeURIComponent(href.slice(1)) : "";
+      return !(id && (document.getElementById(id) || document.getElementsByName(id).length)); // only real in-page sections stay with the older gate
+    }
     return sectionMissing(t);
   }
   return true;
@@ -130,7 +136,7 @@ const confirmClick = (el: HTMLElement, what: string) => gate("click", el, what);
 function waitForPageChange(before: string, timeoutMs = 4000): Promise<"url-changed" | "unchanged"> {
   return new Promise((resolve) => {
     const t0 = Date.now();
-    const tick = () => { if (location.href !== before) return resolve("url-changed"); if (Date.now() - t0 > timeoutMs) return resolve("unchanged"); setTimeout(tick, 100); };
+    const tick = () => { if (noHash(location.href) !== noHash(before)) return resolve("url-changed"); if (Date.now() - t0 > timeoutMs) return resolve("unchanged"); setTimeout(tick, 100); };
     tick();
   });
 }
@@ -144,7 +150,7 @@ async function clickAndVerify(el: HTMLElement, what: string): Promise<StepResult
   const o = await observe(() => clickEl(el), toKey ? 300 : 700);
   if (toKey && o.urlAfter === o.urlBefore) await waitForPageChange(o.urlBefore);
   clearContinuation(); // still running: either client-side routing or no page change
-  if (location.href !== o.urlBefore) return { ok: true, note: `Clicked "${labelOf(el)}"; now on "${document.title}".` };
+  if (noHash(location.href) !== noHash(o.urlBefore)) return { ok: true, note: `Clicked "${labelOf(el)}"; now on "${document.title}".` };
   if (o.changed) return { ok: true, note: `Clicked "${labelOf(el)}"; the page changed.` };
   return { ok: false, note: `Clicked "${labelOf(el)}" but nothing on the page changed.` };
 }
@@ -167,6 +173,8 @@ async function doSearch(term: string, c: Continuation): Promise<StepResult> {
   }
   if (!input) return { ok: false, note: "I can't find a search box on this page." };
   const g = await gate("type", input, `Search box: ${term}`, term); if (!g.ok) return { ok: false, note: g.note };
+  const countTerm = () => ((document.body?.innerText || "").toLowerCase().split(term.toLowerCase()).length - 1);
+  const termBefore = countTerm(); // the word may already be on the page (a category named like it)
   highlight(input, "Search");
   input.focus(); setNativeValue(input, term);
   const form = input.form;
@@ -178,9 +186,20 @@ async function doSearch(term: string, c: Continuation): Promise<StepResult> {
   }, 300);
   if (goesAway && o.urlAfter === o.urlBefore) await waitForPageChange(o.urlBefore);
   clearContinuation();
-  if (location.href !== o.urlBefore || o.changed) { return { ok: true, note: `Searched for "${term}"${via}; ${document.title ? `now on "${document.title}"` : "results updated"}.` }; }
-  const btn = findClickable("search", form || document);
-  if (btn && btn.score >= 0.9) { if (isOtherPageLink(btn.el) || btn.el.closest("form")) saveContinuation(c); return clickAndVerify(btn.el, `Search for ${term}`); }
+  const moved = () => noHash(location.href) !== noHash(o.urlBefore);
+  if (moved()) return { ok: true, note: `Searched for "${term}"${via}; ${document.title ? `now on "${document.title}"` : "results updated"}.` };
+  // The Enter key did not move the page. Prefer pressing the search button next to the box over weak evidence:
+  // text can change for other reasons (ads, banners) and can even contain the search word.
+  let btn = findClickable("search", form || document);
+  if (!(btn && btn.score >= 0.85) && !form) { // no form: look for the button in the containers around the box
+    let box: HTMLElement | null = input.parentElement;
+    for (let up = 0; up < 4 && box && box !== document.body; up++, box = box.parentElement) {
+      const h = findClickable("search", box); if (h && h.score >= 0.85) { btn = h; break; }
+    }
+  }
+  if (btn && btn.score >= 0.85) { saveContinuation(c); return clickAndVerify(btn.el, `Search for ${term}`); }
+  // No button to press: accept the page's own reaction only if the term now shows up more often than before typing.
+  if (o.changed && countTerm() > termBefore) return { ok: true, note: `Searched for "${term}"${via}; results updated on this page.` };
   return { ok: false, note: `Typed "${term}" but the page did not react.` };
 }
 
@@ -283,7 +302,9 @@ async function doAddToCart(i: Extract<Intent, { kind: "addToCart" }>, c: Continu
     } else { target = buttons[0]; why = firstLine(cards[0].box); }
   } else {
     const h1 = document.querySelector("h1")?.textContent || "";
-    const scored = cards.map((x) => ({ ...x, s: Math.max(matchScore(firstLine(x.box), i.product), matchScore(x.box.innerText || "", i.product) * 0.95, matchScore(labelOf(x.b), i.product)) }));
+    const want = tokens(i.product);
+    const inCard = (t: string) => (want.length && want.every((w) => tokens(t).includes(w)) ? 0.9 : 0); // all words appear in the card
+    const scored = cards.map((x) => ({ ...x, s: Math.max(matchScore(firstLine(x.box), i.product), inCard(x.box.innerText || ""), matchScore(labelOf(x.b), i.product)) }));
     if (buttons.length === 1 && matchScore(h1, i.product) >= 0.9) scored[0].s = 1.2;
     scored.sort((a, b) => b.s - a.s);
     if (!scored[0] || scored[0].s < 0.85) {
@@ -331,7 +352,10 @@ async function doNavigate(target: string, c: Continuation, rest: string[]): Prom
   if (hit && hit.score >= 0.85) {
     const other = isOtherPageLink(hit.el);
     const href = hit.el.closest("a")?.getAttribute("href") || "";
-    if (!other && href.startsWith("#")) return { handled: false, ok: false, note: "" }; // same-page section: older scroll gate handles it
+    // A real in-page section link (#id that exists) is handled by the older scroll gate. href="#" or a missing target
+    // (very common for JavaScript links) is an action: click it.
+    const sectionId = href.length > 1 && href.startsWith("#") ? decodeURIComponent(href.slice(1)) : "";
+    if (!other && sectionId && (document.getElementById(sectionId) || document.getElementsByName(sectionId).length)) return { handled: false, ok: false, note: "" };
     if (other) saveContinuation({ ...c, remaining: rest, expectKey: other, hops: c.hops + 1 });
     const r = await clickAndVerify(hit.el, `Open ${hit.label}`);
     return { handled: true, ...r, usedModel: !!viaModel, note: `${viaModel}${viaMenu ? `Opened the menu first. ${r.note}` : r.note}` };

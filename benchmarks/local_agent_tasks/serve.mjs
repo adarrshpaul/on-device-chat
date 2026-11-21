@@ -10,5 +10,5 @@ http.createServer((req, res) => {
   const root = u.startsWith("/widget/") ? widgetDir : path.join(here, "fixtures");
   if (!file.startsWith(root)) { res.writeHead(403); return res.end(); }
   fs.readFile(file, (err, buf) => { if (err) { res.writeHead(404); return res.end("not found"); }
-    res.writeHead(200, { "content-type": types[path.extname(file)] || "application/octet-stream", "cache-control": "no-store" }); res.end(buf); });
+    res.writeHead(200, { "content-type": types[path.extname(file)] || "application/octet-stream", "cache-control": "no-store", "access-control-allow-origin": "*" }); res.end(buf); });
 }).listen(port, "127.0.0.1", () => console.log(`fixtures on http://127.0.0.1:${port} widget=${widgetDir}`));

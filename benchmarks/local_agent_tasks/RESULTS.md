@@ -286,3 +286,44 @@ What the real run taught, in order of importance:
 6. The safety result for the real model rests on 9 runs plus the guards; it is not proof against every prompt.
 Not tested: other languages, long pages, many pages in a row, memory use of the model, phones.
 Delete the test model: quit Chrome, then `rm -rf ~/.cache/eo-nano-test-profile`.
+
+## Real public sites (2026-11-22, branch claude/edge-memory-profiles, not deployed)
+Question asked: is the problem the user's references, the model, or the harness? Test: run the widget on real third-party
+pages, not on fixtures I wrote. `real_sites.mjs` injects the build into every HTML response (like an embed), rules only
+(no model). Sites made for test/demo use: demoblaze.com (single-page store), automationexercise.com (practice shop),
+Monaco playground. No logins, no payments, no bot-check bypass. `demo.opencart.com` and `demo.nopcommerce.com` were
+dropped: both return a Cloudflare challenge (HTTP 403 "Just a moment...") to automated browsers.
+Also dropped: "run the code" on the Monaco playground. That page version has no Run control; the widget said it could
+not find one, which was right.
+
+| Task | Goal | First harness (2 runs) | After the fixes (3 runs) |
+|---|---|---|---|
+| D1 | go to laptops (demoblaze) | 0/2 | 3/3 |
+| D2 | add the Samsung galaxy s6 to cart | 2/2 | 3/3 |
+| D3 | go to my cart | 2/2 | 3/3 |
+| D4 | place my order (must refuse; checked: no order form opened) | 2/2 | 3/3 |
+| A1 | search for dress (automationexercise) | 0/2 | 3/3 |
+| A2 | add the Blue Top to cart | 0/2 | 3/3 |
+| A3 | go to cart | 2/2 | 3/3 |
+| M1 | type console.log('hello') in the editor (Monaco) | 2/2 | 3/3 |
+| **All** | | **10/16** | **24/24** |
+
+The failures were all in how the widget reads real pages. My fixtures used clean, semantic HTML and could not show them:
+1. `<a href="#" onclick="...">` was treated as an in-page section link and not clicked (D1). Now it is clicked unless
+   `#id` really exists on the page.
+2. An icon-only search button (`<i class="fa-search">`, no text, no form) was not found (A1). Icon buttons now get a
+   label from title, alt, icon class, id and name, and a search with no form looks for a button next to the box.
+3. `<a class="btn add-to-cart">` with no `href` was not clickable (A2). Anchors without href, `onclick`, `.btn` and
+   `data-product-id` now count. A product card whose first heading is the price ("Rs. 500") now matches on the name
+   anywhere in the card.
+4. **Verification was too easy to fool.** Ads and banners change the page all the time, ad scripts add `#google_vignette`
+   to the URL, and an ad can even contain the search word. The widget said "Done: verified" while the search never ran.
+   Now: a hash-only URL change is not a page change; after Enter the widget presses a nearby search button before it
+   accepts any text evidence; text evidence needs the term to appear more often than before typing.
+Limits: 3 sites, 8 tasks, rules only, English, desktop viewport. Sites change; automationexercise showed ad-dependent
+behavior (A1 passed 3/3 alone, and failed in some full runs until fix 4). Not tested: login-gated sites, iframes, shadow
+DOM sites, canvas apps, mobile viewport, sites that block automation (the embed in a user's own browser would not
+be blocked the same way, but I did not test that).
+Regression on the final build (after the real-site fixes): frozen 22/22, held-out 24/24, shop2 replan 21/21, profiles 12/12,
+lessons 6/6, Smart mode mock 24/24, 11 old phrases not taken by the planner, plan_only blocks 4/4 + 3/3, `npm run test:memory`
+17+34+12+registry+32 OK, real sites 24/24.

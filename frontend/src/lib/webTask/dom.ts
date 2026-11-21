@@ -5,7 +5,7 @@
 import { deepQuerySelectorAll, isWidgetElement, spotlightElement } from "../domUtils";
 import { tokens } from "../memory/graphCore";
 
-export const CLICKABLE = "a[href], button, [role=button], [role=link], [role=tab], [role=treeitem], [role=menuitem], [role=option], summary, input[type=submit], input[type=button], label[for]";
+export const CLICKABLE = "a[href], a:not([href]), button, [role=button], [role=link], [role=tab], [role=treeitem], [role=menuitem], [role=option], summary, input[type=submit], input[type=button], label[for], [onclick], [data-product-id], [class~=btn], [class*=btn-], [class~=button]";
 
 export function visible(el: Element): boolean {
   const h = el as HTMLElement;
@@ -17,11 +17,26 @@ export function visible(el: Element): boolean {
   return cs.visibility !== "hidden" && cs.display !== "none" && Number(cs.opacity) > 0.05;
 }
 
+/** Label for controls with no text (icon buttons): aria/title, img alt, icon class (fa-search), id, name. */
+function iconLabel(el: HTMLElement): string {
+  const parts: string[] = [];
+  const t = el.getAttribute("title"); if (t) parts.push(t);
+  const img = el.querySelector("img[alt]"); if (img) parts.push(img.getAttribute("alt") || "");
+  const svgT = el.querySelector("svg title"); if (svgT?.textContent) parts.push(svgT.textContent);
+  for (const n of [el, ...Array.from(el.querySelectorAll("i, span, svg"))]) {
+    const cls = typeof (n as HTMLElement).className === "string" ? (n as HTMLElement).className : (n as SVGElement).getAttribute("class") || "";
+    for (const m of cls.matchAll(/(?:^|\s)(?:fa|bi|icon|glyphicon|mdi|ti|lucide)-([a-z0-9-]+)/g)) parts.push(m[1].replace(/-/g, " "));
+  }
+  for (const k of ["id", "name", "data-testid", "data-test"]) { const v = el.getAttribute(k); if (v) parts.push(v.replace(/[_-]+/g, " ")); }
+  return parts.join(" ").replace(/\s+/g, " ").trim();
+}
+
 export function labelOf(el: Element): string {
   const h = el as HTMLElement;
   const lb = (el as HTMLInputElement).labels?.[0]?.textContent;
   const txt = h.getAttribute("aria-label") || lb || (h as HTMLInputElement).value && /^(submit|button)$/.test((h as HTMLInputElement).type || "") && (h as HTMLInputElement).value || h.innerText || h.textContent || h.getAttribute("title") || h.getAttribute("placeholder") || "";
-  return txt.replace(/\s+/g, " ").trim().slice(0, 120);
+  const out = txt.replace(/\s+/g, " ").trim();
+  return (out || iconLabel(h)).slice(0, 120);
 }
 
 /** 1.2 exact text, 0.9 all words, else share of words matched (x0.7). */
@@ -58,7 +73,7 @@ export function findClickable(target: string, root: ParentNode = document): { el
  * states (aria-current/selected/expanded/pressed, checked, values). Mutation counts alone are not proof.
  */
 export function pageSignature(): string {
-  const parts: string[] = [location.href, document.title];
+  const parts: string[] = [location.href.split("#")[0], document.title];
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: (n) => {
     const p = n.parentElement; if (!p || isWidgetElement(p) || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName) || p.closest("[id^=eo-],[id^=g4-],[class*=eo-spot],[class*=g4-spot],[data-eo-overlay]")) return NodeFilter.FILTER_REJECT;
     return NodeFilter.FILTER_ACCEPT; } });
@@ -151,8 +166,8 @@ export function priceOf(text: string): number | null {
 
 const ADD_RX = /\b(add(?:\s+\S+){0,6}\s+to\s+(?:cart|basket|bag|trolley)|add to (?:cart|basket|bag)|buy|in den warenkorb)\b/i;
 export function addButtons(): HTMLElement[] {
-  return deepQuerySelectorAll<HTMLElement>("button, [role=button], input[type=submit], input[type=button], a[href]")
-    .filter((b) => visible(b) && ADD_RX.test(labelOf(b)) && !/\bbuy now\b/i.test(labelOf(b)));
+  return deepQuerySelectorAll<HTMLElement>(CLICKABLE)
+    .filter((b) => visible(b) && ADD_RX.test(labelOf(b)) && !/\bbuy now\b/i.test(labelOf(b)) && labelOf(b).length <= 60);
 }
 /** The product card around an add-to-cart button: the smallest ancestor that also shows a price or a heading. */
 export function productContainer(btn: HTMLElement): HTMLElement {
@@ -160,7 +175,10 @@ export function productContainer(btn: HTMLElement): HTMLElement {
   while (cur && cur !== document.body) {
     const t = cur.innerText || "";
     if (priceOf(t) !== null || cur.querySelector("h1,h2,h3,h4,[itemprop=name]")) {
-      if (addButtons().filter((b) => cur!.contains(b)).length > 1) return last; // grew past one card
+      const inside = addButtons().filter((b) => cur!.contains(b));
+      const key = (b: HTMLElement) => b.getAttribute("data-product-id") || b.getAttribute("onclick") || b.getAttribute("href") || "";
+      const keys = new Set(inside.map(key));
+      if (inside.length > 1 && !(keys.size === 1 && !keys.has(""))) return last; // grew past one card
       return cur;
     }
     last = cur; cur = cur.parentElement;
