@@ -200,3 +200,54 @@ Regression on the final build: frozen 22/22, held-out 24/24, profiles 12/12, 11 
 plan_only blocks 4/4 older and 3/3 new tasks, `npm run test:memory` 17+34+12+registry OK.
 Found on the way: lessons written just before a page change were lost (the graph saves 400 ms after a write). Lessons
 now save at once. My runner also timed screenshots as task time; it now stops the clock first (ms only).
+
+## Smart mode (2026-11-22, branch claude/edge-memory-profiles, not deployed)
+Chrome's built-in AI (Prompt API, Gemini Nano) as an automatic helper. No model picker. One chip in the header, one
+banner with one button.
+
+**What was NOT tested: the real model.** On the test Mac, Chrome 157 (fresh profile) has `LanguageModel` but
+`availability()` returns `"unavailable"`. A real test needs flags, 22 GB free disk and a download of about 4 GB; I did not
+start that without your approval. `test_smart_mode.mjs` therefore uses a **mock of Chrome's documented API** with
+rule-based answers (including wrong ones). It tests our harness (consent, progress, schema use, guards, fallbacks,
+safety). It says nothing about how well real Nano understands wording. The code follows the README of
+Ar9av/gemini-nano-chrome and Chrome's API (`availability`, `create({monitor})`, `prompt(..., {responseConstraint})`).
+
+How it works: Chrome has the model -> Smart is on. Chrome can download it -> one button, and that click is the consent
+and the user gesture. Otherwise -> "Fast": the rule planner runs everything, as before.
+- The model never acts. Wording -> JSON that matches a schema -> guards -> typed steps -> rules find the element on
+  the live page, run the safety gate and verify. The same model may also pick one label from the visible controls when the
+  words do not match ("basket" -> "Cart"); the choice must be one of the labels offered.
+- Guards (`test_smart_intents.mjs`, 32 cases): 1-5 steps, plain short strings, each step re-parsed from its canonical text
+  (so a continuation after a page load runs the same step), no pay/card/password/login wording, no phrases that older gates own.
+- Questions and chat never go to the model. Timeout 8 s, then the older pipeline answers. Three failures in a row switch
+  Smart mode off for that page view.
+
+| Check (mock model) | Result |
+|---|---|
+| Offer when downloadable; nothing created before the click | PASS |
+| Progress text with percent; chip Smart when done; consent stored under `eo_` | PASS |
+| Model already on device: ready at once, no banner, no download | PASS |
+| Free wording ("grab me the zen wireless buds") -> add to cart; final line names the model | PASS |
+| Same phrase with no model | NOT done (the limit that Smart mode is for) |
+| "take me to my basket": model matches "Cart", rules click it | PASS |
+| Invented target ("money-back guarantee page"): nothing happens, says it cannot find it | PASS |
+| Model says click "Pay now": plan rejected, nothing paid | PASS |
+| Invalid JSON, or a model that hangs (8 s): page unchanged, older pipeline answers | PASS |
+| Question does not call the model; plan_only blocks model-planned steps | PASS |
+| No model picker (no "Change model", no "Choose a model" menu); mobile 375x812: no sideways scroll, chip visible | PASS |
+| Memory panel in groups: This site, My routines, What I learned, About me, Your data | PASS |
+| **All** | **24/24** |
+
+Found and fixed in the older code while building this (both were privacy problems):
+1. `GeminiNanoEngine.ensurePolyfill()` imported `https://esm.run/prompt-api-polyfill` from a CDN when the browser had no
+   built-in AI. That is a network call, and the polyfill can send prompts to a cloud model. Removed.
+2. When Chrome said the model was only "downloadable", the older tier-0 start called `create()` itself, which starts the
+   download without a click. It now starts only for a model that is already on the device ("readily").
+
+Removed from the UI: the model picker (pill + menu) and the separate "Smarter clicks with Liquid LFM" download banner.
+Their code still exists, and a model the user already allowed still loads. Smart mode is the only option now.
+`tests/e2e_chat_add_to_cart.mjs --model` (the Liquid flow) can no longer be driven from the UI.
+
+Regression on this build: frozen 22/22, held-out 24/24, shop2 replan 21/21, profiles 12/12, lessons 6/6, 11 old phrases
+not taken by the planner, plan_only blocks 4/4 + 3/3, golden-path cart test (cart 0 -> 2), repo `npm test` exit 0.
+Mobile (Chromium emulation): input 16 px, buttons under 32 px now 5 of ~24 (was 8), panel 43% while a task runs.

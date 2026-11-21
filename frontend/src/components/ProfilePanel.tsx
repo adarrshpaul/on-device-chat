@@ -64,28 +64,11 @@ export const ProfilePanel: React.FC<Props> = ({ onRunRoutine }) => {
 
   return (
     <div className="flex-1 overflow-y-auto overscroll-contain p-3 space-y-3 text-[13px] text-gray-200" data-testid="profile-panel">
-      <p className="text-[12px] text-gray-400">Profiles, the site map and routines stay in this browser for this site only. Nothing is uploaded.</p>
-
-      <section className={card} aria-label="Profiles">
-        <h3 className="text-[13px] font-semibold text-white">Profile</h3>
-        <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Active profile">
-          {profiles.map((p) => (
-            <button key={p.id} role="radio" aria-checked={active?.id === p.id} className={`${btn} ${active?.id === p.id ? "!border-emerald-400/70 !bg-emerald-900/30" : ""}`}
-              onClick={act(() => profileStore.setActive(p.id), `Switched to ${p.name}.`)}>{p.name}</button>
-          ))}
-        </div>
-        <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (!newName.trim()) return;
-          act(async () => { const p = await profileStore.create(newName); await profileStore.setActive(p.id); setNewName(""); }, `Created profile ${newName.trim()}.`)(); }}>
-          <label className="sr-only" htmlFor="eo-new-profile">New profile name</label>
-          <input id="eo-new-profile" value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="New profile name" maxLength={40}
-            className="flex-1 min-w-0 min-h-[44px] px-3 rounded-[8px] bg-black/30 border border-white/15 text-[14px] text-white" />
-          <button type="submit" className={btn} disabled={!newName.trim()}>Create</button>
-        </form>
-      </section>
+      <p className="text-[12px] text-gray-400">What the agent remembers, in four groups. All of it stays in this browser, for this site only. Nothing is uploaded.</p>
 
       {active && (
-        <section className={card} aria-label="Graph memory">
-          <h3 className="text-[13px] font-semibold text-white">Graph memory</h3>
+        <section className={card} aria-label="This site">
+          <h3 className="text-[13px] font-semibold text-white">This site</h3>
           <p className="text-[12px] text-gray-300" data-testid="graph-status">{status.engine}: {statusLine}</p>
           {stats && <p className="text-[12px] text-gray-400" data-testid="graph-stats">{stats.pages} pages · {stats.links} links · {stats.routines} routines · {stats.lessons} lessons</p>}
           <label className="flex items-center gap-3 min-h-[44px]">
@@ -98,17 +81,12 @@ export const ProfilePanel: React.FC<Props> = ({ onRunRoutine }) => {
               onChange={(e) => act(() => profileStore.update(active.id, { prefs: { learnFromBrowsing: e.target.checked } }), "Saved.")()} />
             <span>Also learn from links I click myself</span>
           </label>
-          <label className="block text-[12px] text-gray-400" htmlFor="eo-notes">Notes for the agent (no passwords or card numbers)</label>
-          <textarea id="eo-notes" rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={500}
-            className="w-full px-3 py-2 rounded-[8px] bg-black/30 border border-white/15 text-[14px] text-white" />
-          <button className={btn} onClick={() => { if (looksSensitive(notes)) { setMsg("Not saved: this looks like a password or card number."); return; }
-            act(() => profileStore.update(active.id, { prefs: { notes } }), "Notes saved.")(); }}>Save notes</button>
         </section>
       )}
 
       {active?.prefs.graphMemory && (
-        <section className={card} aria-label="Routines">
-          <h3 className="text-[13px] font-semibold text-white">Routines</h3>
+        <section className={card} aria-label="My routines">
+          <h3 className="text-[13px] font-semibold text-white">My routines</h3>
           {!routines.length && <p className="text-[12px] text-gray-400">No routines yet. A goal with two or more steps that all succeed is saved here.</p>}
           <ul className="space-y-2">
             {routines.map((r) => (
@@ -129,7 +107,7 @@ export const ProfilePanel: React.FC<Props> = ({ onRunRoutine }) => {
 
       {active?.prefs.graphMemory && (
         <section className={card} aria-label="Lessons">
-          <h3 className="text-[13px] font-semibold text-white">What I learned on this site</h3>
+          <h3 className="text-[13px] font-semibold text-white">What I learned</h3>
           {!lessons.length && <p className="text-[12px] text-gray-400">Nothing yet. When a page needs a menu or a product page first, the agent notes it here.</p>}
           <ul className="space-y-2" data-testid="lessons-list">
             {lessons.map((l) => (
@@ -144,6 +122,33 @@ export const ProfilePanel: React.FC<Props> = ({ onRunRoutine }) => {
           </ul>
         </section>
       )}
+
+      <section className={card} aria-label="About me">
+        <h3 className="text-[13px] font-semibold text-white">About me</h3>
+        <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Active profile">
+          {profiles.map((p) => (
+            <button key={p.id} role="radio" aria-checked={active?.id === p.id} className={`${btn} ${active?.id === p.id ? "!border-emerald-400/70 !bg-emerald-900/30" : ""}`}
+              onClick={act(() => profileStore.setActive(p.id), `Switched to ${p.name}.`)}>{p.name}</button>
+          ))}
+        </div>
+        <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (!newName.trim()) return;
+          act(async () => { const p = await profileStore.create(newName); await profileStore.setActive(p.id); setNewName(""); }, `Created profile ${newName.trim()}.`)(); }}>
+          <label className="sr-only" htmlFor="eo-new-profile">New profile name</label>
+          <input id="eo-new-profile" value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="New profile name" maxLength={40}
+            className="flex-1 min-w-0 min-h-[44px] px-3 rounded-[8px] bg-black/30 border border-white/15 text-[14px] text-white" />
+          <button type="submit" className={btn} disabled={!newName.trim()}>Create</button>
+        </form>
+        {active && (
+          <>
+          <label className="block text-[12px] text-gray-400" htmlFor="eo-notes">Notes for the agent (no passwords or card numbers)</label>
+          <textarea id="eo-notes" rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={500}
+            className="w-full px-3 py-2 rounded-[8px] bg-black/30 border border-white/15 text-[14px] text-white" />
+          <button className={btn} onClick={() => { if (looksSensitive(notes)) { setMsg("Not saved: this looks like a password or card number."); return; }
+            act(() => profileStore.update(active.id, { prefs: { notes } }), "Notes saved.")(); }}>Save notes</button>
+          </>
+        )}
+      </section>
+
 
       {active && (
         <section className={card} aria-label="Your data">

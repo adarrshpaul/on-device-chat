@@ -204,3 +204,16 @@ export function productLinks(): Array<{ a: HTMLAnchorElement; box: HTMLElement; 
   }
   return out;
 }
+
+/** Labels of visible buttons and links (unique, short), as plain data for a model to choose from. */
+export function visibleLabels(max = 40): string[] {
+  const out: string[] = []; const seen = new Set<string>();
+  for (const el of deepQuerySelectorAll<HTMLElement>(CLICKABLE)) {
+    if (!visible(el)) continue;
+    const l = labelOf(el).replace(/\s+/g, " ").trim();
+    if (l.length < 2 || l.length > 40 || seen.has(l.toLowerCase())) continue;
+    seen.add(l.toLowerCase()); out.push(l);
+    if (out.length >= max) break;
+  }
+  return out;
+}

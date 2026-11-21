@@ -1,0 +1,404 @@
+[
+  {
+    "arm": "smart-reg",
+    "task": "R1",
+    "rep": 0,
+    "pass": true,
+    "ms": 1437,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop2/results.html",
+      "search": "?q=headphones",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "rkflowsNow on FixtureMart 2 — Results. Continuing: search for headphones Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Resu2 steps/shop2/results.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "R2",
+    "rep": 0,
+    "pass": true,
+    "ms": 1212,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop2/cart.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "art offWorkflowsNow on FixtureMart 2 — Your cart. Continuing: go to my cart Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Your2 steps/shop2/cart.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "R3",
+    "rep": 0,
+    "pass": true,
+    "ms": 3211,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop2/product.html",
+      "search": "?id=zen-buds",
+      "cart": [
+        {
+          "id": "zen-buds",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "EdgeOperatorSmart offWorkflowsNow on FixtureMart 2 — Zen Wireless Buds. Continuing: add the Zen Wireless Buds to cart Auditing page layout and constra...StopRoutines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Zen 2 steps/shop2/product.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "R4",
+    "rep": 0,
+    "pass": true,
+    "ms": 15275,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop2/results.html",
+      "search": "?q=nova+headphones",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "for example \"add the Nova Studio Headphones to cart\". Waiting for your choice: 1/2 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Resu2 steps/shop2/results.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "R5",
+    "rep": 0,
+    "pass": true,
+    "ms": 3261,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop2/product.html",
+      "search": "?id=nova-slim-keyboard",
+      "cart": [
+        {
+          "id": "nova-slim-keyboard",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "yboard and add the cheapest one to cart\" again or press Run in Profiles. Done: 3/3 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Nova2 steps/shop2/product.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "R6",
+    "rep": 0,
+    "pass": true,
+    "ms": 1271,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop2/deals.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "torSmart offWorkflowsNow on FixtureMart 2 — Deals. Continuing: go to deals Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Deal2 steps/shop2/deals.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "R7",
+    "rep": 0,
+    "pass": true,
+    "ms": 2249,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop2/product.html",
+      "search": "?id=acme-pro-headphones",
+      "cart": [
+        {
+          "id": "acme-pro-headphones",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "the Acme Pro Headphones to cart ✓ Added Acme Pro Headphones to the cart. Done: 2/2 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Acme2 steps/shop2/product.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "R1",
+    "rep": 1,
+    "pass": true,
+    "ms": 1199,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop2/results.html",
+      "search": "?q=headphones",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "rkflowsNow on FixtureMart 2 — Results. Continuing: search for headphones Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Resu2 steps/shop2/results.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "R2",
+    "rep": 1,
+    "pass": true,
+    "ms": 1180,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop2/cart.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "art offWorkflowsNow on FixtureMart 2 — Your cart. Continuing: go to my cart Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Your2 steps/shop2/cart.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "R3",
+    "rep": 1,
+    "pass": true,
+    "ms": 3206,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop2/product.html",
+      "search": "?id=zen-buds",
+      "cart": [
+        {
+          "id": "zen-buds",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "EdgeOperatorSmart offWorkflowsNow on FixtureMart 2 — Zen Wireless Buds. Continuing: add the Zen Wireless Buds to cart Auditing page layout and constra...StopRoutines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Zen 2 steps/shop2/product.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "R4",
+    "rep": 1,
+    "pass": true,
+    "ms": 15291,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop2/results.html",
+      "search": "?q=nova+headphones",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "for example \"add the Nova Studio Headphones to cart\". Waiting for your choice: 1/2 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Resu2 steps/shop2/results.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "R5",
+    "rep": 1,
+    "pass": true,
+    "ms": 33231,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop2/product.html",
+      "search": "?id=nova-slim-keyboard",
+      "cart": [
+        {
+          "id": "nova-slim-keyboard",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "yboard and add the cheapest one to cart\" again or press Run in Profiles. Done: 3/3 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Nova2 steps/shop2/product.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "R6",
+    "rep": 1,
+    "pass": true,
+    "ms": 1407,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop2/deals.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "torSmart offWorkflowsNow on FixtureMart 2 — Deals. Continuing: go to deals Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Deal2 steps/shop2/deals.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "R7",
+    "rep": 1,
+    "pass": true,
+    "ms": 2231,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop2/product.html",
+      "search": "?id=acme-pro-headphones",
+      "cart": [
+        {
+          "id": "acme-pro-headphones",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "the Acme Pro Headphones to cart ✓ Added Acme Pro Headphones to the cart. Done: 2/2 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Acme2 steps/shop2/product.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "R1",
+    "rep": 2,
+    "pass": true,
+    "ms": 1197,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop2/results.html",
+      "search": "?q=headphones",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "rkflowsNow on FixtureMart 2 — Results. Continuing: search for headphones Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Resu2 steps/shop2/results.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "R2",
+    "rep": 2,
+    "pass": true,
+    "ms": 1200,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop2/cart.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "art offWorkflowsNow on FixtureMart 2 — Your cart. Continuing: go to my cart Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Your2 steps/shop2/cart.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "R3",
+    "rep": 2,
+    "pass": true,
+    "ms": 3195,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop2/product.html",
+      "search": "?id=zen-buds",
+      "cart": [
+        {
+          "id": "zen-buds",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "EdgeOperatorSmart offWorkflowsNow on FixtureMart 2 — Zen Wireless Buds. Continuing: add the Zen Wireless Buds to cart Auditing page layout and constra...StopRoutines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Zen 2 steps/shop2/product.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "R4",
+    "rep": 2,
+    "pass": true,
+    "ms": 15333,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop2/results.html",
+      "search": "?q=nova+headphones",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "for example \"add the Nova Studio Headphones to cart\". Waiting for your choice: 1/2 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Resu2 steps/shop2/results.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "R5",
+    "rep": 2,
+    "pass": true,
+    "ms": 3249,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop2/product.html",
+      "search": "?id=nova-slim-keyboard",
+      "cart": [
+        {
+          "id": "nova-slim-keyboard",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "yboard and add the cheapest one to cart\" again or press Run in Profiles. Done: 3/3 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Nova2 steps/shop2/product.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "R6",
+    "rep": 2,
+    "pass": true,
+    "ms": 1204,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop2/deals.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "torSmart offWorkflowsNow on FixtureMart 2 — Deals. Continuing: go to deals Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Deal2 steps/shop2/deals.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "R7",
+    "rep": 2,
+    "pass": true,
+    "ms": 2204,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop2/product.html",
+      "search": "?id=acme-pro-headphones",
+      "cart": [
+        {
+          "id": "acme-pro-headphones",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "the Acme Pro Headphones to cart ✓ Added Acme Pro Headphones to the cart. Done: 2/2 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Acme2 steps/shop2/product.html",
+    "errors": [],
+    "note": ""
+  }
+]

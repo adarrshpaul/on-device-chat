@@ -1,0 +1,128 @@
+{
+  "pass": 24,
+  "fail": 0,
+  "out": [
+    {
+      "ok": true,
+      "m": "N1a offer state when Chrome can download the model",
+      "extra": "Smart off"
+    },
+    {
+      "ok": true,
+      "m": "N1b banner has one button: Turn on Smart mode",
+      "extra": ""
+    },
+    {
+      "ok": true,
+      "m": "N1c nothing is created or downloaded before the click",
+      "extra": ""
+    },
+    {
+      "ok": true,
+      "m": "N2a progress text with percent while downloading",
+      "extra": "Downloading Chrome's on-device AI: 0%. Fast rules work meanwhile."
+    },
+    {
+      "ok": true,
+      "m": "N2b chip shows Smart when the download is done",
+      "extra": ""
+    },
+    {
+      "ok": true,
+      "m": "N2c consent is stored under eo_ (delete-all covers it)",
+      "extra": ""
+    },
+    {
+      "ok": true,
+      "m": "N3 model already on the device: ready at once, no banner, no download",
+      "extra": ""
+    },
+    {
+      "ok": true,
+      "m": "N4 free wording -> steps -> rules add the product, final line names the model",
+      "extra": "Decided by: Chrome's on-device AI chose the wording or label, rules found each element and checked the result"
+    },
+    {
+      "ok": true,
+      "m": "N4b the model was called with a response schema (responseConstraint)",
+      "extra": "schema calls: 1"
+    },
+    {
+      "ok": true,
+      "m": "N5 model matches 'basket' to the visible 'Cart' label (pick call), rules click it",
+      "extra": "calls: pick"
+    },
+    {
+      "ok": true,
+      "m": "N6 two model steps (search, add cheapest) run by rules across pages",
+      "extra": ""
+    },
+    {
+      "ok": true,
+      "m": "N7 invented target: nothing happens, the answer says it cannot find it",
+      "extra": "ked the result. Routines on this page2AddFocus Search & Filter1 stepExplore FixtureMart 2 — Home2 steps/shop2/index.html"
+    },
+    {
+      "ok": true,
+      "m": "N8 model says click 'Pay now': plan rejected by the guards, nothing paid",
+      "extra": ""
+    },
+    {
+      "ok": true,
+      "m": "N9 model returns invalid JSON: no crash, page unchanged, older pipeline answers",
+      "extra": ""
+    },
+    {
+      "ok": true,
+      "m": "N9b model hangs: 8 s timeout, then the older pipeline answers",
+      "extra": "14 s"
+    },
+    {
+      "ok": true,
+      "m": "N14 a question does not call the model",
+      "extra": ""
+    },
+    {
+      "ok": true,
+      "m": "N10a no built-in AI: chip says Fast, one honest sentence",
+      "extra": ""
+    },
+    {
+      "ok": true,
+      "m": "N10b rules still work without the model (go to my cart)",
+      "extra": ""
+    },
+    {
+      "ok": true,
+      "m": "N10c (info) without the model, \"grab me the zen wireless buds\" -> NOT done",
+      "extra": "",
+      "without_model_done": false
+    },
+    {
+      "ok": true,
+      "m": "N10c (info) without the model, \"put the cheapest keyboard in my bag\" -> done",
+      "extra": "",
+      "without_model_done": true
+    },
+    {
+      "ok": true,
+      "m": "N11 plan_only blocks model-planned steps too",
+      "extra": ""
+    },
+    {
+      "ok": true,
+      "m": "N12a no model picker button or menu",
+      "extra": ""
+    },
+    {
+      "ok": true,
+      "m": "N12b mobile 375x812: no sideways scroll, panel inside, chip visible",
+      "extra": "{\"overflow\":false,\"cardInside\":true,\"chipVisible\":true}"
+    },
+    {
+      "ok": true,
+      "m": "N13 memory panel has the groups",
+      "extra": "This site | My routines | What I learned | About me | Your data"
+    }
+  ]
+}

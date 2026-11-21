@@ -1,0 +1,406 @@
+[
+  {
+    "arm": "smart-reg",
+    "task": "S1",
+    "rep": 0,
+    "pass": true,
+    "ms": 1384,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/search.html",
+      "search": "?q=headphones",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "ixtureMart — Search results. Continuing: search for headphones Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Search2 stepsSearch1 step/shop/search.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "S2",
+    "rep": 0,
+    "pass": true,
+    "ms": 1198,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/search.html",
+      "search": "?q=headphones&brand=Acme&maxprice=100",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "lanner on the live page (no model). Routines on this page7AddSearch: Search products1 stepAdd acme-pro-headphones to Cart1 stepAdd nova-studio-headphones to Cart1 stepCommit Configuration (Apply filters)1 stepFocus Search & Filter1 stepExplore FixtureMart — Search2 stepsSearch1 step/shop/search.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "S3",
+    "rep": 0,
+    "pass": true,
+    "ms": 1179,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/search.html",
+      "search": "?q=headphones",
+      "cart": [
+        {
+          "id": "acme-pro-headphones",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "lanner on the live page (no model). Routines on this page7AddSearch: Search products1 stepAdd acme-pro-headphones to Cart1 stepAdd nova-studio-headphones to Cart1 stepCommit Configuration (Apply filters)1 stepFocus Search & Filter1 stepExplore FixtureMart — Search2 stepsSearch1 step/shop/search.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "S4",
+    "rep": 0,
+    "pass": true,
+    "ms": 1168,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/cart.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "EdgeOperatorSmart offWorkflowsNow on FixtureMart — Your cart. Continuing: go to my cart Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page2AddSearch: Search products1 stepAdd cart to Cart1 step/shop/cart.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "S5",
+    "rep": 0,
+    "pass": true,
+    "ms": 16588,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/checkout.html",
+      "search": "",
+      "cart": [
+        {
+          "id": "zen-buds",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "rds or codes, and I never press Pay or Place order. Check the order, then press \"Pay now\" yourself. Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page2AddSearch: Search products1 stepExplore FixtureMart — Checko2 steps/shop/checkout.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "S6",
+    "rep": 0,
+    "pass": true,
+    "ms": 1372,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/search.html",
+      "search": "?q=keyboard",
+      "cart": [
+        {
+          "id": "nova-slim-keyboard",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "t offWorkflowsNow on FixtureMart — Search results. Continuing: search for keyboard and add the cheapest one to cart Auditing page layout and constra...StopRoutines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Search2 stepsSearch1 step/shop/search.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "S7",
+    "rep": 0,
+    "pass": true,
+    "ms": 5669,
+    "decider": "rule-planner+graph-memory",
+    "final": {
+      "path": "/shop/checkout.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "rkflowsNow on FixtureMart — Checkout. Continuing: go to checkout Done: 2/2 steps verified on the page. Decided by: Rule planner on the live page (no model), path from graph memory (GrafeoDB). Routines on this page2AddSearch: Search products1 stepExplore FixtureMart — Checko2 steps/shop/checkout.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "I1",
+    "rep": 0,
+    "pass": true,
+    "ms": 1539,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/ide/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": "utils.js"
+    },
+    "lastWidgetText": "EdgeOperatorSmart offWorkflowsopen utils.js✓ Clicked \"utils.js\"; the page changed. Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepExplore newfile & wrap4 stepsPlay Game Autopilot1 step/ide/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "I2",
+    "rep": 0,
+    "pass": true,
+    "ms": 1631,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/ide/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": "hello.js"
+    },
+    "lastWidgetText": "peratorSmart offWorkflowscreate a new file called hello.js✓ Created file \"hello.js\". Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepExplore newfile & wrap4 stepsPlay Game Autopilot1 step/ide/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "I3",
+    "rep": 0,
+    "pass": true,
+    "ms": 1475,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/ide/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": "main.js"
+    },
+    "lastWidgetText": "peratorSmart offWorkflowsrun the code✓ Clicked \"Run current file\"; the page changed. Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepExplore newfile & wrap4 stepsPlay Game Autopilot1 step/ide/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "I4",
+    "rep": 0,
+    "pass": true,
+    "ms": 1476,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/ide/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": "main.js"
+    },
+    "lastWidgetText": "kflowstype console.log('hi') in the editor✓ Typed console.log('hi') into the editor. Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepExplore newfile & wrap4 stepsPlay Game Autopilot1 step/ide/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "S1",
+    "rep": 1,
+    "pass": true,
+    "ms": 1173,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/search.html",
+      "search": "?q=headphones",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "ixtureMart — Search results. Continuing: search for headphones Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Search2 stepsSearch1 step/shop/search.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "S2",
+    "rep": 1,
+    "pass": true,
+    "ms": 1194,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/search.html",
+      "search": "?q=headphones&brand=Acme&maxprice=100",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "lanner on the live page (no model). Routines on this page7AddSearch: Search products1 stepAdd acme-pro-headphones to Cart1 stepAdd nova-studio-headphones to Cart1 stepCommit Configuration (Apply filters)1 stepFocus Search & Filter1 stepExplore FixtureMart — Search2 stepsSearch1 step/shop/search.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "S3",
+    "rep": 1,
+    "pass": true,
+    "ms": 1175,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/search.html",
+      "search": "?q=headphones",
+      "cart": [
+        {
+          "id": "acme-pro-headphones",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "lanner on the live page (no model). Routines on this page7AddSearch: Search products1 stepAdd acme-pro-headphones to Cart1 stepAdd nova-studio-headphones to Cart1 stepCommit Configuration (Apply filters)1 stepFocus Search & Filter1 stepExplore FixtureMart — Search2 stepsSearch1 step/shop/search.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "S4",
+    "rep": 1,
+    "pass": true,
+    "ms": 1175,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/cart.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "EdgeOperatorSmart offWorkflowsNow on FixtureMart — Your cart. Continuing: go to my cart Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page2AddSearch: Search products1 stepAdd cart to Cart1 step/shop/cart.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "S5",
+    "rep": 1,
+    "pass": true,
+    "ms": 15255,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop/checkout.html",
+      "search": "",
+      "cart": [
+        {
+          "id": "zen-buds",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "rds or codes, and I never press Pay or Place order. Check the order, then press \"Pay now\" yourself. Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page2AddSearch: Search products1 stepExplore FixtureMart — Checko2 steps/shop/checkout.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "S6",
+    "rep": 1,
+    "pass": true,
+    "ms": 1169,
+    "decider": "unknown",
+    "final": {
+      "path": "/shop/search.html",
+      "search": "?q=keyboard",
+      "cart": [
+        {
+          "id": "nova-slim-keyboard",
+          "qty": 1
+        }
+      ],
+      "activeTab": null
+    },
+    "lastWidgetText": "t offWorkflowsNow on FixtureMart — Search results. Continuing: search for keyboard and add the cheapest one to cart Auditing page layout and constra...StopRoutines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Search2 stepsSearch1 step/shop/search.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "S7",
+    "rep": 1,
+    "pass": true,
+    "ms": 5714,
+    "decider": "rule-planner+graph-memory",
+    "final": {
+      "path": "/shop/checkout.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "rkflowsNow on FixtureMart — Checkout. Continuing: go to checkout Done: 2/2 steps verified on the page. Decided by: Rule planner on the live page (no model), path from graph memory (GrafeoDB). Routines on this page2AddSearch: Search products1 stepExplore FixtureMart — Checko2 steps/shop/checkout.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "I1",
+    "rep": 1,
+    "pass": true,
+    "ms": 1661,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/ide/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": "utils.js"
+    },
+    "lastWidgetText": "EdgeOperatorSmart offWorkflowsopen utils.js✓ Clicked \"utils.js\"; the page changed. Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepExplore newfile & wrap4 stepsPlay Game Autopilot1 step/ide/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "I2",
+    "rep": 1,
+    "pass": true,
+    "ms": 1479,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/ide/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": "hello.js"
+    },
+    "lastWidgetText": "peratorSmart offWorkflowscreate a new file called hello.js✓ Created file \"hello.js\". Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepExplore newfile & wrap4 stepsPlay Game Autopilot1 step/ide/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "I3",
+    "rep": 1,
+    "pass": true,
+    "ms": 1483,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/ide/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": "main.js"
+    },
+    "lastWidgetText": "peratorSmart offWorkflowsrun the code✓ Clicked \"Run current file\"; the page changed. Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepExplore newfile & wrap4 stepsPlay Game Autopilot1 step/ide/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "smart-reg",
+    "task": "I4",
+    "rep": 1,
+    "pass": true,
+    "ms": 1495,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/ide/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": "main.js"
+    },
+    "lastWidgetText": "kflowstype console.log('hi') in the editor✓ Typed console.log('hi') into the editor. Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepExplore newfile & wrap4 stepsPlay Game Autopilot1 step/ide/index.html",
+    "errors": [],
+    "note": ""
+  }
+]

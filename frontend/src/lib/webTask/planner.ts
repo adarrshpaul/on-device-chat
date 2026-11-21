@@ -14,8 +14,10 @@ import { tokens } from "../memory/graphCore";
 import { parseGoal, toText, describe, type Intent } from "./intents";
 import {
   addButtons, cartCountText, clickEl, findClickable, findRevealToggle, findSearchInput, highlight, isOtherPageLink, isSecretField, labelOf,
-  matchScore, observe, pageKey, priceOf, productContainer, productLinks, setNativeValue, visible,
+  matchScore, observe, pageKey, priceOf, productContainer, productLinks, setNativeValue, visible, visibleLabels,
 } from "./dom";
+import { smartMode } from "../smart/smartMode";
+import { PLAN_SCHEMA, buildPickPrompt, buildPlanPrompt, looksActionable, pickSchema, validatePick, validatePlan } from "../smart/modelIntents";
 import { recordCurrentPage, markNavigation, exploreSite, memoryActivated } from "./recorder";
 
 export const DECIDER = "Rule planner on the live page (no model)";
@@ -24,9 +26,9 @@ const CONT_KEY = "eo_plan_continuation";
 const MAX_HOPS = 6;
 
 export interface StepLog { step: string; ok: boolean; note: string }
-export interface Continuation { goal: string; remaining: string[]; log: StepLog[]; hops: number; expectKey?: string; ts: number; routineId?: string; pendingStep?: string; usedGraph?: boolean }
+export interface Continuation { goal: string; remaining: string[]; log: StepLog[]; hops: number; expectKey?: string; ts: number; routineId?: string; pendingStep?: string; usedGraph?: boolean; viaModel?: boolean }
 export type Emit = (text: string, meta?: { ok?: boolean; final?: boolean }) => void;
-type StepResult = { ok: boolean; note: string; usedGraph?: boolean; searchFirst?: string; nextRemaining?: string[]; needsChoice?: boolean };
+type StepResult = { ok: boolean; note: string; usedGraph?: boolean; searchFirst?: string; nextRemaining?: string[]; needsChoice?: boolean; usedModel?: boolean };
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
@@ -47,6 +49,29 @@ async function knows(kind: string): Promise<boolean> {
     if (!prof.prefs.graphMemory) return false;
     return await graphMemory.read(prof.id, (g) => g.lessonsFor(location.pathname).some((l) => l.kind === kind && l.wins > l.fails));
   } catch { return false; }
+}
+
+/**
+ * Smart mode helper 1: free wording -> typed steps. Returns null when Smart mode is off, the request is not an
+ * action, or the model output fails the guards. The caller then uses the older pipeline.
+ */
+export async function planWithModel(goal: string): Promise<Intent[] | null> {
+  if (!smartMode.isReady() || !looksActionable(goal)) return null;
+  try {
+    const raw = await smartMode.promptJSON(buildPlanPrompt(goal, document.title, visibleLabels(25)), PLAN_SCHEMA);
+    return validatePlan(raw, goal);
+  } catch { return null; }
+}
+
+/** Smart mode helper 2: when no control matches the words, let the model choose among the visible labels. */
+async function smartPick(target: string): Promise<{ el: HTMLElement; label: string } | null> {
+  if (!smartMode.isReady()) return null;
+  const labels = visibleLabels(40); if (labels.length < 2) return null;
+  try {
+    const choice = validatePick(await smartMode.promptJSON(buildPickPrompt(target, labels), pickSchema(labels), 6000), labels);
+    const hit = choice ? findClickable(choice) : null;
+    return hit && hit.score >= 0.85 ? { el: hit.el, label: hit.label } : null;
+  } catch { return null; }
 }
 
 /** Open a hidden menu or search box (a click, so it goes through the permission mode and safety gate). */
@@ -298,13 +323,18 @@ async function doNavigate(target: string, c: Continuation, rest: string[]): Prom
     hit = findClickable(target); viaMenu = !!(hit && hit.score >= 0.85);
     await learn("reveal-menu", "Links are behind the menu button", viaMenu);
   }
+  let viaModel = "";
+  if (!(hit && hit.score >= 0.85) && sectionMissing(target)) {
+    const sp = await smartPick(target);
+    if (sp) { hit = { el: sp.el, score: 1, label: sp.label }; viaModel = `Chrome's on-device AI matched "${target}" to "${sp.label}". `; }
+  }
   if (hit && hit.score >= 0.85) {
     const other = isOtherPageLink(hit.el);
     const href = hit.el.closest("a")?.getAttribute("href") || "";
     if (!other && href.startsWith("#")) return { handled: false, ok: false, note: "" }; // same-page section: older scroll gate handles it
     if (other) saveContinuation({ ...c, remaining: rest, expectKey: other, hops: c.hops + 1 });
     const r = await clickAndVerify(hit.el, `Open ${hit.label}`);
-    return { handled: true, ...r, note: viaMenu ? `Opened the menu first. ${r.note}` : r.note };
+    return { handled: true, ...r, usedModel: !!viaModel, note: `${viaModel}${viaMenu ? `Opened the menu first. ${r.note}` : r.note}` };
   }
   // Not on this page: ask graph memory for a known page and the shortest click path to it.
   const prof = await profileStore.active();
@@ -432,10 +462,16 @@ async function doClick(target: string, c: Continuation, rest: string[]): Promise
     hit = findClickable(target);
     await learn("reveal-menu", "Links are behind the menu button", !!(hit && hit.score >= 0.85));
   }
+  let viaModel = "";
+  if (!hit || hit.score < 0.85) {
+    const sp = await smartPick(target);
+    if (sp) { hit = { el: sp.el, score: 1, label: sp.label }; viaModel = `Chrome's on-device AI matched "${target}" to "${sp.label}". `; }
+  }
   if (!hit || hit.score < 0.85) return { ok: false, note: `I can't find "${target}" on this page.` };
   const other = isOtherPageLink(hit.el);
   if (other) saveContinuation({ ...c, remaining: rest, expectKey: other, hops: c.hops + 1 });
-  return clickAndVerify(hit.el, hit.label);
+  const r = await clickAndVerify(hit.el, hit.label);
+  return { ...r, usedModel: !!viaModel, note: `${viaModel}${r.note}` };
 }
 
 // ---------- orchestration ----------
@@ -444,7 +480,7 @@ async function doClick(target: string, c: Continuation, rest: string[]): Promise
  * Runs a goal (or resumes one after a page load). Returns false when the goal is not a web task this planner
  * knows, so the caller can use the normal chat pipeline.
  */
-export async function runWebTask(goal: string, emit: Emit, resume?: Continuation): Promise<boolean> {
+export async function runWebTask(goal: string, emit: Emit, resume?: Continuation, preset?: Intent[]): Promise<boolean> {
   let c: Continuation;
   if (resume) {
     c = resume; clearContinuation();
@@ -454,19 +490,20 @@ export async function runWebTask(goal: string, emit: Emit, resume?: Continuation
     if (!arrived) { emit(`✗ Expected ${c.expectKey}, but this is ${pageKey()}. Stopping.`, { ok: false }); c.remaining = []; }
   } else {
     const prof = await profileStore.active().catch(() => null);
-    let steps = parseGoal(goal);
+    let steps = preset ?? parseGoal(goal);
     let routineId: string | undefined;
     if (prof?.prefs.graphMemory) {
       const saved = await graphMemory.read(prof.id, (g) => g.findRoutineByGoal(goal)).catch(() => null);
       if (saved && saved.steps.length && (!steps || saved.name.toLowerCase() === goal.trim().toLowerCase())) { steps = saved.steps.map((s) => parseGoal(s)?.[0]).filter(Boolean) as Intent[]; routineId = saved.id; emit(`Running your saved routine **${saved.name}** (${saved.steps.length} steps).`); }
     }
     if (!steps) return false;
-    c = { goal, remaining: steps.map(toText), log: [], hops: 0, ts: Date.now(), routineId };
-    if (steps.length > 1) emit(`Plan: ${steps.map((s, k) => `${k + 1}. ${describe(s)}`).join(" · ")}`);
+    c = { goal, remaining: steps.map(toText), log: [], hops: 0, ts: Date.now(), routineId, viaModel: !!preset };
+    if (preset) emit(`Chrome's on-device AI read your request as: ${steps.map((x, k) => `${k + 1}. ${describe(x)}`).join(" · ")}. Rules now run each step and check it on the page.`);
+    else if (steps.length > 1) emit(`Plan: ${steps.map((s, k) => `${k + 1}. ${describe(s)}`).join(" · ")}`);
   }
   await recordCurrentPage().catch(() => undefined);
 
-  let usedGraph = !!c.usedGraph; let needsChoice = false;
+  let usedGraph = !!c.usedGraph; let needsChoice = false; let usedModel = !!c.viaModel;
   while (c.remaining.length) {
     const stepText = c.remaining[0]; const rest = c.remaining.slice(1);
     const step = parseGoal(stepText)?.[0];
@@ -500,6 +537,7 @@ export async function runWebTask(goal: string, emit: Emit, resume?: Continuation
       case "remove": r = await doRemove(step.item); break;
     }
     usedGraph ||= !!r.usedGraph; needsChoice ||= !!r.needsChoice;
+    if (r.usedModel) { usedModel = true; c.viaModel = true; }
     if (r.ok && r.nextRemaining) c.remaining = r.nextRemaining;
     c.log.push({ step: describe(step), ok: r.ok, note: r.note });
     emit(`${r.needsChoice ? "?" : r.ok ? "✓" : "✗"} ${r.note}`, { ok: r.ok });
@@ -518,6 +556,6 @@ export async function runWebTask(goal: string, emit: Emit, resume?: Continuation
       emit(`Saved as a routine in profile **${prof.name}**. Say *"${c.goal.slice(0, 60)}"* again or press Run in Profiles.`);
     }
   }
-  emit(`${allOk ? "Done" : needsChoice ? "Waiting for your choice" : "Stopped"}: ${c.log.filter((l) => l.ok).length}/${c.log.length} steps verified on the page. Decided by: ${DECIDER}${usedGraph ? `, ${GRAPH_DECIDER}` : ""}.`, { ok: allOk, final: true });
+  emit(`${allOk ? "Done" : needsChoice ? "Waiting for your choice" : "Stopped"}: ${c.log.filter((l) => l.ok).length}/${c.log.length} steps verified on the page. Decided by: ${usedModel ? "Chrome's on-device AI chose the wording or label, rules found each element and checked the result" : DECIDER}${usedGraph ? `, ${GRAPH_DECIDER}` : ""}.`, { ok: allOk, final: true });
   return true;
 }

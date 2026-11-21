@@ -31,6 +31,8 @@ import { EvalsStudio } from "./EvalsStudio";
 import { NavigationHub } from "./NavigationHub";
 import { WorkflowStudio } from "./WorkflowStudio";
 import { ProfilePanel } from "./ProfilePanel";
+import { SmartBanner } from "./SmartMode";
+import { smartMode } from "../lib/smart/smartMode";
 import { pendingContinuation } from "../lib/webTask/planner";
 import { activateMemory, recordCurrentPage } from "../lib/webTask/recorder";
 import { workflowStore } from "../lib/workflowStore";
@@ -46,7 +48,7 @@ import { stripLeadingEmoji } from "./tierBadges";
 import { VegaGuideOverlay } from "./VegaGuideOverlay";
 import { liquidDecisionModel, LIQUID_MODEL_LABEL, type LiquidProgress } from "../lib/liquidDecisionModel";
 import { PermissionPrompt } from "./PermissionPrompt";
-import { ask, getStored, grantModel, hasModelConsent, isAirgap, migrateLegacyConsent } from "../lib/permissions";
+import { ask, grantModel, hasModelConsent, isAirgap, migrateLegacyConsent } from "../lib/permissions";
 import { MODEL_REGISTRY, TIER_MODEL, formatSize, type ModelId } from "../lib/modelRegistry";
 
 export interface ChatWidgetProps {
@@ -70,6 +72,9 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
     } catch {}
     return "right";
   });
+  // Smart mode: read Chrome's built-in AI state once (downloads nothing).
+  useEffect(() => { smartMode.check().catch(() => undefined); }, []);
+
   // Graph memory starts recording this site only after the user opens the widget here once.
   useEffect(() => {
     if (!isOpen) return;
@@ -91,15 +96,7 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
   const [quickWorkflows, setQuickWorkflows] = useState<WebWorkflow[]>([]);
   const [predictedWorkflows, setPredictedWorkflows] = useState<PredictedWorkflowCandidate[]>([]);
   const [sitePersona, setSitePersona] = useState<SitePersona>(() => detectSitePersona());
-  const [showPermissionBanner, setShowPermissionBanner] = useState<boolean>(() => {
-    try {
-      if (typeof window !== "undefined" && window.localStorage) {
-        migrateLegacyConsent();
-        return getStored("model:liquid-lfm") === null && !isAirgap();
-      }
-    } catch {}
-    return false;
-  });
+  useEffect(() => { try { migrateLegacyConsent(); } catch { /* storage blocked */ } }, []);
   const [liquidState, setLiquidState] = useState<LiquidProgress>(() => liquidDecisionModel.getState());
 
   // Track the on-device decision model; reload it (from browser cache) if the user enabled it before.
@@ -766,35 +763,7 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
                       </div>
                     </div>
 
-                    {/* Feature Card: Autonomous Workflow Engine & One-Time Setup */}
-                    {showPermissionBanner && (
-                      <div className="p-3 rounded-xl bg-[var(--eo-bg-raised,#121a2b)] border border-white/10 text-gray-200 flex items-center justify-between gap-3">
-                        <div className="flex items-start gap-2 min-w-0">
-                          <span className="w-2 h-2 mt-1.5 rounded-full bg-[var(--eo-accent,#a5b4fc)] shrink-0" />
-                          <span className="text-[12px] leading-snug text-gray-200">
-                            Smarter clicks with {LIQUID_MODEL_LABEL}. One-time download of {formatSize(MODEL_REGISTRY["liquid-lfm"].sizeMB)}; it runs only in this browser.
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-1.5 shrink-0">
-                          <button
-                            onClick={async () => {
-                              const ok = await askModelDownload("liquid-lfm");
-                              setShowPermissionBanner(getStored("model:liquid-lfm") === null && !ok);
-                              if (ok) liquidDecisionModel.load().catch(() => {});
-                            }}
-                            className="neo-btn-run text-[12px]"
-                          >
-                            Download
-                          </button>
-                          <button
-                            onClick={() => setShowPermissionBanner(false)}
-                            className="text-[12px] text-gray-300 hover:text-white px-2 py-1.5 cursor-pointer"
-                          >
-                            Not now
-                          </button>
-                        </div>
-                      </div>
-                    )}
+                    <SmartBanner />
 
                     {liquidState.status !== "idle" && (
                       <div

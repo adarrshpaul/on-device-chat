@@ -12,17 +12,13 @@ export type NanoAvailability = "readily" | "downloadable" | "downloading" | "no"
 export class GeminiNanoEngine {
   private session: any = null;
 
+  /**
+   * No polyfill. An earlier version imported Google's prompt-api-polyfill from a CDN when Chrome had no built-in
+   * API. That is a network call, and the polyfill can send prompts to a cloud model. The widget keeps everything
+   * on this device, so it uses the native API only.
+   */
   static async ensurePolyfill(): Promise<void> {
-    if (typeof window === "undefined") return;
-    const win = window as any;
-    if (!win.LanguageModel && !win.ai?.languageModel) {
-      try {
-        const polyfillUrl = "https://esm.run/prompt-api-polyfill";
-        await import(/* @vite-ignore */ polyfillUrl);
-      } catch {
-        // Gracefully cascade to Tier 1 MiniLM Router
-      }
-    }
+    return;
   }
 
   static getApi(): any {

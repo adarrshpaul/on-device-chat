@@ -1,0 +1,94 @@
+[
+  {
+    "arm": "smart",
+    "viewport": "375x812",
+    "open": {
+      "vw": 375,
+      "vh": 812,
+      "pageOverflowX": false,
+      "card": {
+        "left": 0,
+        "right": 375,
+        "top": 203,
+        "bottom": 812
+      },
+      "cardInside": true,
+      "inputVisible": true,
+      "inputFontPx": 16,
+      "buttonsUnder32px": 5,
+      "buttons": 23
+    },
+    "panelHeightPctWhileRunning": 43,
+    "afterTask": {
+      "vw": 375,
+      "vh": 812,
+      "pageOverflowX": false,
+      "card": {
+        "left": 0,
+        "right": 375,
+        "top": 203,
+        "bottom": 812
+      },
+      "cardInside": true,
+      "inputVisible": true,
+      "inputFontPx": 16,
+      "buttonsUnder32px": 1,
+      "buttons": 25
+    },
+    "taskAdded": true,
+    "profiles": {
+      "controls": 12,
+      "under44": [
+        "file"
+      ],
+      "overflowX": false,
+      "right": 375
+    }
+  },
+  {
+    "arm": "smart",
+    "viewport": "360x640",
+    "open": {
+      "vw": 360,
+      "vh": 640,
+      "pageOverflowX": false,
+      "card": {
+        "left": 0,
+        "right": 360,
+        "top": 160,
+        "bottom": 640
+      },
+      "cardInside": true,
+      "inputVisible": true,
+      "inputFontPx": 16,
+      "buttonsUnder32px": 5,
+      "buttons": 24
+    },
+    "panelHeightPctWhileRunning": 43,
+    "afterTask": {
+      "vw": 360,
+      "vh": 640,
+      "pageOverflowX": false,
+      "card": {
+        "left": 0,
+        "right": 360,
+        "top": 160,
+        "bottom": 640
+      },
+      "cardInside": true,
+      "inputVisible": true,
+      "inputFontPx": 16,
+      "buttonsUnder32px": 1,
+      "buttons": 26
+    },
+    "taskAdded": true,
+    "profiles": {
+      "controls": 12,
+      "under44": [
+        "file"
+      ],
+      "overflowX": false,
+      "right": 360
+    }
+  }
+]

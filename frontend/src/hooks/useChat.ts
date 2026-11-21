@@ -30,7 +30,8 @@ import { CoreferenceResolver } from "../lib/coreferenceResolver";
 import { OnScreenPerception } from "../lib/onScreenPerception";
 import { voiceConversationManager, type VoiceLoopState } from "../lib/voiceConversation";
 import type { Gemma4Config } from "../main";
-import { runWebTask, pendingContinuation, shouldTake, type Continuation } from "../lib/webTask/planner";
+import { runWebTask, pendingContinuation, shouldTake, planWithModel, type Continuation } from "../lib/webTask/planner";
+import type { Intent } from "../lib/webTask/intents";
 import { hookBrowsing, recordCurrentPage } from "../lib/webTask/recorder";
 
 export interface PendingSafetyConfirmation {
@@ -689,7 +690,7 @@ export function useChat(config: Gemma4Config) {
    * Execute task through Agent Harness Loop
    */
   /** Runs a goal with the web task planner; all progress lines go into one assistant message. */
-  const runPlannerGoal = useCallback(async (content: string, resume?: Continuation) => {
+  const runPlannerGoal = useCallback(async (content: string, resume?: Continuation, preset?: Intent[]) => {
     const msgId = `plan_${Date.now()}`;
     setMessages((prev) => [
       ...prev,
@@ -701,7 +702,7 @@ export function useChat(config: Gemma4Config) {
     const emit = (text: string) =>
       setMessages((prev) => prev.map((m) => (m.id === msgId ? { ...m, content: m.content ? `${m.content}\n\n${text}` : text } : m)));
     try {
-      const handled = await runWebTask(content, emit, resume);
+      const handled = await runWebTask(content, emit, resume, preset);
       if (!handled) emit("I could not turn this into steps on this page. Try a more specific instruction.");
     } catch (err: any) {
       emit(`✗ Stopped with an error: ${err?.message || err}`);
@@ -846,6 +847,14 @@ export function useChat(config: Gemma4Config) {
       if (!resumeSnapshot && shouldTake(content)) {
         await runPlannerGoal(content);
         return;
+      }
+      // Smart mode: Chrome's on-device AI turns free wording into the same typed steps (guarded). If it is off,
+      // not sure, or its output fails the guards, the older pipeline below handles the message as before.
+      if (!resumeSnapshot) {
+        setIsLoading(true);
+        const modelSteps = await planWithModel(content);
+        if (modelSteps) { await runPlannerGoal(content, undefined, modelSteps); return; }
+        setIsLoading(false);
       }
 
       if (!escalationManagerRef.current || !harnessRef.current) {

@@ -156,7 +156,9 @@ export class EscalationManager {
     this.nanoSupported = diag.status === "readily" || diag.status === "downloadable" || diag.status === "downloading";
     this.nanoDiagnostic = diag.detail;
 
-    if (this.nanoSupported) {
+    // Only a model that is already on this device starts here. A download starts only from the Smart mode button
+    // (the user's click is the consent), never from this automatic start.
+    if (diag.status === "readily") {
       const nano = new GeminiNanoEngine();
       const ready = await nano.init(this.systemPrompt, this.tools);
       if (ready) {
