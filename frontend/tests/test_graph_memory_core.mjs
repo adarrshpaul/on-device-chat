@@ -25,4 +25,12 @@ let rejected = false; try { Database.importSnapshotSigned(snap, new Uint8Array(3
 g.deleteRoutine("r1"); ok(g.listRoutines().length === 0, "deleteRoutine");
 ok(JSON.stringify(tokens("Go to my Cart page")) === '["cart"]', "tokens strip stopwords");
 const inj = g.findPages("x' }) DETACH DELETE p //"); ok(g.stats().pages === 4, "params: query-like input does not change graph");
+g.recordLesson("/shop2/index.html", "reveal-menu", "Nav links are behind the Open menu button", true, 1000);
+g.recordLesson("/shop2/index.html", "reveal-menu", "Nav links are behind the Open menu button", true, 2000);
+g.recordLesson("/shop2/index.html", "reveal-search", "x", false, 3000);
+const ls = g.lessonsFor("/shop2/index.html");
+ok(ls.length === 2 && ls.find((l) => l.kind === "reveal-menu")?.wins === 2 && ls.find((l) => l.kind === "reveal-search")?.fails === 1, "lessons count wins and fails per page+kind");
+ok(g.lessonsFor("/other").length === 0 && g.stats().lessons === 2, "lessons are per page path; stats count them");
+const g3 = new GraphCore(Database.importSnapshotSigned(g.db.exportSnapshotSigned(key), key)); ok(g3.listLessons().length === 2, "lessons survive the signed snapshot");
+g.deleteLesson("/shop2/index.html|reveal-search"); ok(g.listLessons().length === 1, "deleteLesson");
 console.log(`${pass} passed, ${fail} failed`); process.exitCode = fail ? 1 : 0;

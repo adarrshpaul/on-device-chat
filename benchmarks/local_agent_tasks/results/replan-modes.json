@@ -1,0 +1,17 @@
+[
+  {
+    "goal": "go to my cart",
+    "unchanged": true,
+    "message": "Blocked by Permission Mode [plan_only]: mutation tool \"browse\" is disallowed in read-only plan mode."
+  },
+  {
+    "goal": "search for headphones",
+    "unchanged": true,
+    "message": ""
+  },
+  {
+    "goal": "add the Acme Pro Headphones to cart",
+    "unchanged": true,
+    "message": "Blocked by Permission Mode [plan_only]: mutation tool \"browse\" is disallowed in read-only plan mode."
+  }
+]

@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { profileStore, looksSensitive, type Profile } from "../lib/memory/profileStore";
 import { graphMemory, type GraphStatus } from "../lib/memory/graphMemory";
-import type { RoutineRecord } from "../lib/memory/graphCore";
+import type { RoutineRecord, LessonRecord } from "../lib/memory/graphCore";
 import { deleteAllLocalData, deleteProfile, exportAllLocalData, exportProfile, importProfile } from "../lib/memory/localData";
 import { activateMemory } from "../lib/webTask/recorder";
 
@@ -21,7 +21,8 @@ export const ProfilePanel: React.FC<Props> = ({ onRunRoutine }) => {
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [active, setActive] = useState<Profile | null>(null);
   const [status, setStatus] = useState<GraphStatus>(graphMemory.status);
-  const [stats, setStats] = useState<{ pages: number; links: number; routines: number } | null>(null);
+  const [stats, setStats] = useState<{ pages: number; links: number; routines: number; lessons: number } | null>(null);
+  const [lessons, setLessons] = useState<LessonRecord[]>([]);
   const [routines, setRoutines] = useState<RoutineRecord[]>([]);
   const [newName, setNewName] = useState("");
   const [notes, setNotes] = useState("");
@@ -36,9 +37,9 @@ export const ProfilePanel: React.FC<Props> = ({ onRunRoutine }) => {
       setActive(a); setNotes(a.prefs.notes); setProfiles(await profileStore.list());
       if (a.prefs.graphMemory) {
         activateMemory();
-        const [s, r] = await graphMemory.read(a.id, (g) => [g.stats(), g.listRoutines()] as const);
-        setStats(s); setRoutines(r);
-      } else { setStats(null); setRoutines([]); }
+        const [s, r, l] = await graphMemory.read(a.id, (g) => [g.stats(), g.listRoutines(), g.listLessons()] as const);
+        setStats(s); setRoutines(r); setLessons(l);
+      } else { setStats(null); setRoutines([]); setLessons([]); }
     } catch (e) { setMsg(`Error: ${(e as Error).message || e}`); }
   }, []);
 
@@ -86,7 +87,7 @@ export const ProfilePanel: React.FC<Props> = ({ onRunRoutine }) => {
         <section className={card} aria-label="Graph memory">
           <h3 className="text-[13px] font-semibold text-white">Graph memory</h3>
           <p className="text-[12px] text-gray-300" data-testid="graph-status">{status.engine}: {statusLine}</p>
-          {stats && <p className="text-[12px] text-gray-400" data-testid="graph-stats">{stats.pages} pages · {stats.links} links · {stats.routines} routines</p>}
+          {stats && <p className="text-[12px] text-gray-400" data-testid="graph-stats">{stats.pages} pages · {stats.links} links · {stats.routines} routines · {stats.lessons} lessons</p>}
           <label className="flex items-center gap-3 min-h-[44px]">
             <input type="checkbox" className="w-5 h-5" checked={active.prefs.graphMemory}
               onChange={(e) => act(() => profileStore.update(active.id, { prefs: { graphMemory: e.target.checked } }), e.target.checked ? "Graph memory on." : "Graph memory off. Saved memory is kept until you delete it.")()} />
@@ -120,6 +121,24 @@ export const ProfilePanel: React.FC<Props> = ({ onRunRoutine }) => {
                   <button className={btn} onClick={() => onRunRoutine(r.name)}>Run</button>
                   <button className={btn} aria-label={`Delete routine ${r.name}`} onClick={act(() => graphMemory.write(active.id, (g) => g.deleteRoutine(r.id)), "Routine deleted.")}>Delete</button>
                 </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {active?.prefs.graphMemory && (
+        <section className={card} aria-label="Lessons">
+          <h3 className="text-[13px] font-semibold text-white">What I learned on this site</h3>
+          {!lessons.length && <p className="text-[12px] text-gray-400">Nothing yet. When a page needs a menu or a product page first, the agent notes it here.</p>}
+          <ul className="space-y-2" data-testid="lessons-list">
+            {lessons.map((l) => (
+              <li key={l.id} className="flex flex-wrap items-center gap-2 justify-between">
+                <div className="min-w-0 flex-1">
+                  <div className="text-white text-[13px] break-words">{l.note}</div>
+                  <div className="text-[11px] text-gray-400 break-all">{l.path} · worked {l.wins}×, failed {l.fails}×</div>
+                </div>
+                <button className={btn} aria-label={`Delete lesson ${l.note}`} onClick={act(() => graphMemory.write(active.id, (g) => g.deleteLesson(l.id)), "Lesson deleted.")}>Delete</button>
               </li>
             ))}
           </ul>

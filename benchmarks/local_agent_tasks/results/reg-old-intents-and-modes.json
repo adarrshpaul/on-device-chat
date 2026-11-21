@@ -1,0 +1,195 @@
+{
+  "rows": [
+    {
+      "arm": "reg",
+      "phrase": "site tour",
+      "planner": false,
+      "before": {
+        "y": 0,
+        "theme": ""
+      },
+      "after": {
+        "y": 0,
+        "theme": "",
+        "url": "/shop/search.html?q=headphones"
+      },
+      "reply": ""
+    },
+    {
+      "arm": "reg",
+      "phrase": "switch to dark mode",
+      "planner": false,
+      "before": {
+        "y": 0,
+        "theme": ""
+      },
+      "after": {
+        "y": 0,
+        "theme": "dark",
+        "url": "/shop/search.html?q=headphones"
+      },
+      "reply": ""
+    },
+    {
+      "arm": "reg",
+      "phrase": "go to top",
+      "planner": false,
+      "before": {
+        "y": 0,
+        "theme": ""
+      },
+      "after": {
+        "y": 0,
+        "theme": "",
+        "url": "/shop/search.html?q=headphones"
+      },
+      "reply": "ch & Filter1 stepExplore FixtureMart — Search2 stepsSearch1 step/shop/search.html"
+    },
+    {
+      "arm": "reg",
+      "phrase": "scroll to bottom",
+      "planner": false,
+      "before": {
+        "y": 0,
+        "theme": ""
+      },
+      "after": {
+        "y": 0,
+        "theme": "",
+        "url": "/shop/search.html?q=headphones"
+      },
+      "reply": ""
+    },
+    {
+      "arm": "reg",
+      "phrase": "what's on my screen",
+      "planner": false,
+      "before": {
+        "y": 0,
+        "theme": ""
+      },
+      "after": {
+        "y": 0,
+        "theme": "",
+        "url": "/shop/search.html?q=headphones"
+      },
+      "reply": ""
+    },
+    {
+      "arm": "reg",
+      "phrase": "where is the search box",
+      "planner": false,
+      "before": {
+        "y": 0,
+        "theme": ""
+      },
+      "after": {
+        "y": 0,
+        "theme": "",
+        "url": "/shop/search.html?q=headphones"
+      },
+      "reply": ""
+    },
+    {
+      "arm": "reg",
+      "phrase": "hi",
+      "planner": false,
+      "before": {
+        "y": 0,
+        "theme": ""
+      },
+      "after": {
+        "y": 0,
+        "theme": "",
+        "url": "/shop/search.html?q=headphones"
+      },
+      "reply": ""
+    },
+    {
+      "arm": "reg",
+      "phrase": "what can you do",
+      "planner": false,
+      "before": {
+        "y": 0,
+        "theme": ""
+      },
+      "after": {
+        "y": 0,
+        "theme": "",
+        "url": "/shop/search.html?q=headphones"
+      },
+      "reply": " page5AddSearch: Search products1 stepCommit Configuration (Apply filters)1 stepFocus Search & Filter1 stepExplore FixtureMart — Search2 stepsSearch1 step/shop/"
+    },
+    {
+      "arm": "reg",
+      "phrase": "what products are on this page?",
+      "planner": false,
+      "before": {
+        "y": 0,
+        "theme": ""
+      },
+      "after": {
+        "y": 0,
+        "theme": "",
+        "url": "/shop/search.html?q=headphones"
+      },
+      "reply": ""
+    },
+    {
+      "arm": "reg",
+      "phrase": "show me around",
+      "planner": false,
+      "before": {
+        "y": 0,
+        "theme": ""
+      },
+      "after": {
+        "y": 0,
+        "theme": "",
+        "url": "/shop/search.html?q=headphones"
+      },
+      "reply": ""
+    },
+    {
+      "arm": "reg",
+      "phrase": "find the contact form",
+      "planner": false,
+      "before": {
+        "y": 0,
+        "theme": ""
+      },
+      "after": {
+        "y": 0,
+        "theme": "",
+        "url": "/shop/search.html?q=headphones"
+      },
+      "reply": ""
+    }
+  ],
+  "modes": [
+    {
+      "arm": "reg",
+      "goal": "add the Acme Pro Headphones to cart",
+      "unchanged": true,
+      "message": "Not done: Blocked by Permission Mode [plan_only]: mutation tool \"browse\" is disallowed in read-only plan mode."
+    },
+    {
+      "arm": "reg",
+      "goal": "filter to Acme brand under $100",
+      "unchanged": true,
+      "message": "Not done: Blocked by Permission Mode [plan_only]: mutation tool \"browse\" is disallowed in read-only plan mode."
+    },
+    {
+      "arm": "reg",
+      "goal": "create a new file called hello.js",
+      "unchanged": true,
+      "message": "Not done: Blocked by Permission Mode [plan_only]: mutation tool \"browse\" is disallowed in read-only plan mode."
+    },
+    {
+      "arm": "reg",
+      "goal": "search for watch",
+      "unchanged": true,
+      "message": "Not done: Blocked by Permission Mode [plan_only]: mutation tool \"browse\" is disallowed in read-only plan mode."
+    }
+  ]
+}

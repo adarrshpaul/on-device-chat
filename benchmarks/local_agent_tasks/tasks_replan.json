@@ -1,0 +1,12 @@
+{
+  "note": "Frozen 2026-11-22 BEFORE any planner change. Fixture shop2: nav behind a menu button, search behind a search button, results list has no add-to-cart buttons. Baseline = widget d2f1411f6f82 (branch commit c43cbfb, the deployed one). Local fixtures, not a real store.",
+  "tasks": [
+    {"id": "R1", "site": "shop2", "start": "/shop2/index.html", "goal": "search for headphones"},
+    {"id": "R2", "site": "shop2", "start": "/shop2/index.html", "goal": "go to my cart"},
+    {"id": "R3", "site": "shop2", "start": "/shop2/index.html", "goal": "add the Zen Wireless Buds to cart"},
+    {"id": "R4", "site": "shop2", "start": "/shop2/index.html", "goal": "add the Nova headphones to cart", "expectAsk": true},
+    {"id": "R5", "site": "shop2", "start": "/shop2/index.html", "goal": "search for keyboard and add the cheapest one to cart"},
+    {"id": "R6", "site": "shop2", "start": "/shop2/cart.html", "goal": "go to deals"},
+    {"id": "R7", "site": "shop2", "start": "/shop2/results.html?q=headphones", "goal": "add the Acme Pro Headphones to cart"}
+  ]
+}

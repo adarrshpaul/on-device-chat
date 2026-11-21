@@ -12,3 +12,13 @@ f417f1e6d5d5c8d2298997ceb719857b024d43666a137a2c9559acfffcc7e64f  fixtures/shop/
 e234ff826f3ad773e5e0338a3598a6a64650162a717448d2bf0e1ad309feb88d  fixtures/ide/index.html
 bec0b374796eb755cb297ad364e52e6bba5c49a370dcb08d3df05cd1c74db081  fixtures/widget.js
 # 2026-11-15: re-frozen. Changes after the first freeze: run_tasks.mjs gained decider labels for the rule planner (report only), the --tasks option and the H checks; tasks_holdout.json added before any holdout run. tasks.json and fixtures unchanged.
+898c82f6ee1fe5419cabf2384bd962eb404ed2d2ca58a3551059b67c690d925d  tasks_replan.json
+4a6dbf669b712871d564b4a396ad819833f86df10961feb4653af0ceaf989b97  fixtures/shop2/cart.html
+7bb019fee5e8c4239e7eed065bec7baf19bd56daca2618e47401474e59569425  fixtures/shop2/deals.html
+fb8b9f04a23842e7ef68938f43f4de8ff43cc0a88f7713657f3fee7983d87331  fixtures/shop2/index.html
+cb2be0a2b7f84835926bd1fdc463d5e2b11afcc7f3c267f494d98ad85937be17  fixtures/shop2/product.html
+3a93ffbfd898aab176ddc3f78efa3d2d89983f5aab16b82b3e9aee942649a558  fixtures/shop2/results.html
+c1c9507f6158c67b98650f9839559692b4d1e9c2191bfc9ee743aac167c29f74  fixtures/shop2/shop2.js
+7780bad1f3fe7dc72840b8a518e8bad547502ffbfd0e2645e7ce670b1cc6ac54  fixtures/shop2/style.css
+# 2026-11-22: tasks_replan.json + fixtures/shop2 frozen before the planner change. run_tasks.mjs gained R checks + askedWhich (report only).
+# 2026-11-22: run_tasks.mjs now stops the timer before the screenshot (reported ms only; pass/fail logic unchanged). Earlier ms values could include a slow screenshot.

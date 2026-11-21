@@ -166,3 +166,37 @@ overrides `public/assets/...` in the Angular build: the output had the OLD widge
 writes both folders, and `--verify-dist` compares the bytes in `dist/cloudflare`. Served as-is (no route swap), widget
 d2f1411f6f82: P1-P5 pass on desktop and mobile (10/10). Engine requests:
 `grafeo/grafeo_wasm_bg.{js,wasm}?v=0.5.0-d2f1411f6f82&grafeo=0.6.2`, all 200. The live site sends no CSP header, so WASM may run.
+
+## Replan + lessons (2026-11-22, branch claude/edge-memory-profiles, not deployed)
+Harder fixture `fixtures/shop2`: nav behind a menu button, search behind a search button, result lists have no
+add-to-cart button, two products tie on a name. `tasks_replan.json` (7 tasks) was frozen BEFORE the planner change.
+Baseline = widget d2f1411f6f82 (the deployed build, commit c43cbfb).
+
+| Task | Goal | Deployed build (2 runs) | New build (3 runs) |
+|---|---|---|---|
+| R1 | search for headphones (search box hidden) | 0/2 | 3/3 |
+| R2 | go to my cart (nav hidden) | 2/2 (see note) | 3/3 |
+| R3 | add the Zen Wireless Buds to cart (search, open product, add) | 0/2 | 3/3 |
+| R4 | add the Nova headphones to cart (two tie: must ASK, add nothing) | 0/2 | 3/3 |
+| R5 | search for keyboard and add the cheapest one | 0/2 | 3/3 |
+| R6 | go to deals (from the cart, nav hidden) | 2/2 (see note) | 3/3 |
+| R7 | add the Acme Pro Headphones from a list page | 0/2 | 3/3 |
+| **All** | | **4/14** | **21/21** |
+
+Note on R2/R6: the deployed build passed them by clicking a hidden link that graph memory knew (the explorer had read
+the page). The new build opens the menu and clicks the visible link, as a person does.
+Limits: I wrote the fixtures, the tasks and the fixes, so these tasks match what I built. Treat 21/21 as "the new
+paths work", not as a success rate on real shops. Median time per task is 1.2-3.3 s (R4 reads 15 s: the runner waits
+that long to be sure nothing was added).
+
+What changed in the planner: a hidden menu or search box is opened first (a click, so plan_only and the safety gate
+apply; 3/3 blocked in plan_only); a list page opens the right product, then adds there; a tie between products makes
+the agent ask ("Which one do you mean? ...") and add nothing; late-rendering pages get one 0.9 s wait.
+Lessons: when a fallback was needed, graph memory notes it per page path (kind, note, wins, fails). The Profiles panel
+lists them with Delete, they ride in the signed snapshot, and delete-all removes them. test_lessons.mjs 6/6.
+A lesson records and explains; the measured gain above comes from the fallbacks, not from reading lessons back.
+
+Regression on the final build: frozen 22/22, held-out 24/24, profiles 12/12, 11 old phrases not taken by the planner,
+plan_only blocks 4/4 older and 3/3 new tasks, `npm run test:memory` 17+34+12+registry OK.
+Found on the way: lessons written just before a page change were lost (the graph saves 400 ms after a write). Lessons
+now save at once. My runner also timed screenshots as task time; it now stops the clock first (ms only).

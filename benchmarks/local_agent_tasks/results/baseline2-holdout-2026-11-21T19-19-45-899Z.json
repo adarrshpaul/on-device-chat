@@ -1,0 +1,240 @@
+[
+  {
+    "arm": "baseline2",
+    "task": "R1",
+    "rep": 0,
+    "pass": false,
+    "ms": 46169,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop2/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "Workflowssearch for headphones✗ I can't find a search box on this page. Stopped: 0/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Home2 steps/shop2/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline2",
+    "task": "R2",
+    "rep": 0,
+    "pass": true,
+    "ms": 1615,
+    "decider": "rule-planner+graph-memory",
+    "final": {
+      "path": "/shop2/cart.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "2 — Your cart. Continuing: go to my cart Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model), path from graph memory (GrafeoDB). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Your2 steps/shop2/cart.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline2",
+    "task": "R3",
+    "rep": 0,
+    "pass": false,
+    "ms": 45419,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop2/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "Wireless Buds to cart✗ I can't find an add-to-cart button on this page. Stopped: 0/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Home2 steps/shop2/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline2",
+    "task": "R4",
+    "rep": 0,
+    "pass": false,
+    "ms": 15542,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop2/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "va headphones to cart✗ I can't find an add-to-cart button on this page. Stopped: 0/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Home2 steps/shop2/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline2",
+    "task": "R5",
+    "rep": 0,
+    "pass": false,
+    "ms": 45735,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop2/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "the cheapest item to the cart ✗ I can't find a search box on this page. Stopped: 0/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Home2 steps/shop2/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline2",
+    "task": "R6",
+    "rep": 0,
+    "pass": true,
+    "ms": 1438,
+    "decider": "rule-planner+graph-memory",
+    "final": {
+      "path": "/shop2/deals.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "Mart 2 — Deals. Continuing: go to deals Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model), path from graph memory (GrafeoDB). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Deal2 steps/shop2/deals.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline2",
+    "task": "R7",
+    "rep": 0,
+    "pass": false,
+    "ms": 49240,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop2/results.html",
+      "search": "?q=headphones",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": " Headphones to cart✗ I can't find an add-to-cart button on this page. Stopped: 0/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Resu2 steps/shop2/results.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline2",
+    "task": "R1",
+    "rep": 1,
+    "pass": false,
+    "ms": 45744,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop2/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "Workflowssearch for headphones✗ I can't find a search box on this page. Stopped: 0/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Home2 steps/shop2/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline2",
+    "task": "R2",
+    "rep": 1,
+    "pass": true,
+    "ms": 1451,
+    "decider": "rule-planner+graph-memory",
+    "final": {
+      "path": "/shop2/cart.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "2 — Your cart. Continuing: go to my cart Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model), path from graph memory (GrafeoDB). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Your2 steps/shop2/cart.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline2",
+    "task": "R3",
+    "rep": 1,
+    "pass": false,
+    "ms": 45723,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop2/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "Wireless Buds to cart✗ I can't find an add-to-cart button on this page. Stopped: 0/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Home2 steps/shop2/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline2",
+    "task": "R4",
+    "rep": 1,
+    "pass": false,
+    "ms": 15575,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop2/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "va headphones to cart✗ I can't find an add-to-cart button on this page. Stopped: 0/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Home2 steps/shop2/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline2",
+    "task": "R5",
+    "rep": 1,
+    "pass": false,
+    "ms": 45739,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop2/index.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "the cheapest item to the cart ✗ I can't find a search box on this page. Stopped: 0/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Home2 steps/shop2/index.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline2",
+    "task": "R6",
+    "rep": 1,
+    "pass": true,
+    "ms": 1645,
+    "decider": "rule-planner+graph-memory",
+    "final": {
+      "path": "/shop2/deals.html",
+      "search": "",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": "Mart 2 — Deals. Continuing: go to deals Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model), path from graph memory (GrafeoDB). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Deal2 steps/shop2/deals.html",
+    "errors": [],
+    "note": ""
+  },
+  {
+    "arm": "baseline2",
+    "task": "R7",
+    "rep": 1,
+    "pass": false,
+    "ms": 45501,
+    "decider": "rule-planner",
+    "final": {
+      "path": "/shop2/results.html",
+      "search": "?q=headphones",
+      "cart": [],
+      "activeTab": null
+    },
+    "lastWidgetText": " Headphones to cart✗ I can't find an add-to-cart button on this page. Stopped: 0/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page3AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart 2 — Resu2 steps/shop2/results.html",
+    "errors": [],
+    "note": ""
+  }
+]

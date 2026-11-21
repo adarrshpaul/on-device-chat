@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FixtureMart 2 — Results</title>
+<link rel="stylesheet" href="style.css"><script src="shop2.js"></script><script src="/widget.js"></script></head><body>
+<main><h1 id="h">Results</h1><ul class="results" id="results"></ul></main>
+<script>
+const q = (new URLSearchParams(location.search).get("q") || "").toLowerCase().split(/\s+/).filter(Boolean);
+const list = CATALOG.filter((p) => q.every((t) => (p.name + " " + p.cat).toLowerCase().includes(t.replace(/s$/, ""))));
+document.getElementById("h").textContent = list.length + " results";
+document.getElementById("results").innerHTML = list.map((p) => `<li class="result"><h3><a href="product.html?id=${p.id}">${p.name}</a></h3><p>$${p.price}</p></li>`).join("") || "<li>No results</li>";
+</script></body></html>

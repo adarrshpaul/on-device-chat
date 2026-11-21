@@ -1,0 +1,36 @@
+{
+  "pass": 6,
+  "fail": 0,
+  "out": [
+    {
+      "ok": true,
+      "m": "L1 goal reached through the hidden menu",
+      "extra": ""
+    },
+    {
+      "ok": true,
+      "m": "L2 lesson listed with 1 win",
+      "extra": "Links are behind the menu button /shop2/index.html · worked 1×, failed 0× Delete"
+    },
+    {
+      "ok": true,
+      "m": "L3 second visit counts a second win (same lesson, not a duplicate)",
+      "extra": ""
+    },
+    {
+      "ok": true,
+      "m": "L4 search lesson listed",
+      "extra": "The search box is behind a Search button /shop2/index.html · worked 2×, failed 0× Delete Links are behind the menu button /shop2/index.html · worked 2×, failed "
+    },
+    {
+      "ok": true,
+      "m": "L6 delete one lesson",
+      "extra": ""
+    },
+    {
+      "ok": true,
+      "m": "L7 delete-all removes the graph database that held the lessons",
+      "extra": "[]"
+    }
+  ]
+}

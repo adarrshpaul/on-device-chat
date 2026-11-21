@@ -171,3 +171,36 @@ export function cartCountText(): string {
   const el = deepQuerySelectorAll<HTMLElement>("[id*=cart i], [class*=cart i], [aria-label*=cart i], [data-testid*=cart i]").filter((e) => !isWidgetElement(e) && /\d/.test(e.textContent || "") && (e.textContent || "").length < 40)[0];
   return el?.textContent?.trim() || "";
 }
+
+/**
+ * A button that opens hidden navigation or a hidden search box (hamburger, magnifier). Only visible, collapsed
+ * (aria-expanded not "true") buttons whose label says menu / navigation / search. Nothing site-specific.
+ */
+export function findRevealToggle(kind: "menu" | "search"): HTMLElement | null {
+  const rx = kind === "menu"
+    ? /^(?:open |toggle |show )?(?:main |site )?(?:menu|navigation|nav)(?: menu)?$|hamburger|^[☰≡]$/i
+    : /^(?:open |toggle |show )?search(?: icon| button| site)?$|^🔍$/i;
+  for (const el of deepQuerySelectorAll<HTMLElement>("button, [role=button], summary")) {
+    if (!visible(el) || (el as HTMLButtonElement).type === "submit") continue;
+    if (el.getAttribute("aria-expanded") === "true") continue;
+    if (rx.test(labelOf(el).trim()) || rx.test((el.getAttribute("aria-label") || "").trim())) return el;
+  }
+  return null;
+}
+
+/** Links to other pages that sit inside a small block with a price: product tiles on a listing page. */
+export function productLinks(): Array<{ a: HTMLAnchorElement; box: HTMLElement; name: string; price: number | null }> {
+  const out: Array<{ a: HTMLAnchorElement; box: HTMLElement; name: string; price: number | null }> = [];
+  const seen = new Set<string>();
+  for (const a of deepQuerySelectorAll<HTMLAnchorElement>("a[href]")) {
+    if (!visible(a) || !isOtherPageLink(a) || seen.has(a.href)) continue;
+    const name = (a.textContent || "").replace(/\s+/g, " ").trim();
+    if (name.length < 3) continue;
+    let box: HTMLElement | null = a.parentElement;
+    while (box && box !== document.body && priceOf(box.innerText || "") === null) box = box.parentElement;
+    if (!box || box === document.body || (box.innerText || "").length > 400) continue;
+    seen.add(a.href);
+    out.push({ a, box, name, price: priceOf(box.innerText || "") });
+  }
+  return out;
+}

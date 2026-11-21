@@ -28,6 +28,8 @@ export function tokens(s: string): string[] {
   return (s || "").toLowerCase().replace(/\.html?\b/g, " ").split(/[^a-z0-9]+/).filter((t) => t.length > 1 && !STOP.has(t)).map((t) => t.replace(/s$/, ""));
 }
 
+export interface LessonRecord { id: string; path: string; kind: string; note: string; wins: number; fails: number; lastSeen: number }
+
 type Row = Record<string, unknown>;
 
 export class GraphCore {
@@ -126,9 +128,33 @@ export class GraphCore {
     this.q("MATCH (r:Routine {id: $id}) DETACH DELETE r", { id });
   }
 
-  stats(): { pages: number; links: number; routines: number } {
+  /**
+   * A lesson is something that happened on a page path and what worked: kind = "reveal-menu", "reveal-search",
+   * "open-product" ... wins/fails count how often it worked. Linked to the Page node when that page is known.
+   */
+  recordLesson(path: string, kind: string, note: string, ok: boolean, now = Date.now()): void {
+    const id = `${path}|${kind}`;
+    this.q("MERGE (l:Lesson {id: $id})", { id });
+    this.q("MATCH (l:Lesson {id: $id}) SET l.path = $path, l.kind = $kind, l.note = $note, l.lastSeen = $now, l.wins = coalesce(l.wins, 0) + $w, l.fails = coalesce(l.fails, 0) + $f",
+      { id, path, kind, note: note.slice(0, 200), now, w: ok ? 1 : 0, f: ok ? 0 : 1 });
+    this.q("MATCH (l:Lesson {id: $id}), (p:Page {key: $path}) MERGE (l)-[:ABOUT]->(p)", { id, path });
+  }
+
+  private lessonRows(rows: Row[]): LessonRecord[] {
+    return rows.map((r) => ({ id: String(r.id), path: String(r.path), kind: String(r.kind), note: String(r.note || ""), wins: Number(r.wins || 0), fails: Number(r.fails || 0), lastSeen: Number(r.lastSeen || 0) }))
+      .sort((a, b) => b.lastSeen - a.lastSeen);
+  }
+  lessonsFor(path: string): LessonRecord[] {
+    return this.lessonRows(this.q("MATCH (l:Lesson {path: $path}) RETURN l.id AS id, l.path AS path, l.kind AS kind, l.note AS note, l.wins AS wins, l.fails AS fails, l.lastSeen AS lastSeen", { path }));
+  }
+  listLessons(): LessonRecord[] {
+    return this.lessonRows(this.q("MATCH (l:Lesson) RETURN l.id AS id, l.path AS path, l.kind AS kind, l.note AS note, l.wins AS wins, l.fails AS fails, l.lastSeen AS lastSeen"));
+  }
+  deleteLesson(id: string): void { this.q("MATCH (l:Lesson {id: $id}) DETACH DELETE l", { id }); }
+
+  stats(): { pages: number; links: number; routines: number; lessons: number } {
     const n = (s: string) => Number(this.q(s)[0]?.n || 0);
-    return { pages: n("MATCH (p:Page) RETURN count(p) AS n"), links: n("MATCH ()-[e:NAV]->() RETURN count(e) AS n"), routines: n("MATCH (r:Routine) RETURN count(r) AS n") };
+    return { pages: n("MATCH (p:Page) RETURN count(p) AS n"), links: n("MATCH ()-[e:NAV]->() RETURN count(e) AS n"), routines: n("MATCH (r:Routine) RETURN count(r) AS n"), lessons: n("MATCH (l:Lesson) RETURN count(l) AS n") };
   }
 }
 

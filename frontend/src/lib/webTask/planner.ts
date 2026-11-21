@@ -13,10 +13,10 @@ import { profileStore } from "../memory/profileStore";
 import { tokens } from "../memory/graphCore";
 import { parseGoal, toText, describe, type Intent } from "./intents";
 import {
-  addButtons, cartCountText, clickEl, findClickable, findSearchInput, highlight, isOtherPageLink, isSecretField, labelOf,
-  matchScore, observe, pageKey, priceOf, productContainer, setNativeValue, visible,
+  addButtons, cartCountText, clickEl, findClickable, findRevealToggle, findSearchInput, highlight, isOtherPageLink, isSecretField, labelOf,
+  matchScore, observe, pageKey, priceOf, productContainer, productLinks, setNativeValue, visible,
 } from "./dom";
-import { recordCurrentPage, markNavigation, exploreSite } from "./recorder";
+import { recordCurrentPage, markNavigation, exploreSite, memoryActivated } from "./recorder";
 
 export const DECIDER = "Rule planner on the live page (no model)";
 export const GRAPH_DECIDER = "path from graph memory (GrafeoDB)";
@@ -26,7 +26,36 @@ const MAX_HOPS = 6;
 export interface StepLog { step: string; ok: boolean; note: string }
 export interface Continuation { goal: string; remaining: string[]; log: StepLog[]; hops: number; expectKey?: string; ts: number; routineId?: string; pendingStep?: string; usedGraph?: boolean }
 export type Emit = (text: string, meta?: { ok?: boolean; final?: boolean }) => void;
-type StepResult = { ok: boolean; note: string; usedGraph?: boolean; searchFirst?: string; nextRemaining?: string[] };
+type StepResult = { ok: boolean; note: string; usedGraph?: boolean; searchFirst?: string; nextRemaining?: string[]; needsChoice?: boolean };
+
+const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+/** Lessons: what this page needed before. Stored in graph memory of the active profile; never blocks a step. */
+async function learn(kind: string, note: string, ok: boolean): Promise<void> {
+  try {
+    if (!memoryActivated()) return;
+    const prof = profileStore.peek() ?? (await profileStore.active());
+    if (!prof.prefs.graphMemory) return;
+    await graphMemory.write(prof.id, (g) => g.recordLesson(location.pathname, kind, note, ok));
+    await graphMemory.flushNow(); // the next click may leave the page; a delayed save would be lost
+  } catch { /* graph unavailable: the Profiles panel shows why */ }
+}
+async function knows(kind: string): Promise<boolean> {
+  try {
+    if (!memoryActivated()) return false;
+    const prof = profileStore.peek() ?? (await profileStore.active());
+    if (!prof.prefs.graphMemory) return false;
+    return await graphMemory.read(prof.id, (g) => g.lessonsFor(location.pathname).some((l) => l.kind === kind && l.wins > l.fails));
+  } catch { return false; }
+}
+
+/** Open a hidden menu or search box (a click, so it goes through the permission mode and safety gate). */
+async function reveal(kind: "menu" | "search"): Promise<boolean> {
+  const t = findRevealToggle(kind); if (!t) return false;
+  const g = await gate("click", t, `Open ${kind}`); if (!g.ok) return false;
+  highlight(t, `Open ${kind}`); clickEl(t); await sleep(450);
+  return true;
+}
 
 export function pendingContinuation(): Continuation | null {
   try {
@@ -104,7 +133,13 @@ async function doPay(): Promise<StepResult> {
 }
 
 async function doSearch(term: string, c: Continuation): Promise<StepResult> {
-  const input = findSearchInput();
+  let input = findSearchInput(); let via = "";
+  if (!input) {
+    const known = await knows("reveal-search");
+    const opened = await reveal("search"); input = findSearchInput();
+    if (opened) await learn("reveal-search", "The search box is behind a Search button", !!input);
+    if (input) via = known ? " (this page needed the Search button before: saved lesson)" : " (opened the Search button first)";
+  }
   if (!input) return { ok: false, note: "I can't find a search box on this page." };
   const g = await gate("type", input, `Search box: ${term}`, term); if (!g.ok) return { ok: false, note: g.note };
   highlight(input, "Search");
@@ -118,7 +153,7 @@ async function doSearch(term: string, c: Continuation): Promise<StepResult> {
   }, 300);
   if (goesAway && o.urlAfter === o.urlBefore) await waitForPageChange(o.urlBefore);
   clearContinuation();
-  if (location.href !== o.urlBefore || o.changed) { return { ok: true, note: `Searched for "${term}"; ${document.title ? `now on "${document.title}"` : "results updated"}.` }; }
+  if (location.href !== o.urlBefore || o.changed) { return { ok: true, note: `Searched for "${term}"${via}; ${document.title ? `now on "${document.title}"` : "results updated"}.` }; }
   const btn = findClickable("search", form || document);
   if (btn && btn.score >= 0.9) { if (isOtherPageLink(btn.el) || btn.el.closest("form")) saveContinuation(c); return clickAndVerify(btn.el, `Search for ${term}`); }
   return { ok: false, note: `Typed "${term}" but the page did not react.` };
@@ -172,9 +207,38 @@ async function doFilter(text: string): Promise<StepResult> {
 }
 
 async function doAddToCart(i: Extract<Intent, { kind: "addToCart" }>, c: Continuation, rest: string[]): Promise<StepResult> {
-  const buttons = addButtons();
+  let buttons = addButtons();
+  if (!buttons.length) { await sleep(900); buttons = addButtons(); } // late-rendering pages
   if (!buttons.length) {
-    if (i.product && findSearchInput()) { // product not on this page: search for it first, then add
+    // A listing page: the add button lives on each product page. Open the right product, then add there.
+    const links = productLinks();
+    if (links.length) {
+      let pick: (typeof links)[number] | undefined; let why = "";
+      if (i.pick === "cheapest") {
+        const priced = links.filter((l) => l.price !== null && (!i.product || matchScore(`${l.name} ${l.box.innerText || ""}`, i.product) > 0.5)).sort((a, b) => a.price! - b.price!);
+        pick = priced[0]; why = pick ? `the cheapest of ${priced.length}: ${pick.name} at ${pick.price}` : "";
+      } else if (i.pick === "first") { pick = links[0]; why = pick.name; }
+      else if (i.product) {
+        const scored = links.map((l) => ({ l, s: matchScore(l.name, i.product) })).sort((a, b) => b.s - a.s);
+        if (scored[0] && scored[0].s >= 0.85) {
+          const ties = scored.filter((x) => x.s >= scored[0].s - 0.03);
+          if (ties.length > 1) {
+            const opts = ties.slice(0, 4).map((t, k) => `${k + 1}. ${t.l.name}${t.l.price !== null ? ` ($${t.l.price})` : ""}`).join("  ");
+            return { ok: false, needsChoice: true, note: `Which one do you mean? ${opts}. Tell me the exact name, for example "add the ${ties[0].l.name} to cart".` };
+          }
+          pick = scored[0].l; why = pick.name;
+        }
+      }
+      if (pick) {
+        const dest = isOtherPageLink(pick.a);
+        const again = toText(i);
+        if (dest) saveContinuation({ ...c, remaining: [again, ...rest], expectKey: dest, hops: c.hops + 1 });
+        const r = await clickAndVerify(pick.a, `Open ${pick.name}`);
+        if (r.ok) await learn("open-product", "Add to cart is on the product page, not on the list", true);
+        return { ...r, note: `Opening ${why} to add it there. ${r.note}`, nextRemaining: [again, ...rest] };
+      }
+    }
+    if (i.product && (findSearchInput() || findRevealToggle("search"))) { // product not on this page: search for it first, then add
       return { ok: true, note: `No add-to-cart button here; searching for "${i.product}" first.`, searchFirst: i.product };
     }
     return { ok: false, note: "I can't find an add-to-cart button on this page." };
@@ -229,14 +293,18 @@ async function doNavigate(target: string, c: Continuation, rest: string[]): Prom
   if (tt.length && tt.every((t) => tokens(here).includes(t)) && !findClickable(target)?.el.matches("[role=tab]:not([aria-selected=true]),[role=treeitem]")) {
     return { handled: true, ok: true, note: `You are already on "${document.title}".` };
   }
-  const hit = findClickable(target);
+  let hit = findClickable(target); let viaMenu = false;
+  if (!(hit && hit.score >= 0.85) && sectionMissing(target) && (await reveal("menu"))) {
+    hit = findClickable(target); viaMenu = !!(hit && hit.score >= 0.85);
+    await learn("reveal-menu", "Links are behind the menu button", viaMenu);
+  }
   if (hit && hit.score >= 0.85) {
     const other = isOtherPageLink(hit.el);
     const href = hit.el.closest("a")?.getAttribute("href") || "";
     if (!other && href.startsWith("#")) return { handled: false, ok: false, note: "" }; // same-page section: older scroll gate handles it
     if (other) saveContinuation({ ...c, remaining: rest, expectKey: other, hops: c.hops + 1 });
     const r = await clickAndVerify(hit.el, `Open ${hit.label}`);
-    return { handled: true, ...r };
+    return { handled: true, ...r, note: viaMenu ? `Opened the menu first. ${r.note}` : r.note };
   }
   // Not on this page: ask graph memory for a known page and the shortest click path to it.
   const prof = await profileStore.active();
@@ -359,7 +427,11 @@ async function doType(text: string, into: string): Promise<StepResult> {
 }
 
 async function doClick(target: string, c: Continuation, rest: string[]): Promise<StepResult> {
-  const hit = findClickable(target);
+  let hit = findClickable(target);
+  if ((!hit || hit.score < 0.85) && (await reveal("menu"))) {
+    hit = findClickable(target);
+    await learn("reveal-menu", "Links are behind the menu button", !!(hit && hit.score >= 0.85));
+  }
   if (!hit || hit.score < 0.85) return { ok: false, note: `I can't find "${target}" on this page.` };
   const other = isOtherPageLink(hit.el);
   if (other) saveContinuation({ ...c, remaining: rest, expectKey: other, hops: c.hops + 1 });
@@ -394,7 +466,7 @@ export async function runWebTask(goal: string, emit: Emit, resume?: Continuation
   }
   await recordCurrentPage().catch(() => undefined);
 
-  let usedGraph = !!c.usedGraph;
+  let usedGraph = !!c.usedGraph; let needsChoice = false;
   while (c.remaining.length) {
     const stepText = c.remaining[0]; const rest = c.remaining.slice(1);
     const step = parseGoal(stepText)?.[0];
@@ -427,10 +499,10 @@ export async function runWebTask(goal: string, emit: Emit, resume?: Continuation
       case "click": r = await doClick(step.target, c, rest); break;
       case "remove": r = await doRemove(step.item); break;
     }
-    usedGraph ||= !!r.usedGraph;
+    usedGraph ||= !!r.usedGraph; needsChoice ||= !!r.needsChoice;
     if (r.ok && r.nextRemaining) c.remaining = r.nextRemaining;
     c.log.push({ step: describe(step), ok: r.ok, note: r.note });
-    emit(`${r.ok ? "✓" : "✗"} ${r.note}`, { ok: r.ok });
+    emit(`${r.needsChoice ? "?" : r.ok ? "✓" : "✗"} ${r.note}`, { ok: r.ok });
     if (!r.ok) break;
     await recordCurrentPage().catch(() => undefined);
   }
@@ -446,6 +518,6 @@ export async function runWebTask(goal: string, emit: Emit, resume?: Continuation
       emit(`Saved as a routine in profile **${prof.name}**. Say *"${c.goal.slice(0, 60)}"* again or press Run in Profiles.`);
     }
   }
-  emit(`${allOk ? "Done" : "Stopped"}: ${c.log.filter((l) => l.ok).length}/${c.log.length} steps verified on the page. Decided by: ${DECIDER}${usedGraph ? `, ${GRAPH_DECIDER}` : ""}.`, { ok: allOk, final: true });
+  emit(`${allOk ? "Done" : needsChoice ? "Waiting for your choice" : "Stopped"}: ${c.log.filter((l) => l.ok).length}/${c.log.length} steps verified on the page. Decided by: ${DECIDER}${usedGraph ? `, ${GRAPH_DECIDER}` : ""}.`, { ok: allOk, final: true });
   return true;
 }

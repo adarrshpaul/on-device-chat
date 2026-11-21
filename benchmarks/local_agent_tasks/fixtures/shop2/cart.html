@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FixtureMart 2 — Your cart</title>
+<link rel="stylesheet" href="style.css"><script src="shop2.js"></script><script src="/widget.js"></script></head><body>
+<main><h1>Your cart</h1><ul id="lines"></ul></main>
+<script>const c = cart.get(); document.getElementById("lines").innerHTML = c.map((r) => { const p = CATALOG.find((x) => x.id === r.id); return `<li>${p.name} × ${r.qty} — $${p.price * r.qty}</li>`; }).join("") || "<li>Your cart is empty</li>";</script></body></html>
