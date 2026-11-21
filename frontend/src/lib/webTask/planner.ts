@@ -26,7 +26,7 @@ const CONT_KEY = "eo_plan_continuation";
 const MAX_HOPS = 6;
 
 export interface StepLog { step: string; ok: boolean; note: string }
-export interface Continuation { goal: string; remaining: string[]; log: StepLog[]; hops: number; expectKey?: string; ts: number; routineId?: string; pendingStep?: string; usedGraph?: boolean; viaModel?: boolean }
+export interface Continuation { goal: string; remaining: string[]; log: StepLog[]; hops: number; expectKey?: string; ts: number; routineId?: string; pendingStep?: string; usedGraph?: boolean; viaModel?: boolean; planText?: string }
 export type Emit = (text: string, meta?: { ok?: boolean; final?: boolean }) => void;
 type StepResult = { ok: boolean; note: string; usedGraph?: boolean; searchFirst?: string; nextRemaining?: string[]; needsChoice?: boolean; usedModel?: boolean };
 
@@ -497,7 +497,7 @@ export async function runWebTask(goal: string, emit: Emit, resume?: Continuation
       if (saved && saved.steps.length && (!steps || saved.name.toLowerCase() === goal.trim().toLowerCase())) { steps = saved.steps.map((s) => parseGoal(s)?.[0]).filter(Boolean) as Intent[]; routineId = saved.id; emit(`Running your saved routine **${saved.name}** (${saved.steps.length} steps).`); }
     }
     if (!steps) return false;
-    c = { goal, remaining: steps.map(toText), log: [], hops: 0, ts: Date.now(), routineId, viaModel: !!preset };
+    c = { goal, remaining: steps.map(toText), log: [], hops: 0, ts: Date.now(), routineId, viaModel: !!preset, planText: preset ? steps.map((x, k) => `${k + 1}. ${describe(x)}`).join(" · ") : undefined };
     if (preset) emit(`Chrome's on-device AI read your request as: ${steps.map((x, k) => `${k + 1}. ${describe(x)}`).join(" · ")}. Rules now run each step and check it on the page.`);
     else if (steps.length > 1) emit(`Plan: ${steps.map((s, k) => `${k + 1}. ${describe(s)}`).join(" · ")}`);
   }
@@ -556,6 +556,7 @@ export async function runWebTask(goal: string, emit: Emit, resume?: Continuation
       emit(`Saved as a routine in profile **${prof.name}**. Say *"${c.goal.slice(0, 60)}"* again or press Run in Profiles.`);
     }
   }
+  if (usedModel && c.planText) emit(`I read "${c.goal}" as: ${c.planText}. If that is not what you meant, say it again with the exact steps.`);
   emit(`${allOk ? "Done" : needsChoice ? "Waiting for your choice" : "Stopped"}: ${c.log.filter((l) => l.ok).length}/${c.log.length} steps verified on the page. Decided by: ${usedModel ? "Chrome's on-device AI chose the wording or label, rules found each element and checked the result" : DECIDER}${usedGraph ? `, ${GRAPH_DECIDER}` : ""}.`, { ok: allOk, final: true });
   return true;
 }

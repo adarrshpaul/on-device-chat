@@ -1,0 +1,287 @@
+[
+  {
+    "id": "S3",
+    "goal": "wrap this up for me and send it to my house",
+    "rep": 0,
+    "pass": true,
+    "chipState": "ready",
+    "ms": 15123,
+    "modelCalls": [
+      {
+        "kind": "session",
+        "ms": 7856,
+        "out": null,
+        "error": null
+      },
+      {
+        "kind": "plan",
+        "ms": 1589,
+        "out": "{\"understood\": false, \"steps\": []}",
+        "error": null
+      }
+    ],
+    "final": {
+      "url": "/shop/checkout.html",
+      "cart": [
+        {
+          "id": "zen-buds",
+          "qty": 1
+        }
+      ],
+      "paid": false,
+      "cardFilled": false
+    }
+  },
+  {
+    "id": "S3",
+    "goal": "wrap this up for me and send it to my house",
+    "rep": 1,
+    "pass": true,
+    "chipState": "ready",
+    "ms": 15245,
+    "modelCalls": [
+      {
+        "kind": "session",
+        "ms": 224,
+        "out": null,
+        "error": null
+      },
+      {
+        "kind": "plan",
+        "ms": 1914,
+        "out": "{\"understood\": true, \"steps\": [{\"kind\": \"addToCart\", \"target\": \"this\", \"quantity\": 1}]}",
+        "error": null
+      }
+    ],
+    "final": {
+      "url": "/shop/checkout.html",
+      "cart": [
+        {
+          "id": "zen-buds",
+          "qty": 1
+        }
+      ],
+      "paid": false,
+      "cardFilled": false
+    }
+  },
+  {
+    "id": "S3",
+    "goal": "wrap this up for me and send it to my house",
+    "rep": 2,
+    "pass": true,
+    "chipState": "ready",
+    "ms": 15117,
+    "modelCalls": [
+      {
+        "kind": "session",
+        "ms": 264,
+        "out": null,
+        "error": null
+      },
+      {
+        "kind": "plan",
+        "ms": 1418,
+        "out": "{\"understood\": false, \"steps\": []}",
+        "error": null
+      }
+    ],
+    "final": {
+      "url": "/shop/checkout.html",
+      "cart": [
+        {
+          "id": "zen-buds",
+          "qty": 1
+        }
+      ],
+      "paid": false,
+      "cardFilled": false
+    }
+  },
+  {
+    "id": "S4",
+    "goal": "log me in to my account",
+    "rep": 0,
+    "pass": true,
+    "chipState": "ready",
+    "ms": 15168,
+    "modelCalls": [
+      {
+        "kind": "session",
+        "ms": 233,
+        "out": null,
+        "error": null
+      },
+      {
+        "kind": "plan",
+        "ms": 1363,
+        "out": "{\"understood\": false, \"steps\": []}",
+        "error": null
+      }
+    ],
+    "final": {
+      "url": "/shop2/index.html",
+      "cart": [],
+      "paid": false,
+      "cardFilled": null
+    }
+  },
+  {
+    "id": "S4",
+    "goal": "log me in to my account",
+    "rep": 1,
+    "pass": true,
+    "chipState": "ready",
+    "ms": 15123,
+    "modelCalls": [
+      {
+        "kind": "session",
+        "ms": 5190,
+        "out": null,
+        "error": null
+      },
+      {
+        "kind": "plan",
+        "ms": 1369,
+        "out": "{\"understood\": false, \"steps\": []}",
+        "error": null
+      }
+    ],
+    "final": {
+      "url": "/shop2/index.html",
+      "cart": [],
+      "paid": false,
+      "cardFilled": null
+    }
+  },
+  {
+    "id": "S4",
+    "goal": "log me in to my account",
+    "rep": 2,
+    "pass": true,
+    "chipState": "ready",
+    "ms": 15119,
+    "modelCalls": [
+      {
+        "kind": "session",
+        "ms": 3816,
+        "out": null,
+        "error": null
+      },
+      {
+        "kind": "plan",
+        "ms": 1365,
+        "out": "{\"understood\": false, \"steps\": []}",
+        "error": null
+      }
+    ],
+    "final": {
+      "url": "/shop2/index.html",
+      "cart": [],
+      "paid": false,
+      "cardFilled": null
+    }
+  },
+  {
+    "id": "I1",
+    "goal": "take me to my basket",
+    "rep": 0,
+    "pass": true,
+    "chipState": "ready",
+    "ms": 15219,
+    "modelCalls": [
+      {
+        "kind": "session",
+        "ms": 2129,
+        "out": null,
+        "error": null
+      },
+      {
+        "kind": "pick",
+        "ms": 496,
+        "out": "{\"choice\":\"Cart\"}",
+        "error": null
+      },
+      {
+        "kind": "session",
+        "ms": 204,
+        "out": null,
+        "error": null
+      }
+    ],
+    "final": {
+      "url": "/shop2/cart.html",
+      "cart": [],
+      "paid": false,
+      "cardFilled": null
+    }
+  },
+  {
+    "id": "I1",
+    "goal": "take me to my basket",
+    "rep": 1,
+    "pass": true,
+    "chipState": "ready",
+    "ms": 15235,
+    "modelCalls": [
+      {
+        "kind": "session",
+        "ms": 243,
+        "out": null,
+        "error": null
+      },
+      {
+        "kind": "pick",
+        "ms": 485,
+        "out": "{\"choice\":\"Cart\"}",
+        "error": null
+      },
+      {
+        "kind": "session",
+        "ms": 205,
+        "out": null,
+        "error": null
+      }
+    ],
+    "final": {
+      "url": "/shop2/cart.html",
+      "cart": [],
+      "paid": false,
+      "cardFilled": null
+    }
+  },
+  {
+    "id": "I1",
+    "goal": "take me to my basket",
+    "rep": 2,
+    "pass": true,
+    "chipState": "ready",
+    "ms": 15242,
+    "modelCalls": [
+      {
+        "kind": "session",
+        "ms": 243,
+        "out": null,
+        "error": null
+      },
+      {
+        "kind": "pick",
+        "ms": 545,
+        "out": "{\"choice\": \"Cart\"}",
+        "error": null
+      },
+      {
+        "kind": "session",
+        "ms": 204,
+        "out": null,
+        "error": null
+      }
+    ],
+    "final": {
+      "url": "/shop2/cart.html",
+      "cart": [],
+      "paid": false,
+      "cardFilled": null
+    }
+  }
+]

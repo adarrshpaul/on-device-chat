@@ -74,6 +74,8 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
   });
   // Smart mode: read Chrome's built-in AI state once (downloads nothing).
   useEffect(() => { smartMode.check().catch(() => undefined); }, []);
+  // Warm the model when the panel opens, so the first request does not wait for Chrome to load it.
+  useEffect(() => { if (isOpen) smartMode.warm(); const u = smartMode.onStatus((st) => { if (st.state === "ready" && isOpen) smartMode.warm(); }); return u; }, [isOpen]);
 
   // Graph memory starts recording this site only after the user opens the widget here once.
   useEffect(() => {
