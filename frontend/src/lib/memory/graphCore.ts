@@ -67,6 +67,15 @@ export class GraphCore {
   }
 
   /** Pages whose title, heading, path or incoming link labels match the target words. */
+  /** Every known page with the text that names it (title, h1, labels of links pointing to it). For semantic recall. */
+  pageDocs(): Array<{ key: string; title: string; h1: string; labels: string[] }> {
+    const pages = this.q("MATCH (p:Page) RETURN p.key AS key, p.title AS title, p.h1 AS h1");
+    const labels = this.q("MATCH (a:Page)-[e:NAV]->(p:Page) RETURN p.key AS key, e.label AS label");
+    const byKey = new Map<string, string[]>();
+    for (const r of labels) { const k = String(r.key); if (!byKey.has(k)) byKey.set(k, []); if (r.label) byKey.get(k)!.push(String(r.label)); }
+    return pages.map((p) => ({ key: String(p.key), title: String(p.title || p.key), h1: String(p.h1 || ""), labels: [...new Set(byKey.get(String(p.key)) || [])].slice(0, 5) }));
+  }
+
   findPages(target: string, excludeKey?: string): PageMatch[] {
     const want = tokens(target);
     if (!want.length) return [];

@@ -4,6 +4,11 @@ import { graphMemory, type GraphStatus } from "../lib/memory/graphMemory";
 import type { RoutineRecord, LessonRecord } from "../lib/memory/graphCore";
 import { deleteAllLocalData, deleteProfile, exportAllLocalData, exportProfile, importProfile } from "../lib/memory/localData";
 import { activateMemory } from "../lib/webTask/recorder";
+import { disableLiquid, enableLiquid, liquidOn, webgpuAvailable } from "../lib/smart/liquidHelper";
+import { MODEL_REGISTRY, formatSize } from "../lib/modelRegistry";
+import { liquidDecisionModel } from "../lib/liquidDecisionModel";
+import { semanticOn, semanticCount } from "../lib/memory/semanticRecall";
+import { grantModel, resetDecision } from "../lib/permissions";
 
 interface Props { onRunRoutine: (goal: string) => void }
 
@@ -153,6 +158,8 @@ export const ProfilePanel: React.FC<Props> = ({ onRunRoutine }) => {
       {active && (
         <section className={card} aria-label="Your data">
           <h3 className="text-[13px] font-semibold text-white">Your data</h3>
+          <SemanticRow btn={btn} profileId={active.id} />
+          <LiquidRow btn={btn} />
           <div className="flex flex-wrap gap-2">
             <button className={btn} onClick={act(async () => download(`edgeoperator-profile-${active.name}.json`, await exportProfile(active.id)), "Profile exported.")}>Export profile</button>
             <label className={`${btn} inline-flex items-center`}>
@@ -192,6 +199,41 @@ export const ProfilePanel: React.FC<Props> = ({ onRunRoutine }) => {
         </section>
       )}
       {msg && <p role="status" className="text-[12px] text-emerald-300">{msg}</p>}
+    </div>
+  );
+};
+
+/** On/off for the opt-in Liquid LFM3 helper (only on devices with WebGPU). */
+const LiquidRow: React.FC<{ btn: string }> = ({ btn }) => {
+  const [gpu, setGpu] = useState<boolean | null>(null);
+  const [st, setSt] = useState(liquidDecisionModel.getState());
+  const [, force] = useState(0);
+  useEffect(() => { webgpuAvailable().then(setGpu); return liquidDecisionModel.onProgress(setSt); }, []);
+  if (!gpu) return null;
+  const m = MODEL_REGISTRY["liquid-lfm3"]; const on = liquidOn();
+  const status = !on ? "Off" : st.status === "ready" ? "On, loaded" : st.status === "loading" ? `Downloading ${Math.round(st.progress * 100)}%` : st.status === "error" ? `Error: ${st.error}` : "On";
+  return (
+    <div data-testid="liquid-row" className="flex flex-wrap items-center gap-2 text-[12.5px] text-gray-200">
+      <span>{m.name} helper ({formatSize(m.sizeMB)}, this device's GPU): <b data-testid="liquid-status">{status}</b></span>
+      {on
+        ? <button className={btn} onClick={() => { disableLiquid(); force((n) => n + 1); }}>Turn off</button>
+        : <button className={btn} onClick={() => { enableLiquid().catch(() => undefined); force((n) => n + 1); }}>Turn on</button>}
+    </div>
+  );
+};
+
+/** On/off for memory search by meaning (MiniLM, opt-in, separate consent from the chat tier). */
+const SemanticRow: React.FC<{ btn: string; profileId: string }> = ({ btn, profileId }) => {
+  const [n, setN] = useState(0); const [, force] = useState(0);
+  const on = semanticOn();
+  useEffect(() => { semanticCount(profileId).then(setN); }, [profileId, on]);
+  const m = MODEL_REGISTRY["minilm-memory"];
+  return (
+    <div data-testid="semantic-row" className="flex flex-wrap items-center gap-2 text-[12.5px] text-gray-200">
+      <span>Search memory by meaning ({m.name}, {formatSize(m.sizeMB)}): <b data-testid="semantic-status">{on ? `On, ${n} pages indexed` : "Off"}</b></span>
+      {on
+        ? <button className={btn} onClick={() => { resetDecision("model:minilm-memory"); force((x) => x + 1); }}>Turn off</button>
+        : <button className={btn} onClick={() => { grantModel("minilm-memory", "always", `${m.name} download`); force((x) => x + 1); }}>Turn on</button>}
     </div>
   );
 };

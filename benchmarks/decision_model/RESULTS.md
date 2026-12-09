@@ -31,3 +31,23 @@ from the Vite dev server. One unscored warm-up call per run. Run: `node run_eval
 - One machine, one run each, headless Chromium. No phone, no other GPU.
 - Candidate text comes from `collect.mjs` (row text added like the widget does), not from the widget's own collector.
 - 28 cases on fixture pages only. Small set: a 3-case difference is within noise.
+
+# Liquid LFM3 helper in the planner (2026-12-10)
+
+The opt-in helper (`frontend/src/lib/smart/liquidHelper.ts`) picks a visible control when the rules find none and
+Chrome's built-in AI is not ready. It acts only when p >= 0.6 and the lead over the second choice >= 0.2 (fixed
+before any run). Test: `benchmarks/local_agent_tasks/test_liquid_helper.mjs`, fixture shops, Chrome AI removed,
+WebGPU q4f16, Apple M-series, headless Chromium. Task sets frozen first (`FROZEN.sha256`).
+
+| Version | Set | Helper off: reworded / stay put | Helper on: reworded / stay put |
+|---|---|---|---|
+| v1: options + "None of these" | dev `tasks_liquid.json` | 0/6 / 4/4 | 1/6 / 4/4 |
+| v1 | held-out `tasks_liquid_holdout.json` | 0/6 / 4/4 | 1/6 / 4/4 (one would-be wrong pick: "blog" -> Home, p 0.60, harmless only because Home was the current page) |
+| v2: no "None" option | dev | - | 4/6 / 4/4 |
+| v2 | held-out (first look) | - | 3/6 / 4/4 (two would-be wrong picks: "trolley" -> Home 0.86, "blog" -> Home 0.92, both on the home page) |
+| **v3 = v2 + reject a link to the current page (shipped)** | dev | 0/6 / 4/4 | **4/6 / 4/4** |
+| v3 | held-out (NOT clean: the guard was added after seeing it) | 0/6 / 4/4 | **3/6 / 4/4** |
+
+- With "None of these" offered, LFM3 chose it for most rewordings (for "go to my basket": none 0.76).
+- v2/v3 were chosen after the dev and held-out runs. A new unseen set is needed before any claim about other sites.
+- Misses that remain: "basket"/"checkout basket" (Cart (0) at 0.57, below 0.6), "typing gear", "earphones".

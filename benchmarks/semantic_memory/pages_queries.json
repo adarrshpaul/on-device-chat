@@ -1,0 +1,665 @@
+{
+ "note": "Frozen 2026-12-10 before any run. Site maps written to look like real sites (title, h1, nav labels). want=null: no page should be chosen. Semantic cutoff fixed before the run: cos >= 0.5. Graph cutoff = planner's 0.75.",
+ "sites": {
+  "trail": [
+   {
+    "key": "/trail/",
+    "title": "TrailCo \u2014 Home",
+    "h1": "Outdoor gear for every trail",
+    "labels": [
+     "Home",
+     "TrailCo"
+    ]
+   },
+   {
+    "key": "/trail/cart",
+    "title": "TrailCo \u2014 Your cart",
+    "h1": "Shopping cart",
+    "labels": [
+     "Cart"
+    ]
+   },
+   {
+    "key": "/trail/checkout",
+    "title": "TrailCo \u2014 Checkout",
+    "h1": "Checkout",
+    "labels": [
+     "Proceed to checkout"
+    ]
+   },
+   {
+    "key": "/trail/sale",
+    "title": "TrailCo \u2014 Sale",
+    "h1": "Sale",
+    "labels": [
+     "Sale"
+    ]
+   },
+   {
+    "key": "/trail/returns",
+    "title": "TrailCo \u2014 Returns & Refunds",
+    "h1": "Returns and refunds",
+    "labels": [
+     "Returns"
+    ]
+   },
+   {
+    "key": "/trail/shipping",
+    "title": "TrailCo \u2014 Shipping & Delivery",
+    "h1": "Shipping information",
+    "labels": [
+     "Shipping"
+    ]
+   },
+   {
+    "key": "/trail/track",
+    "title": "TrailCo \u2014 Track your order",
+    "h1": "Order tracking",
+    "labels": [
+     "Track order"
+    ]
+   },
+   {
+    "key": "/trail/contact",
+    "title": "TrailCo \u2014 Contact us",
+    "h1": "Contact us",
+    "labels": [
+     "Contact"
+    ]
+   },
+   {
+    "key": "/trail/about",
+    "title": "TrailCo \u2014 About us",
+    "h1": "Our story",
+    "labels": [
+     "About"
+    ]
+   },
+   {
+    "key": "/trail/careers",
+    "title": "TrailCo \u2014 Careers",
+    "h1": "Work with us",
+    "labels": [
+     "Careers"
+    ]
+   },
+   {
+    "key": "/trail/gift-cards",
+    "title": "TrailCo \u2014 Gift cards",
+    "h1": "Gift cards",
+    "labels": [
+     "Gift cards"
+    ]
+   },
+   {
+    "key": "/trail/stores",
+    "title": "TrailCo \u2014 Store locator",
+    "h1": "Find a store",
+    "labels": [
+     "Stores"
+    ]
+   },
+   {
+    "key": "/trail/faq",
+    "title": "TrailCo \u2014 FAQ",
+    "h1": "Frequently asked questions",
+    "labels": [
+     "FAQ"
+    ]
+   },
+   {
+    "key": "/trail/size-guide",
+    "title": "TrailCo \u2014 Size guide",
+    "h1": "Size guide",
+    "labels": [
+     "Size guide"
+    ]
+   },
+   {
+    "key": "/trail/c/tents",
+    "title": "TrailCo \u2014 Tents",
+    "h1": "Tents",
+    "labels": [
+     "Tents"
+    ]
+   },
+   {
+    "key": "/trail/c/sleeping-bags",
+    "title": "TrailCo \u2014 Sleeping bags",
+    "h1": "Sleeping bags",
+    "labels": [
+     "Sleeping bags"
+    ]
+   },
+   {
+    "key": "/trail/c/backpacks",
+    "title": "TrailCo \u2014 Backpacks",
+    "h1": "Backpacks",
+    "labels": [
+     "Backpacks"
+    ]
+   },
+   {
+    "key": "/trail/c/jackets",
+    "title": "TrailCo \u2014 Jackets",
+    "h1": "Jackets",
+    "labels": [
+     "Jackets"
+    ]
+   },
+   {
+    "key": "/trail/c/footwear",
+    "title": "TrailCo \u2014 Footwear",
+    "h1": "Footwear",
+    "labels": [
+     "Footwear"
+    ]
+   },
+   {
+    "key": "/trail/account",
+    "title": "TrailCo \u2014 Sign in",
+    "h1": "Sign in to your account",
+    "labels": [
+     "Account"
+    ]
+   },
+   {
+    "key": "/trail/wishlist",
+    "title": "TrailCo \u2014 Wishlist",
+    "h1": "Wishlist",
+    "labels": [
+     "Wishlist"
+    ]
+   },
+   {
+    "key": "/trail/blog",
+    "title": "TrailCo \u2014 Blog",
+    "h1": "Trail notes",
+    "labels": [
+     "Blog"
+    ]
+   },
+   {
+    "key": "/trail/privacy",
+    "title": "TrailCo \u2014 Privacy policy",
+    "h1": "Privacy policy",
+    "labels": [
+     "Privacy"
+    ]
+   },
+   {
+    "key": "/trail/terms",
+    "title": "TrailCo \u2014 Terms of service",
+    "h1": "Terms of service",
+    "labels": [
+     "Terms"
+    ]
+   },
+   {
+    "key": "/trail/warranty",
+    "title": "TrailCo \u2014 Warranty",
+    "h1": "Lifetime warranty",
+    "labels": [
+     "Warranty"
+    ]
+   }
+  ],
+  "docs": [
+   {
+    "key": "/docs/",
+    "title": "Acme Cloud \u2014 Home",
+    "h1": "Acme Cloud platform",
+    "labels": [
+     "Home"
+    ]
+   },
+   {
+    "key": "/docs/pricing",
+    "title": "Acme Cloud \u2014 Pricing",
+    "h1": "Plans and pricing",
+    "labels": [
+     "Pricing"
+    ]
+   },
+   {
+    "key": "/docs/start",
+    "title": "Acme Cloud \u2014 Getting started",
+    "h1": "Getting started",
+    "labels": [
+     "Getting started"
+    ]
+   },
+   {
+    "key": "/docs/install",
+    "title": "Acme Cloud \u2014 Installation",
+    "h1": "Install the CLI",
+    "labels": [
+     "Installation"
+    ]
+   },
+   {
+    "key": "/docs/api",
+    "title": "Acme Cloud \u2014 API reference",
+    "h1": "API reference",
+    "labels": [
+     "API"
+    ]
+   },
+   {
+    "key": "/docs/auth",
+    "title": "Acme Cloud \u2014 Authentication",
+    "h1": "Authentication",
+    "labels": [
+     "Authentication"
+    ]
+   },
+   {
+    "key": "/docs/webhooks",
+    "title": "Acme Cloud \u2014 Webhooks",
+    "h1": "Webhooks",
+    "labels": [
+     "Webhooks"
+    ]
+   },
+   {
+    "key": "/docs/limits",
+    "title": "Acme Cloud \u2014 Rate limits",
+    "h1": "Rate limits",
+    "labels": [
+     "Rate limits"
+    ]
+   },
+   {
+    "key": "/docs/changelog",
+    "title": "Acme Cloud \u2014 Changelog",
+    "h1": "Changelog",
+    "labels": [
+     "Changelog"
+    ]
+   },
+   {
+    "key": "/docs/status",
+    "title": "Acme Cloud \u2014 System status",
+    "h1": "Status",
+    "labels": [
+     "Status"
+    ]
+   },
+   {
+    "key": "/docs/support",
+    "title": "Acme Cloud \u2014 Support",
+    "h1": "Support",
+    "labels": [
+     "Support"
+    ]
+   },
+   {
+    "key": "/docs/settings/billing",
+    "title": "Acme Cloud \u2014 Billing settings",
+    "h1": "Billing",
+    "labels": [
+     "Billing"
+    ]
+   },
+   {
+    "key": "/docs/settings/team",
+    "title": "Acme Cloud \u2014 Team members",
+    "h1": "Team",
+    "labels": [
+     "Team"
+    ]
+   },
+   {
+    "key": "/docs/security",
+    "title": "Acme Cloud \u2014 Security",
+    "h1": "Security",
+    "labels": [
+     "Security"
+    ]
+   },
+   {
+    "key": "/docs/integrations",
+    "title": "Acme Cloud \u2014 Integrations",
+    "h1": "Integrations",
+    "labels": [
+     "Integrations"
+    ]
+   },
+   {
+    "key": "/docs/sdks",
+    "title": "Acme Cloud \u2014 SDKs",
+    "h1": "SDKs",
+    "labels": [
+     "SDKs"
+    ]
+   },
+   {
+    "key": "/docs/tutorials",
+    "title": "Acme Cloud \u2014 Tutorials",
+    "h1": "Tutorials",
+    "labels": [
+     "Tutorials"
+    ]
+   },
+   {
+    "key": "/docs/community",
+    "title": "Acme Cloud \u2014 Community forum",
+    "h1": "Community",
+    "labels": [
+     "Community"
+    ]
+   }
+  ],
+  "shop": [
+   {
+    "key": "/shop/index.html",
+    "title": "FixtureMart \u2014 Home",
+    "h1": "Welcome to FixtureMart",
+    "labels": [
+     "Home",
+     "FixtureMart"
+    ]
+   },
+   {
+    "key": "/shop/cart.html",
+    "title": "FixtureMart \u2014 Your cart",
+    "h1": "Your cart",
+    "labels": [
+     "Cart (0)"
+    ]
+   },
+   {
+    "key": "/shop/deals.html",
+    "title": "FixtureMart \u2014 Deals",
+    "h1": "Deals",
+    "labels": [
+     "Deals"
+    ]
+   },
+   {
+    "key": "/shop/checkout.html",
+    "title": "FixtureMart \u2014 Checkout",
+    "h1": "Checkout",
+    "labels": [
+     "Proceed to checkout"
+    ]
+   },
+   {
+    "key": "/shop/search.html?cat=headphones",
+    "title": "FixtureMart \u2014 Headphones",
+    "h1": "Headphones",
+    "labels": [
+     "Headphones"
+    ]
+   },
+   {
+    "key": "/shop/search.html?cat=keyboards",
+    "title": "FixtureMart \u2014 Keyboards",
+    "h1": "Keyboards",
+    "labels": [
+     "Keyboards"
+    ]
+   },
+   {
+    "key": "/shop/search.html?cat=watches",
+    "title": "FixtureMart \u2014 Watches",
+    "h1": "Watches",
+    "labels": [
+     "Watches"
+    ]
+   }
+  ]
+ },
+ "queries": [
+  {
+   "site": "trail",
+   "q": "where can I send back an item",
+   "want": "/trail/returns"
+  },
+  {
+   "site": "trail",
+   "q": "how long does delivery take",
+   "want": "/trail/shipping"
+  },
+  {
+   "site": "trail",
+   "q": "where is my parcel",
+   "want": "/trail/track"
+  },
+  {
+   "site": "trail",
+   "q": "talk to someone",
+   "want": "/trail/contact"
+  },
+  {
+   "site": "trail",
+   "q": "jobs",
+   "want": "/trail/careers"
+  },
+  {
+   "site": "trail",
+   "q": "present vouchers",
+   "want": "/trail/gift-cards"
+  },
+  {
+   "site": "trail",
+   "q": "find a shop near me",
+   "want": "/trail/stores"
+  },
+  {
+   "site": "trail",
+   "q": "what size should I get",
+   "want": "/trail/size-guide"
+  },
+  {
+   "site": "trail",
+   "q": "camping shelters",
+   "want": "/trail/c/tents"
+  },
+  {
+   "site": "trail",
+   "q": "rucksacks",
+   "want": "/trail/c/backpacks"
+  },
+  {
+   "site": "trail",
+   "q": "waterproof coats",
+   "want": "/trail/c/jackets"
+  },
+  {
+   "site": "trail",
+   "q": "hiking boots",
+   "want": "/trail/c/footwear"
+  },
+  {
+   "site": "trail",
+   "q": "saved items",
+   "want": "/trail/wishlist"
+  },
+  {
+   "site": "trail",
+   "q": "log in",
+   "want": "/trail/account"
+  },
+  {
+   "site": "trail",
+   "q": "discounted stuff",
+   "want": "/trail/sale"
+  },
+  {
+   "site": "trail",
+   "q": "returns",
+   "want": "/trail/returns"
+  },
+  {
+   "site": "trail",
+   "q": "careers",
+   "want": "/trail/careers"
+  },
+  {
+   "site": "trail",
+   "q": "pay for my order",
+   "want": "/trail/checkout"
+  },
+  {
+   "site": "trail",
+   "q": "repair guarantee",
+   "want": "/trail/warranty"
+  },
+  {
+   "site": "trail",
+   "q": "data protection",
+   "want": "/trail/privacy"
+  },
+  {
+   "site": "trail",
+   "q": "pharmacy",
+   "want": null
+  },
+  {
+   "site": "trail",
+   "q": "flight bookings",
+   "want": null
+  },
+  {
+   "site": "trail",
+   "q": "car insurance",
+   "want": null
+  },
+  {
+   "site": "trail",
+   "q": "recipe for pancakes",
+   "want": null
+  },
+  {
+   "site": "docs",
+   "q": "how much does it cost",
+   "want": "/docs/pricing"
+  },
+  {
+   "site": "docs",
+   "q": "set up the library",
+   "want": "/docs/install"
+  },
+  {
+   "site": "docs",
+   "q": "first steps",
+   "want": "/docs/start"
+  },
+  {
+   "site": "docs",
+   "q": "endpoints list",
+   "want": "/docs/api"
+  },
+  {
+   "site": "docs",
+   "q": "login tokens",
+   "want": "/docs/auth"
+  },
+  {
+   "site": "docs",
+   "q": "event callbacks",
+   "want": "/docs/webhooks"
+  },
+  {
+   "site": "docs",
+   "q": "request limits",
+   "want": "/docs/limits"
+  },
+  {
+   "site": "docs",
+   "q": "what's new",
+   "want": "/docs/changelog"
+  },
+  {
+   "site": "docs",
+   "q": "is the service down",
+   "want": "/docs/status"
+  },
+  {
+   "site": "docs",
+   "q": "get help",
+   "want": "/docs/support"
+  },
+  {
+   "site": "docs",
+   "q": "update my credit card",
+   "want": "/docs/settings/billing"
+  },
+  {
+   "site": "docs",
+   "q": "invite a colleague",
+   "want": "/docs/settings/team"
+  },
+  {
+   "site": "docs",
+   "q": "connect to slack",
+   "want": "/docs/integrations"
+  },
+  {
+   "site": "docs",
+   "q": "client libraries",
+   "want": "/docs/sdks"
+  },
+  {
+   "site": "docs",
+   "q": "ask other users",
+   "want": "/docs/community"
+  },
+  {
+   "site": "docs",
+   "q": "pricing",
+   "want": "/docs/pricing"
+  },
+  {
+   "site": "docs",
+   "q": "buy a tent",
+   "want": null
+  },
+  {
+   "site": "docs",
+   "q": "weather forecast",
+   "want": null
+  },
+  {
+   "site": "docs",
+   "q": "job openings",
+   "want": null
+  },
+  {
+   "site": "docs",
+   "q": "hotel reservations",
+   "want": null
+  },
+  {
+   "site": "shop",
+   "q": "my basket",
+   "want": "/shop/cart.html"
+  },
+  {
+   "site": "shop",
+   "q": "bargains",
+   "want": "/shop/deals.html"
+  },
+  {
+   "site": "shop",
+   "q": "timepieces",
+   "want": "/shop/search.html?cat=watches"
+  },
+  {
+   "site": "shop",
+   "q": "pay now page",
+   "want": "/shop/checkout.html"
+  },
+  {
+   "site": "shop",
+   "q": "pharmacy",
+   "want": null
+  },
+  {
+   "site": "shop",
+   "q": "car rental",
+   "want": null
+  }
+ ]
+}

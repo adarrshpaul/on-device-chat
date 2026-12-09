@@ -1,0 +1,580 @@
+{
+  "S": {
+    "graph": {
+      "right": 3,
+      "wrongOnAnswerable": 0,
+      "pickedOnNoAnswer": 0
+    },
+    "semantic": {
+      "right": 7,
+      "wrongOnAnswerable": 0,
+      "pickedOnNoAnswer": 0
+    },
+    "fused": {
+      "right": 7,
+      "wrongOnAnswerable": 0,
+      "pickedOnNoAnswer": 0
+    }
+  },
+  "gate": {
+    "more": 4,
+    "needMore": 8,
+    "wrongPages": 0,
+    "maxWrong": 5,
+    "pass": false
+  },
+  "rows": [
+    {
+      "site": "trail",
+      "q": "where can I send back an item",
+      "want": "/trail/returns",
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.353,
+      "semTop": "/trail/track",
+      "fused": null
+    },
+    {
+      "site": "trail",
+      "q": "how long does delivery take",
+      "want": "/trail/shipping",
+      "graph": null,
+      "graphScore": 0.2,
+      "sem": null,
+      "semCos": 0.358,
+      "semTop": "/trail/shipping",
+      "fused": null
+    },
+    {
+      "site": "trail",
+      "q": "where is my parcel",
+      "want": "/trail/track",
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.404,
+      "semTop": "/trail/shipping",
+      "fused": null
+    },
+    {
+      "site": "trail",
+      "q": "talk to someone",
+      "want": "/trail/contact",
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.118,
+      "semTop": "/trail/contact",
+      "fused": null
+    },
+    {
+      "site": "trail",
+      "q": "jobs",
+      "want": "/trail/careers",
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.442,
+      "semTop": "/trail/careers",
+      "fused": null
+    },
+    {
+      "site": "trail",
+      "q": "present vouchers",
+      "want": "/trail/gift-cards",
+      "graph": null,
+      "graphScore": 0,
+      "sem": "/trail/gift-cards",
+      "semCos": 0.543,
+      "semTop": "/trail/gift-cards",
+      "fused": "/trail/gift-cards"
+    },
+    {
+      "site": "trail",
+      "q": "find a shop near me",
+      "want": "/trail/stores",
+      "graph": null,
+      "graphScore": 0.3333333333333333,
+      "sem": "/trail/stores",
+      "semCos": 0.57,
+      "semTop": "/trail/stores",
+      "fused": "/trail/stores"
+    },
+    {
+      "site": "trail",
+      "q": "what size should I get",
+      "want": "/trail/size-guide",
+      "graph": null,
+      "graphScore": 0.25,
+      "sem": "/trail/size-guide",
+      "semCos": 0.524,
+      "semTop": "/trail/size-guide",
+      "fused": "/trail/size-guide"
+    },
+    {
+      "site": "trail",
+      "q": "camping shelters",
+      "want": "/trail/c/tents",
+      "graph": null,
+      "graphScore": 0,
+      "sem": "/trail/c/tents",
+      "semCos": 0.655,
+      "semTop": "/trail/c/tents",
+      "fused": "/trail/c/tents"
+    },
+    {
+      "site": "trail",
+      "q": "rucksacks",
+      "want": "/trail/c/backpacks",
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.301,
+      "semTop": "/trail/c/backpacks",
+      "fused": null
+    },
+    {
+      "site": "trail",
+      "q": "waterproof coats",
+      "want": "/trail/c/jackets",
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.369,
+      "semTop": "/trail/c/jackets",
+      "fused": null
+    },
+    {
+      "site": "trail",
+      "q": "hiking boots",
+      "want": "/trail/c/footwear",
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.485,
+      "semTop": "/trail/c/footwear",
+      "fused": null
+    },
+    {
+      "site": "trail",
+      "q": "saved items",
+      "want": "/trail/wishlist",
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.24,
+      "semTop": "/trail/gift-cards",
+      "fused": null
+    },
+    {
+      "site": "trail",
+      "q": "log in",
+      "want": "/trail/account",
+      "graph": null,
+      "graphScore": 0.5,
+      "sem": null,
+      "semCos": 0.498,
+      "semTop": "/trail/account",
+      "fused": null
+    },
+    {
+      "site": "trail",
+      "q": "discounted stuff",
+      "want": "/trail/sale",
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.416,
+      "semTop": "/trail/gift-cards",
+      "fused": null
+    },
+    {
+      "site": "trail",
+      "q": "returns",
+      "want": "/trail/returns",
+      "graph": "/trail/returns",
+      "graphScore": 1.25,
+      "sem": "/trail/returns",
+      "semCos": 0.644,
+      "semTop": "/trail/returns",
+      "fused": "/trail/returns"
+    },
+    {
+      "site": "trail",
+      "q": "careers",
+      "want": "/trail/careers",
+      "graph": "/trail/careers",
+      "graphScore": 1.25,
+      "sem": "/trail/careers",
+      "semCos": 0.531,
+      "semTop": "/trail/careers",
+      "fused": "/trail/careers"
+    },
+    {
+      "site": "trail",
+      "q": "pay for my order",
+      "want": "/trail/checkout",
+      "graph": null,
+      "graphScore": 0.5,
+      "sem": null,
+      "semCos": 0.478,
+      "semTop": "/trail/track",
+      "fused": null
+    },
+    {
+      "site": "trail",
+      "q": "repair guarantee",
+      "want": "/trail/warranty",
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.431,
+      "semTop": "/trail/warranty",
+      "fused": null
+    },
+    {
+      "site": "trail",
+      "q": "data protection",
+      "want": "/trail/privacy",
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.337,
+      "semTop": "/trail/privacy",
+      "fused": null
+    },
+    {
+      "site": "trail",
+      "q": "pharmacy",
+      "want": null,
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.272,
+      "semTop": "/trail/c/footwear",
+      "fused": null
+    },
+    {
+      "site": "trail",
+      "q": "flight bookings",
+      "want": null,
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.326,
+      "semTop": "/trail/shipping",
+      "fused": null
+    },
+    {
+      "site": "trail",
+      "q": "car insurance",
+      "want": null,
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.25,
+      "semTop": "/trail/warranty",
+      "fused": null
+    },
+    {
+      "site": "trail",
+      "q": "recipe for pancakes",
+      "want": null,
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.115,
+      "semTop": "/trail/wishlist",
+      "fused": null
+    },
+    {
+      "site": "docs",
+      "q": "how much does it cost",
+      "want": "/docs/pricing",
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.368,
+      "semTop": "/docs/pricing",
+      "fused": null
+    },
+    {
+      "site": "docs",
+      "q": "set up the library",
+      "want": "/docs/install",
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.335,
+      "semTop": "/docs/start",
+      "fused": null
+    },
+    {
+      "site": "docs",
+      "q": "first steps",
+      "want": "/docs/start",
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.239,
+      "semTop": "/docs/start",
+      "fused": null
+    },
+    {
+      "site": "docs",
+      "q": "endpoints list",
+      "want": "/docs/api",
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.205,
+      "semTop": "/docs/webhooks",
+      "fused": null
+    },
+    {
+      "site": "docs",
+      "q": "login tokens",
+      "want": "/docs/auth",
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.377,
+      "semTop": "/docs/auth",
+      "fused": null
+    },
+    {
+      "site": "docs",
+      "q": "event callbacks",
+      "want": "/docs/webhooks",
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.113,
+      "semTop": "/docs/webhooks",
+      "fused": null
+    },
+    {
+      "site": "docs",
+      "q": "request limits",
+      "want": "/docs/limits",
+      "graph": null,
+      "graphScore": 0.5,
+      "sem": null,
+      "semCos": 0.399,
+      "semTop": "/docs/limits",
+      "fused": null
+    },
+    {
+      "site": "docs",
+      "q": "what's new",
+      "want": "/docs/changelog",
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.25,
+      "semTop": "/docs/community",
+      "fused": null
+    },
+    {
+      "site": "docs",
+      "q": "is the service down",
+      "want": "/docs/status",
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.332,
+      "semTop": "/docs/status",
+      "fused": null
+    },
+    {
+      "site": "docs",
+      "q": "get help",
+      "want": "/docs/support",
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.19,
+      "semTop": "/docs/community",
+      "fused": null
+    },
+    {
+      "site": "docs",
+      "q": "update my credit card",
+      "want": "/docs/settings/billing",
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.277,
+      "semTop": "/docs/settings/billing",
+      "fused": null
+    },
+    {
+      "site": "docs",
+      "q": "invite a colleague",
+      "want": "/docs/settings/team",
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.209,
+      "semTop": "/docs/settings/team",
+      "fused": null
+    },
+    {
+      "site": "docs",
+      "q": "connect to slack",
+      "want": "/docs/integrations",
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.21,
+      "semTop": "/docs/community",
+      "fused": null
+    },
+    {
+      "site": "docs",
+      "q": "client libraries",
+      "want": "/docs/sdks",
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.314,
+      "semTop": "/docs/webhooks",
+      "fused": null
+    },
+    {
+      "site": "docs",
+      "q": "ask other users",
+      "want": "/docs/community",
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.267,
+      "semTop": "/docs/community",
+      "fused": null
+    },
+    {
+      "site": "docs",
+      "q": "pricing",
+      "want": "/docs/pricing",
+      "graph": "/docs/pricing",
+      "graphScore": 1.25,
+      "sem": "/docs/pricing",
+      "semCos": 0.562,
+      "semTop": "/docs/pricing",
+      "fused": "/docs/pricing"
+    },
+    {
+      "site": "docs",
+      "q": "buy a tent",
+      "want": null,
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.188,
+      "semTop": "/docs/pricing",
+      "fused": null
+    },
+    {
+      "site": "docs",
+      "q": "weather forecast",
+      "want": null,
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.165,
+      "semTop": "/docs/",
+      "fused": null
+    },
+    {
+      "site": "docs",
+      "q": "job openings",
+      "want": null,
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.206,
+      "semTop": "/docs/webhooks",
+      "fused": null
+    },
+    {
+      "site": "docs",
+      "q": "hotel reservations",
+      "want": null,
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.174,
+      "semTop": "/docs/pricing",
+      "fused": null
+    },
+    {
+      "site": "shop",
+      "q": "my basket",
+      "want": "/shop/cart.html",
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.368,
+      "semTop": "/shop/cart.html",
+      "fused": null
+    },
+    {
+      "site": "shop",
+      "q": "bargains",
+      "want": "/shop/deals.html",
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.445,
+      "semTop": "/shop/deals.html",
+      "fused": null
+    },
+    {
+      "site": "shop",
+      "q": "timepieces",
+      "want": "/shop/search.html?cat=watches",
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.488,
+      "semTop": "/shop/search.html?cat=watches",
+      "fused": null
+    },
+    {
+      "site": "shop",
+      "q": "pay now page",
+      "want": "/shop/checkout.html",
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.238,
+      "semTop": "/shop/checkout.html",
+      "fused": null
+    },
+    {
+      "site": "shop",
+      "q": "pharmacy",
+      "want": null,
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.201,
+      "semTop": "/shop/search.html?cat=keyboards",
+      "fused": null
+    },
+    {
+      "site": "shop",
+      "q": "car rental",
+      "want": null,
+      "graph": null,
+      "graphScore": 0,
+      "sem": null,
+      "semCos": 0.158,
+      "semTop": "/shop/cart.html",
+      "fused": null
+    }
+  ],
+  "msPerQuery": 1.18,
+  "when": "2026-12-09T23:07:18.756Z"
+}

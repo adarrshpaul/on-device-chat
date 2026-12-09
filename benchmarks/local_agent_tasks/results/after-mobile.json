@@ -15,8 +15,8 @@
       "cardInside": true,
       "inputVisible": true,
       "inputFontPx": 16,
-      "buttonsUnder32px": 8,
-      "buttons": 24
+      "buttonsUnder32px": 5,
+      "buttons": 23
     },
     "panelHeightPctWhileRunning": 43,
     "afterTask": {
@@ -32,12 +32,12 @@
       "cardInside": true,
       "inputVisible": true,
       "inputFontPx": 16,
-      "buttonsUnder32px": 2,
-      "buttons": 26
+      "buttonsUnder32px": 1,
+      "buttons": 25
     },
     "taskAdded": true,
     "profiles": {
-      "controls": 12,
+      "controls": 13,
       "under44": [
         "file"
       ],
@@ -61,8 +61,8 @@
       "cardInside": true,
       "inputVisible": true,
       "inputFontPx": 16,
-      "buttonsUnder32px": 8,
-      "buttons": 25
+      "buttonsUnder32px": 5,
+      "buttons": 24
     },
     "panelHeightPctWhileRunning": 43,
     "afterTask": {
@@ -78,12 +78,12 @@
       "cardInside": true,
       "inputVisible": true,
       "inputFontPx": 16,
-      "buttonsUnder32px": 2,
-      "buttons": 27
+      "buttonsUnder32px": 1,
+      "buttons": 26
     },
     "taskAdded": true,
     "profiles": {
-      "controls": 12,
+      "controls": 13,
       "under44": [
         "file"
       ],

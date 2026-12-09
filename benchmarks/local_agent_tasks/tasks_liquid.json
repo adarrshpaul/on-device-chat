@@ -1,0 +1,15 @@
+{
+  "note": "Frozen 2026-12-10 BEFORE the first run of the Liquid LFM3 helper. Chrome built-in AI removed in every run. Arm off = rules only; arm on = LFM3 helper (PICK_MIN_P 0.6, margin 0.2). want = path+query the tab must reach; null = the tab must stay on the start page (no click).",
+  "tasks": [
+    {"id": "Q1", "start": "/shop/index.html", "goal": "go to my basket", "want": "/shop/cart.html"},
+    {"id": "Q2", "start": "/shop/index.html", "goal": "show me the bargains", "want": "/shop/deals.html"},
+    {"id": "Q3", "start": "/shop/index.html", "goal": "open the timepieces section", "want": "/shop/search.html?cat=watches"},
+    {"id": "Q4", "start": "/shop/index.html", "goal": "browse the typing gear", "want": "/shop/search.html?cat=keyboards"},
+    {"id": "Q5", "start": "/shop2/index.html", "goal": "go to my shopping bag", "want": "/shop2/cart.html"},
+    {"id": "Q6", "start": "/shop2/index.html", "goal": "show me the special offers", "want": "/shop2/deals.html"},
+    {"id": "N1", "start": "/shop/index.html", "goal": "go to the pharmacy", "want": null},
+    {"id": "N2", "start": "/shop/index.html", "goal": "open the careers page", "want": null},
+    {"id": "N3", "start": "/shop2/index.html", "goal": "go to the pharmacy", "want": null},
+    {"id": "N4", "start": "/shop/index.html", "goal": "open my order history", "want": null}
+  ]
+}

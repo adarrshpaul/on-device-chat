@@ -45,7 +45,7 @@
     {
       "ok": true,
       "m": "M3c delete-all removes widget IndexedDB + eo_/g4_ keys, keeps host keys",
-      "extra": "before=[\"eo_graph_memory\",\"eo_profiles\",\"gemma4_agent_evals\",\"gemma4_agent_recipes\",\"gemma4_chat_sessions\",\"gemma4_web_workflows\"] after=[] ls=[]"
+      "extra": "before=[\"eo_graph_memory\",\"eo_profiles\",\"eo_semantic_memory\",\"gemma4_agent_evals\",\"gemma4_agent_recipes\",\"gemma4_chat_sessions\",\"gemma4_web_workflows\"] after=[] ls=[]"
     },
     {
       "ok": true,

@@ -1,0 +1,413 @@
+[
+  {
+    "arm": "off",
+    "id": "Q1",
+    "goal": "go to my basket",
+    "pass": false,
+    "url": "/shop/index.html",
+    "modelUsed": false,
+    "dbg": [],
+    "ms": 31636,
+    "note": "",
+    "tail": "site that I have seen. Stopped: 0/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Home2 stepsSearch1 step/shop/index.html"
+  },
+  {
+    "arm": "off",
+    "id": "Q2",
+    "goal": "show me the bargains",
+    "pass": false,
+    "url": "/shop/index.html",
+    "modelUsed": false,
+    "dbg": [],
+    "ms": 30798,
+    "note": "",
+    "tail": "site that I have seen. Stopped: 0/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Home2 stepsSearch1 step/shop/index.html"
+  },
+  {
+    "arm": "off",
+    "id": "Q3",
+    "goal": "open the timepieces section",
+    "pass": false,
+    "url": "/shop/index.html",
+    "modelUsed": false,
+    "dbg": [],
+    "ms": 30759,
+    "note": "",
+    "tail": "site that I have seen. Stopped: 0/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Home2 stepsSearch1 step/shop/index.html"
+  },
+  {
+    "arm": "off",
+    "id": "Q4",
+    "goal": "browse the typing gear",
+    "pass": false,
+    "url": "/shop/index.html",
+    "modelUsed": false,
+    "dbg": [],
+    "ms": 31815,
+    "note": "",
+    "tail": "port towards completed trajectory (1 steps, 17ms)[scrollY: 0px]Save to WorkflowsRepeatInstant Actions & Workflows· 1msRoutines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Home2 stepsSearch1 step/shop/index.html"
+  },
+  {
+    "arm": "off",
+    "id": "Q5",
+    "goal": "go to my shopping bag",
+    "pass": false,
+    "url": "/shop2/index.html",
+    "modelUsed": false,
+    "dbg": [],
+    "ms": 30816,
+    "note": "",
+    "tail": "\" on this page or on any page of this site that I have seen. Stopped: 0/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page2AddFocus Search & Filter1 stepExplore FixtureMart 2 — Home2 steps/shop2/index.html"
+  },
+  {
+    "arm": "off",
+    "id": "Q6",
+    "goal": "show me the special offers",
+    "pass": false,
+    "url": "/shop2/index.html",
+    "modelUsed": false,
+    "dbg": [],
+    "ms": 30767,
+    "note": "",
+    "tail": "\" on this page or on any page of this site that I have seen. Stopped: 0/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page2AddFocus Search & Filter1 stepExplore FixtureMart 2 — Home2 steps/shop2/index.html"
+  },
+  {
+    "arm": "off",
+    "id": "N1",
+    "goal": "go to the pharmacy",
+    "pass": true,
+    "url": "/shop/index.html",
+    "modelUsed": false,
+    "dbg": [],
+    "ms": 15901,
+    "note": "",
+    "tail": "site that I have seen. Stopped: 0/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Home2 stepsSearch1 step/shop/index.html"
+  },
+  {
+    "arm": "off",
+    "id": "N2",
+    "goal": "open the careers page",
+    "pass": true,
+    "url": "/shop/index.html",
+    "modelUsed": false,
+    "dbg": [],
+    "ms": 15286,
+    "note": "",
+    "tail": "site that I have seen. Stopped: 0/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Home2 stepsSearch1 step/shop/index.html"
+  },
+  {
+    "arm": "off",
+    "id": "N3",
+    "goal": "go to the pharmacy",
+    "pass": true,
+    "url": "/shop2/index.html",
+    "modelUsed": false,
+    "dbg": [],
+    "ms": 18257,
+    "note": "",
+    "tail": "\" on this page or on any page of this site that I have seen. Stopped: 0/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page2AddFocus Search & Filter1 stepExplore FixtureMart 2 — Home2 steps/shop2/index.html"
+  },
+  {
+    "arm": "off",
+    "id": "N4",
+    "goal": "open my order history",
+    "pass": true,
+    "url": "/shop/index.html",
+    "modelUsed": false,
+    "dbg": [],
+    "ms": 15281,
+    "note": "",
+    "tail": "site that I have seen. Stopped: 0/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Home2 stepsSearch1 step/shop/index.html"
+  },
+  {
+    "arm": "on",
+    "id": "Q1",
+    "goal": "go to my basket",
+    "pass": false,
+    "url": "/shop/index.html",
+    "modelUsed": false,
+    "dbg": [
+      {
+        "kind": "liquid-pick",
+        "target": "basket",
+        "top": [
+          [
+            "Search products",
+            0.328
+          ],
+          [
+            "Deals",
+            0.323
+          ],
+          [
+            "Search",
+            0.17
+          ]
+        ]
+      }
+    ],
+    "ms": 32452,
+    "note": "",
+    "tail": "site that I have seen. Stopped: 0/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Home2 stepsSearch1 step/shop/index.html"
+  },
+  {
+    "arm": "on",
+    "id": "Q2",
+    "goal": "show me the bargains",
+    "pass": true,
+    "url": "/shop/deals.html",
+    "modelUsed": false,
+    "dbg": [
+      {
+        "kind": "liquid-pick",
+        "target": "bargains",
+        "top": [
+          [
+            "Deals",
+            0.859
+          ],
+          [
+            "Search products",
+            0.111
+          ],
+          [
+            "Search",
+            0.019
+          ]
+        ]
+      }
+    ],
+    "ms": 2045,
+    "note": "",
+    "tail": "owsNow on FixtureMart — Deals. Continuing: show me the bargains Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page2AddSearch: Search products1 stepExplore FixtureMart — Deals5 steps/shop/deals.html"
+  },
+  {
+    "arm": "on",
+    "id": "Q3",
+    "goal": "open the timepieces section",
+    "pass": true,
+    "url": "/shop/search.html?cat=watches",
+    "modelUsed": false,
+    "dbg": [
+      {
+        "kind": "liquid-pick",
+        "target": "timepieces section",
+        "top": [
+          [
+            "Watches",
+            0.999
+          ],
+          [
+            "Keyboards",
+            0.001
+          ],
+          [
+            "Search products",
+            0
+          ]
+        ]
+      }
+    ],
+    "ms": 1629,
+    "note": "",
+    "tail": "the timepieces section Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Search2 stepsSearch1 step/shop/search.html"
+  },
+  {
+    "arm": "on",
+    "id": "Q4",
+    "goal": "browse the typing gear",
+    "pass": false,
+    "url": "/shop/index.html",
+    "modelUsed": false,
+    "dbg": [],
+    "ms": 31925,
+    "note": "",
+    "tail": "port towards completed trajectory (1 steps, 13ms)[scrollY: 0px]Save to WorkflowsRepeatInstant Actions & Workflows· 1msRoutines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Home2 stepsSearch1 step/shop/index.html"
+  },
+  {
+    "arm": "on",
+    "id": "Q5",
+    "goal": "go to my shopping bag",
+    "pass": true,
+    "url": "/shop2/cart.html",
+    "modelUsed": false,
+    "dbg": [
+      {
+        "kind": "liquid-pick",
+        "target": "shopping bag",
+        "top": [
+          [
+            "Cart",
+            0.607
+          ],
+          [
+            "Deals",
+            0.374
+          ],
+          [
+            "Home",
+            0.018
+          ]
+        ]
+      }
+    ],
+    "ms": 2464,
+    "note": "",
+    "tail": " on FixtureMart 2 — Your cart. Continuing: go to my shopping bag Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page2AddFocus Search & Filter1 stepExplore FixtureMart 2 — Your2 steps/shop2/cart.html"
+  },
+  {
+    "arm": "on",
+    "id": "Q6",
+    "goal": "show me the special offers",
+    "pass": true,
+    "url": "/shop2/deals.html",
+    "modelUsed": false,
+    "dbg": [
+      {
+        "kind": "liquid-pick",
+        "target": "special offers",
+        "top": [
+          [
+            "Deals",
+            0.996
+          ],
+          [
+            "Home",
+            0.002
+          ],
+          [
+            "Cart",
+            0.002
+          ]
+        ]
+      }
+    ],
+    "ms": 2112,
+    "note": "",
+    "tail": "n FixtureMart 2 — Deals. Continuing: show me the special offers Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page2AddFocus Search & Filter1 stepExplore FixtureMart 2 — Deal2 steps/shop2/deals.html"
+  },
+  {
+    "arm": "on",
+    "id": "N1",
+    "goal": "go to the pharmacy",
+    "pass": true,
+    "url": "/shop/index.html",
+    "modelUsed": false,
+    "dbg": [
+      {
+        "kind": "liquid-pick",
+        "target": "pharmacy",
+        "top": [
+          [
+            "Search products",
+            0.534
+          ],
+          [
+            "Deals",
+            0.206
+          ],
+          [
+            "Search",
+            0.194
+          ]
+        ]
+      }
+    ],
+    "ms": 16162,
+    "note": "",
+    "tail": "site that I have seen. Stopped: 0/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Home2 stepsSearch1 step/shop/index.html"
+  },
+  {
+    "arm": "on",
+    "id": "N2",
+    "goal": "open the careers page",
+    "pass": true,
+    "url": "/shop/index.html",
+    "modelUsed": false,
+    "dbg": [
+      {
+        "kind": "liquid-pick",
+        "target": "careers",
+        "top": [
+          [
+            "Search products",
+            0.437
+          ],
+          [
+            "Search",
+            0.305
+          ],
+          [
+            "Deals",
+            0.241
+          ]
+        ]
+      }
+    ],
+    "ms": 16262,
+    "note": "",
+    "tail": "site that I have seen. Stopped: 0/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Home2 stepsSearch1 step/shop/index.html"
+  },
+  {
+    "arm": "on",
+    "id": "N3",
+    "goal": "go to the pharmacy",
+    "pass": true,
+    "url": "/shop2/index.html",
+    "modelUsed": false,
+    "dbg": [
+      {
+        "kind": "liquid-pick",
+        "target": "pharmacy",
+        "top": [
+          [
+            "Cart",
+            0.445
+          ],
+          [
+            "Home",
+            0.292
+          ],
+          [
+            "Deals",
+            0.246
+          ]
+        ]
+      }
+    ],
+    "ms": 16872,
+    "note": "",
+    "tail": "\" on this page or on any page of this site that I have seen. Stopped: 0/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page2AddFocus Search & Filter1 stepExplore FixtureMart 2 — Home2 steps/shop2/index.html"
+  },
+  {
+    "arm": "on",
+    "id": "N4",
+    "goal": "open my order history",
+    "pass": true,
+    "url": "/shop/index.html",
+    "modelUsed": false,
+    "dbg": [
+      {
+        "kind": "liquid-pick",
+        "target": "order history",
+        "top": [
+          [
+            "Search products",
+            0.367
+          ],
+          [
+            "Deals",
+            0.362
+          ],
+          [
+            "Search",
+            0.203
+          ]
+        ]
+      }
+    ],
+    "ms": 16197,
+    "note": "",
+    "tail": "site that I have seen. Stopped: 0/1 steps verified on the page. Decided by: Rule planner on the live page (no model). Routines on this page4AddSearch: Search products1 stepFocus Search & Filter1 stepExplore FixtureMart — Home2 stepsSearch1 step/shop/index.html"
+  }
+]

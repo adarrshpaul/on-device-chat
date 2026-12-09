@@ -7,7 +7,7 @@
 
 import { ModelTier } from "./types";
 
-export type ModelId = "liquid-lfm3" | "minilm" | "smollm2" | "gemma2-webllm" | "whisper-tiny";
+export type ModelId = "liquid-lfm3" | "minilm" | "minilm-memory" | "smollm2" | "gemma2-webllm" | "whisper-tiny";
 
 export interface ModelEntry {
   id: ModelId;
@@ -33,6 +33,15 @@ export const MODEL_REGISTRY: Record<ModelId, ModelEntry> = {
     runsOn: "This browser (WebGPU)",
     source: "Hugging Face · onnx-community/LFM3-1.7B-ONNX",
     license: "LFM Open License v1.0",
+  },
+  "minilm-memory": {
+    id: "minilm-memory",
+    name: "MiniLM memory search",
+    purpose: "Finds pages you visited by meaning, not only by exact words",
+    sizeMB: 23, // same file as "minilm" (onnx/model_quantized.onnx 23.0 MB); a separate consent so the chat tier does not change
+    runsOn: "This browser (CPU)",
+    source: "Hugging Face · Xenova/all-MiniLM-L6-v2",
+    license: "Apache-2.0",
   },
   minilm: {
     id: "minilm",

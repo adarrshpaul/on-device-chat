@@ -1,0 +1,353 @@
+{
+  "graphOnly": 0,
+  "e": {
+    "T": 0.3,
+    "M": 0.1,
+    "right": 12,
+    "wrong": 3
+  },
+  "R": [
+    {
+      "site": "bank",
+      "q": "send money to a friend",
+      "want": "/bank/transfer",
+      "graph": null,
+      "top": "/bank/transfer",
+      "c": 0.43373479119076136,
+      "m": 0.1953552706843376
+    },
+    {
+      "site": "bank",
+      "q": "my balance",
+      "want": "/bank/accounts",
+      "graph": null,
+      "top": "/bank/accounts",
+      "c": 0.31890318728720113,
+      "m": 0.11254055268463442
+    },
+    {
+      "site": "bank",
+      "q": "lost my card",
+      "want": "/bank/cards",
+      "graph": null,
+      "top": "/bank/cards",
+      "c": 0.3980503429203152,
+      "m": 0.12557169598014256
+    },
+    {
+      "site": "bank",
+      "q": "borrow money",
+      "want": "/bank/loans",
+      "graph": null,
+      "top": "/bank/loans",
+      "c": 0.44222004006003846,
+      "m": 0.005419571320404493
+    },
+    {
+      "site": "bank",
+      "q": "buy a house",
+      "want": "/bank/mortgages",
+      "graph": null,
+      "top": "/bank/mortgages",
+      "c": 0.3817784362553812,
+      "m": 0.12708209974216444
+    },
+    {
+      "site": "bank",
+      "q": "put money aside",
+      "want": "/bank/savings",
+      "graph": null,
+      "top": "/bank/transfer",
+      "c": 0.3784071258040241,
+      "m": 0.13911320897007795
+    },
+    {
+      "site": "bank",
+      "q": "past transactions pdf",
+      "want": "/bank/statements",
+      "graph": null,
+      "top": "/bank/cards",
+      "c": 0.22925115817854436,
+      "m": 0.009621575018425754
+    },
+    {
+      "site": "bank",
+      "q": "nearest office",
+      "want": "/bank/branches",
+      "graph": null,
+      "top": "/bank/profile",
+      "c": 0.2779407791358701,
+      "m": 0.0007592027170940097
+    },
+    {
+      "site": "bank",
+      "q": "scam warning",
+      "want": "/bank/security",
+      "graph": null,
+      "top": "/bank/security",
+      "c": 0.4991619558603345,
+      "m": 0.12352177198283704
+    },
+    {
+      "site": "bank",
+      "q": "change my address",
+      "want": "/bank/profile",
+      "graph": null,
+      "top": "/bank/accounts",
+      "c": 0.3153900397603803,
+      "m": 0.02975687006944977
+    },
+    {
+      "site": "bank",
+      "q": "text me when money leaves",
+      "want": "/bank/notifications",
+      "graph": null,
+      "top": "/bank/transfer",
+      "c": 0.41830490725278696,
+      "m": 0.14105137103739884
+    },
+    {
+      "site": "bank",
+      "q": "what interest do you pay",
+      "want": "/bank/rates",
+      "graph": null,
+      "top": "/bank/rates",
+      "c": 0.5062867226634978,
+      "m": 0.14081678566089706
+    },
+    {
+      "site": "bank",
+      "q": "accounts for my company",
+      "want": "/bank/business",
+      "graph": null,
+      "top": "/bank/accounts",
+      "c": 0.6277095510794286,
+      "m": 0.18785918266804597
+    },
+    {
+      "site": "bank",
+      "q": "customer service",
+      "want": "/bank/help",
+      "graph": null,
+      "top": "/bank/security",
+      "c": 0.3517040990721904,
+      "m": 0.002033598952167981
+    },
+    {
+      "site": "trail",
+      "q": "sleeping gear",
+      "want": "/trail/c/sleeping-bags",
+      "graph": null,
+      "top": "/trail/c/sleeping-bags",
+      "c": 0.5451997251848136,
+      "m": 0.2028750312411005
+    },
+    {
+      "site": "trail",
+      "q": "send it back",
+      "want": "/trail/returns",
+      "graph": null,
+      "top": "/trail/warranty",
+      "c": 0.21445978250902922,
+      "m": 0.014208277307606348
+    },
+    {
+      "site": "trail",
+      "q": "who are you",
+      "want": "/trail/about",
+      "graph": null,
+      "top": "/trail/about",
+      "c": 0.171106973941514,
+      "m": 0.026911205394963
+    },
+    {
+      "site": "trail",
+      "q": "questions people ask",
+      "want": "/trail/faq",
+      "graph": null,
+      "top": "/trail/faq",
+      "c": 0.2855592398208036,
+      "m": 0.14730931187470783
+    },
+    {
+      "site": "trail",
+      "q": "rules of using the site",
+      "want": "/trail/terms",
+      "graph": null,
+      "top": "/trail/privacy",
+      "c": 0.2691708837208788,
+      "m": 0.04739231543322123
+    },
+    {
+      "site": "trail",
+      "q": "articles",
+      "want": "/trail/blog",
+      "graph": null,
+      "top": "/trail/blog",
+      "c": 0.3449020970505717,
+      "m": 0.10799842249716834
+    },
+    {
+      "site": "docs",
+      "q": "how to verify users",
+      "want": "/docs/auth",
+      "graph": null,
+      "top": "/docs/auth",
+      "c": 0.2917044528748921,
+      "m": 0.12951267427015992
+    },
+    {
+      "site": "docs",
+      "q": "step by step guides",
+      "want": "/docs/tutorials",
+      "graph": null,
+      "top": "/docs/tutorials",
+      "c": 0.29249083674530446,
+      "m": 0.05667282440484975
+    },
+    {
+      "site": "docs",
+      "q": "release notes",
+      "want": "/docs/changelog",
+      "graph": null,
+      "top": "/docs/sdks",
+      "c": 0.20429968321670888,
+      "m": 0.008648333217964349
+    },
+    {
+      "site": "docs",
+      "q": "is it secure",
+      "want": "/docs/security",
+      "graph": null,
+      "top": "/docs/security",
+      "c": 0.32073714074431275,
+      "m": 0.12834320345093372
+    },
+    {
+      "site": "docs",
+      "q": "talk to support staff",
+      "want": "/docs/support",
+      "graph": null,
+      "top": "/docs/settings/team",
+      "c": 0.18081451171628793,
+      "m": 0.016888993550670084
+    },
+    {
+      "site": "docs",
+      "q": "outage",
+      "want": "/docs/status",
+      "graph": null,
+      "top": "/docs/limits",
+      "c": 0.20049774189190234,
+      "m": 0.007135370269143543
+    },
+    {
+      "site": "shop",
+      "q": "earbuds",
+      "want": "/shop/search.html?cat=headphones",
+      "graph": null,
+      "top": "/shop/search.html?cat=headphones",
+      "c": 0.5348700133052839,
+      "m": 0.2581221510251237
+    },
+    {
+      "site": "shop",
+      "q": "typing gear",
+      "want": "/shop/search.html?cat=keyboards",
+      "graph": null,
+      "top": "/shop/search.html?cat=keyboards",
+      "c": 0.46963628503099364,
+      "m": 0.3271305855182037
+    },
+    {
+      "site": "shop",
+      "q": "special offers",
+      "want": "/shop/deals.html",
+      "graph": null,
+      "top": "/shop/deals.html",
+      "c": 0.37355444904414525,
+      "m": 0.22263854939692077
+    },
+    {
+      "site": "shop",
+      "q": "my bag",
+      "want": "/shop/cart.html",
+      "graph": null,
+      "top": "/shop/cart.html",
+      "c": 0.19071469074343544,
+      "m": 0.035946328299923336
+    },
+    {
+      "site": "bank",
+      "q": "order a pizza",
+      "want": null,
+      "graph": null,
+      "top": "/bank/cards",
+      "c": 0.062012863310819656,
+      "m": 0.04189118386701884
+    },
+    {
+      "site": "bank",
+      "q": "football scores",
+      "want": null,
+      "graph": null,
+      "top": "/bank/notifications",
+      "c": 0.10911856803683363,
+      "m": 0.0005274567370116418
+    },
+    {
+      "site": "trail",
+      "q": "stock prices",
+      "want": null,
+      "graph": null,
+      "top": "/trail/sale",
+      "c": 0.12562306926487965,
+      "m": 0.011662941286579118
+    },
+    {
+      "site": "trail",
+      "q": "dentist appointment",
+      "want": null,
+      "graph": null,
+      "top": "/trail/checkout",
+      "c": 0.14876814691555118,
+      "m": 0.014575719740823667
+    },
+    {
+      "site": "docs",
+      "q": "buy hiking boots",
+      "want": null,
+      "graph": null,
+      "top": "/docs/pricing",
+      "c": 0.10033747831814162,
+      "m": 0.041221361516222674
+    },
+    {
+      "site": "docs",
+      "q": "movie tickets",
+      "want": null,
+      "graph": null,
+      "top": "/docs/pricing",
+      "c": 0.24205550037377457,
+      "m": 0.09745665732921907
+    },
+    {
+      "site": "shop",
+      "q": "book a taxi",
+      "want": null,
+      "graph": null,
+      "top": "/shop/cart.html",
+      "c": 0.07559786287516276,
+      "m": 0.05114982503695598
+    },
+    {
+      "site": "shop",
+      "q": "learn french",
+      "want": null,
+      "graph": null,
+      "top": "/shop/search.html?cat=keyboards",
+      "c": 0.008810748648391566,
+      "m": 0.03217251632788529
+    }
+  ]
+}

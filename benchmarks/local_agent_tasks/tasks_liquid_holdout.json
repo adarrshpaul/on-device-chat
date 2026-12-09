@@ -1,0 +1,15 @@
+{
+  "note": "Held-out, frozen 2026-12-10 BEFORE the no-none variant ran and before it was chosen. Not used for any tuning. Same rules as tasks_liquid.json.",
+  "tasks": [
+    {"id": "H1", "start": "/shop/index.html", "goal": "take me to the checkout basket", "want": "/shop/cart.html"},
+    {"id": "H2", "start": "/shop/index.html", "goal": "show me the discounts", "want": "/shop/deals.html"},
+    {"id": "H3", "start": "/shop/index.html", "goal": "open the earphones section", "want": "/shop/search.html?cat=headphones"},
+    {"id": "H4", "start": "/shop/index.html", "goal": "show me wristwatches", "want": "/shop/search.html?cat=watches"},
+    {"id": "H5", "start": "/shop2/index.html", "goal": "open my trolley", "want": "/shop2/cart.html"},
+    {"id": "H6", "start": "/shop2/index.html", "goal": "go to the promotions", "want": "/shop2/deals.html"},
+    {"id": "HN1", "start": "/shop/index.html", "goal": "go to the gift cards page", "want": null},
+    {"id": "HN2", "start": "/shop2/index.html", "goal": "open the store locator", "want": null},
+    {"id": "HN3", "start": "/shop/index.html", "goal": "open customer support chat", "want": null},
+    {"id": "HN4", "start": "/shop2/index.html", "goal": "show me the blog", "want": null}
+  ]
+}

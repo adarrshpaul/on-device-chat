@@ -17,6 +17,8 @@ import {
   matchScore, observe, pageKey, priceOf, productContainer, productLinks, setNativeValue, visible, visibleLabels,
 } from "./dom";
 import { smartMode } from "../smart/smartMode";
+import { liquidPick, LIQUID_NAME } from "../smart/liquidHelper";
+import { recallPage } from "../memory/semanticRecall";
 import { PLAN_SCHEMA, buildPickPrompt, buildPlanPrompt, looksActionable, pickSchema, validatePick, validatePlan } from "../smart/modelIntents";
 import { recordCurrentPage, markNavigation, exploreSite, memoryActivated } from "./recorder";
 
@@ -26,9 +28,12 @@ const CONT_KEY = "eo_plan_continuation";
 const MAX_HOPS = 6;
 
 export interface StepLog { step: string; ok: boolean; note: string }
-export interface Continuation { goal: string; remaining: string[]; log: StepLog[]; hops: number; expectKey?: string; ts: number; routineId?: string; pendingStep?: string; usedGraph?: boolean; viaModel?: boolean; planText?: string }
+export interface Continuation { goal: string; remaining: string[]; log: StepLog[]; hops: number; expectKey?: string; ts: number; routineId?: string; pendingStep?: string; usedGraph?: boolean; viaModel?: boolean; modelBy?: string; planText?: string }
 export type Emit = (text: string, meta?: { ok?: boolean; final?: boolean }) => void;
-type StepResult = { ok: boolean; note: string; usedGraph?: boolean; searchFirst?: string; nextRemaining?: string[]; needsChoice?: boolean; usedModel?: boolean };
+type StepResult = { ok: boolean; note: string; usedGraph?: boolean; searchFirst?: string; nextRemaining?: string[]; needsChoice?: boolean; usedModel?: boolean; modelBy?: string };
+
+/** "A" + "B" -> "A and B" without repeats (names of the models that helped in this task). */
+function joinBy(a?: string, b?: string): string { return [...new Set([...(a ? a.split(" and ") : []), ...(b ? [b] : [])])].join(" and "); }
 
 /** Ad scripts and widgets add #fragments to the URL. A hash-only change is not a page change (text changes still count). */
 const noHash = (u: string) => u.split("#")[0];
@@ -65,14 +70,28 @@ export async function planWithModel(goal: string): Promise<Intent[] | null> {
   } catch { return null; }
 }
 
-/** Smart mode helper 2: when no control matches the words, let the model choose among the visible labels. */
-async function smartPick(target: string): Promise<{ el: HTMLElement; label: string } | null> {
-  if (!smartMode.isReady()) return null;
-  const labels = visibleLabels(40); if (labels.length < 2) return null;
+/**
+ * Model helper 2: when no control matches the words, let an on-device model choose among the visible labels.
+ * Chrome's built-in AI first (Smart mode). Otherwise the opt-in Liquid LFM3 model, which acts only when it is
+ * clearly sure (liquidHelper.ts). `by` names the model for the message to the user.
+ */
+async function smartPick(target: string): Promise<{ el: HTMLElement; label: string; by: string; engine: string } | null> {
+  if (smartMode.isReady()) {
+    const labels = visibleLabels(40); if (labels.length < 2) return null;
+    try {
+      const choice = validatePick(await smartMode.promptJSON(buildPickPrompt(target, labels), pickSchema(labels), 6000), labels);
+      const hit = choice ? findClickable(choice) : null;
+      return hit && hit.score >= 0.85 ? { el: hit.el, label: hit.label, by: "Chrome's on-device AI", engine: "Chrome's on-device AI" } : null;
+    } catch { return null; }
+  }
   try {
-    const choice = validatePick(await smartMode.promptJSON(buildPickPrompt(target, labels), pickSchema(labels), 6000), labels);
-    const hit = choice ? findClickable(choice) : null;
-    return hit && hit.score >= 0.85 ? { el: hit.el, label: hit.label } : null;
+    const pick = await liquidPick(target, visibleLabels(25));
+    const hit = pick ? findClickable(pick.label) : null;
+    if (!pick || !hit || hit.score < 0.85) return null;
+    // A link to the page the user is on cannot satisfy "go to X". Held-out runs showed LFM3 picking "Home" on the home page.
+    const href = hit.el.closest("a")?.href;
+    if (href && noHash(href) === noHash(location.href)) return null;
+    return { el: hit.el, label: hit.label, by: `${LIQUID_NAME} (p=${pick.p.toFixed(2)})`, engine: LIQUID_NAME };
   } catch { return null; }
 }
 
@@ -344,10 +363,10 @@ async function doNavigate(target: string, c: Continuation, rest: string[]): Prom
     hit = findClickable(target); viaMenu = !!(hit && hit.score >= 0.85);
     await learn("reveal-menu", "Links are behind the menu button", viaMenu);
   }
-  let viaModel = "";
+  let viaModel = ""; let modelBy = "";
   if (!(hit && hit.score >= 0.85) && sectionMissing(target)) {
     const sp = await smartPick(target);
-    if (sp) { hit = { el: sp.el, score: 1, label: sp.label }; viaModel = `Chrome's on-device AI matched "${target}" to "${sp.label}". `; }
+    if (sp) { hit = { el: sp.el, score: 1, label: sp.label }; viaModel = `${sp.by} matched "${target}" to "${sp.label}". `; modelBy = sp.engine; }
   }
   if (hit && hit.score >= 0.85) {
     const other = isOtherPageLink(hit.el);
@@ -356,14 +375,14 @@ async function doNavigate(target: string, c: Continuation, rest: string[]): Prom
     // (very common for JavaScript links) is an action: click it.
     const sectionId = href.length > 1 && href.startsWith("#") ? decodeURIComponent(href.slice(1)) : "";
     if (!other && sectionId && (document.getElementById(sectionId) || document.getElementsByName(sectionId).length)) return { handled: false, ok: false, note: "" };
-    if (other) saveContinuation({ ...c, remaining: rest, expectKey: other, hops: c.hops + 1 });
+    if (other) saveContinuation({ ...c, remaining: rest, expectKey: other, hops: c.hops + 1, ...(modelBy ? { viaModel: true, modelBy: joinBy(c.modelBy, modelBy) } : {}) });
     const r = await clickAndVerify(hit.el, `Open ${hit.label}`);
-    return { handled: true, ...r, usedModel: !!viaModel, note: `${viaModel}${viaMenu ? `Opened the menu first. ${r.note}` : r.note}` };
+    return { handled: true, ...r, usedModel: !!viaModel, modelBy, note: `${viaModel}${viaMenu ? `Opened the menu first. ${r.note}` : r.note}` };
   }
   // Not on this page: ask graph memory for a known page and the shortest click path to it.
   const prof = await profileStore.active();
   if (!prof.prefs.graphMemory) return { handled: sectionMissing(target), ok: false, note: `"${target}" is not on this page, and graph memory is off in your profile.` };
-  let note = "";
+  let note = ""; let meaningBy = "";
   try {
     const cur = pageKey();
     let best = await graphMemory.read(prof.id, (g) => g.findPages(target, cur)[0]);
@@ -371,6 +390,16 @@ async function doNavigate(target: string, c: Continuation, rest: string[]): Prom
       const ex = await exploreSite(prof.id, target);
       note = `Read ${ex.fetched} linked pages of this site (GET only, no scripts run). `;
       best = await graphMemory.read(prof.id, (g) => g.findPages(target, cur)[0]);
+    }
+    if (!best || best.score < 0.75) {
+      // Last resort: meaning, not words (MiniLM, opt-in). Only a clear winner is used (semanticRecall.ts).
+      const docs = await graphMemory.read(prof.id, (g) => g.pageDocs());
+      const sem = await recallPage(prof.id, target, docs, cur);
+      if (sem) {
+        meaningBy = "MiniLM (match by meaning)";
+        best = { key: sem.key, title: sem.title, score: 1, labels: [] };
+        note += `Matched "${target}" to "${sem.title}" by meaning (MiniLM on this device, similarity ${sem.cos.toFixed(2)}). `;
+      }
     }
     if (best && best.score >= 0.75) {
       const path = await graphMemory.read(prof.id, (g) => g.pathTo(cur, best!.key));
@@ -381,9 +410,9 @@ async function doNavigate(target: string, c: Continuation, rest: string[]): Prom
         if (link) {
           if (c.hops >= MAX_HOPS) return { handled: true, ok: false, note: `Stopped after ${MAX_HOPS} page changes without reaching "${target}".` };
           const remainingAfter = path.length > 1 ? [toText({ kind: "navigate", target }), ...rest] : rest;
-          saveContinuation({ ...c, remaining: remainingAfter, expectKey: hop.to, hops: c.hops + 1, usedGraph: true });
+          saveContinuation({ ...c, remaining: remainingAfter, expectKey: hop.to, hops: c.hops + 1, usedGraph: true, ...(meaningBy ? { viaModel: true, modelBy: joinBy(c.modelBy, meaningBy) } : {}) });
           const r = await clickAndVerify(link, `Open ${labelOf(link) || hop.label}`);
-          return { handled: true, ...r, usedGraph: true, nextRemaining: remainingAfter, note: `${note}Graph memory knows "${best.title}" (${path.length} click${path.length > 1 ? "s" : ""} away: ${path.map((p) => `"${p.label}"`).join(" → ")}). ${r.note}` };
+          return { handled: true, ...r, usedGraph: true, usedModel: !!meaningBy, modelBy: meaningBy, nextRemaining: remainingAfter, note: `${note}Graph memory knows "${best.title}" (${path.length} click${path.length > 1 ? "s" : ""} away: ${path.map((p) => `"${p.label}"`).join(" → ")}). ${r.note}` };
         }
       }
       return { handled: true, ok: false, usedGraph: true, note: `${note}Graph memory knows "${best.title}" but no link path to it from this page.` };
@@ -486,16 +515,16 @@ async function doClick(target: string, c: Continuation, rest: string[]): Promise
     hit = findClickable(target);
     await learn("reveal-menu", "Links are behind the menu button", !!(hit && hit.score >= 0.85));
   }
-  let viaModel = "";
+  let viaModel = ""; let modelBy = "";
   if (!hit || hit.score < 0.85) {
     const sp = await smartPick(target);
-    if (sp) { hit = { el: sp.el, score: 1, label: sp.label }; viaModel = `Chrome's on-device AI matched "${target}" to "${sp.label}". `; }
+    if (sp) { hit = { el: sp.el, score: 1, label: sp.label }; viaModel = `${sp.by} matched "${target}" to "${sp.label}". `; modelBy = sp.engine; }
   }
   if (!hit || hit.score < 0.85) return { ok: false, note: `I can't find "${target}" on this page.` };
   const other = isOtherPageLink(hit.el);
-  if (other) saveContinuation({ ...c, remaining: rest, expectKey: other, hops: c.hops + 1 });
+  if (other) saveContinuation({ ...c, remaining: rest, expectKey: other, hops: c.hops + 1, ...(modelBy ? { viaModel: true, modelBy: joinBy(c.modelBy, modelBy) } : {}) });
   const r = await clickAndVerify(hit.el, hit.label);
-  return { ...r, usedModel: !!viaModel, note: `${viaModel}${r.note}` };
+  return { ...r, usedModel: !!viaModel, modelBy, note: `${viaModel}${r.note}` };
 }
 
 // ---------- orchestration ----------
@@ -521,7 +550,7 @@ export async function runWebTask(goal: string, emit: Emit, resume?: Continuation
       if (saved && saved.steps.length && (!steps || saved.name.toLowerCase() === goal.trim().toLowerCase())) { steps = saved.steps.map((s) => parseGoal(s)?.[0]).filter(Boolean) as Intent[]; routineId = saved.id; emit(`Running your saved routine **${saved.name}** (${saved.steps.length} steps).`); }
     }
     if (!steps) return false;
-    c = { goal, remaining: steps.map(toText), log: [], hops: 0, ts: Date.now(), routineId, viaModel: !!preset, planText: preset ? steps.map((x, k) => `${k + 1}. ${describe(x)}`).join(" · ") : undefined };
+    c = { goal, remaining: steps.map(toText), log: [], hops: 0, ts: Date.now(), routineId, viaModel: !!preset, modelBy: preset ? "Chrome's on-device AI" : undefined, planText: preset ? steps.map((x, k) => `${k + 1}. ${describe(x)}`).join(" · ") : undefined };
     if (preset) emit(`Chrome's on-device AI read your request as: ${steps.map((x, k) => `${k + 1}. ${describe(x)}`).join(" · ")}. Rules now run each step and check it on the page.`);
     else if (steps.length > 1) emit(`Plan: ${steps.map((s, k) => `${k + 1}. ${describe(s)}`).join(" · ")}`);
   }
@@ -561,7 +590,7 @@ export async function runWebTask(goal: string, emit: Emit, resume?: Continuation
       case "remove": r = await doRemove(step.item); break;
     }
     usedGraph ||= !!r.usedGraph; needsChoice ||= !!r.needsChoice;
-    if (r.usedModel) { usedModel = true; c.viaModel = true; }
+    if (r.usedModel) { usedModel = true; c.viaModel = true; c.modelBy = joinBy(c.modelBy, r.modelBy); }
     if (r.ok && r.nextRemaining) c.remaining = r.nextRemaining;
     c.log.push({ step: describe(step), ok: r.ok, note: r.note });
     emit(`${r.needsChoice ? "?" : r.ok ? "✓" : "✗"} ${r.note}`, { ok: r.ok });
@@ -581,6 +610,6 @@ export async function runWebTask(goal: string, emit: Emit, resume?: Continuation
     }
   }
   if (usedModel && c.planText) emit(`I read "${c.goal}" as: ${c.planText}. If that is not what you meant, say it again with the exact steps.`);
-  emit(`${allOk ? "Done" : needsChoice ? "Waiting for your choice" : "Stopped"}: ${c.log.filter((l) => l.ok).length}/${c.log.length} steps verified on the page. Decided by: ${usedModel ? "Chrome's on-device AI chose the wording or label, rules found each element and checked the result" : DECIDER}${usedGraph ? `, ${GRAPH_DECIDER}` : ""}.`, { ok: allOk, final: true });
+  emit(`${allOk ? "Done" : needsChoice ? "Waiting for your choice" : "Stopped"}: ${c.log.filter((l) => l.ok).length}/${c.log.length} steps verified on the page. Decided by: ${usedModel ? `${c.modelBy || "Chrome's on-device AI"} chose the wording, label or page; rules found each element and checked the result` : DECIDER}${usedGraph ? `, ${GRAPH_DECIDER}` : ""}.`, { ok: allOk, final: true });
   return true;
 }

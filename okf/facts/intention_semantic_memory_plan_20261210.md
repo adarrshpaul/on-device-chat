@@ -83,3 +83,12 @@ It finds them by meaning, not only by graph structure. All data and compute stay
 - No speed claim against an optimised float32 index. tqsearch did not measure one.
 - Mobile numbers, if any, come from Chromium emulation unless we test on a real phone. Say which.
 - Passages from visited pages are a new privacy surface. Keep them opt-in, per profile, and deletable.
+
+## Status (2026-12-10, later the same day)
+- Phase 0: done. Key formats added to `looksSensitive()`. `localData.ts` registers the store `eo_semantic_memory`. Consent `minilm-memory` is separate.
+- Phase A: built for pages only, as the last fallback of "go to X".
+  - Gate A FAILED at the cutoff fixed before the run.
+  - Gate A2 PASSED on a held-out set with a rule chosen on dev: 0/30 -> 12/30, 3 wrong pages.
+  - In the widget, pages reached by meaning: 0/5 off, 4/5 on. Stay-put goals: 3/3 in both arms.
+  - See `benchmarks/semantic_memory/RESULTS.md`.
+- Not built yet: past answers, routines and page passages as memory items. Phase B (TurboQuant). Phase C list and delete per item.

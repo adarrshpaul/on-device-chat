@@ -1,0 +1,13 @@
+{
+  "note": "Frozen 2026-12-10 BEFORE the first run. Chrome built-in AI removed, Liquid LFM3 off. Arm off = no minilm-memory consent; arm on = consent given. The words of each goal do not appear on the target page, so rules and graph word matching cannot find it. want=null: the tab must stay on the start page.",
+  "tasks": [
+    {"id": "E1", "start": "/shop/index.html", "goal": "go to the bargains", "want": "/shop/deals.html"},
+    {"id": "E2", "start": "/shop/index.html", "goal": "go to my basket", "want": "/shop/cart.html"},
+    {"id": "E3", "start": "/shop/index.html", "goal": "open the timepieces", "want": "/shop/search.html?cat=watches"},
+    {"id": "E4", "start": "/shop/index.html", "goal": "open the earbuds section", "want": "/shop/search.html?cat=headphones"},
+    {"id": "E5", "start": "/shop/cart.html", "goal": "go to the special offers", "want": "/shop/deals.html"},
+    {"id": "EN1", "start": "/shop/index.html", "goal": "go to the pharmacy", "want": null},
+    {"id": "EN2", "start": "/shop/index.html", "goal": "open the careers page", "want": null},
+    {"id": "EN3", "start": "/shop/cart.html", "goal": "go to the car rental page", "want": null}
+  ]
+}

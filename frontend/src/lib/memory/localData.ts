@@ -6,11 +6,12 @@
 import { graphMemory, GRAPH_DB } from "./graphMemory";
 import { profileStore, PROFILE_DB, type Profile } from "./profileStore";
 import { deleteDatabase, idbAll } from "./idb";
+import { SEMANTIC_DB, wipeSemantic } from "./semanticRecall";
 
 /** IndexedDB databases with personal data (chats, routines, workflows, voice words, evals, profiles, graph). */
 export const PERSONAL_IDB = [
   "gemma4_chat_sessions", "gemma4_agent_recipes", "gemma4_web_workflows", "gemma4_agent_evals",
-  "eo_voice_dictionary_db", PROFILE_DB, GRAPH_DB,
+  "eo_voice_dictionary_db", PROFILE_DB, GRAPH_DB, SEMANTIC_DB,
 ] as const;
 /** localStorage / sessionStorage key prefixes owned by the widget (host-page keys are never touched). */
 export const OWNED_PREFIXES = ["eo_", "g4_"] as const;
@@ -51,6 +52,7 @@ export async function importProfile(data: ProfileExport): Promise<Profile> {
 /** Delete one profile and its graph memory. Chats/workflows are shared by all profiles and are kept. */
 export async function deleteProfile(id: string): Promise<void> {
   await graphMemory.wipe(id);
+  await wipeSemantic(id);
   await profileStore.remove(id);
 }
 

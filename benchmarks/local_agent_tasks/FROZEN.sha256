@@ -22,3 +22,6 @@ c1c9507f6158c67b98650f9839559692b4d1e9c2191bfc9ee743aac167c29f74  fixtures/shop2
 7780bad1f3fe7dc72840b8a518e8bad547502ffbfd0e2645e7ce670b1cc6ac54  fixtures/shop2/style.css
 # 2026-11-22: tasks_replan.json + fixtures/shop2 frozen before the planner change. run_tasks.mjs gained R checks + askedWhich (report only).
 # 2026-11-22: run_tasks.mjs now stops the timer before the screenshot (reported ms only; pass/fail logic unchanged). Earlier ms values could include a slow screenshot.
+e82b5cb9f55212c3b17ff930b1f3ec18e8da40812d5682f8333821c057c8d286  tasks_liquid.json
+f295c493b77140db5cc2c5d45455f193219690df2ba0f778a3199d14c6c2fe07  tasks_liquid_holdout.json
+0846910161c5722fb47485746ea364922856d4b6ac57335fcd18418104c53db4  tasks_semantic.json

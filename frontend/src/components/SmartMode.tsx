@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { Sparkles, Zap } from "lucide-react";
 import { smartMode, type SmartStatus } from "../lib/smart/smartMode";
+import { dismissLiquid, enableLiquid, liquidDismissed, liquidOn, webgpuAvailable } from "../lib/smart/liquidHelper";
+import { onPermissionsChange } from "../lib/permissions";
+import { MODEL_REGISTRY, formatSize } from "../lib/modelRegistry";
 
 function useSmart(): SmartStatus {
   const [s, setS] = useState<SmartStatus>(smartMode.status);
@@ -63,7 +66,40 @@ export const SmartBanner: React.FC = () => {
     );
   }
   if (s.state === "error") {
-    return <p data-testid="smart-banner" role="status" className="text-[12px] text-amber-200 px-1">{s.detail}</p>;
+    return (<>
+      <p data-testid="smart-banner" role="status" className="text-[12px] text-amber-200 px-1">{s.detail}</p>
+      <LiquidOffer />
+    </>);
   }
+  if (s.state === "unavailable") return <LiquidOffer />;
   return null;
+};
+
+/**
+ * Shown only when Chrome's built-in AI cannot run here and the device has WebGPU: offers the Liquid LFM3 model
+ * as the helper that matches free wording to a control. The button is the consent for the download.
+ */
+export const LiquidOffer: React.FC = () => {
+  const [gpu, setGpu] = useState<boolean | null>(null);
+  const [, force] = useState(0);
+  useEffect(() => { webgpuAvailable().then(setGpu); return onPermissionsChange(() => force((n) => n + 1)); }, []);
+  if (!gpu || liquidOn() || liquidDismissed()) return null;
+  const m = MODEL_REGISTRY["liquid-lfm3"];
+  return (
+    <div data-testid="liquid-offer" className="p-3 rounded-xl bg-[var(--eo-bg-raised,#121a2b)] border border-white/10 text-gray-200 space-y-2">
+      <p className="text-[12.5px] leading-snug">
+        <b className="text-white">Smarter clicks.</b> Chrome's built-in AI is not available here. {m.name} can match your words to
+        buttons and links instead: a {formatSize(m.sizeMB)} download, runs on this device's GPU, nothing leaves it.
+        It only acts when it is clearly sure. Licence: {m.license}.
+      </p>
+      <div className="flex items-center gap-2">
+        <button type="button" className="neo-btn-run text-[13px] min-h-[44px] px-3" onClick={() => { enableLiquid().catch(() => undefined); force((n) => n + 1); }}>
+          Turn on ({formatSize(m.sizeMB)})
+        </button>
+        <button type="button" className="text-[13px] text-gray-300 hover:text-white px-3 min-h-[44px] cursor-pointer" onClick={() => { dismissLiquid(); force((n) => n + 1); }}>
+          Not now
+        </button>
+      </div>
+    </div>
+  );
 };
