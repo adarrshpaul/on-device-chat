@@ -150,7 +150,8 @@ export function grantModel(id: ModelId, decision: "once" | "always", label?: str
 
 /**
  * One-time migration from the single legacy flag. The old "Enable" banner only described the Liquid model, so a
- * legacy grant maps to the Liquid model alone; every other model asks again.
+ * legacy grant maps to the Liquid model alone; every other model asks again. These grants were for LFM2.5 (scope
+ * "model:liquid-lfm"). The current model, LFM3, uses scope "model:liquid-lfm3", so it asks again.
  */
 export function migrateLegacyConsent() {
   const s = storage();

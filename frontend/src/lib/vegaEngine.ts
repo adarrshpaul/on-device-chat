@@ -13,7 +13,7 @@
  *   NandhaKishorM/vegaml weights (which require a frozen 0.8B reader model like Qwen3.5-0.8B).
  * 
  * Real model path: once the user enables it, `routeBrowserStep` (which element to act on) asks the
- * on-device Liquid LFM2.5-1.2B model (see liquidDecisionModel.ts). Other callers of `decide()` keep
+ * on-device Liquid LFM3-1.7B model (see liquidDecisionModel.ts). Other callers of `decide()` keep
  * the keyword heuristic until they are measured with the model; traces say which one ran.
  *
  * Single Decision Layer Policy:

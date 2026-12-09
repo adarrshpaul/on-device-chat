@@ -5,9 +5,9 @@
  * rises by exactly 2. Run against the demo page (dev server or live):
  *
  *   node tests/e2e_chat_add_to_cart.mjs http://localhost:5199/            # keyword fallback only
- *   node tests/e2e_chat_add_to_cart.mjs http://localhost:5199/ --model    # enable Liquid LFM2.5-1.2B first
+ *   node tests/e2e_chat_add_to_cart.mjs http://localhost:5199/ --model    # enable Liquid LFM3-1.7B first
  *
- * --model downloads ~760 MB on first run and needs WebGPU, so Chromium is started with
+ * --model downloads ~1.09 GB on first run and needs WebGPU, so Chromium is started with
  * --enable-unsafe-webgpu; the browser profile in .e2e-profile/ keeps the model cached between runs.
  */
 import { chromium } from "playwright";
@@ -36,7 +36,7 @@ try {
     // Consent lives under eo_perm:* (src/lib/permissions.ts); start from a clean slate each run.
     for (const k of Object.keys(localStorage)) if (k.startsWith("eo_perm") || k.includes("model_permission")) localStorage.removeItem(k);
     localStorage.setItem("eo_perm_migrated", "1");
-    if (!enable) localStorage.setItem("eo_perm:model:liquid-lfm", JSON.stringify({ decision: "deny", at: Date.now() }));
+    if (!enable) localStorage.setItem("eo_perm:model:liquid-lfm3", JSON.stringify({ decision: "deny", at: Date.now() }));
   }, withModel);
   await page.reload({ waitUntil: "load" });
 
@@ -72,7 +72,7 @@ try {
   // With --model, the click must have been chosen by Liquid (its name is in the confirm card and
   // chat trace), not by the keyword heuristic or another tier.
   const widgetText = await page.locator("[data-g4-widget]").first().innerText();
-  const decidedByLiquid = widgetText.includes("Liquid LFM2.5");
+  const decidedByLiquid = widgetText.includes("Liquid LFM3");
   const ok = after === before + 2 && (!withModel || decidedByLiquid);
   console.log(
     `${ok ? "PASS" : "FAIL"} [${withModel ? "liquid model" : "keyword fallback"}] cart ${before} -> ${after} (expected ${before + 2})` +

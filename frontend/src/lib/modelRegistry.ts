@@ -7,7 +7,7 @@
 
 import { ModelTier } from "./types";
 
-export type ModelId = "liquid-lfm" | "minilm" | "smollm2" | "gemma2-webllm" | "whisper-tiny";
+export type ModelId = "liquid-lfm3" | "minilm" | "smollm2" | "gemma2-webllm" | "whisper-tiny";
 
 export interface ModelEntry {
   id: ModelId;
@@ -25,13 +25,13 @@ export interface ModelEntry {
 }
 
 export const MODEL_REGISTRY: Record<ModelId, ModelEntry> = {
-  "liquid-lfm": {
-    id: "liquid-lfm",
-    name: "Liquid LFM2.5-1.2B",
+  "liquid-lfm3": {
+    id: "liquid-lfm3",
+    name: "Liquid LFM3-1.7B",
     purpose: "Smarter clicks: picks the right element on a page",
-    sizeMB: 760, // onnx/model_q4f16.onnx_data 760.3 MB
+    sizeMB: 1088, // onnx-community/LFM3-1.7B-ONNX onnx/model_q4f16.onnx + .onnx_data, 1,088 MB (HF API, 2026-12-10)
     runsOn: "This browser (WebGPU)",
-    source: "Hugging Face · LiquidAI/LFM2.5-1.2B-Instruct-ONNX",
+    source: "Hugging Face · onnx-community/LFM3-1.7B-ONNX",
     license: "LFM Open License v1.0",
   },
   minilm: {

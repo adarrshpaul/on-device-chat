@@ -105,7 +105,7 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
   useEffect(() => {
     const unsubscribe = liquidDecisionModel.onProgress(setLiquidState);
     try {
-      if (hasModelConsent("liquid-lfm")) {
+      if (hasModelConsent("liquid-lfm3")) {
         liquidDecisionModel.load().catch(() => {});
       }
     } catch {}

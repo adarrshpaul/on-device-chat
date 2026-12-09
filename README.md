@@ -170,4 +170,4 @@ npm test
 
 ### Model licenses
 
-The on-device decision model, [Liquid LFM2.5-1.2B-Instruct](https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-ONNX), is downloaded from Hugging Face at runtime, only after the user clicks **Enable**. It is not bundled in this package. It is under the **LFM Open License v1.0**: commercial use is licensed only for organisations below US$10M annual revenue. Check that this fits your use before enabling it in a product.
+The on-device decision model, [Liquid LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B) (ONNX export [onnx-community/LFM3-1.7B-ONNX](https://huggingface.co/onnx-community/LFM3-1.7B-ONNX), q4f16, about 1.09 GB), is downloaded from Hugging Face at runtime, only after the user clicks **Enable**. It is not bundled in this package. It is under the **LFM Open License v1.0**: commercial use is licensed only for organisations below US$10M annual revenue. Check that this fits your use before enabling it in a product.

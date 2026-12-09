@@ -108,7 +108,7 @@
     "react-dom": ">=18.0.0"
   },
   "dependencies": {
-    "@huggingface/transformers": "^4.3.0",
+    "@huggingface/transformers": "^4.3.2",
     "@mlc-ai/web-llm": "^0.2.85",
     "built-in-ai-task-apis-polyfills": "^1.19.0",
     "lucide-react": "^0.453.0",

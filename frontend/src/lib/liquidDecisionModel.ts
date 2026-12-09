@@ -1,26 +1,29 @@
 /**
  * Liquid Decision Model (on-device, quantized)
  *
- * Runs Liquid AI's LFM2.5-1.2B-Instruct (ONNX, 4-bit) in the browser through transformers.js and
+ * Runs Liquid AI's LFM3-1.7B (ONNX, 4-bit, onnx-community export) in the browser through transformers.js and
  * answers multiple-choice questions ("which element should be clicked?") with a single forward pass.
  * The model is asked to answer with an option letter; probabilities are the softmax of its own
  * next-token logits restricted to those letters. No text is generated and nothing leaves the device.
  *
- * Download is ~760 MB (q4f16) and only starts after the user allows it (permissions.ts, scope "model:liquid-lfm"). WebGPU is
+ * Download is ~1.09 GB (q4f16) and only starts after the user allows it (permissions.ts, scope "model:liquid-lfm3").
+ * Grants given for the earlier LFM2.5 model (scope "model:liquid-lfm", 760 MB) do not carry over. WebGPU is
  * required: onnxruntime-web's WASM backend has no GatherBlockQuantized kernel for the 4-bit
  * export, and the 8-bit WASM build is ~1.5 GB. Until the model is ready, callers must use their
  * own fallback and label it as such.
  *
- * Measured 2026-10-31 (Node, CPU, q4, 11 hand-labelled goals on the demo page): 9/11 correct,
- * ~1.1 s per decision. LFM2.5-350M scored 4/11 on the same set, so it is not the default.
+ * NOT YET MEASURED with LFM3. The earlier model, LFM2.5-1.2B, measured 2026-10-31 (Node, CPU, q4, 11 hand-labelled
+ * goals on the demo page): 9/11 correct, ~1.1 s per decision. LFM3 must match that before this ships.
+ * LFM3's chat template opens a <think> block by default; choose() passes enable_thinking: false so the first
+ * generated token is the answer letter.
  * License: LFM Open License v1.0 (see README "Model licenses").
  */
 
 import { loadTransformers } from "./modelLoader";
 import { hasModelConsent } from "./permissions";
 
-export const LIQUID_MODEL_ID = "LiquidAI/LFM2.5-1.2B-Instruct-ONNX";
-export const LIQUID_MODEL_LABEL = "Liquid LFM2.5-1.2B (on-device, 4-bit)";
+export const LIQUID_MODEL_ID = "onnx-community/LFM3-1.7B-ONNX";
+export const LIQUID_MODEL_LABEL = "Liquid LFM3-1.7B (on-device, 4-bit)";
 
 const OPTION_LABELS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
@@ -67,7 +70,7 @@ export class LiquidDecisionModel {
   /** Downloads (or reads from browser cache) and initialises the model. Call from a user gesture. */
   load(): Promise<void> {
     if (this.loadPromise) return this.loadPromise;
-    if (!hasModelConsent("liquid-lfm")) {
+    if (!hasModelConsent("liquid-lfm3")) {
       return Promise.reject(new Error("Permission needed to download the Liquid decision model"));
     }
     this.loadPromise = (async () => {
@@ -137,10 +140,11 @@ export class LiquidDecisionModel {
       `\n\nAnswer with the label only.`;
     const inputs = this.tokenizer.apply_chat_template([{ role: "user", content: prompt }], {
       add_generation_prompt: true,
+      enable_thinking: false,
       return_dict: true,
     });
 
-    // Capture the logits of the first generated position; generate() handles LFM2's conv/KV cache.
+    // Capture the logits of the first generated position; generate() handles LFM's conv/KV cache.
     const tf = this.transformers;
     let lastLogits: Float32Array | null = null;
     class CaptureLogits extends tf.LogitsProcessor {
