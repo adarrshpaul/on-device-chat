@@ -18,7 +18,7 @@ const url = process.argv[2] || "http://localhost:5199/";
 const withModel = process.argv.includes("--model");
 const goal = "Add the Mechanical Keyboard to cart twice";
 const here = path.dirname(fileURLToPath(import.meta.url));
-const profileDir = path.join(here, "..", ".e2e-profile");
+const profileDir = process.env.E2E_PROFILE || path.join(here, "..", ".e2e-profile");
 
 const ctx = await chromium.launchPersistentContext(profileDir, {
   headless: true,
@@ -36,15 +36,13 @@ try {
     // Consent lives under eo_perm:* (src/lib/permissions.ts); start from a clean slate each run.
     for (const k of Object.keys(localStorage)) if (k.startsWith("eo_perm") || k.includes("model_permission")) localStorage.removeItem(k);
     localStorage.setItem("eo_perm_migrated", "1");
-    if (!enable) localStorage.setItem("eo_perm:model:liquid-lfm3", JSON.stringify({ decision: "deny", at: Date.now() }));
+    // The model menu was removed (Smart mode), so the test stores the consent the prompt would store.
+    localStorage.setItem("eo_perm:model:liquid-lfm3", JSON.stringify({ decision: enable ? "always" : "deny", at: Date.now() }));
   }, withModel);
   await page.reload({ waitUntil: "load" });
 
   await page.locator("#btn-launch-chat").click();
   if (withModel) {
-    // The banner's Download opens the permission prompt; option 1 downloads for this session.
-    await page.getByRole("button", { name: "Download", exact: true }).click();
-    await page.getByRole("dialog").getByRole("button", { name: /^1\s*Download/ }).click();
     const t0 = Date.now();
     const status = page.getByText(/^(Decisions: Liquid|Decision model failed)/);
     await status.waitFor({ timeout: 15 * 60_000 });
@@ -67,7 +65,7 @@ try {
   }
   await page.waitForTimeout(1500);
   const after = await cartCount();
-  await page.screenshot({ path: path.join(here, "..", ".e2e-profile", `result-${withModel ? "model" : "fallback"}.png`) });
+  await page.screenshot({ path: path.join(profileDir, `result-${withModel ? "model" : "fallback"}.png`) });
 
   // With --model, the click must have been chosen by Liquid (its name is in the confirm card and
   // chat trace), not by the keyword heuristic or another tier.

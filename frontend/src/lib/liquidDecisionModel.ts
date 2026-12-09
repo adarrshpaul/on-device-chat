@@ -40,6 +40,8 @@ export interface LiquidProgress {
 type ProgressListener = (p: LiquidProgress) => void;
 
 export class LiquidDecisionModel {
+  /** The model id can be overridden for side-by-side evaluation (benchmarks); the widget uses the default. */
+  constructor(readonly modelId: string = LIQUID_MODEL_ID) {}
   private tokenizer: any = null;
   private model: any = null;
   private transformers: any = null;
@@ -103,15 +105,15 @@ export class LiquidDecisionModel {
         if (total > 0) this.setState({ progress: Math.min(0.99, loaded / total) });
       };
 
-      this.tokenizer = await tf.AutoTokenizer.from_pretrained(LIQUID_MODEL_ID, { progress_callback });
-      this.model = await tf.AutoModelForCausalLM.from_pretrained(LIQUID_MODEL_ID, {
+      this.tokenizer = await tf.AutoTokenizer.from_pretrained(this.modelId, { progress_callback });
+      this.model = await tf.AutoModelForCausalLM.from_pretrained(this.modelId, {
         dtype: "q4f16",
         device,
         progress_callback,
       });
       this.labelTokenIds = OPTION_LABELS.map((l) => {
         const ids = this.tokenizer.encode(l, { add_special_tokens: false });
-        if (ids.length !== 1) throw new Error(`Option label "${l}" is not a single token for ${LIQUID_MODEL_ID}`);
+        if (ids.length !== 1) throw new Error(`Option label "${l}" is not a single token for ${this.modelId}`);
         return ids[0];
       });
       this.setState({ status: "ready", progress: 1 });

@@ -1,0 +1,282 @@
+{
+ "demo": {
+  "url": "demo:/",
+  "candidates": [
+   {
+    "selector": "#btn-launch-workflows",
+    "role": "button",
+    "text": "⚡ Automations Studio (EdgeOperator v0.5.0 ⚡ Decisions: Liquid )"
+   },
+   {
+    "selector": "#btn-launch-chat",
+    "role": "button",
+    "text": "💬 Chat Copilot (EdgeOperator v0.5.0 ⚡ Decisions: Liquid )"
+   },
+   {
+    "selector": "#btn-add-headphones",
+    "role": "button",
+    "text": "Add to Cart (Ultra ANC Headphones $199.99)"
+   },
+   {
+    "selector": "#btn-add-watch",
+    "role": "button",
+    "text": "Add to Cart (Titanium Smartwatch $299.99)"
+   },
+   {
+    "selector": "#btn-add-keyboard",
+    "role": "button",
+    "text": "Add to Cart (Mechanical Keyboard $129.99)"
+   },
+   {
+    "selector": "button",
+    "role": "button",
+    "text": "▶ Run \"Add Headphones ×3\" Repeat Workflow"
+   },
+   {
+    "selector": "#ship-name",
+    "role": "textbox",
+    "text": "e.g. Sarah Connor (⚡ 2. Dynamic Form Synthesis Zero Selecto)"
+   },
+   {
+    "selector": "#ship-city",
+    "role": "textbox",
+    "text": "Choose city... (⚡ 2. Dynamic Form Synthesis Zero Selecto)"
+   },
+   {
+    "selector": "#ship-method",
+    "role": "select",
+    "text": "Standard Courier (3-5 days) Express Priority Air (Next day) Industrial Cargo"
+   },
+   {
+    "selector": "#ship-gift",
+    "role": "textbox",
+    "text": "on (⚡ 2. Dynamic Form Synthesis Zero Selecto)"
+   },
+   {
+    "selector": "#btn-submit-order",
+    "role": "button",
+    "text": "Confirm Shipping Order (⚡ 2. Dynamic Form Synthesis Zero Selecto)"
+   },
+   {
+    "selector": "button",
+    "role": "button",
+    "text": "⚡ Open Studio to \"Build steps\" from this form"
+   },
+   {
+    "selector": "#promo-btn-1",
+    "role": "button",
+    "text": "✨ VIP Early Access (⌖ 3. Interactive Element Picker Clickabl)"
+   },
+   {
+    "selector": "#promo-btn-2",
+    "role": "button",
+    "text": "📥 Export Telemetry (⌖ 3. Interactive Element Picker Clickabl)"
+   },
+   {
+    "selector": "button",
+    "role": "button",
+    "text": "⌖ Launch Workflow Studio & Try Picker"
+   },
+   {
+    "selector": "button",
+    "role": "button",
+    "text": "Edit (SKU-101 Heavyweight Tee Active)"
+   },
+   {
+    "selector": "button",
+    "role": "button",
+    "text": "Edit (SKU-102 Vintage Washed Pending)"
+   },
+   {
+    "selector": "button",
+    "role": "button",
+    "text": "Edit (SKU-103 French Terry Active)"
+   }
+  ]
+ },
+ "shop": {
+  "url": "/shop/index.html",
+  "candidates": [
+   {
+    "selector": "a[href=\"index.html\"]",
+    "role": "link",
+    "text": "FixtureMart"
+   },
+   {
+    "selector": "a[href=\"index.html\"]",
+    "role": "link",
+    "text": "Home"
+   },
+   {
+    "selector": "a[href=\"deals.html\"]",
+    "role": "link",
+    "text": "Deals"
+   },
+   {
+    "selector": "a[href=\"cart.html\"]",
+    "role": "link",
+    "text": "Cart (0)"
+   },
+   {
+    "selector": "#q",
+    "role": "textbox",
+    "text": "Search FixtureMart"
+   },
+   {
+    "selector": "button",
+    "role": "button",
+    "text": "Search"
+   },
+   {
+    "selector": "a[href=\"search.html?cat=headphones\"]",
+    "role": "link",
+    "text": "Headphones"
+   },
+   {
+    "selector": "a[href=\"search.html?cat=keyboards\"]",
+    "role": "link",
+    "text": "Keyboards"
+   },
+   {
+    "selector": "a[href=\"search.html?cat=watches\"]",
+    "role": "link",
+    "text": "Watches"
+   }
+  ]
+ },
+ "shop_product": {
+  "url": "/shop/product.html?id=zen-buds",
+  "candidates": [
+   {
+    "selector": "a[href=\"index.html\"]",
+    "role": "link",
+    "text": "FixtureMart"
+   },
+   {
+    "selector": "a[href=\"index.html\"]",
+    "role": "link",
+    "text": "Home"
+   },
+   {
+    "selector": "a[href=\"deals.html\"]",
+    "role": "link",
+    "text": "Deals"
+   },
+   {
+    "selector": "a[href=\"cart.html\"]",
+    "role": "link",
+    "text": "Cart (0)"
+   },
+   {
+    "selector": "#qty",
+    "role": "select",
+    "text": "1 2 3"
+   },
+   {
+    "selector": "#add-to-cart",
+    "role": "button",
+    "text": "Add to cart"
+   },
+   {
+    "selector": "a[href=\"search.html?cat=headphones\"]",
+    "role": "link",
+    "text": "More headphones"
+   }
+  ]
+ },
+ "shop2": {
+  "url": "/shop2/index.html",
+  "candidates": [
+   {
+    "selector": "a[href=\"index.html\"]",
+    "role": "link",
+    "text": "FixtureMart 2"
+   },
+   {
+    "selector": "#menu-btn",
+    "role": "button",
+    "text": "☰"
+   },
+   {
+    "selector": "#search-btn",
+    "role": "button",
+    "text": "🔍"
+   }
+  ]
+ },
+ "shop2_results": {
+  "url": "/shop2/results.html?q=keyboard",
+  "candidates": [
+   {
+    "selector": "a[href=\"index.html\"]",
+    "role": "link",
+    "text": "FixtureMart 2"
+   },
+   {
+    "selector": "#menu-btn",
+    "role": "button",
+    "text": "☰"
+   },
+   {
+    "selector": "#search-btn",
+    "role": "button",
+    "text": "🔍"
+   },
+   {
+    "selector": "a[href=\"product.html?id=acme-mech-keyboard\"]",
+    "role": "link",
+    "text": "Acme Mechanical Keyboard ($120)"
+   },
+   {
+    "selector": "a[href=\"product.html?id=nova-slim-keyboard\"]",
+    "role": "link",
+    "text": "Nova Slim Keyboard ($45)"
+   },
+   {
+    "selector": "a[href=\"product.html?id=zen-ergo-keyboard\"]",
+    "role": "link",
+    "text": "Zen Ergo Keyboard ($99)"
+   }
+  ]
+ },
+ "ide": {
+  "url": "/ide/index.html",
+  "candidates": [
+   {
+    "selector": "#run",
+    "role": "button",
+    "text": "▶ Run"
+   },
+   {
+    "selector": "#save",
+    "role": "button",
+    "text": "Save"
+   },
+   {
+    "selector": "#new-file-btn",
+    "role": "button",
+    "text": "New file"
+   },
+   {
+    "selector": "button",
+    "role": "button",
+    "text": "main.js"
+   },
+   {
+    "selector": "button",
+    "role": "button",
+    "text": "utils.js"
+   },
+   {
+    "selector": "button",
+    "role": "button",
+    "text": "README.md"
+   },
+   {
+    "selector": "textarea",
+    "role": "textbox",
+    "text": "Editor content"
+   }
+  ]
+ }
+}
