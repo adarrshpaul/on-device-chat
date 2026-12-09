@@ -3,7 +3,8 @@
 What it does: when "go to X" finds no matching control and graph memory finds no page by words, the widget
 compares X with the pages it knows (title, heading, link labels) using MiniLM (`Xenova/all-MiniLM-L6-v2`, 23 MB,
 on this device). It uses a page only when one wins clearly, then follows the known click path from graph memory.
-Opt-in: Profile panel, "Search memory by meaning" (consent `minilm-memory`). Code: `frontend/src/lib/memory/semanticRecall.ts`.
+Opt-in: Profile panel, "Search memory by meaning" (consent `minilm-memory`). "Turn off" and profile delete
+delete the vectors. "Export all data" includes them. Code: `frontend/src/lib/memory/semanticRecall.ts`.
 
 ## Offline gate (real GraphCore on GrafeoDB lite + real MiniLM, Node)
 Files: `pages_queries.json` (dev), `pages_queries_holdout.json` (held-out), `GATE.md`, `FROZEN.sha256`.
@@ -22,6 +23,8 @@ Files: `pages_queries.json` (dev), `pages_queries_holdout.json` (held-out), `GAT
 
 ## In the widget (`benchmarks/local_agent_tasks/test_semantic_recall.mjs`, `tasks_semantic.json`)
 Fixture shop, Chrome built-in AI removed, LFM3 off, headless Chromium, frozen before the first run.
+Not an independent sample: "special offers" and "earbuds" are also held-out queries that I scored offline.
+The rule was fixed before this run, so nothing was tuned on it.
 
 | Arm | Reach a page named differently | Stay put when nothing matches |
 |---|---|---|
@@ -30,7 +33,8 @@ Fixture shop, Chrome built-in AI removed, LFM3 off, headless Chromium, frozen be
 
 - Miss: "open the timepieces" (Watches). Offline, "timepieces" alone scored 0.488 for Watches. Why the widget
   did not accept it was not investigated (the explorer may not have recorded the Watches page, or the lead was < 0.10).
-- The final "Decided by" line now names MiniLM when it chose the page (it said "no model" before this fix).
+- Rerun on the final build (on arm): same 4/5 and 3/3. All 4 reached pages end with "Decided by: MiniLM (match by meaning)
+  chose ...". Before the fix, that line said "Rule planner ... (no model)".
 
 ## Limits
 - Fixture and hand-written site maps only. No real site and no phone yet.

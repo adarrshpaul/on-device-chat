@@ -7,7 +7,7 @@ import { activateMemory } from "../lib/webTask/recorder";
 import { disableLiquid, enableLiquid, liquidOn, webgpuAvailable } from "../lib/smart/liquidHelper";
 import { MODEL_REGISTRY, formatSize } from "../lib/modelRegistry";
 import { liquidDecisionModel } from "../lib/liquidDecisionModel";
-import { semanticOn, semanticCount } from "../lib/memory/semanticRecall";
+import { semanticOn, semanticCount, wipeSemantic } from "../lib/memory/semanticRecall";
 import { grantModel, resetDecision } from "../lib/permissions";
 
 interface Props { onRunRoutine: (goal: string) => void }
@@ -232,7 +232,7 @@ const SemanticRow: React.FC<{ btn: string; profileId: string }> = ({ btn, profil
     <div data-testid="semantic-row" className="flex flex-wrap items-center gap-2 text-[12.5px] text-gray-200">
       <span>Search memory by meaning ({m.name}, {formatSize(m.sizeMB)}): <b data-testid="semantic-status">{on ? `On, ${n} pages indexed` : "Off"}</b></span>
       {on
-        ? <button className={btn} onClick={() => { resetDecision("model:minilm-memory"); force((x) => x + 1); }}>Turn off</button>
+        ? <button className={btn} onClick={async () => { resetDecision("model:minilm-memory"); await wipeSemantic(profileId); setN(0); force((x) => x + 1); }}>Turn off</button>
         : <button className={btn} onClick={() => { grantModel("minilm-memory", "always", `${m.name} download`); force((x) => x + 1); }}>Turn on</button>}
     </div>
   );

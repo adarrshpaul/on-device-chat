@@ -26,7 +26,9 @@ branch: claude/edge-memory-profiles
 ## Phase 0
 - `memory/sensitive.ts` now also blocks private-key blocks and AKIA, GitHub, sk-, Slack, hf_ and AIza keys. Tests: 23/23.
 - `localData.ts` registers the new store `eo_semantic_memory`: 0 unregistered stores.
-- Profile delete deletes the vectors. Export leaves the vectors out, because they are rebuilt from the graph.
+- Profile delete and "Turn off" delete the vectors. "Export all data" includes the vectors and their page text.
+- The panel does not create the database before the user turns memory search on.
+- Correction: commit 98e0f00 said that export leaves the vectors out. That was wrong.
 - Consent `minilm-memory` is separate from the chat tier's `minilm`, so turning memory search on does not change the chat tier.
 
 ## Phase A: recall a known page by meaning

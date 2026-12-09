@@ -51,3 +51,6 @@ WebGPU q4f16, Apple M-series, headless Chromium. Task sets frozen first (`FROZEN
 - With "None of these" offered, LFM3 chose it for most rewordings (for "go to my basket": none 0.76).
 - v2/v3 were chosen after the dev and held-out runs. A new unseen set is needed before any claim about other sites.
 - Misses that remain: "basket"/"checkout basket" (Cart (0) at 0.57, below 0.6), "typing gear", "earphones".
+
+- Rerun of v3 on the dev set after the "Decided by" fix (on arm only): 4/6 and 4/4 again. All 4 LFM3 picks end with
+  "Decided by: Liquid LFM3-1.7B (on-device, 4-bit) chose ..." (before the fix, that line named Chrome's on-device AI).

@@ -24,7 +24,7 @@ for (const arm of armsArg.split(",")) for (const t of T) {
       for (const d of (await indexedDB.databases?.()) || []) if (d.name) indexedDB.deleteDatabase(d.name);
       localStorage.clear(); sessionStorage.clear(); localStorage.setItem("eo_perm_migrated", "1"); localStorage.setItem("eo_smart_debug", "1"); if (VARIANT) localStorage.setItem("eo_liquid_variant", VARIANT);
       localStorage.setItem("eo_perm:model:liquid-lfm3", JSON.stringify({ decision: "deny", at: Date.now() }));
-      if (arm === "on") localStorage.setItem("eo_perm:model:minilm-memory", JSON.stringify({ decision: "always", at: Date.now() }));
+      localStorage.setItem("eo_perm:model:minilm-memory", JSON.stringify({ decision: arm === "on" ? "always" : "deny", at: Date.now() }));
     }, [arm, VARIANT]);
     await p.goto(BASE + t.start); await p.waitForFunction(() => window.__widgetReady, null, { timeout: 30000 });
     await p.evaluate(() => window.EdgeOperator.open());
@@ -38,11 +38,15 @@ for (const arm of armsArg.split(",")) for (const t of T) {
       if (t.want && url === t.want) { pass = true; break; }
     }
     if (!t.want) pass = url === startUrl;
-    tail = (await p.evaluate(() => { const h = document.querySelector("[data-g4-widget]"); return ((h?.shadowRoot || h)?.textContent || "").replace(/\s+/g, " "); }).catch(() => "")).slice(-260);
+    // Wait for the final report on the page the task ended on, so the "Decided by" line is read (not judged: pass/fail is the URL).
+    await p.waitForFunction(() => /Decided by:/.test(((document.querySelector("[data-g4-widget]")?.shadowRoot || document.querySelector("[data-g4-widget]"))?.textContent) || ""), null, { timeout: 15000 }).catch(() => {});
+    tail = (await p.evaluate(() => { const h = document.querySelector("[data-g4-widget]"); return ((h?.shadowRoot || h)?.textContent || "").replace(/\s+/g, " "); }).catch(() => ""));
   } catch (e) { note = e.message.slice(0, 140); }
   const dbg = await p.evaluate(() => JSON.parse(sessionStorage.getItem("eo_smart_debug_log") || "[]")).catch(() => []);
-  const modelUsed = /MiniLM \(match by meaning\)[^.]*chose/.test(tail);
-  rows.push({ arm, id: t.id, goal: t.goal, pass, url, modelUsed, dbg, ms: Date.now() - t0, note, tail });
+  const di = tail.lastIndexOf("Decided by:"); const decided = di < 0 ? "" : tail.slice(di, di + 240);
+  const modelUsed = /MiniLM \(match by meaning\)[^.]*chose/.test(decided);
+  tail = tail.slice(-260);
+  rows.push({ arm, id: t.id, goal: t.goal, pass, url, modelUsed, decided, dbg, ms: Date.now() - t0, note, tail });
   console.log(`${arm.padEnd(3)} ${pass ? "PASS" : "FAIL"} ${t.id} ${t.goal.padEnd(28)} -> ${url}${modelUsed ? "  [by meaning]" : ""} ${note} ${dbg.map((d) => JSON.stringify(d.top || d.error || d.kind)).join(" ")}`);
   await p.close();
 }

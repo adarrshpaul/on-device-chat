@@ -5,7 +5,7 @@
  *   user's "minilm-memory" consent (Profile panel switch; separate from the chat tier's "minilm"). Without consent this module does nothing.
  * - Page text = title + h1 + link labels that point to the page (the same fields graph word matching reads).
  * - Vectors are a cache of that text, per profile, in IndexedDB SEMANTIC_DB (float, quantizer "none").
- *   They are derived data: delete removes them; export leaves them out (they are rebuilt from the graph).
+ *   Profile delete and "Turn off" delete them. "Export all data" includes them (with the page text they came from).
  * - Acceptance rule chosen on a dev set and checked once on a held-out set (benchmarks/semantic_memory/GATE.md):
  *   cosine >= 0.30 and lead over the second page >= 0.10. Held-out: graph alone 0/30, graph + meaning 12/30,
  *   3 wrong pages (near misses), 0 pages chosen for 8 questions with no right page.
@@ -75,9 +75,15 @@ export async function recallPage(profileId: string, query: string, pages: PageDo
 }
 
 /** Remove one profile's vectors (profile delete). */
+/** True when the vector database exists. Checked first so that reading a count does not create an empty database. */
+async function storeExists(): Promise<boolean> {
+  try { return typeof indexedDB.databases !== "function" || (await indexedDB.databases()).some((d) => d.name === SEMANTIC_DB); } catch { return false; }
+}
 export async function wipeSemantic(profileId: string): Promise<void> {
+  if (!(await storeExists())) return;
   try { for (const r of await idbAll<VecRow>(SEMANTIC_DB, STORE)) if (r.value?.profileId === profileId) await idbDelete(SEMANTIC_DB, STORE, r.key); } catch { /* no store yet */ }
 }
 export async function semanticCount(profileId: string): Promise<number> {
+  if (!(await storeExists())) return 0;
   try { return (await idbAll<VecRow>(SEMANTIC_DB, STORE)).filter((r) => r.value?.profileId === profileId).length; } catch { return 0; }
 }
