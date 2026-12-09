@@ -40,7 +40,7 @@
     {
       "ok": true,
       "m": "N4 free wording -> steps -> rules add the product, final line names the model",
-      "extra": "Decided by: Chrome's on-device AI chose the wording or label, rules found each element and checked the result"
+      "extra": "Decided by: Chrome's on-device AI chose the wording, label or page; rules found each element and checked the result"
     },
     {
       "ok": true,
