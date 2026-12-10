@@ -1419,3 +1419,4 @@
 - 2026-12-10 (claude-code): BUILT semantic memory Phase 0 and Phase A. Gate A failed at cos 0.5. Gate A2 passed on held-out (0/30 -> 12/30, 3 wrong). In the widget: 0/5 -> 4/5. Consent minilm-memory. Phase B is not started.
 - 2026-12-11 (claude-code): DEPLOYED widget 799979464bf6 (55cd610) to paulcreates.online as Pages 2ea28889 (user approved), via portfolio-showcase 4c890ba. Live P1-P5: 10/10. npm NOT published. Branch NOT merged.
 - 2026-12-11 (claude-code): FIXED site overview answer (whole page from standard HTML, tested on 7 sites), routine names shown once, New message chip inside the list. Regressions pass. Not deployed. See facts/fact_site_overview_any_site_20261211.
+- 2026-12-11 (claude-code): DEPLOYED widget 365dff3f034b (9c815fe) to paulcreates.online as Pages b90664c6 (user approved), via portfolio-showcase 1708067. Live P1-P5 10/10 on the second run (first run 9/10, mobile P1 timing). npm NOT published. Branch NOT merged.
