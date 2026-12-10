@@ -1,0 +1,50 @@
+[
+  {
+    "arm": "live",
+    "vp": "desktop",
+    "answer": "Instant Actions & WorkflowsLooking at Industrial tools that run in a browser. AI that runs on your device.: • Main sections: OpenPLC Web Studio, AASX Voyager Web, EdgeOperator • Visible actions: \"Adarrsh Paul\", \"Work\", \"Blog\", \"Experience\", \"Résumé\", \"Email\" You can tap any of these, ask me to click one, or ask for details. ",
+    "routines": 7,
+    "bar": "Routines on this page7AddOne-Click Résumé1 stepExplore Writing & Experience3 stepsQuick Contact & Connect1 stepQuick Contact & Connect1 stepQuick Contact & Connect1 stepExplore Adarrsh Paul · Indus10 stepsScroll to Top1 step",
+    "quickContactInBar": 3,
+    "chip": {
+      "inList": false,
+      "overSiteChip": true
+    }
+  },
+  {
+    "arm": "live",
+    "vp": "mobile",
+    "answer": "Instant Actions & WorkflowsLooking at Industrial tools that run in a browser. AI that runs on your device.: • Visible actions: \"Adarrsh Paul\", \"Résumé\", \"Email\", \"Email me\", \"Résumé (PDF)\" You can tap any of these, ask me to click one, or ask for details. ",
+    "routines": 7,
+    "bar": "Routines on this page7AddOne-Click Résumé1 stepExplore Writing & Experience3 stepsQuick Contact & Connect1 stepQuick Contact & Connect1 stepQuick Contact & Connect1 stepExplore Adarrsh Paul · Indus10 stepsScroll to Top1 step",
+    "quickContactInBar": 3,
+    "chip": {
+      "inList": false,
+      "overSiteChip": true
+    }
+  },
+  {
+    "arm": "new",
+    "vp": "desktop",
+    "answer": "Instant Actions & WorkflowsAdarrsh Paul builds industrial tools that run in a browser and AI that runs on your device: OpenPLC Web Studio, AASX Voyager, EdgeOperator, on-device-chat. • On this page: OpenPLC Web Studio, AASX Voyager Web, EdgeOperator, on-device-chat, More work, Writing, Experience • In the menu: Work, Blog, Experience, Résumé, Email Ask me to take you somewhere, for example \"go to Work\" or \"go to OpenPLC Web Studio\". Ask \"what's on my screen?\" for what is visible now. ",
+    "routines": 5,
+    "bar": "Routines on this page5AddOne-Click Résumé1 stepExplore Writing & Experience3 stepsQuick Contact & Connect1 stepExplore Adarrsh Paul · Indus10 stepsScroll to Top1 step",
+    "quickContactInBar": 1,
+    "chip": {
+      "inList": true,
+      "overSiteChip": false
+    }
+  },
+  {
+    "arm": "new",
+    "vp": "mobile",
+    "answer": "Instant Actions & WorkflowsAdarrsh Paul builds industrial tools that run in a browser and AI that runs on your device: OpenPLC Web Studio, AASX Voyager, EdgeOperator, on-device-chat. • On this page: OpenPLC Web Studio, AASX Voyager Web, EdgeOperator, on-device-chat, More work, Writing, Experience • In the menu: Résumé, Email Ask me to take you somewhere, for example \"go to Résumé\" or \"go to OpenPLC Web Studio\". Ask \"what's on my screen?\" for what is visible now. ",
+    "routines": 5,
+    "bar": "Routines on this page5AddOne-Click Résumé1 stepExplore Writing & Experience3 stepsQuick Contact & Connect1 stepExplore Adarrsh Paul · Indus10 stepsScroll to Top1 step",
+    "quickContactInBar": 1,
+    "chip": {
+      "inList": true,
+      "overSiteChip": false
+    }
+  }
+]

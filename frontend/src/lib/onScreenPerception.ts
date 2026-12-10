@@ -35,6 +35,7 @@ export interface ScreenPerceptionSummary {
 export class OnScreenPerception {
   private static readonly SCREEN_QUERY_PATTERNS = [
     /\b(what'?s on (?:my |the )?screen|what do you see|what is visible|what am i looking at|describe (?:the |this )?(?:page|screen|view)|summarize (?:the |this )?(?:page|screen)|what can i do here)\b/i,
+    /\b(what is this (?:site|website|page|place)|what'?s this (?:site|website|page)|what (?:site|website) is this|what does this (?:site|website|page) do|what can i do (?:on|with) this (?:site|website|page)|help me get around|how do i use this (?:site|website))\b/i,
     /\b(what products are (?:on this page|here|visible)|what items are visible)\b/i,
   ];
 
@@ -42,6 +43,84 @@ export class OnScreenPerception {
     /\b(?:click|tap|select|press)\s+(?:the\s+)?(first|second|third|top|bottom|last|left|right)\s+([a-z0-9\s\-]+)/i,
     /\b(?:the\s+)?(first|second|third|top|bottom|last)\s+(?:one|button|item|card|link)\b/i,
   ];
+
+  private static readonly SITE_QUERY = /\b(this (?:site|website)|what can i do here|what is this page|what'?s this page|what does this page do|get around|how do i use)\b/i;
+
+  /** "What is this site / what can I do here": an overview of the whole page. Other screen questions: the viewport. */
+  static answerScreenQuery(query: string): ScreenPerceptionSummary {
+    return this.SITE_QUERY.test(query) ? this.describeSite() : this.describeCurrentScreen();
+  }
+
+  /**
+   * Overview of the whole page (not only the viewport), read from the live DOM:
+   * name (og:site_name or <title>), what it is (meta description, else the first long paragraph),
+   * sections (h2 of the page) and menu links (<nav>/<header> links). Commands named in the reply use real labels.
+   */
+  static describeSite(): ScreenPerceptionSummary {
+    if (typeof document === "undefined") return this.describeCurrentScreen();
+    const clean = (t: string | null | undefined) => (t || "").replace(/\s+/g, " ").trim();
+    const label = (t: string | null | undefined) => clean(t).replace(/^[^\p{L}\p{N}]+/u, "");
+    const meta = (sel: string) => clean(document.querySelector<HTMLMetaElement>(sel)?.content);
+    const inWidget = (el: Element) => !!el.closest("[data-g4-widget]");
+    const shown = (el: Element) => { const r = (el as HTMLElement).getBoundingClientRect?.(); return !!r && r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== "hidden"; };
+    const alnum = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+
+    // Name: og:site_name; else the <title> part that matches the hostname (site), the other part is the page.
+    const host = alnum(location.hostname.replace(/^www\./, ""));
+    const parts = clean(document.title).split(/\s+[·|—–-]\s+/).map(clean).filter(Boolean);
+    const hostCore = host.replace(/(?:com|org|net|io|online|dev|co|uk|app)+$/, "");
+    const siteIdx = parts.length < 2 && !meta('meta[property="og:site_name"]') ? -1
+      : parts.findIndex((x) => { const a = alnum(x); return a.length >= 3 && (host.includes(a) || (hostCore.length >= 3 && a.includes(hostCore))); });
+    const site = meta('meta[property="og:site_name"]') || (siteIdx >= 0 ? parts[siteIdx] : "");
+    const pageName = parts.find((_, k) => k !== siteIdx) || "";
+    const h1 = clean([...document.querySelectorAll("h1")].find((h) => !inWidget(h))?.textContent);
+    const name = (site && pageName && alnum(site) !== alnum(pageName)) ? pageName : (site || pageName || h1 || location.hostname);
+    const where = name !== site && site ? ` (${site})` : "";
+
+    // What it is: meta description; else the first long paragraph, cut at a sentence end.
+    let about = meta('meta[name="description"]') || meta('meta[property="og:description"]');
+    if (!about) about = clean([...document.querySelectorAll("main p, article p, p")].find((p) => !inWidget(p) && clean(p.textContent).length >= 60)?.textContent);
+    if (!about && h1 && alnum(h1) !== alnum(name)) about = h1;
+    if (about.length > 260) { const cut = about.slice(0, 260); const end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? ")); about = end > 60 ? cut.slice(0, end + 1) : cut.slice(0, cut.lastIndexOf(" ")) + " …"; }
+
+    const uniq = (xs: string[], skip: string[] = []) => {
+      const seen = new Set(skip.map(alnum)); const out: string[] = [];
+      for (const x of xs) { const k = alnum(x); if (k && x.length <= 40 && !seen.has(k)) { seen.add(k); out.push(x); } }
+      return out;
+    };
+    // Sections: h2 in the page body (not in menus, sidebars, header or footer).
+    const heads = (tag: string) => uniq([...document.querySelectorAll(tag)].filter((h) => !inWidget(h) && !h.closest("nav, aside, header, footer, [role=navigation]")).map((h) => label(h.textContent)), [name]);
+    let sections = heads("h2"); if (!sections.length) sections = heads("h3"); // pages that start their content at h3
+    sections = sections.slice(0, 8);
+    // Menu: links in <nav>/<header> to another page (no skip links, no "#" links, no buttons). Visible ones first.
+    const here = location.href.split("#")[0];
+    const links = [...document.querySelectorAll<HTMLAnchorElement>("nav a[href], header a[href], [role=navigation] a[href]")]
+      .filter((a) => {
+        if (inWidget(a) || /^skip\b/i.test(clean(a.textContent))) return false;
+        if (/^(mailto|tel):/i.test(a.href)) return true;
+        if (!/^https?:/.test(a.href)) return false;
+        if (a.href.split("#")[0] !== here) return true;
+        const id = decodeURIComponent(a.hash.slice(1)); // same page: only a link to a section that exists
+        return !!id && !!document.getElementById(id) && !/^(main|content|main-content|top)$/i.test(id);
+      });
+    const vis = links.filter(shown); const pick = vis.length >= 2 ? vis : links;
+    const places = uniq(pick.map((a) => label(a.innerText || a.getAttribute("aria-label"))), [name, site]).slice(0, 8);
+    const hasSearch = !!document.querySelector('input[type="search"], [role="search"] input, input[name="q"], input[placeholder*="earch" i]');
+
+    const aboutText = about ? about.replace(/\s*[.:]?$/, about.endsWith("…") ? "" : ".") : "";
+    let natural = aboutText && alnum(aboutText).startsWith(alnum(name)) && aboutText.toLowerCase().startsWith(name.toLowerCase() + " ")
+      ? `**${name}**${where}${aboutText.slice(name.length)}\n`
+      : `**${name}**${where}${aboutText ? `: ${aboutText}` : ""}\n`;
+    if (sections.length) natural += `\n• On this page: ${sections.join(", ")}\n`;
+    if (places.length) natural += `• In the menu: ${places.join(", ")}\n`;
+    const lowerSec = new Set(sections.map(alnum));
+    const place = places.find((x) => !lowerSec.has(alnum(x)) && !/^home$/i.test(x)) || places[0];
+    const section = sections.find((x) => x !== place);
+    const tries = [place, section].filter(Boolean).map((x) => `"go to ${x}"`);
+    if (hasSearch) tries.push(`"search for …"`);
+    natural += `\nAsk me to take you somewhere${tries.length ? `, for example ${tries.join(" or ")}` : ""}. Ask "what's on my screen?" for what is visible now.`;
+    return { headline: name, visibleHeadings: sections, primaryActions: places, interactiveCount: links.length, naturalSummary: natural.trim() };
+  }
 
   /**
    * Check if query is asking for on-screen visual scene understanding
@@ -134,7 +213,7 @@ export class OnScreenPerception {
 
     const headline = uniqueHeadings[0] || (typeof document !== "undefined" ? document.title : "Current Page");
 
-    let natural = `Looking at **${headline}**:\n`;
+    let natural = `Looking at **${headline.replace(/[\s.:;!?]+$/, "")}**:\n`;
     if (uniqueHeadings.length > 1) {
       natural += `• Main sections: ${uniqueHeadings.slice(1).join(", ")}\n`;
     }

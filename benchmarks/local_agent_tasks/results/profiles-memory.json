@@ -5,7 +5,7 @@
     {
       "ok": true,
       "m": "M1a Grafeo engine loads in the browser",
-      "extra": "GrafeoDB lite 0.6.2 (WASM): ready (opened in 10 ms)"
+      "extra": "GrafeoDB lite 0.6.2 (WASM): ready (opened in 11 ms)"
     },
     {
       "ok": true,
@@ -55,7 +55,7 @@
     {
       "ok": true,
       "m": "M4 missing engine shows 'unavailable' with the reason",
-      "extra": "GrafeoDB lite 0.6.2 (WASM): unavailable: Failed to fetch dynamically imported module: http://127.0.0.1:4352/widget/grafeo/grafeo_wasm_bg.js?grafeo=0.6.2"
+      "extra": "GrafeoDB lite 0.6.2 (WASM): unavailable: Failed to fetch dynamically imported module: http://127.0.0.1:4350/widget/grafeo/grafeo_wasm_bg.js?grafeo=0.6.2"
     },
     {
       "ok": true,

@@ -1,0 +1,37 @@
+[
+  {
+    "url": "https://en.wikipedia.org/wiki/Programmable_logic_controller",
+    "title": "Programmable logic controller - Wikipedia",
+    "answer": "Programmable logic controller (Wikipedia): A programmable logic controller (PLC) or programmable controller is an industrial computer that has been ruggedized and adapted for the control of manufacturing processes, such as assembly lines, machines, robotic devices, or any activity that requires high … • On this page: Invention and early development, Architecture, Programming, Functionality, Process of a scan cycle, Security, Safety PLCs, Comparison to other control systems • In the menu: Donate, Create account, Log in, Talk, Edit, View history, a series, Machine indu"
+  },
+  {
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+    "title": "HTML: HyperText Markup Language | MDN",
+    "answer": "HTML: HyperText Markup Language: HTML (HyperText Markup Language) is the most basic building block of the Web. It defines the meaning and structure of web content. • On this page: Beginner's tutorials, Guides, How to, Reference, Related topics, Help improve MDN • In the menu: Blog, Web, Guides, How to, Define terms with HTML, Use data attributes, Use cross-origin images, Add a hitmap on top of an image Ask me to take you somewhere, for example \"go to Blog\" or \"go to Beginner's tutorials\". Ask \"what's on my screen?\" for what is visible now. "
+  },
+  {
+    "url": "https://www.python.org/",
+    "title": "Welcome to Python.org",
+    "answer": "Python.org: The official home of the Python Programming Language. • On this page: Get Started, Download, Docs, Jobs, Latest News, Upcoming Events, Success Stories, Use Python for… • In the menu: PSF, Docs, PyPI, Jobs, Community, Donate, About, Downloads Ask me to take you somewhere, for example \"go to PSF\" or \"go to Get Started\" or \"search for …\". Ask \"what's on my screen?\" for what is visible now. "
+  },
+  {
+    "url": "https://books.toscrape.com/",
+    "title": "All products | Books to Scrape - Sandbox",
+    "answer": "All products (Books to Scrape) Ask me to take you somewhere. Ask \"what's on my screen?\" for what is visible now. "
+  },
+  {
+    "url": "https://example.com/",
+    "title": "Example Domain",
+    "answer": "Example Domain: This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes. Ask me to take you somewhere. Ask \"what's on my screen?\" for what is visible now. example.com"
+  },
+  {
+    "url": "http://127.0.0.1:4353/shop/index.html",
+    "title": "FixtureMart — Home",
+    "answer": "FixtureMart: Welcome to FixtureMart. • On this page: Shop by category • In the menu: Deals, Cart (0) Ask me to take you somewhere, for example \"go to Deals\" or \"go to Shop by category\" or \"search for …\". Ask \"what's on my screen?\" for what is visible now. "
+  },
+  {
+    "url": "http://127.0.0.1:4353/ide/index.html",
+    "title": "FixtureIDE — main.js",
+    "answer": "FixtureIDE Ask me to take you somewhere. Ask \"what's on my screen?\" for what is visible now. "
+  }
+]

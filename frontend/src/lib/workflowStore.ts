@@ -410,8 +410,17 @@ class WorkflowStoreImpl {
       }
     }
 
-    // 4. Strict DOM Grounding Verification: Filter out any workflows with broken/missing selectors
-    return combined.filter((w) => {
+    // 4. One routine per name: saved copies made by older versions (same name, other id) are hidden here, not deleted.
+    //    User-saved routines come first in `combined`, so they win over a synthesized one with the same name.
+    const seenNames = new Set<string>();
+    const unique = combined.filter((w) => {
+      const key = w.name.toLowerCase().replace(/^[\p{Emoji}\p{Symbol}\s]+/u, "").replace(/\s+/g, " ").trim();
+      if (seenNames.has(key)) return false;
+      seenNames.add(key); return true;
+    });
+
+    // 5. Strict DOM Grounding Verification: Filter out any workflows with broken/missing selectors
+    return unique.filter((w) => {
       if (typeof document === "undefined") return true;
 
       const specificSelectors = w.steps

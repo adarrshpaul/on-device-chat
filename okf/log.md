@@ -1418,3 +1418,4 @@
 - 2026-12-10 (claude-code): BUILT LFM3 helper, opt-in (offer card + profile switch). Rule: p >= 0.6, lead >= 0.2, no "None" option, reject a link to the current page. Dev 4/6, held-out 3/6 (held-out not clean). See fact_liquid_helper_and_semantic_recall_20261210.
 - 2026-12-10 (claude-code): BUILT semantic memory Phase 0 and Phase A. Gate A failed at cos 0.5. Gate A2 passed on held-out (0/30 -> 12/30, 3 wrong). In the widget: 0/5 -> 4/5. Consent minilm-memory. Phase B is not started.
 - 2026-12-11 (claude-code): DEPLOYED widget 799979464bf6 (55cd610) to paulcreates.online as Pages 2ea28889 (user approved), via portfolio-showcase 4c890ba. Live P1-P5: 10/10. npm NOT published. Branch NOT merged.
+- 2026-12-11 (claude-code): FIXED site overview answer (whole page from standard HTML, tested on 7 sites), routine names shown once, New message chip inside the list. Regressions pass. Not deployed. See facts/fact_site_overview_any_site_20261211.

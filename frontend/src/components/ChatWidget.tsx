@@ -1061,20 +1061,21 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
                 )}
 
                 <div ref={messagesEndRef} />
+                {/* Sticky inside the message list, so it never covers the routines bar or the input row */}
+                {/* Standard Section 2.3: Floating "New message ↓" chip when user has scrolled up */}
+                {showScrollBottomChip && (
+                  <button
+                    type="button"
+                    onClick={() => scrollToBottom(true)}
+                    className="sticky bottom-3 mx-auto w-fit z-30 px-3.5 py-1.5 rounded-full bg-purple-600/95 hover:bg-purple-500 text-white text-[12px] font-medium shadow-xl flex items-center gap-1.5 backdrop-blur-md border border-white/20 transition-all cursor-pointer animate-in fade-in"
+                    aria-label="Scroll to new messages"
+                  >
+                    <span>New message</span>
+                    <span>↓</span>
+                  </button>
+                )}
               </div>
 
-              {/* Standard Section 2.3: Floating "New message ↓" chip when user has scrolled up */}
-              {showScrollBottomChip && (
-                <button
-                  type="button"
-                  onClick={() => scrollToBottom(true)}
-                  className="absolute bottom-20 left-1/2 -translate-x-1/2 z-30 px-3.5 py-1.5 rounded-full bg-purple-600/95 hover:bg-purple-500 text-white text-[12px] font-medium shadow-xl flex items-center gap-1.5 backdrop-blur-md border border-white/20 transition-all cursor-pointer animate-in fade-in"
-                  aria-label="Scroll to new messages"
-                >
-                  <span>New message</span>
-                  <span>↓</span>
-                </button>
-              )}
 
               {/* Neo-Brutalist Tactile Workflows Carousel with Human Ergonomics */}
               {quickWorkflows.length > 0 && showWorkflowBar && (

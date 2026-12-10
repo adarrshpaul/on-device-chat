@@ -482,7 +482,7 @@ export class EscalationManager {
 
     // Siri-Style On-Screen Scene Understanding ("what's on my screen?")
     if (!hasObservation && OnScreenPerception.isScreenQuery(cleanQuery)) {
-      const sceneSummary = OnScreenPerception.describeCurrentScreen();
+      const sceneSummary = OnScreenPerception.answerScreenQuery(cleanQuery);
       return JSON.stringify({ final: sceneSummary.naturalSummary });
     }
 

@@ -891,7 +891,7 @@ export function useChat(config: Gemma4Config) {
 
         // Siri-Style On-Screen Scene Understanding ("what's on my screen right now?")
         if (OnScreenPerception.isScreenQuery(effectiveGoal)) {
-          const sceneSummary = OnScreenPerception.describeCurrentScreen();
+          const sceneSummary = OnScreenPerception.answerScreenQuery(effectiveGoal);
           const assistantMsg: DisplayMessage = {
             id: `asst_${Date.now()}`,
             role: "assistant",
