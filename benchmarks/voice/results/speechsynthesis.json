@@ -1,0 +1,37 @@
+{
+  "engine": "speechsynthesis",
+  "when": "2026-12-10T22:47:37.504Z",
+  "downloadBytes": 0,
+  "voice": {
+    "name": "Rishi",
+    "lang": "en-IN",
+    "localService": true,
+    "default": true
+  },
+  "voices": 180,
+  "localEnVoices": 41,
+  "cold": {
+    "ttfaMs": 5
+  },
+  "warm": {
+    "T1": {
+      "ttfaMsP50": 1,
+      "ttfaMsMax": 1,
+      "spokenS": 2.69,
+      "maxRafGapMs": 18
+    },
+    "T3whole": {
+      "ttfaMsP50": 1,
+      "ttfaMsMax": 1,
+      "spokenS": 7.17,
+      "maxRafGapMs": 19
+    },
+    "T3first": {
+      "ttfaMsP50": 1,
+      "ttfaMsMax": 1,
+      "spokenS": 2.44,
+      "maxRafGapMs": 19
+    }
+  },
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+}

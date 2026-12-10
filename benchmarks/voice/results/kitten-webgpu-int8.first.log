@@ -1,0 +1,66 @@
+console: [0;93m2026-12-11 04:16:18.241299 [W:onnxruntime:, session_state.cc:1263 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an 
+console: [0;93m2026-12-11 04:16:18.242000 [W:onnxruntime:, session_state.cc:1265 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.[m
+{
+ "engine": "kitten:webgpu:int8",
+ "when": "2026-12-10T22:46:22.501Z",
+ "bytesByHost": {
+  "127.0.0.1:5288": 7176599,
+  "cdn.jsdelivr.net": 3518000,
+  "huggingface.co": 965396,
+  "us.aws.cdn.hf.co": 22603278
+ },
+ "loadMs": 2621,
+ "crossOriginIsolated": false,
+ "hw": 10,
+ "cold": {
+  "ttfaMs": 1685,
+  "g2pMs": 0,
+  "modelMs": 1685,
+  "maxRafGapMs": 17,
+  "longTaskMs": 0
+ },
+ "warm": {
+  "T1": {
+   "ttfaMsP50": 97,
+   "ttfaMsMax": 111,
+   "g2pMsP50": 0,
+   "modelMsP50": 97,
+   "audioS": 3.33,
+   "rtfP50": 0.029,
+   "longTasksMax": 0,
+   "longTaskMsMax": 0,
+   "maxRafGapMs": 17
+  },
+  "T3whole": {
+   "ttfaMsP50": 178,
+   "ttfaMsMax": 331,
+   "g2pMsP50": 0,
+   "modelMsP50": 178,
+   "audioS": 7,
+   "rtfP50": 0.025,
+   "longTasksMax": 0,
+   "longTaskMsMax": 0,
+   "maxRafGapMs": 17
+  },
+  "T3first": {
+   "ttfaMsP50": 90,
+   "ttfaMsMax": 198,
+   "g2pMsP50": 0,
+   "modelMsP50": 90,
+   "audioS": 3.05,
+   "rtfP50": 0.029,
+   "longTasksMax": 0,
+   "longTaskMsMax": 0,
+   "maxRafGapMs": 17
+  }
+ },
+ "phonemes": {
+  "T1": [
+   "ˈI ˈædᵻd ðə wˈIəɹləs kˈibˌɔɹd tˈu jˈɔɹ kˈɑɹt."
+  ],
+  "T3": [
+   "ˈI fˈWnd θɹˈi lˈæptˌɑps ˈɑn ðˈɪs pˈAʤ. ðə ʧˈipəst wˈʌn hˈæz ə fˈɔɹtˈin ˈɪnʧ skɹˈin. dˈu jˈu wˈɑnt mˈi tˈu ˈOpən ˈɪt?"
+  ]
+ },
+ "missing": []
+}

@@ -1,0 +1,36 @@
+5s loading 11% webgpu
+10s loading 30% webgpu
+15s loading 52% webgpu
+20s loading 72% webgpu
+25s loading 94% webgpu
+load: {"ok":true,"gpu":{"vendor":"apple","architecture":"metal-3"}} 30s
+30s ready 100% webgpu
+PASS D1 conf=0.683 op=CLICK 503ms  -> <button> "Add to Cart (Mechanical Keyboard $129.99)" [#btn-add-keyboar
+PASS D2 conf=0.975 op=CLICK 386ms  -> <button> "Add to Cart (Titanium Smartwatch $299.99)" [#btn-add-watch]
+PASS D3 conf=0.844 op=DONE(x) 377ms  -> <button> "Add to Cart (Ultra ANC Headphones $199.99)" [#btn-add-headph
+FAIL D4 conf=0.535 op=TYPE_TEXT 453ms  -> <button> "⚡ Automations Studio (EdgeOperator v0.5.0 ⚡ Decisions: Liqui
+FAIL D5 conf=0.544 op=TYPE_TEXT 483ms  -> None of the above elements match the desired action
+PASS D6 conf=0.619 op=DONE(x) 422ms  -> <select> "Standard Courier (3-5 days) Express Priority Air (Next day) 
+PASS D7 conf=0.878 op=DONE(x) 458ms  -> <button> "Confirm Shipping Order (⚡ 2. Dynamic Form Synthesis Zero Sel
+FAIL D8 conf=0.904 op=CLICK 374ms  -> <button> "⚡ Open Studio to "Build steps" from this form" [button]
+PASS S1 conf=0.963 op=CLICK 161ms  -> <link> "Deals" [a[href="deals.html"]]
+PASS S2 conf=0.995 op=CLICK 145ms  -> <link> "Cart (0)" [a[href="cart.html"]]
+FAIL S3 conf=0.992 op=TYPE_TEXT 148ms  -> None of the above elements match the desired action
+PASS S4 conf=0.93 op=CLICK 146ms  -> <link> "Watches" [a[href="search.html?cat=watches"]]
+PASS S5 conf=0.982 op=CLICK 148ms  -> None of the above elements match the desired action
+FAIL P1 conf=0.562 op=CLICK 131ms  -> None of the above elements match the desired action
+FAIL P2 conf=0.914 op=CLICK(x) 130ms  -> None of the above elements match the desired action
+FAIL P3 conf=0.777 op=CLICK 129ms  -> None of the above elements match the desired action
+PASS T1 conf=0.992 op=CLICK 69ms  -> <button> "☰" [#menu-btn]
+PASS T2 conf=0.989 op=TYPE_TEXT(x) 68ms  -> <button> "🔍" [#search-btn]
+FAIL R1 conf=0.999 op=CLICK 132ms  -> None of the above elements match the desired action
+FAIL R2 conf=0.997 op=CLICK 132ms  -> None of the above elements match the desired action
+FAIL R3 conf=0.998 op=CLICK 127ms  -> None of the above elements match the desired action
+PASS R4 conf=0.999 op=CLICK 127ms  -> None of the above elements match the desired action
+PASS I1 conf=0.996 op=DONE(x) 106ms  -> <button> "▶ Run" [#run]
+PASS I2 conf=1 op=DONE(x) 108ms  -> <button> "Save" [#save]
+PASS I3 conf=0.709 op=CLICK 106ms  -> <button> "utils.js" [button]
+PASS I4 conf=0.996 op=DONE(x) 106ms  -> <button> "New file" [#new-file-btn]
+FAIL I5 conf=0.888 op=TYPE_TEXT 109ms  -> None of the above elements match the desired action
+PASS I6 conf=0.865 op=DONE 105ms  -> None of the above elements match the desired action
+SUMMARY {"modelId":"onnx-community/Qwen3-0.6B-ONNX","gpu":{"vendor":"apple","architecture":"metal-3"},"loadS":30,"target":"17/28","operation":"16/24","targetMsP50":132,"targetMsMax":503,"when":"2026-12-10T22:42:06.713Z"}

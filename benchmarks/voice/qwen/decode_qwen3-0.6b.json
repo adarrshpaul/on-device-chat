@@ -1,0 +1,34 @@
+{
+  "modelId": "onnx-community/Qwen3-0.6B-ONNX",
+  "when": "2026-12-10T22:43:21.010Z",
+  "runs": [
+    {
+      "warmup": true,
+      "newTokens": 64,
+      "ttftMs": 259,
+      "tokPerSAfterFirst": 83.8,
+      "totalMs": 1011
+    },
+    {
+      "warmup": false,
+      "newTokens": 64,
+      "ttftMs": 36,
+      "tokPerSAfterFirst": 81.8,
+      "totalMs": 806
+    },
+    {
+      "warmup": false,
+      "newTokens": 64,
+      "ttftMs": 37,
+      "tokPerSAfterFirst": 108.2,
+      "totalMs": 619
+    },
+    {
+      "warmup": false,
+      "newTokens": 64,
+      "ttftMs": 36,
+      "tokPerSAfterFirst": 111,
+      "totalMs": 604
+    }
+  ]
+}

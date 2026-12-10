@@ -1,0 +1,64 @@
+{
+  "engine": "kitten:wasm:int8",
+  "when": "2026-12-10T22:45:47.578Z",
+  "bytesByHost": {
+    "127.0.0.1:5288": 7176599,
+    "cdn.jsdelivr.net": 3517986,
+    "huggingface.co": 966646,
+    "us.aws.cdn.hf.co": 22603278
+  },
+  "loadMs": 2464,
+  "crossOriginIsolated": false,
+  "hw": 10,
+  "cold": {
+    "ttfaMs": 686,
+    "g2pMs": 3,
+    "modelMs": 680,
+    "maxRafGapMs": 0,
+    "longTaskMs": 0
+  },
+  "warm": {
+    "T1": {
+      "ttfaMsP50": 627,
+      "ttfaMsMax": 634,
+      "g2pMsP50": 0,
+      "modelMsP50": 627,
+      "audioS": 3.33,
+      "rtfP50": 0.188,
+      "longTasksMax": 1,
+      "longTaskMsMax": 633,
+      "maxRafGapMs": 631
+    },
+    "T3whole": {
+      "ttfaMsP50": 1211,
+      "ttfaMsMax": 1272,
+      "g2pMsP50": 0,
+      "modelMsP50": 1211,
+      "audioS": 7,
+      "rtfP50": 0.173,
+      "longTasksMax": 1,
+      "longTaskMsMax": 1272,
+      "maxRafGapMs": 1262
+    },
+    "T3first": {
+      "ttfaMsP50": 551,
+      "ttfaMsMax": 559,
+      "g2pMsP50": 0,
+      "modelMsP50": 551,
+      "audioS": 3.05,
+      "rtfP50": 0.181,
+      "longTasksMax": 1,
+      "longTaskMsMax": 559,
+      "maxRafGapMs": 556
+    }
+  },
+  "phonemes": {
+    "T1": [
+      "ˈI ˈædᵻd ðə wˈIəɹləs kˈibˌɔɹd tˈu jˈɔɹ kˈɑɹt."
+    ],
+    "T3": [
+      "ˈI fˈWnd θɹˈi lˈæptˌɑps ˈɑn ðˈɪs pˈAʤ. ðə ʧˈipəst wˈʌn hˈæz ə fˈɔɹtˈin ˈɪnʧ skɹˈin. dˈu jˈu wˈɑnt mˈi tˈu ˈOpən ˈɪt?"
+    ]
+  },
+  "missing": []
+}

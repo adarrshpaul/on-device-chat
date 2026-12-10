@@ -1,0 +1,72 @@
+console: Unable to create a text session because the service is not running.
+console: No output language was specified in a LanguageModel API request. An output language should be specified to ensure optimal output quality and properly attest to output safety. Please specify a supporte
+console: Unable to create a text session because the service is not running.
+console: Unable to create a text session because the service is not running.
+console: Unable to create a text session because the service is not running.
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: [0;93m2026-12-11 04:25:43.581499 [W:onnxruntime:, session_state.cc:1263 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an 
+console: [0;93m2026-12-11 04:25:43.582599 [W:onnxruntime:, session_state.cc:1265 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.[m
+{
+ "engine": "kitten:webgpu:int8",
+ "when": "2026-12-10T22:55:47.706Z",
+ "bytesByHost": {
+  "127.0.0.1:5288": 7187906,
+  "cdn.jsdelivr.net": 3516716,
+  "huggingface.co": 965786,
+  "us.aws.cdn.hf.co": 22603287
+ },
+ "loadMs": 3378,
+ "crossOriginIsolated": false,
+ "hw": 10,
+ "cold": {
+  "ttfaMs": 1595,
+  "g2pMs": 0,
+  "modelMs": 1595,
+  "maxRafGapMs": 19,
+  "longTaskMs": 0
+ },
+ "warm": {
+  "T1": {
+   "ttfaMsP50": 96,
+   "ttfaMsMax": 104,
+   "g2pMsP50": 0,
+   "modelMsP50": 96,
+   "audioS": 3.33,
+   "rtfP50": 0.029,
+   "longTasksMax": 0,
+   "longTaskMsMax": 0,
+   "maxRafGapMs": 19
+  },
+  "T3whole": {
+   "ttfaMsP50": 175,
+   "ttfaMsMax": 322,
+   "g2pMsP50": 0,
+   "modelMsP50": 175,
+   "audioS": 7,
+   "rtfP50": 0.025,
+   "longTasksMax": 0,
+   "longTaskMsMax": 0,
+   "maxRafGapMs": 19
+  },
+  "T3first": {
+   "ttfaMsP50": 90,
+   "ttfaMsMax": 197,
+   "g2pMsP50": 0,
+   "modelMsP50": 90,
+   "audioS": 3.05,
+   "rtfP50": 0.029,
+   "longTasksMax": 0,
+   "longTaskMsMax": 0,
+   "maxRafGapMs": 18
+  }
+ },
+ "phonemes": {
+  "T1": [
+   "ˈI ˈædᵻd ðə wˈIəɹləs kˈibˌɔɹd tˈu jˈɔɹ kˈɑɹt."
+  ],
+  "T3": [
+   "ˈI fˈWnd θɹˈi lˈæptˌɑps ˈɑn ðˈɪs pˈAʤ. ðə ʧˈipəst wˈʌn hˈæz ə fˈɔɹtˈin ˈɪnʧ skɹˈin. dˈu jˈu wˈɑnt mˈi tˈu ˈOpən ˈɪt?"
+  ]
+ },
+ "missing": []
+}

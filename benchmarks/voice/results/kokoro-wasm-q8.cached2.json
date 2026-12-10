@@ -1,0 +1,58 @@
+{
+  "engine": "kokoro:wasm:q8",
+  "when": "2026-12-10T22:52:32.006Z",
+  "bytesByHost": {
+    "127.0.0.1:5288": 253340,
+    "": 0
+  },
+  "loadMs": 694,
+  "crossOriginIsolated": false,
+  "hw": 10,
+  "cold": {
+    "ttfaMs": 4529,
+    "g2pMs": 55,
+    "modelMs": 4474,
+    "maxRafGapMs": 0,
+    "longTaskMs": 0
+  },
+  "warm": {
+    "T1": {
+      "ttfaMsP50": 4174,
+      "ttfaMsMax": 4208,
+      "g2pMsP50": 3,
+      "modelMsP50": 4171,
+      "audioS": 2.85,
+      "rtfP50": 1.465,
+      "longTasksMax": 1,
+      "longTaskMsMax": 4208,
+      "maxRafGapMs": 4196
+    },
+    "T3whole": {
+      "ttfaMsP50": 9870,
+      "ttfaMsMax": 9939,
+      "g2pMsP50": 5,
+      "modelMsP50": 9865,
+      "audioS": 6.78,
+      "rtfP50": 1.457,
+      "longTasksMax": 1,
+      "longTaskMsMax": 9938,
+      "maxRafGapMs": 9928
+    },
+    "T3first": {
+      "ttfaMsP50": 3859,
+      "ttfaMsMax": 4284,
+      "g2pMsP50": 2,
+      "modelMsP50": 3857,
+      "audioS": 2.7,
+      "rtfP50": 1.429,
+      "longTasksMax": 1,
+      "longTaskMsMax": 4284,
+      "maxRafGapMs": 4281
+    }
+  },
+  "phonemes": {
+    "T1": "aɪ ˈædᵻd ðə wˈaɪɚləs kˈiːboːɹd tə jʊɹ kˈɑːɹt.",
+    "T3": "aɪ fˈaʊnd θɹˈiː lˈæptɑːps ˌɔn ðɪs pˈeɪdʒ. ðə tʃˈiːpɪst wˈʌn hɐz ɐ fˈoːɹtiːn ˈɪntʃ skɹˈiːn. dˈuː juː wˈɔnt mˌiː tʊ ˈoʊpən ɪt?"
+  },
+  "missing": []
+}

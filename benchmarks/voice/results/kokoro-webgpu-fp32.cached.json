@@ -1,0 +1,58 @@
+{
+  "engine": "kokoro:webgpu:fp32",
+  "when": "2026-12-10T22:48:44.940Z",
+  "bytesByHost": {
+    "127.0.0.1:5288": 19638,
+    "": 0
+  },
+  "loadMs": 835,
+  "crossOriginIsolated": false,
+  "hw": 10,
+  "cold": {
+    "ttfaMs": 472,
+    "g2pMs": 44,
+    "modelMs": 428,
+    "maxRafGapMs": 67,
+    "longTaskMs": 0
+  },
+  "warm": {
+    "T1": {
+      "ttfaMsP50": 381,
+      "ttfaMsMax": 391,
+      "g2pMsP50": 3,
+      "modelMsP50": 374,
+      "audioS": 2.85,
+      "rtfP50": 0.134,
+      "longTasksMax": 1,
+      "longTaskMsMax": 57,
+      "maxRafGapMs": 33
+    },
+    "T3whole": {
+      "ttfaMsP50": 864,
+      "ttfaMsMax": 911,
+      "g2pMsP50": 6,
+      "modelMsP50": 858,
+      "audioS": 6.72,
+      "rtfP50": 0.128,
+      "longTasksMax": 2,
+      "longTaskMsMax": 121,
+      "maxRafGapMs": 83
+    },
+    "T3first": {
+      "ttfaMsP50": 349,
+      "ttfaMsMax": 373,
+      "g2pMsP50": 2,
+      "modelMsP50": 346,
+      "audioS": 2.7,
+      "rtfP50": 0.129,
+      "longTasksMax": 1,
+      "longTaskMsMax": 54,
+      "maxRafGapMs": 50
+    }
+  },
+  "phonemes": {
+    "T1": "aɪ ˈædᵻd ðə wˈaɪɚləs kˈiːboːɹd tə jʊɹ kˈɑːɹt.",
+    "T3": "aɪ fˈaʊnd θɹˈiː lˈæptɑːps ˌɔn ðɪs pˈeɪdʒ. ðə tʃˈiːpɪst wˈʌn hɐz ɐ fˈoːɹtiːn ˈɪntʃ skɹˈiːn. dˈuː juː wˈɔnt mˌiː tʊ ˈoʊpən ɪt?"
+  },
+  "missing": []
+}

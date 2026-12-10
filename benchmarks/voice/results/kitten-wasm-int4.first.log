@@ -1,0 +1,12 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Error: Can't create a session. ERROR_CODE: 1, ERROR_MESSAGE: This is an invalid model. Error: two nodes with same node name (/GatherSliceToSplitFusion/).
+    at Ee (https://cdn.jsdelivr.net/npm/onnxruntime-web@1.21.0/dist/ort.all.bundle.min.mjs:1810:18752)
+    at ga (https://cdn.jsdelivr.net/npm/onnxruntime-web@1.21.0/dist/ort.all.bundle.min.mjs:4564:30596)
+    at /Users/adarrsh/.gemini/antigravity/scratch/gemma4-chat-agent-wt-voice/benchmarks/voice/run_tts.mjs:22:24 {
+  log: []
+}
+
+Node.js v24.19.0
