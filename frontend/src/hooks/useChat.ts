@@ -29,6 +29,7 @@ import { SafetyGate, type SafetyClassification } from "../lib/safetyGate";
 import { CoreferenceResolver } from "../lib/coreferenceResolver";
 import { OnScreenPerception } from "../lib/onScreenPerception";
 import { voiceConversationManager, type VoiceLoopState, type ListenMode } from "../lib/voiceConversation";
+import type { MicIssue } from "../lib/micPermission";
 import type { Gemma4Config } from "../main";
 import { runWebTask, pendingContinuation, shouldTake, planWithModel, type Continuation } from "../lib/webTask/planner";
 import type { Intent } from "../lib/webTask/intents";
@@ -104,6 +105,8 @@ export function useChat(config: Gemma4Config) {
   const [voiceTranscript, setVoiceTranscript] = useState<string>("");
   const [voiceAudioLevel, setVoiceAudioLevel] = useState<number>(0);
   const [voiceLoopError, setVoiceLoopError] = useState<string | null>(null);
+  /** Set when voice mode stopped because the microphone did not start; the voice bar offers a fix. */
+  const [micIssue, setMicIssue] = useState<MicIssue | null>(null);
 
   useEffect(() => {
     const unsub = globalTodoManager.onPlanChange((plan) => {
@@ -1186,6 +1189,7 @@ export function useChat(config: Gemma4Config) {
   /** Hands-Free Siri Voice Conversation Loop Controls */
   const startVoiceLoop = useCallback(async (listen?: ListenMode): Promise<boolean> => {
     setVoiceLoopError(null);
+    setMicIssue(null);
     if (listen) voiceConversationManager.setListenMode(listen);
     voiceConversationManager.updateConfig({
       onStateChange: (state, details) => {
@@ -1193,6 +1197,9 @@ export function useChat(config: Gemma4Config) {
         if (state === "listening" || state === "idle") setVoiceNote(null);
         if (state === "error") {
           setVoiceLoopError(details || "Voice conversation error");
+          setMicIssue(voiceConversationManager.getMicIssue());
+        } else {
+          setMicIssue(null);
         }
       },
       onAudioLevel: (lvl) => setVoiceAudioLevel(lvl),
@@ -1214,10 +1221,14 @@ export function useChat(config: Gemma4Config) {
 
   const stopVoiceLoop = useCallback(() => {
     voiceConversationManager.stopLoop();
+    setMicIssue(null);
     setVoiceLoopState("idle");
     setVoiceTranscript("");
     setVoiceAudioLevel(0);
   }, []);
+
+  /** Called from a click in the voice bar: asks the browser for the microphone again (see micPermission.ts). */
+  const retryVoiceMic = useCallback(async (): Promise<boolean> => voiceConversationManager.retryMicrophone(), []);
 
   const stopGeneration = useCallback(() => {
     setIsLoading(false);
@@ -1276,6 +1287,8 @@ export function useChat(config: Gemma4Config) {
     voiceTranscript,
     voiceAudioLevel,
     voiceLoopError,
+    micIssue,
+    retryVoiceMic,
     startVoiceLoop,
     stopVoiceLoop,
     isLocalTTS: voiceConversationManager.isLocalTTS(),

@@ -252,6 +252,8 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
     isLocalTTS,
     listenLabel,
     voiceLoopError,
+    micIssue,
+    retryVoiceMic,
     speechEngine,
     voiceNote,
     executeDirectAction,
@@ -1214,6 +1216,8 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
                 isLocalTTS={isLocalTTS}
                 listenLabel={listenLabel}
                 voiceLoopError={voiceLoopError}
+                micIssue={micIssue}
+                onRetryMic={retryVoiceMic}
                 speechEngine={speechEngine}
                 voiceNote={voiceNote}
               />

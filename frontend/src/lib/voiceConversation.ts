@@ -26,6 +26,7 @@
  */
 
 import { transcribe } from "./whisperAsr.ts";
+import { classifyMicError, watchMicPermission, type MicIssue } from "./micPermission.ts";
 import { MissingWordsError, naturalVoiceOn, speakNatural, stopNaturalSpeech } from "./tts/naturalVoice.ts";
 
 /** Which voice spoke the last reply. */
@@ -85,7 +86,9 @@ export class VoiceConversationManager {
   private speechStartAt = 0;
   private lastVoiceAt = 0;
   private transcribing = false;
-  private micError = "";
+  /** Why the microphone did not start, with what the user can do (micPermission.ts). Null when the mic works. */
+  private micIssue: MicIssue | null = null;
+  private unwatchMic: (() => void) | null = null;
 
   constructor(config: VoiceConversationConfig = {}) {
     this.config = config;
@@ -111,6 +114,53 @@ export class VoiceConversationManager {
   /** "natural" when the opt-in KittenTTS voice spoke (or is speaking) the last reply, else "browser". */
   public getSpeechEngine(): SpeechEngine {
     return this.lastEngine;
+  }
+
+  /** Why the microphone did not start, or null. The voice bar shows its message and a way to fix it. */
+  public getMicIssue(): MicIssue | null {
+    return this.micIssue;
+  }
+
+  /**
+   * Ask for the microphone again. Call it from a click: when the browser has no stored decision, the click opens the
+   * browser's own permission prompt. When the user blocked the site, the browser does not ask again (micPermission.ts).
+   * Returns true when listening started.
+   */
+  public async retryMicrophone(): Promise<boolean> {
+    if (!this.isLoopActive) return false;
+    this.stopWatchingMic();
+    this.cleanupAudioAnalysis();
+    await this.setupMicrophoneAnalysis();
+    if (this.micIssue) {
+      this.failMic();
+      return false;
+    }
+    this.startListening();
+    return true;
+  }
+
+  /** Shows the mic problem and, for a permission problem, resumes by itself when the permission becomes "granted". */
+  private failMic(): void {
+    const issue = this.micIssue ?? { kind: "other" as const, message: "The microphone did not start." };
+    this.micIssue = issue;
+    this.setState("error", issue.message);
+    if ((issue.kind === "ask" || issue.kind === "blocked") && !this.unwatchMic) {
+      // Placeholder until the watcher is set up; stopWatchingMic() replaces it, and then the new watcher is stopped.
+      const pending = () => undefined;
+      this.unwatchMic = pending;
+      void watchMicPermission(() => {
+        this.unwatchMic = null;
+        if (this.isLoopActive && this.state === "error" && this.micIssue) void this.retryMicrophone();
+      }).then((stop) => {
+        if (this.unwatchMic === pending) this.unwatchMic = stop;
+        else stop();
+      });
+    }
+  }
+
+  private stopWatchingMic(): void {
+    this.unwatchMic?.();
+    this.unwatchMic = null;
   }
 
   /** Choose how the loop listens. Call before startLoop(). */
@@ -158,6 +208,11 @@ export class VoiceConversationManager {
     this.currentTranscript = "";
 
     await this.setupMicrophoneAnalysis();
+    // A missing or refused mic stops both listen modes (Web Speech needs the same permission), so say so now.
+    if (this.micIssue) {
+      this.failMic();
+      return true;
+    }
     this.startListening();
     return true;
   }
@@ -167,6 +222,8 @@ export class VoiceConversationManager {
    */
   public stopLoop(): void {
     this.isLoopActive = false;
+    this.stopWatchingMic();
+    this.micIssue = null;
     this.clearSilenceTimer();
     this.cancelSpeaking();
 
@@ -196,7 +253,7 @@ export class VoiceConversationManager {
       this.pcm = [];
       this.speechStartAt = 0;
       this.lastVoiceAt = 0;
-      if (!this.recorder) this.setState("error", `The microphone did not start${this.micError ? ` (${this.micError})` : ""}. Close voice mode and try again.`);
+      if (!this.recorder) this.failMic();
       return;
     }
 
@@ -244,6 +301,14 @@ export class VoiceConversationManager {
           return;
         }
         if (event.error === "aborted") return;
+        if (event.error === "not-allowed" || event.error === "audio-capture") {
+          void classifyMicError(event.error).then((issue) => {
+            if (!this.isLoopActive) return;
+            this.micIssue = issue;
+            this.failMic();
+          });
+          return;
+        }
         console.warn("[VoiceConversation] Speech recognition error:", event.error);
       };
 
@@ -502,9 +567,12 @@ export class VoiceConversationManager {
   // ---------------------------------------------------------------------------
 
   private async setupMicrophoneAnalysis(): Promise<void> {
-    this.micError = "";
+    this.micIssue = null;
     try {
-      if (!navigator.mediaDevices?.getUserMedia) return;
+      if (!navigator.mediaDevices?.getUserMedia) {
+        this.micIssue = await classifyMicError({ name: window.isSecureContext === false ? "SecurityError" : "NotSupportedError", message: "this browser gives no microphone access" });
+        return;
+      }
       this.mediaStream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: true, noiseSuppression: true },
       });
@@ -564,7 +632,7 @@ export class VoiceConversationManager {
 
       this.animFrameId = requestAnimationFrame(checkAudioLevel);
     } catch (err: any) {
-      this.micError = err?.message || String(err);
+      this.micIssue = await classifyMicError(err);
       console.warn("[VoiceConversation] Could not initialize Web Audio analyzer:", err.message);
     }
   }

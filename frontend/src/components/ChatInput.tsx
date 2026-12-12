@@ -6,6 +6,7 @@ import type { ListenMode } from "../lib/voiceConversation";
 import { VoiceLoopState } from "../lib/voiceConversation";
 import { ask, grantModel, hasModelConsent, resetDecision } from "../lib/permissions";
 import { MODEL_REGISTRY, formatSize } from "../lib/modelRegistry";
+import { blockedSteps, type MicIssue } from "../lib/micPermission";
 
 interface ChatInputProps {
   inputValue: string;
@@ -31,6 +32,10 @@ interface ChatInputProps {
   speechEngine?: "natural" | "browser";
   /** Why the natural voice did not speak this reply. */
   voiceNote?: string | null;
+  /** Why the microphone did not start in voice mode (state "error"). */
+  micIssue?: MicIssue | null;
+  /** Asks the browser for the microphone again. Must run from a click. Resolves true when listening started. */
+  onRetryMic?: () => Promise<boolean>;
 }
 
 type VoicePhase = "idle" | "downloading" | "listening" | "transcribing";
@@ -55,6 +60,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   voiceLoopError = null,
   speechEngine = "browser",
   voiceNote = null,
+  micIssue = null,
+  onRetryMic,
 }) => {
   const [isContextDismissed, setIsContextDismissed] = useState(false);
   const [phase, setPhase] = useState<VoicePhase>("idle");
@@ -255,6 +262,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       )}
 
       {voiceLoopState !== "idle" ? (
+        <>
         <div className="flex items-center gap-2 p-2 sm:p-2.5 rounded-2xl bg-[#090d18] border-2 border-[var(--eo-accent,#a5b4fc)]/50 shadow-lg shadow-[var(--eo-accent,#a5b4fc)]/10 transition-all">
           <button
             type="button"
@@ -331,6 +339,10 @@ export const ChatInput: React.FC<ChatInputProps> = ({
             </div>
           </div>
         </div>
+        {voiceLoopState === "error" && micIssue && (
+          <MicHelp issue={micIssue} onRetry={onRetryMic} onTypeInstead={onStopVoiceLoop} />
+        )}
+        </>
       ) : voiceActive ? (
         <div className="g4-voice-bar" role="group" aria-label="Voice input">
           <button type="button" onClick={cancelVoice} className="g4-voice-btn" aria-label="Cancel voice input" title="Cancel">
@@ -423,6 +435,63 @@ export const ChatInput: React.FC<ChatInputProps> = ({
           )}
         </form>
       )}
+    </div>
+  );
+};
+
+/**
+ * Shown under the voice bar when the microphone did not start. A page cannot reopen the browser's permission prompt
+ * after the user chose "Block" (micPermission.ts), so for that case it shows the steps for this browser and voice mode
+ * resumes by itself when the setting changes.
+ */
+const MicHelp: React.FC<{ issue: MicIssue; onRetry?: () => Promise<boolean>; onTypeInstead?: () => void }> = ({ issue, onRetry, onTypeInstead }) => {
+  const [busy, setBusy] = useState(false);
+  // The browser answered at once without showing a prompt (it stopped asking after earlier refusals).
+  const [noPrompt, setNoPrompt] = useState(false);
+  const showSteps = issue.kind === "blocked" || noPrompt;
+  const steps = issue.steps ?? blockedSteps();
+  const retry = async () => {
+    if (!onRetry || busy) return;
+    setBusy(true);
+    const t0 = performance.now();
+    const ok = await onRetry();
+    setBusy(false);
+    // A real prompt takes the user longer than this to answer.
+    if (!ok && performance.now() - t0 < 400) setNoPrompt(true);
+  };
+  const primary = issue.kind === "ask" && !noPrompt ? "Allow microphone" : "Try again";
+  return (
+    <div data-testid="mic-help" role="alert" className="mt-2 p-3 rounded-2xl bg-[#090d18] border border-white/10 text-[13px] leading-snug text-gray-200 space-y-2">
+      {showSteps ? (
+        <>
+          <p className="text-white font-medium">
+            {issue.kind === "blocked" ? "The microphone is blocked for this site." : "Your browser did not show a prompt."} A page cannot ask
+            again, so allow it in your browser:
+          </p>
+          <ol data-testid="mic-steps" className="list-decimal pl-5 space-y-0.5">
+            {steps.map((st) => (
+              <li key={st}>{st}</li>
+            ))}
+          </ol>
+          <p className="text-gray-400">Voice mode starts again by itself when the microphone is allowed.</p>
+        </>
+      ) : issue.kind === "ask" ? (
+        <p>Your browser will ask for the microphone. Choose "Allow". Audio is used only while voice mode is on.</p>
+      ) : (
+        <p>{issue.message}</p>
+      )}
+      <div className="flex flex-wrap gap-2">
+        {onRetry && issue.kind !== "insecure" && (
+          <button type="button" onClick={retry} disabled={busy} className="g4-perm-btn g4-perm-btn-primary g4-perm-btn-inline">
+            <Mic size={14} /> {busy ? "Waiting for your browser…" : primary}
+          </button>
+        )}
+        {onTypeInstead && (
+          <button type="button" onClick={onTypeInstead} className="g4-perm-btn g4-perm-btn-inline">
+            Type instead
+          </button>
+        )}
+      </div>
     </div>
   );
 };
