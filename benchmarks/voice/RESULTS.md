@@ -86,6 +86,11 @@ inputs and the same trimming as the Python package. The text front end is NOT th
 - Function words keep full stress ("to" = tˈu, misaki gives tə). This can make the speech sound slower and flatter.
 - On the 6 fixture pages, 16.7% of words (26 of 156) were not in CMUdict before I added the guess rules
   (brand names, "ANC", "utils"). I wrote the rules after this count, so this set cannot measure them.
+- After the guess rules (2026-12-12, `coverage/count_missing.mjs`, in-sample, so an optimistic number):
+  - Visible text of all 13 fixture pages: 1 of 127 words missing (0.8%), 1 of 60 lines.
+  - Control labels in `pages.json`: 18 of 151 words missing (11.9%), 14 of 40 labels. Causes: version strings
+    ("v0.5.0" gives "vzero"), "SKU-1", "js", "README", and labels cut short in the file ("Selecto").
+  - Each reply with one missing word goes to the browser voice with a note. No measurement on real replies exists.
 
 ### Licence check
 - Kokoro-82M (hexgrad, onnx-community ONNX): Apache-2.0. kokoro-js 1.2.1: Apache-2.0.
