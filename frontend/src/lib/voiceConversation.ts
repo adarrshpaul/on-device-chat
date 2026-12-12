@@ -4,6 +4,9 @@
  * Implements continuous conversational voice mode (TASK-135 / Siri-style loop):
  * 1. End-of-Speech Auto-Send:
  *    - Automatically sends the query after user finishes speaking (~800ms silence detection).
+ *    - Listening is either on-device Whisper (setListenMode "whisper": an energy gate on the mic finds the end of
+ *      speech, then whisperAsr.ts transcribes the segment) or the browser's SpeechRecognition ("browser": Chrome
+ *      sends the audio to Google). The voice bar shows which one is used (getListenLabel()).
  * 2. Agent Spoken Replies (TTS):
  *    - Speaks assistant responses using on-device `window.speechSynthesis`.
  *    - Prefers `voice.localService === true` (100% on-device private speech synthesis).
@@ -18,7 +21,21 @@
  * Follows Rule §7: Never pretends a cloud voice is on-device; localService flag is checked and surfaced.
  */
 
+import { transcribe } from "./whisperAsr";
+
 export type VoiceLoopState = "idle" | "listening" | "thinking" | "speaking" | "error";
+export type ListenMode = "whisper" | "browser";
+
+/** Mic level (0..1, see setupMicrophoneAnalysis) above which a frame counts as speech for the Whisper end-of-speech gate. */
+const SPEECH_LEVEL = 0.12;
+/** Silence after speech that ends a Whisper segment (the same pause as the browser path's auto-send). */
+const END_SILENCE_MS = 850;
+/** Speech shorter than this is a click or a cough: dropped without a transcription. */
+const MIN_SPEECH_MS = 300;
+/** Audio kept from before the level crossed SPEECH_LEVEL, so the first syllable is not cut. */
+const PRE_ROLL_MS = 300;
+/** Whisper's usual output for silence or noise. Such a transcript is dropped, not sent. */
+const BLANK_TRANSCRIPTS = /^(\[.*\]|\(.*\)|you\.?|thank you\.?|thanks for watching!?|\.+)$/i;
 
 export interface VoiceConversationConfig {
   onStateChange?: (state: VoiceLoopState, details?: string) => void;
@@ -47,6 +64,15 @@ export class VoiceConversationManager {
   private preferredVoice: SpeechSynthesisVoice | null = null;
   private isVoiceLocal: boolean = false;
 
+  private listenMode: ListenMode = "browser";
+  // Whisper listening: PCM from the mic while listening, and the end-of-speech gate.
+  private recorder: ScriptProcessorNode | null = null;
+  private pcm: Float32Array[] = [];
+  private speechStartAt = 0;
+  private lastVoiceAt = 0;
+  private transcribing = false;
+  private micError = "";
+
   constructor(config: VoiceConversationConfig = {}) {
     this.config = config;
     this.initVoices();
@@ -66,6 +92,16 @@ export class VoiceConversationManager {
 
   public isLocalTTS(): boolean {
     return this.isVoiceLocal;
+  }
+
+  /** Choose how the loop listens. Call before startLoop(). */
+  public setListenMode(mode: ListenMode): void {
+    this.listenMode = mode;
+  }
+
+  /** Plain label for the voice bar: where the user's audio goes. */
+  public getListenLabel(): string {
+    return this.listenMode === "whisper" ? "Whisper on this device" : "Browser speech (sent to Google)";
   }
 
   private setState(state: VoiceLoopState, details?: string) {
@@ -135,6 +171,15 @@ export class VoiceConversationManager {
     this.clearSilenceTimer();
     this.currentTranscript = "";
     this.setState("listening");
+
+    if (this.listenMode === "whisper") {
+      // The mic analysis loop (setupMicrophoneAnalysis) records PCM and ends the segment on silence (whisperGate).
+      this.pcm = [];
+      this.speechStartAt = 0;
+      this.lastVoiceAt = 0;
+      if (!this.recorder) this.setState("error", `The microphone did not start${this.micError ? ` (${this.micError})` : ""}. Close voice mode and try again.`);
+      return;
+    }
 
     const SpeechRecognition =
       (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
@@ -222,6 +267,64 @@ export class VoiceConversationManager {
       clearTimeout(this.silenceTimer);
       this.silenceTimer = null;
     }
+  }
+
+  /** Called every animation frame: in Whisper mode, starts and ends a speech segment by mic level. */
+  private whisperGate(level: number) {
+    if (this.listenMode !== "whisper" || this.state !== "listening" || this.transcribing) return;
+    const now = performance.now();
+    if (level > SPEECH_LEVEL) {
+      if (!this.speechStartAt) this.speechStartAt = now;
+      this.lastVoiceAt = now;
+      return;
+    }
+    if (this.speechStartAt && now - this.lastVoiceAt > END_SILENCE_MS) {
+      const spokeMs = this.lastVoiceAt - this.speechStartAt;
+      const audio = this.takePcm();
+      this.speechStartAt = 0;
+      this.lastVoiceAt = 0;
+      if (spokeMs < MIN_SPEECH_MS) return;
+      void this.finishWhisperSegment(audio);
+    }
+  }
+
+  private takePcm(): Float32Array {
+    const out = new Float32Array(this.pcm.reduce((a, c) => a + c.length, 0));
+    let o = 0;
+    for (const c of this.pcm) {
+      out.set(c, o);
+      o += c.length;
+    }
+    this.pcm = [];
+    return out;
+  }
+
+  private async finishWhisperSegment(audio: Float32Array) {
+    this.transcribing = true;
+    this.setState("thinking", "Transcribing on this device");
+    this.config.onInterimTranscript?.("Transcribing on this device…");
+    let text = "";
+    try {
+      text = await transcribe(audio, this.audioContext?.sampleRate || 48000);
+    } catch (err: any) {
+      this.transcribing = false;
+      this.setState("error", `On-device transcription failed: ${err?.message || err}`);
+      return;
+    }
+    this.transcribing = false;
+    if (!this.isLoopActive) return;
+    const clean = text.replace(/\s+/g, " ").trim();
+    if (!clean || BLANK_TRANSCRIPTS.test(clean)) {
+      this.config.onInterimTranscript?.("");
+      this.startListening();
+      return;
+    }
+    this.config.onInterimTranscript?.(clean);
+    if (/^(stop|cancel|exit|goodbye|bye)[.!]?$/i.test(clean)) {
+      this.stopLoop();
+      return;
+    }
+    await this.handleAutoSend(clean);
   }
 
   private async handleAutoSend(query: string) {
@@ -344,6 +447,7 @@ export class VoiceConversationManager {
   // ---------------------------------------------------------------------------
 
   private async setupMicrophoneAnalysis(): Promise<void> {
+    this.micError = "";
     try {
       if (!navigator.mediaDevices?.getUserMedia) return;
       this.mediaStream = await navigator.mediaDevices.getUserMedia({
@@ -358,6 +462,20 @@ export class VoiceConversationManager {
       this.analyser = this.audioContext.createAnalyser();
       this.analyser.fftSize = 256;
       source.connect(this.analyser);
+
+      if (this.listenMode === "whisper") {
+        // ScriptProcessor is deprecated but works in every browser this widget supports; voiceEngine.ts uses it too.
+        const preRollFrames = Math.ceil(((PRE_ROLL_MS / 1000) * this.audioContext.sampleRate) / 4096);
+        this.recorder = this.audioContext.createScriptProcessor(4096, 1, 1);
+        this.recorder.onaudioprocess = (e) => {
+          if (this.state !== "listening" || this.transcribing) return;
+          this.pcm.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+          // Before speech starts, keep only the pre-roll.
+          if (!this.speechStartAt && this.pcm.length > preRollFrames) this.pcm.splice(0, this.pcm.length - preRollFrames);
+        };
+        source.connect(this.recorder);
+        this.recorder.connect(this.audioContext.destination);
+      }
 
       const bufferLength = this.analyser.frequencyBinCount;
       const dataArray = new Uint8Array(bufferLength);
@@ -384,16 +502,28 @@ export class VoiceConversationManager {
           this.startListening();
         }
 
+        this.whisperGate(normalized);
+
         this.animFrameId = requestAnimationFrame(checkAudioLevel);
       };
 
       this.animFrameId = requestAnimationFrame(checkAudioLevel);
     } catch (err: any) {
+      this.micError = err?.message || String(err);
       console.warn("[VoiceConversation] Could not initialize Web Audio analyzer:", err.message);
     }
   }
 
   private cleanupAudioAnalysis(): void {
+    if (this.recorder) {
+      try {
+        this.recorder.disconnect();
+      } catch {}
+      this.recorder.onaudioprocess = null;
+      this.recorder = null;
+    }
+    this.pcm = [];
+    this.transcribing = false;
     if (this.animFrameId) {
       cancelAnimationFrame(this.animFrameId);
       this.animFrameId = null;

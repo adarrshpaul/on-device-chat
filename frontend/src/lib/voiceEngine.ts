@@ -16,10 +16,9 @@
  */
 
 import { VoicePolishEngine } from "./voicePolish.ts";
-import { hasModelConsent } from "./permissions.ts";
 import type { TargetTone } from "./voicePolish.ts";
 import { TextInjector } from "./textInjector.ts";
-import { loadTransformers } from "./modelLoader.ts";
+import { loadWhisper, WHISPER_MODEL_ID } from "./whisperAsr.ts";
 
 export type VoiceEngineState = "idle" | "listening" | "transcribing" | "polishing" | "error";
 
@@ -311,28 +310,8 @@ export class VoiceEngine {
    */
   async preloadWhisper(onProgress?: (fraction: number) => void): Promise<void> {
     if (this.whisperPipeline) return;
-    if (!hasModelConsent("whisper-tiny")) {
-      throw new Error("Permission needed to download the on-device voice model");
-    }
-    const transformers = await loadTransformers();
-    const modelId = this.config.whisperModelId || "onnx-community/whisper-tiny";
-    const files = new Map<string, { loaded: number; total: number }>();
-    this.whisperPipeline = await transformers.pipeline("automatic-speech-recognition", modelId, {
-      device: "webgpu",
-      dtype: "fp32",
-      progress_callback: (e: any) => {
-        if (e?.status !== "progress" || !e.file) return;
-        files.set(e.file, { loaded: e.loaded || 0, total: e.total || 0 });
-        let loaded = 0;
-        let total = 0;
-        for (const f of files.values()) {
-          loaded += f.loaded;
-          total += f.total;
-        }
-        if (total > 0) onProgress?.(Math.min(0.99, loaded / total));
-      },
-    });
-    onProgress?.(1);
+    // Shared with the hands-free voice loop, so the model is downloaded and initialised once (whisperAsr.ts).
+    this.whisperPipeline = await loadWhisper(onProgress, this.config.whisperModelId || WHISPER_MODEL_ID);
   }
 
   private async finishWhisperRecording(): Promise<string> {

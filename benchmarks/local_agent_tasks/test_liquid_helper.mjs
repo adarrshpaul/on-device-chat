@@ -3,7 +3,9 @@
 // that origin in <profileDir> is reused. Usage: node test_liquid_helper.mjs <profileDir> [arms=off,on]
 import { chromium } from "playwright"; import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url)); const DIST = path.resolve(here, "../../frontend/dist"); const FX = path.join(here, "fixtures");
-const [profileDir, armsArg = "off,on"] = process.argv.slice(2); const VARIANT = process.env.VARIANT || ""; const BASE = "http://localhost:5199";
+const [profileDir, armsArg = "off,on"] = process.argv.slice(2); const VARIANT = process.env.VARIANT || "";
+// The decision model's consent scope and its ready line in the widget (Qwen3-0.6B: SCOPE=qwen3-decision READY="Decisions: Qwen3").
+const SCOPE = process.env.SCOPE || "liquid-lfm3"; const READY = new RegExp(process.env.READY || "Decisions: Liquid LFM3"); const BASE = "http://localhost:5199";
 const T = JSON.parse(fs.readFileSync(path.join(here, process.env.TASKS || "tasks_liquid.json"), "utf8")).tasks;
 const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".wasm": "application/wasm", ".json": "application/json" };
 const ctx = await chromium.launchPersistentContext(profileDir, { headless: true, viewport: { width: 1280, height: 900 }, args: ["--enable-unsafe-webgpu", "--enable-features=Vulkan,WebGPU", "--use-angle=metal"] });
@@ -19,15 +21,15 @@ for (const arm of armsArg.split(",")) for (const t of T) {
   const p = await ctx.newPage(); const t0 = Date.now(); let pass = false, url = "", tail = "", note = "";
   try {
     await p.goto(BASE + "/shop/index.html");
-    await p.evaluate(async ([arm, VARIANT]) => {
+    await p.evaluate(async ([arm, VARIANT, SCOPE]) => {
       for (const d of (await indexedDB.databases?.()) || []) if (d.name) indexedDB.deleteDatabase(d.name);
       localStorage.clear(); sessionStorage.clear(); localStorage.setItem("eo_perm_migrated", "1"); localStorage.setItem("eo_smart_debug", "1"); if (VARIANT) localStorage.setItem("eo_liquid_variant", VARIANT);
-      localStorage.setItem("eo_perm:model:liquid-lfm3", JSON.stringify({ decision: arm === "on" ? "always" : "deny", at: Date.now() }));
+      localStorage.setItem(`eo_perm:model:${SCOPE}`, JSON.stringify({ decision: arm === "on" ? "always" : "deny", at: Date.now() }));
       localStorage.setItem("eo_perm:model:minilm-memory", JSON.stringify({ decision: "deny", at: Date.now() })); // keep recall by meaning out of this test
-    }, [arm, VARIANT]);
+    }, [arm, VARIANT, SCOPE]);
     await p.goto(BASE + t.start); await p.waitForFunction(() => window.__widgetReady, null, { timeout: 30000 });
     await p.evaluate(() => window.EdgeOperator.open());
-    if (arm === "on") await p.locator("[data-g4-widget]").getByText(/Decisions: Liquid LFM3/).waitFor({ timeout: 300000 });
+    if (arm === "on") await p.locator("[data-g4-widget]").getByText(READY).waitFor({ timeout: 300000 });
     const startUrl = await p.evaluate(() => location.pathname + location.search);
     const box = p.getByPlaceholder(/^Ask about anything/).first(); await box.waitFor(); await box.fill(t.goal); await box.press("Enter");
     const limit = t.want ? 30000 : 15000; const c = p.locator("[data-g4-widget]").getByRole("button", { name: /^(Confirm|Run|Execute|Allow|Approve)\b/ });

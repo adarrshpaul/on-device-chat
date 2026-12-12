@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { ArrowUp, Square, X, Mic, Check, Volume2 } from "lucide-react";
 import { TierInfo } from "../lib/escalationManager";
 import { VoiceEngine } from "../lib/voiceEngine";
+import type { ListenMode } from "../lib/voiceConversation";
 import { VoiceLoopState } from "../lib/voiceConversation";
 import { ask, grantModel, hasModelConsent, resetDecision } from "../lib/permissions";
 import { MODEL_REGISTRY, formatSize } from "../lib/modelRegistry";
@@ -19,9 +20,13 @@ interface ChatInputProps {
   voiceLoopState?: VoiceLoopState;
   voiceTranscript?: string;
   voiceAudioLevel?: number;
-  onStartVoiceLoop?: () => Promise<boolean>;
+  onStartVoiceLoop?: (listen: ListenMode) => Promise<boolean>;
   onStopVoiceLoop?: () => void;
   isLocalTTS?: boolean;
+  /** Where the hands-free loop sends the user's audio, e.g. "Whisper on this device". */
+  listenLabel?: string;
+  /** Why the hands-free loop stopped (state "error"). */
+  voiceLoopError?: string | null;
 }
 
 type VoicePhase = "idle" | "downloading" | "listening" | "transcribing";
@@ -42,6 +47,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   onStartVoiceLoop,
   onStopVoiceLoop,
   isLocalTTS = true,
+  listenLabel = "",
+  voiceLoopError = null,
 }) => {
   const [isContextDismissed, setIsContextDismissed] = useState(false);
   const [phase, setPhase] = useState<VoicePhase>("idle");
@@ -93,9 +100,13 @@ export const ChatInput: React.FC<ChatInputProps> = ({
 
   const whisper = MODEL_REGISTRY["whisper-tiny"];
 
-  const startVoice = async (): Promise<void> => {
+  /**
+   * Asks how to listen ("voice:mode", rememberable) and, for "On this device", grants and loads Whisper.
+   * Returns null when the user cancels or the model cannot load. Shared by dictation and the hands-free loop.
+   */
+  const chooseListenMode = async (): Promise<ListenMode | null> => {
     const engine = voiceEngineRef.current;
-    if (!engine) return;
+    if (!engine) return null;
     setVoiceError(null);
     const request = () =>
       ask({
@@ -126,12 +137,12 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       });
 
     let res = await request();
-    if (res.decision === "deny") return;
+    if (res.decision === "deny") return null;
     if (res.choice === "on-device" && !hasWebGPU) {
       // A remembered on-device choice can't work in this browser: forget it and ask again.
       resetDecision("voice:mode");
       res = await request();
-      if (res.decision === "deny") return;
+      if (res.decision === "deny") return null;
     }
 
     const useOnDevice = res.choice === "on-device";
@@ -150,11 +161,25 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       } catch (e) {
         setPhase("idle");
         setVoiceError(`Couldn't load the voice model: ${e instanceof Error ? e.message : String(e)}`);
-        return;
+        return null;
       }
+      setPhase("idle");
     }
+    return useOnDevice ? "whisper" : "browser";
+  };
+
+  const startVoice = async (): Promise<void> => {
+    const mode = await chooseListenMode();
+    if (!mode || !voiceEngineRef.current) return;
     setLevels(Array(LEVEL_BARS).fill(0));
-    await engine.startRecording();
+    await voiceEngineRef.current.startRecording();
+  };
+
+  /** Hands-free loop: the same listening choice as dictation, so on-device Whisper is offered before any audio leaves. */
+  const startVoiceLoop = async (): Promise<void> => {
+    if (!onStartVoiceLoop) return;
+    const mode = await chooseListenMode();
+    if (mode) await onStartVoiceLoop(mode);
   };
 
   const finishVoice = async () => {
@@ -267,9 +292,19 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                   ? voiceTranscript || "Listening… speak naturally"
                   : voiceLoopState === "thinking"
                   ? "Thinking & grounding actions…"
+                  : voiceLoopState === "error"
+                  ? voiceLoopError || "Voice mode stopped. Close it and tap the mic to try again."
                   : "Speaking response…"}
               </span>
               <div className="text-[10px] text-gray-400 flex items-center gap-1.5 truncate">
+                {listenLabel && (
+                  <>
+                    <span data-testid="voice-listen-label" className={listenLabel.includes("Google") ? "text-amber-300" : "text-emerald-400"}>
+                      {listenLabel}
+                    </span>
+                    <span>•</span>
+                  </>
+                )}
                 <span>Auto-sends on silence</span>
                 <span>•</span>
                 <span>Say "stop" to exit</span>
@@ -339,7 +374,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
             type="button"
             onClick={() => {
               if (onStartVoiceLoop) {
-                void onStartVoiceLoop();
+                void startVoiceLoop();
               } else {
                 void startVoice();
               }

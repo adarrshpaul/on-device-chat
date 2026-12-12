@@ -28,7 +28,7 @@ import { globalTodoManager, PlanState } from "../lib/todoManager";
 import { SafetyGate, type SafetyClassification } from "../lib/safetyGate";
 import { CoreferenceResolver } from "../lib/coreferenceResolver";
 import { OnScreenPerception } from "../lib/onScreenPerception";
-import { voiceConversationManager, type VoiceLoopState } from "../lib/voiceConversation";
+import { voiceConversationManager, type VoiceLoopState, type ListenMode } from "../lib/voiceConversation";
 import type { Gemma4Config } from "../main";
 import { runWebTask, pendingContinuation, shouldTake, planWithModel, type Continuation } from "../lib/webTask/planner";
 import type { Intent } from "../lib/webTask/intents";
@@ -903,10 +903,6 @@ export function useChat(config: Gemma4Config) {
           const updatedMessages = userMsg ? [...baseMessages, userMsg, assistantMsg] : [...baseMessages, assistantMsg];
           setMessages((prev) => [...prev, assistantMsg]);
 
-          if (voiceConversationManager.isRunning()) {
-            voiceConversationManager.speak(sceneSummary.naturalSummary);
-          }
-
           const siteOrigin = typeof window !== "undefined" ? window.location.origin : "web";
           const existingSession = await sessionStore.getSession(currentSessionId);
           await sessionStore.saveSession({
@@ -991,10 +987,8 @@ export function useChat(config: Gemma4Config) {
         setMessages((prev) => [...prev, assistantMsg]);
         await refreshEvalsData();
 
-        // Siri-Style Spoken Assistant Voice Delivery
-        if (voiceConversationManager.isRunning() && assistantMsg.content) {
-          voiceConversationManager.speak(assistantMsg.content);
-        }
+        // In voice mode the loop speaks the returned reply (voiceConversation.handleAutoSend). Speaking it here too
+        // started the same reply twice, the second call cutting off the first.
 
         // Persist session to IndexedDB
         const siteOrigin = typeof window !== "undefined" ? window.location.origin : "web";
@@ -1022,9 +1016,6 @@ export function useChat(config: Gemma4Config) {
             content: errMsg,
           },
         ]);
-        if (voiceConversationManager.isRunning()) {
-          voiceConversationManager.speak(`Error: ${msg}`);
-        }
         setError(msg);
         return errMsg;
       } finally {
@@ -1191,8 +1182,9 @@ export function useChat(config: Gemma4Config) {
   );
 
   /** Hands-Free Siri Voice Conversation Loop Controls */
-  const startVoiceLoop = useCallback(async (): Promise<boolean> => {
+  const startVoiceLoop = useCallback(async (listen?: ListenMode): Promise<boolean> => {
     setVoiceLoopError(null);
+    if (listen) voiceConversationManager.setListenMode(listen);
     voiceConversationManager.updateConfig({
       onStateChange: (state, details) => {
         setVoiceLoopState(state);
@@ -1283,6 +1275,7 @@ export function useChat(config: Gemma4Config) {
     startVoiceLoop,
     stopVoiceLoop,
     isLocalTTS: voiceConversationManager.isLocalTTS(),
+    listenLabel: voiceConversationManager.getListenLabel(),
     executeDirectAction,
     runSavedWorkflow,
     evaluateEnsembleDecision,
