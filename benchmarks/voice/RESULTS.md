@@ -44,8 +44,38 @@ Notes:
 | V5 licence allows Apache-2.0 distribution | PASS (model Apache-2.0, ORT MIT, lexicon from the model repo) | NOT DECIDED: `phonemizer` contains eSpeak NG, GPL-3.0 | same as left | PASS |
 | V6 user approves the sound | PASS (user, 2026-12-12) | not asked (failed V4) | - | - |
 
-Result: only KittenTTS 2 nano int8 on WebGPU passes. The user approved the sound (V6) on 2026-12-12, and the first-use cold call must be fixed by a
-warm-up call during load (then measured again).
+Result: only KittenTTS 2 nano int8 on WebGPU passes. The user approved the sound (V6) on 2026-12-12. Warm-up calls
+during load hide the first-use cold call (next section).
+
+### After the opt-in wiring (2026-12-12, claude-code)
+The "Natural voice" opt-in is in the widget (`frontend/src/lib/tts/naturalVoice.ts`, Profile panel row). I measured
+these numbers on the same Mac while other sessions ran: load average 20-70 on 10 cores. They are slower than
+the 2026-12-10 numbers above and are not comparable with them, except as a same-load reference.
+
+- Same-load reference: `run_tts.mjs` again in Google Chrome gave warm T1 257 ms (96 ms on 2026-12-10) and warm T3
+  whole 468 ms (178 ms). File: `results/kitten-webgpu-int8.chrome.recheck-20261212.json`.
+- At load average 5 (22:51 IST), the same script gave warm T1 213 ms p50 (max 246 ms). Warm T3 whole was
+  395 ms and cached cold T1 286 ms. File: `results/kitten-webgpu-int8.chrome.recheck-lowload-20261212.json`. V1 (<= 500 ms) still
+  passes, but the 96 ms of 2026-12-10 did not repeat on 2026-12-12. The cause is not known. GPU work by other apps on
+  the Mac is possible but not measured. Use "about 100-250 ms warm on this Mac", not "96 ms".
+- V1 repeats one sentence. Real replies have new lengths, so `run_kitten_novel.mjs` synthesizes 12 different
+  sentences after load and one warm-up call ("Ready."), in Google Chrome:
+  - Profile with an earlier KittenTTS run: all 12 calls 200-338 ms, also for 7 lengths that profile had not seen.
+    File: `results/kitten-webgpu-int8.chrome.novel-20261212.json`.
+  - New profile: the first sentence-length call after "Ready." took 791 ms. The other 10 calls took 197-418 ms.
+    File: `results/kitten-webgpu-int8.chrome.novel-freshprofile-20261212.json`. In one earlier new-profile run (output
+    not saved, so not counted as a result), that call took 967 ms and one later call 913 ms.
+  - New profile at load average 5: no slow call. Call 2 took 249 ms. Calls 3-12 took 143-254 ms. File:
+    `results/kitten-webgpu-int8.chrome.novel-freshprofile-lowload-20261212.json`. Call 2 is the same sentence as the
+    second warm-up call of the widget, so calls 3-12 are what a user gets after Turn on.
+- Because of the slow call 2 under load, the widget does two silent warm-up calls during load: "Ready." and one sentence of typical length.
+  The browser test measured the first reply after load in headless Chromium, from `speak()` to the first audio.
+  It took 708 ms at load average 21 and 670 ms at load average 5. Headless Chromium is slower here than Google Chrome. That is not a pass or fail
+  number: PLAN.md has no rule for it.
+- Not measured: a machine with no other work running, and `speak()` in Google Chrome through the widget UI.
+- Browser test `benchmarks/local_agent_tasks/test_natural_voice.mjs`: 14 of 14 pass. It checks the consent gate, the
+  consent card and the download after consent. It also checks that Turn off deletes the files and that the natural voice
+  speaks. An unknown word goes to the browser voice with a note.
 
 ### What the KittenTTS samples are
 KittenML ships no browser runtime. `frontend/src/lib/tts/kittenEngine.ts` runs the official ONNX graph with the same
@@ -56,6 +86,11 @@ inputs and the same trimming as the Python package. The text front end is NOT th
 - Function words keep full stress ("to" = tˈu, misaki gives tə). This can make the speech sound slower and flatter.
 - On the 6 fixture pages, 16.7% of words (26 of 156) were not in CMUdict before I added the guess rules
   (brand names, "ANC", "utils"). I wrote the rules after this count, so this set cannot measure them.
+- After the guess rules (2026-12-12, `coverage/count_missing.mjs`, in-sample, so an optimistic number):
+  - Visible text of all 13 fixture pages: 1 of 127 words missing (0.8%), 1 of 60 lines.
+  - Control labels in `pages.json`: 18 of 151 words missing (11.9%), 14 of 40 labels. Causes: version strings
+    ("v0.5.0" gives "vzero"), "SKU-1", "js", "README", and labels cut short in the file ("Selecto").
+  - Each reply with one missing word goes to the browser voice with a note. No measurement on real replies exists.
 
 ### Licence check
 - Kokoro-82M (hexgrad, onnx-community ONNX): Apache-2.0. kokoro-js 1.2.1: Apache-2.0.
@@ -109,3 +144,5 @@ download, about 2.3 times faster per choice, Apache-2.0.
    first numbers are in `kitten-webgpu-int8.cached.pre-g2p-edit.json`.
 6. Model runs used Playwright Chromium with `--enable-unsafe-webgpu`. KittenTTS WebGPU was also run in Google Chrome
    with default flags (rows above).
+7. The section "After the opt-in wiring" was not in the plan. I measured it under heavy machine load. It changes
+   no pass or fail result.

@@ -19,6 +19,8 @@ const urls = new Map(); const bytes = {}; const fromCache = { n: 0 };
 cdp.on("Network.responseReceived", (e) => { urls.set(e.requestId, e.response.url); if (e.response.fromDiskCache || e.response.fromServiceWorker) fromCache.n++; });
 cdp.on("Network.loadingFinished", (e) => { const u = urls.get(e.requestId) || ""; let h = "other"; try { h = new URL(u).host; } catch {} bytes[h] = (bytes[h] || 0) + e.encodedDataLength; });
 await page.goto(base + "/", { waitUntil: "load" });
+// The engine checks the same consent the Profile panel gives ("model:kitten-tts").
+await page.evaluate(() => localStorage.setItem("eo_perm:model:kitten-tts", JSON.stringify({ decision: "always", at: Date.now() })));
 
 const res = await page.evaluate(async ({ engine, T1, T3 }) => {
   const [kind, device, dtype] = engine.split(":");

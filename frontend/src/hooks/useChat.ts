@@ -99,6 +99,8 @@ export function useChat(config: Gemma4Config) {
 
   // Hands-Free Siri Voice Conversation State
   const [voiceLoopState, setVoiceLoopState] = useState<VoiceLoopState>("idle");
+  /** Shown while the browser voice speaks a reply that the opt-in natural voice could not speak. */
+  const [voiceNote, setVoiceNote] = useState<string | null>(null);
   const [voiceTranscript, setVoiceTranscript] = useState<string>("");
   const [voiceAudioLevel, setVoiceAudioLevel] = useState<number>(0);
   const [voiceLoopError, setVoiceLoopError] = useState<string | null>(null);
@@ -1188,12 +1190,14 @@ export function useChat(config: Gemma4Config) {
     voiceConversationManager.updateConfig({
       onStateChange: (state, details) => {
         setVoiceLoopState(state);
+        if (state === "listening" || state === "idle") setVoiceNote(null);
         if (state === "error") {
           setVoiceLoopError(details || "Voice conversation error");
         }
       },
       onAudioLevel: (lvl) => setVoiceAudioLevel(lvl),
       onInterimTranscript: (text) => setVoiceTranscript(text),
+      onSpeechNote: (note) => setVoiceNote(note),
       onUserSpoke: async (query) => {
         setVoiceTranscript("");
         const reply = await sendMessage(query);
@@ -1276,6 +1280,8 @@ export function useChat(config: Gemma4Config) {
     stopVoiceLoop,
     isLocalTTS: voiceConversationManager.isLocalTTS(),
     listenLabel: voiceConversationManager.getListenLabel(),
+    speechEngine: voiceConversationManager.getSpeechEngine(),
+    voiceNote,
     executeDirectAction,
     runSavedWorkflow,
     evaluateEnsembleDecision,

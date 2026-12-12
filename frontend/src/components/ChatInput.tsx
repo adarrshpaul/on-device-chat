@@ -27,6 +27,10 @@ interface ChatInputProps {
   listenLabel?: string;
   /** Why the hands-free loop stopped (state "error"). */
   voiceLoopError?: string | null;
+  /** "natural" when the opt-in KittenTTS voice is speaking. */
+  speechEngine?: "natural" | "browser";
+  /** Why the natural voice did not speak this reply. */
+  voiceNote?: string | null;
 }
 
 type VoicePhase = "idle" | "downloading" | "listening" | "transcribing";
@@ -49,6 +53,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   isLocalTTS = true,
   listenLabel = "",
   voiceLoopError = null,
+  speechEngine = "browser",
+  voiceNote = null,
 }) => {
   const [isContextDismissed, setIsContextDismissed] = useState(false);
   const [phase, setPhase] = useState<VoicePhase>("idle");
@@ -312,9 +318,14 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                   <>
                     <span>•</span>
                     <span className="text-emerald-400 font-medium">
-                      {isLocalTTS ? "100% On-Device Voice" : "Speech Synthesis"}
+                      {speechEngine === "natural" ? "Natural voice (on-device)" : isLocalTTS ? "100% On-Device Voice" : "Speech Synthesis"}
                     </span>
                   </>
+                )}
+                {voiceNote && (
+                  <span data-testid="voice-note" role="status" className="text-amber-300 truncate" title={voiceNote}>
+                    • {voiceNote}
+                  </span>
                 )}
               </div>
             </div>

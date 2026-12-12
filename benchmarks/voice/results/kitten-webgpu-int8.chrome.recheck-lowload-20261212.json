@@ -1,0 +1,67 @@
+{
+ "engine": "kitten:webgpu:int8",
+ "when": "2026-12-12T17:21:11.632Z",
+ "bytesByHost": {
+  "127.0.0.1:5288": 1071004,
+  "cdn.jsdelivr.net": 0
+ },
+ "loadMs": 2506,
+ "crossOriginIsolated": false,
+ "hw": 10,
+ "cold": {
+  "ttfaMs": 286,
+  "g2pMs": 1,
+  "modelMs": 285,
+  "maxRafGapMs": 32,
+  "longTaskMs": 0
+ },
+ "warm": {
+  "T1": {
+   "ttfaMsP50": 213,
+   "ttfaMsMax": 246,
+   "g2pMsP50": 0,
+   "modelMsP50": 213,
+   "audioS": 3.33,
+   "rtfP50": 0.064,
+   "longTasksMax": 0,
+   "longTaskMsMax": 0,
+   "maxRafGapMs": 19
+  },
+  "T3whole": {
+   "ttfaMsP50": 395,
+   "ttfaMsMax": 422,
+   "g2pMsP50": 0,
+   "modelMsP50": 394,
+   "audioS": 7,
+   "rtfP50": 0.056,
+   "longTasksMax": 0,
+   "longTaskMsMax": 0,
+   "maxRafGapMs": 19
+  },
+  "T3first": {
+   "ttfaMsP50": 213,
+   "ttfaMsMax": 230,
+   "g2pMsP50": 0,
+   "modelMsP50": 213,
+   "audioS": 3.05,
+   "rtfP50": 0.07,
+   "longTasksMax": 0,
+   "longTaskMsMax": 0,
+   "maxRafGapMs": 18
+  }
+ },
+ "phonemes": {
+  "T1": [
+   "\u02c8I \u02c8\u00e6d\u1d7bd \u00f0\u0259 w\u02c8I\u0259\u0279l\u0259s k\u02c8ib\u02cc\u0254\u0279d t\u02c8u j\u02c8\u0254\u0279 k\u02c8\u0251\u0279t."
+  ],
+  "T3": [
+   "\u02c8I f\u02c8Wnd \u03b8\u0279\u02c8i l\u02c8\u00e6pt\u02cc\u0251ps \u02c8\u0251n \u00f0\u02c8\u026as p\u02c8A\u02a4. \u00f0\u0259 \u02a7\u02c8ip\u0259st w\u02c8\u028cn h\u02c8\u00e6z \u0259 f\u02c8\u0254\u0279t\u02c8in \u02c8\u026an\u02a7 sk\u0279\u02c8in. d\u02c8u j\u02c8u w\u02c8\u0251nt m\u02c8i t\u02c8u \u02c8Op\u0259n \u02c8\u026at?"
+  ]
+ },
+ "missing": [],
+ "loadAvgAfter": [
+  4.9,
+  17.0,
+  27.1
+ ]
+}

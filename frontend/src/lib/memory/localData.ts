@@ -16,7 +16,7 @@ export const PERSONAL_IDB = [
 /** localStorage / sessionStorage key prefixes owned by the widget (host-page keys are never touched). */
 export const OWNED_PREFIXES = ["eo_", "g4_"] as const;
 /** Model weights (not personal). Deleted only when the user also asks to remove downloaded models. */
-export const MODEL_CACHES = ["gemma4-agent-models-v1", "transformers-cache", "webllm/model", "webllm/config", "webllm/wasm"] as const;
+export const MODEL_CACHES = ["gemma4-agent-models-v1", "transformers-cache", "webllm/model", "webllm/config", "webllm/wasm", "eo-tts-kitten"] as const;
 
 function ownedKeys(s: Storage | undefined): string[] {
   if (!s) return [];
