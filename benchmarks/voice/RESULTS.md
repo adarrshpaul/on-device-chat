@@ -42,9 +42,9 @@ Notes:
 | V3 largest gap <= 200 ms | PASS 19 ms | PASS 83 ms | FAIL 10 s | FAIL 1.3 s |
 | V4 download <= 100 MB | PASS about 27 MB | FAIL 326 MB | PASS 93 MB | PASS |
 | V5 licence allows Apache-2.0 distribution | PASS (model Apache-2.0, ORT MIT, lexicon from the model repo) | NOT DECIDED: `phonemizer` contains eSpeak NG, GPL-3.0 | same as left | PASS |
-| V6 user approves the sound | WAITING | WAITING | - | - |
+| V6 user approves the sound | PASS (user, 2026-12-12) | not asked (failed V4) | - | - |
 
-Result: only KittenTTS 2 nano int8 on WebGPU can pass. It needs V6, and the first-use cold call must be fixed by a
+Result: only KittenTTS 2 nano int8 on WebGPU passes. The user approved the sound (V6) on 2026-12-12, and the first-use cold call must be fixed by a
 warm-up call during load (then measured again).
 
 ### What the KittenTTS samples are
