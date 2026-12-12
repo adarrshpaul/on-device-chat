@@ -250,6 +250,8 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
     startVoiceLoop,
     stopVoiceLoop,
     isLocalTTS,
+    speechEngine,
+    voiceNote,
     executeDirectAction,
     runSavedWorkflow,
     executeBatchProposal,
@@ -1208,6 +1210,8 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
                 onStartVoiceLoop={startVoiceLoop}
                 onStopVoiceLoop={stopVoiceLoop}
                 isLocalTTS={isLocalTTS}
+                speechEngine={speechEngine}
+                voiceNote={voiceNote}
               />
             </>
           )}

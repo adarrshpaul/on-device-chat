@@ -1,0 +1,84 @@
+{
+ "when": "2026-12-12T17:11:43.351Z",
+ "loadAvg": [
+  46.3,
+  57.5,
+  40.5
+ ],
+ "cores": 10,
+ "browser": "Google Chrome (channel chrome), headed",
+ "calls": [
+  {
+   "text": "Ready.",
+   "phonemeChars": 6,
+   "newLength": true,
+   "ms": 338
+  },
+  {
+   "text": "I added the wireless keyboard to your cart.",
+   "phonemeChars": 45,
+   "newLength": true,
+   "ms": 281
+  },
+  {
+   "text": "Done.",
+   "phonemeChars": 5,
+   "newLength": true,
+   "ms": 272
+  },
+  {
+   "text": "The cheapest one has a fourteen inch screen.",
+   "phonemeChars": 44,
+   "newLength": true,
+   "ms": 250
+  },
+  {
+   "text": "Do you want me to open it?",
+   "phonemeChars": 32,
+   "newLength": true,
+   "ms": 231
+  },
+  {
+   "text": "I found three laptops on this page.",
+   "phonemeChars": 38,
+   "newLength": true,
+   "ms": 265
+  },
+  {
+   "text": "Your cart has two items.",
+   "phonemeChars": 27,
+   "newLength": true,
+   "ms": 249
+  },
+  {
+   "text": "I could not find a search box on this page.",
+   "phonemeChars": 47,
+   "newLength": true,
+   "ms": 275
+  },
+  {
+   "text": "Okay, opening the second result now.",
+   "phonemeChars": 38,
+   "newLength": false,
+   "ms": 246
+  },
+  {
+   "text": "The headphones cost forty nine dollars.",
+   "phonemeChars": 39,
+   "newLength": true,
+   "ms": 239
+  },
+  {
+   "text": "I added the wireless keyboard to your cart.",
+   "phonemeChars": 45,
+   "newLength": false,
+   "ms": 268
+  },
+  {
+   "text": "Do you want me to open it?",
+   "phonemeChars": 32,
+   "newLength": false,
+   "ms": 200
+  }
+ ]
+}

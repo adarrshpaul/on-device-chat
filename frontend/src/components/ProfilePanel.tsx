@@ -9,6 +9,7 @@ import { MODEL_REGISTRY, formatSize } from "../lib/modelRegistry";
 import { liquidDecisionModel } from "../lib/liquidDecisionModel";
 import { semanticOn, semanticCount, wipeSemantic } from "../lib/memory/semanticRecall";
 import { grantModel, resetDecision } from "../lib/permissions";
+import { disableNaturalVoice, enableNaturalVoice, getNaturalVoiceState, naturalVoiceOn, naturalVoiceSupported, onNaturalVoiceState } from "../lib/tts/naturalVoice";
 
 interface Props { onRunRoutine: (goal: string) => void }
 
@@ -160,6 +161,7 @@ export const ProfilePanel: React.FC<Props> = ({ onRunRoutine }) => {
           <h3 className="text-[13px] font-semibold text-white">Your data</h3>
           <SemanticRow btn={btn} profileId={active.id} />
           <LiquidRow btn={btn} />
+          <NaturalVoiceRow btn={btn} />
           <div className="flex flex-wrap gap-2">
             <button className={btn} onClick={act(async () => download(`edgeoperator-profile-${active.name}.json`, await exportProfile(active.id)), "Profile exported.")}>Export profile</button>
             <label className={`${btn} inline-flex items-center`}>
@@ -218,6 +220,25 @@ const LiquidRow: React.FC<{ btn: string }> = ({ btn }) => {
       {on
         ? <button className={btn} onClick={() => { disableLiquid(); force((n) => n + 1); }}>Turn off</button>
         : <button className={btn} onClick={() => { enableLiquid().catch(() => undefined); force((n) => n + 1); }}>Turn on</button>}
+    </div>
+  );
+};
+
+/** On/off for the opt-in natural voice (KittenTTS 2 nano, only on devices with WebGPU). Default off. */
+const NaturalVoiceRow: React.FC<{ btn: string }> = ({ btn }) => {
+  const [gpu, setGpu] = useState<boolean | null>(null);
+  const [st, setSt] = useState(getNaturalVoiceState());
+  const [, force] = useState(0);
+  useEffect(() => { naturalVoiceSupported().then(setGpu); return onNaturalVoiceState(setSt); }, []);
+  if (!gpu) return null;
+  const m = MODEL_REGISTRY["kitten-tts"]; const on = naturalVoiceOn();
+  const status = !on ? "Off" : st.status === "ready" ? "On, loaded" : st.status === "loading" ? "Downloading" : st.status === "error" ? `Error: ${st.error}` : "On";
+  return (
+    <div data-testid="natural-voice-row" className="flex flex-wrap items-center gap-2 text-[12.5px] text-gray-200">
+      <span>Natural voice for spoken replies ({m.name}, {formatSize(m.sizeMB)}, {m.license}): <b data-testid="natural-voice-status">{status}</b></span>
+      {on
+        ? <button className={btn} onClick={async () => { await disableNaturalVoice(); force((n) => n + 1); }}>Turn off</button>
+        : <button className={btn} onClick={() => { enableNaturalVoice().catch(() => undefined).finally(() => force((n) => n + 1)); }}>Turn on</button>}
     </div>
   );
 };

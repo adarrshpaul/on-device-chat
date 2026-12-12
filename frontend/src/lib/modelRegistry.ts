@@ -7,7 +7,7 @@
 
 import { ModelTier } from "./types";
 
-export type ModelId = "liquid-lfm3" | "minilm" | "minilm-memory" | "smollm2" | "gemma2-webllm" | "whisper-tiny";
+export type ModelId = "liquid-lfm3" | "minilm" | "minilm-memory" | "smollm2" | "gemma2-webllm" | "whisper-tiny" | "kitten-tts";
 
 export interface ModelEntry {
   id: ModelId;
@@ -69,6 +69,17 @@ export const MODEL_REGISTRY: Record<ModelId, ModelEntry> = {
     runsOn: "This browser (WebGPU)",
     source: "Hugging Face · mlc-ai/gemma-2-2b-it-q4f16_1-MLC",
     license: "Gemma Terms of Use",
+  },
+  "kitten-tts": {
+    id: "kitten-tts",
+    name: "KittenTTS 2 nano (English)",
+    purpose: "Natural voice: reads replies aloud with a more natural voice than the browser's",
+    // HF files 26.0 MB (kitten_tts_2_nano_en.onnx 17.4 + voices_en.npz 5.2 + g2p/cmu_misaki_us.json 3.4; 23.6 MB on the
+    // wire, measured) + onnxruntime-web from jsDelivr 3.5 MB when no other model loaded it. benchmarks/voice/RESULTS.md
+    sizeMB: 27,
+    runsOn: "This browser (WebGPU)",
+    source: "Hugging Face · KittenML/kitten-tts-2-nano",
+    license: "Apache-2.0",
   },
   "whisper-tiny": {
     id: "whisper-tiny",

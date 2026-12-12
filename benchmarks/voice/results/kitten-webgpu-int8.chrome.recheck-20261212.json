@@ -1,0 +1,63 @@
+{
+ "engine": "kitten:webgpu:int8",
+ "when": "2026-12-12T17:10:58.008Z",
+ "bytesByHost": {
+  "127.0.0.1:5288": 2006166,
+  "cdn.jsdelivr.net": 0
+ },
+ "loadMs": 2553,
+ "crossOriginIsolated": false,
+ "hw": 10,
+ "cold": {
+  "ttfaMs": 268,
+  "g2pMs": 1,
+  "modelMs": 265,
+  "maxRafGapMs": 18,
+  "longTaskMs": 0
+ },
+ "warm": {
+  "T1": {
+   "ttfaMsP50": 257,
+   "ttfaMsMax": 270,
+   "g2pMsP50": 0,
+   "modelMsP50": 257,
+   "audioS": 3.33,
+   "rtfP50": 0.077,
+   "longTasksMax": 0,
+   "longTaskMsMax": 0,
+   "maxRafGapMs": 19
+  },
+  "T3whole": {
+   "ttfaMsP50": 468,
+   "ttfaMsMax": 501,
+   "g2pMsP50": 0,
+   "modelMsP50": 467,
+   "audioS": 7,
+   "rtfP50": 0.067,
+   "longTasksMax": 0,
+   "longTaskMsMax": 0,
+   "maxRafGapMs": 35
+  },
+  "T3first": {
+   "ttfaMsP50": 250,
+   "ttfaMsMax": 260,
+   "g2pMsP50": 0,
+   "modelMsP50": 250,
+   "audioS": 3.05,
+   "rtfP50": 0.082,
+   "longTasksMax": 0,
+   "longTaskMsMax": 0,
+   "maxRafGapMs": 19
+  }
+ },
+ "phonemes": {
+  "T1": [
+   "\u02c8I \u02c8\u00e6d\u1d7bd \u00f0\u0259 w\u02c8I\u0259\u0279l\u0259s k\u02c8ib\u02cc\u0254\u0279d t\u02c8u j\u02c8\u0254\u0279 k\u02c8\u0251\u0279t."
+  ],
+  "T3": [
+   "\u02c8I f\u02c8Wnd \u03b8\u0279\u02c8i l\u02c8\u00e6pt\u02cc\u0251ps \u02c8\u0251n \u00f0\u02c8\u026as p\u02c8A\u02a4. \u00f0\u0259 \u02a7\u02c8ip\u0259st w\u02c8\u028cn h\u02c8\u00e6z \u0259 f\u02c8\u0254\u0279t\u02c8in \u02c8\u026an\u02a7 sk\u0279\u02c8in. d\u02c8u j\u02c8u w\u02c8\u0251nt m\u02c8i t\u02c8u \u02c8Op\u0259n \u02c8\u026at?"
+  ]
+ },
+ "missing": [],
+ "note": "Rerun of run_tts.mjs on 2026-12-12 22:40 IST while the Mac had load average 58-70 (10 cores; other sessions running). Not comparable with the 2026-12-10 run except as a same-load reference."
+}

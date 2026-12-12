@@ -16,7 +16,16 @@
  *    - Can be stopped at any time by saying "stop" or clicking the ✕ button.
  *
  * Follows Rule §7: Never pretends a cloud voice is on-device; localService flag is checked and surfaced.
+ *
+ * Opt-in "Natural voice" (tts/naturalVoice.ts, KittenTTS 2 nano on WebGPU): used only when the user turned it on.
+ * When it cannot speak a reply (not loaded, error, or a word it cannot say), the browser voice speaks it and
+ * onSpeechNote says why.
  */
+
+import { MissingWordsError, naturalVoiceOn, speakNatural, stopNaturalSpeech } from "./tts/naturalVoice";
+
+/** Which voice spoke the last reply. */
+export type SpeechEngine = "natural" | "browser";
 
 export type VoiceLoopState = "idle" | "listening" | "thinking" | "speaking" | "error";
 
@@ -25,6 +34,8 @@ export interface VoiceConversationConfig {
   onAudioLevel?: (level: number) => void;
   onInterimTranscript?: (text: string) => void;
   onUserSpoke?: (finalQuery: string) => Promise<string | void>; // Triggered on auto-send; returns assistant response
+  /** Why the natural voice did not speak a reply (the browser voice spoke it instead). */
+  onSpeechNote?: (note: string) => void;
 }
 
 export class VoiceConversationManager {
@@ -46,6 +57,10 @@ export class VoiceConversationManager {
   private currentUtterance: SpeechSynthesisUtterance | null = null;
   private preferredVoice: SpeechSynthesisVoice | null = null;
   private isVoiceLocal: boolean = false;
+  private lastEngine: SpeechEngine = "browser";
+  private naturalActive = false;
+  /** Increments on every natural speak() and on cancel; an older call that sees a newer value was stopped or replaced. */
+  private naturalToken = 0;
 
   constructor(config: VoiceConversationConfig = {}) {
     this.config = config;
@@ -65,7 +80,12 @@ export class VoiceConversationManager {
   }
 
   public isLocalTTS(): boolean {
-    return this.isVoiceLocal;
+    return this.lastEngine === "natural" || this.isVoiceLocal;
+  }
+
+  /** "natural" when the opt-in KittenTTS voice spoke (or is speaking) the last reply, else "browser". */
+  public getSpeechEngine(): SpeechEngine {
+    return this.lastEngine;
   }
 
   private setState(state: VoiceLoopState, details?: string) {
@@ -274,6 +294,37 @@ export class VoiceConversationManager {
       return;
     }
 
+    if (naturalVoiceOn()) {
+      const token = ++this.naturalToken;
+      this.naturalActive = true;
+      this.lastEngine = "natural";
+      try {
+        await speakNatural(cleanText, 1.05);
+        // cancelSpeaking() (barge-in or stop) or a newer speak() ran during playback.
+        const stopped = token !== this.naturalToken;
+        if (stopped) return;
+        this.naturalActive = false;
+        if (stopped) return;
+        // Same hand-back as the browser voice's onend below.
+        if (this.isLoopActive) {
+          setTimeout(() => {
+            if (this.isLoopActive && this.state !== "listening") this.startListening();
+          }, 300);
+        } else {
+          this.setState("idle");
+        }
+        return;
+      } catch (err) {
+        const stopped = token !== this.naturalToken;
+        if (stopped) return;
+        this.naturalActive = false;
+        if (this.state !== "speaking") return; // the user stopped speech while the model was loading
+        const why = err instanceof MissingWordsError ? `it cannot say "${err.words.join('", "')}"` : err instanceof Error ? err.message : String(err);
+        this.config.onSpeechNote?.(`Natural voice did not speak this reply (${why}). Your browser's voice spoke it.`);
+      }
+    }
+    this.lastEngine = "browser";
+
     return new Promise((resolve) => {
       const utterance = new SpeechSynthesisUtterance(cleanText);
       this.currentUtterance = utterance;
@@ -315,6 +366,11 @@ export class VoiceConversationManager {
   }
 
   public cancelSpeaking(): void {
+    if (this.naturalActive) {
+      this.naturalActive = false;
+      this.naturalToken++;
+      stopNaturalSpeech();
+    }
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       if (this.currentUtterance) {
         window.speechSynthesis.cancel();
