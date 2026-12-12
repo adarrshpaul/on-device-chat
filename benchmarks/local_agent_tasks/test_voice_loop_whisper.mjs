@@ -1,5 +1,7 @@
-// Hands-free voice loop with on-device Whisper, end to end in Chromium with a fake microphone.
-// The fake mic plays <wav> in a loop (1.5 s silence, the spoken goal, 8 s silence). Checks:
+// Hands-free voice loop with on-device Whisper, end to end in Chromium.
+// getUserMedia is replaced by a Web Audio stream that plays <wav> in a loop (1.5 s silence, the spoken goal, 8 s
+// silence). Chromium's --use-fake-device-for-media-stream hung on this Mac (2026-12-12), so the real mic device is NOT
+// tested; everything after it is (level gate, Whisper on WebGPU, sending, speaking). Checks:
 //   1 the mic button asks "How should I listen?" before any audio is captured
 //   2 "On this device" loads Whisper and the voice bar says "Whisper on this device"
 //   3 the spoken goal arrives as a user message, transcribed on the device (SpeechRecognition never constructed)
@@ -12,17 +14,23 @@ if (!profileDir || !wav) { console.error("usage: test_voice_loop_whisper.mjs <pr
 const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".wasm": "application/wasm", ".json": "application/json" };
 const ctx = await chromium.launchPersistentContext(profileDir, {
   headless: true, viewport: { width: 1280, height: 900 }, permissions: ["microphone"],
-  args: ["--enable-unsafe-webgpu", "--enable-features=Vulkan,WebGPU", "--use-angle=metal", "--use-fake-ui-for-media-stream",
-    "--use-fake-device-for-media-stream", `--use-file-for-fake-audio-capture=${path.resolve(wav)}`, "--autoplay-policy=no-user-gesture-required"],
+  args: ["--enable-unsafe-webgpu", "--enable-features=Vulkan,WebGPU", "--use-angle=metal", "--autoplay-policy=no-user-gesture-required"],
 });
 await ctx.route(BASE + "/**", (route) => {
   const u = decodeURIComponent(new URL(route.request().url()).pathname);
+  if (u === "/__test-audio.wav") return route.fulfill({ status: 200, contentType: "audio/wav", body: fs.readFileSync(path.resolve(wav)) });
   const file = u.startsWith("/widget/") ? path.join(DIST, u.slice(8)) : path.join(FX, u.endsWith("/") ? u + "index.html" : u);
   if (!fs.existsSync(file) || !(file.startsWith(DIST) || file.startsWith(FX))) return route.fulfill({ status: 404, body: "" });
   return route.fulfill({ status: 200, contentType: types[path.extname(file)] || "application/octet-stream", body: fs.readFileSync(file) });
 });
 await ctx.addInitScript(() => {
-  window.__speaks = []; window.__recognitions = 0;
+  window.__speaks = []; window.__recognitions = 0; window.__gum = 0;
+  navigator.mediaDevices.getUserMedia = async () => {
+    window.__gum++;
+    const ctx = new AudioContext(); const buf = await ctx.decodeAudioData(await (await fetch("/__test-audio.wav")).arrayBuffer());
+    const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; const dest = ctx.createMediaStreamDestination();
+    src.connect(dest); src.start(); return dest.stream;
+  };
   const speak = window.speechSynthesis?.speak?.bind(window.speechSynthesis);
   if (speak) window.speechSynthesis.speak = (u) => { window.__speaks.push({ t: Date.now(), text: String(u.text).slice(0, 80) }); return speak(u); };
   for (const k of ["SpeechRecognition", "webkitSpeechRecognition"]) {
@@ -72,7 +80,7 @@ try {
   checks.webgpu = await p.evaluate(async () => Boolean(await navigator.gpu?.requestAdapter())).catch(() => "n/a");
   await p.screenshot({ path: path.join(here, "results/voice-loop-whisper-fail.png") }).catch(() => {});
 }
-checks.pageErrors = errors.slice(0, 3); checks.logs = logs.slice(0, 15);
+checks.getUserMediaCalls = await p.evaluate(() => window.__gum).catch(() => -1); checks.pageErrors = errors.slice(0, 3); checks.logs = logs.slice(0, 15);
 checks.messages = await p.evaluate(() => [...document.querySelectorAll("[data-g4-widget] [data-role], [data-g4-widget] .g4-msg, [data-g4-widget] [class*=message]")].map((e) => e.innerText.replace(/\s+/g, " ").slice(0, 120)).slice(-6)).catch(() => []);
 checks.speaksAll = await p.evaluate(() => window.__speaks).catch(() => []);
 const pass = checks.promptShown && /Whisper on this device/.test(checks.listenLabel || "") && checks.userMessage?.length > 0 && checks.speaksFirstReply === 1 && checks.recognitionsConstructed === 0 && !checks.error;

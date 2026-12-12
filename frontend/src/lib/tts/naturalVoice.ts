@@ -11,10 +11,10 @@
  *   slower. See benchmarks/voice/RESULTS.md. The text front end is a simplified one
  *   (see kittenEngine.ts), so pronunciation is not the official KittenML pipeline's.
  */
-import { MODEL_REGISTRY, formatSize } from "../modelRegistry";
-import { ask, grantModel, hasModelConsent, isAirgap, resetDecision } from "../permissions";
-import { splitSentences } from "./audioUtil";
-import { KITTEN_CACHE, KittenEngine } from "./kittenEngine";
+import { MODEL_REGISTRY, formatSize } from "../modelRegistry.ts";
+import { ask, grantModel, hasModelConsent, isAirgap, resetDecision } from "../permissions.ts";
+import { splitSentences } from "./audioUtil.ts";
+import { KITTEN_CACHE, KittenEngine } from "./kittenEngine.ts";
 
 export type NaturalVoiceStatus = "idle" | "loading" | "ready" | "error";
 export interface NaturalVoiceState {
@@ -23,8 +23,10 @@ export interface NaturalVoiceState {
 }
 
 export class MissingWordsError extends Error {
-  constructor(readonly words: string[]) {
+  readonly words: string[];
+  constructor(words: string[]) {
     super(`Natural voice cannot say: ${words.join(", ")}`);
+    this.words = words;
     this.name = "MissingWordsError";
   }
 }

@@ -25,8 +25,8 @@
  * onSpeechNote says why.
  */
 
-import { transcribe } from "./whisperAsr";
-import { MissingWordsError, naturalVoiceOn, speakNatural, stopNaturalSpeech } from "./tts/naturalVoice";
+import { transcribe } from "./whisperAsr.ts";
+import { MissingWordsError, naturalVoiceOn, speakNatural, stopNaturalSpeech } from "./tts/naturalVoice.ts";
 
 /** Which voice spoke the last reply. */
 export type SpeechEngine = "natural" | "browser";

@@ -5,7 +5,7 @@
  * Sizes were read from the Hugging Face file listings on 2026-11-01 for the exact files each loader requests.
  */
 
-import { ModelTier } from "./types";
+import { ModelTier } from "./types.ts";
 
 export type ModelId = "liquid-lfm3" | "minilm" | "minilm-memory" | "smollm2" | "gemma2-webllm" | "whisper-tiny" | "kitten-tts";
 

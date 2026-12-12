@@ -9,10 +9,10 @@
  *
  * Used by naturalVoice.ts (opt-in "Natural voice") and by benchmarks/voice/run_tts.mjs.
  */
-import { loadOrt } from "../modelLoader";
-import { hasModelConsent } from "../permissions";
-import { cachedFetch } from "./audioUtil";
-import { kittenG2P, readNpz, type Lexicon } from "./kittenText";
+import { loadOrt } from "../modelLoader.ts";
+import { hasModelConsent } from "../permissions.ts";
+import { cachedFetch } from "./audioUtil.ts";
+import { kittenG2P, readNpz, type Lexicon } from "./kittenText.ts";
 
 const REPO = "https://huggingface.co/KittenML/kitten-tts-2-nano/resolve/main/";
 /** Cache API store for the downloaded files (listed in memory/localData.ts MODEL_CACHES). */
@@ -35,7 +35,10 @@ export class KittenEngine {
   private vocab: Record<string, number> = {};
   private lexicon: Lexicon = {};
   private pack: { data: Float32Array; shape: number[] } | null = null;
-  constructor(readonly opts: { device: "wasm" | "webgpu"; weights: "int8" | "int4"; voice?: string }) {}
+  readonly opts: { device: "wasm" | "webgpu"; weights: "int8" | "int4"; voice?: string };
+  constructor(opts: { device: "wasm" | "webgpu"; weights: "int8" | "int4"; voice?: string }) {
+    this.opts = opts;
+  }
 
   async load(): Promise<void> {
     // Every download site checks consent itself (permissions.ts).

@@ -5,8 +5,8 @@
  * Needs the user's consent for "whisper-tiny" (permissions.ts); without it load() throws and nothing is fetched.
  * dtype is fixed to fp32 so the size shown in the permission prompt (modelRegistry: 152 MB) matches the files requested.
  */
-import { loadTransformers } from "./modelLoader";
-import { hasModelConsent } from "./permissions";
+import { loadTransformers } from "./modelLoader.ts";
+import { hasModelConsent } from "./permissions.ts";
 
 export const WHISPER_MODEL_ID = "onnx-community/whisper-tiny";
 

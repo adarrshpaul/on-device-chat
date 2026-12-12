@@ -1,0 +1,35 @@
+{
+  "when": "2026-12-12T17:33:37.170Z",
+  "pass": true,
+  "checks": {
+    "promptShown": true,
+    "listenLabel": "Whisper on this device",
+    "whisperLoadedS": 4,
+    "bar": [
+      "Listening… speak naturally Whisper on this device • Auto-sends on silence • Say \"stop\" to  | h=4px,4px,4px,4px,4px",
+      "Listening… speak naturally Whisper on this device • Auto-sends on silence • Say \"stop\" to  | h=4px,4px,4px,4px,4px",
+      "Listening… speak naturally Whisper on this device • Auto-sends on silence • Say \"stop\" to  | h=5px,4px,5px,4px,5px",
+      "Listening… speak naturally Whisper on this device • Auto-sends on silence • Say \"stop\" to  | h=4px,4px,4px,4px,4px",
+      "Thinking & grounding actions… Whisper on this device • Auto-sends on silence • Say \"stop\"  | h="
+    ],
+    "transcriptS": 5,
+    "userMessage": [
+      "What can I do on this page?"
+    ],
+    "speaksFirstReply": 1,
+    "firstSpoken": "Looking at Welcome to FixtureMart: Main sections: Shop by category Visible actio",
+    "recognitionsConstructed": 0,
+    "getUserMediaCalls": 1,
+    "pageErrors": [],
+    "logs": [],
+    "messages": [
+      "What can I do on this page? Instant Actions & Workflows Looking at Welcome to FixtureMart: • Main sections: Shop by cate"
+    ],
+    "speaksAll": [
+      {
+        "t": 1797096810354,
+        "text": "Looking at Welcome to FixtureMart: Main sections: Shop by category Visible actio"
+      }
+    ]
+  }
+}
