@@ -503,7 +503,7 @@ const MicHelp: React.FC<{ issue: MicIssue; onRetry?: () => Promise<boolean>; onT
       )}
       {refused && !busy && (
         <p data-testid="mic-still-blocked" role="status" className="text-amber-300">
-          Still blocked: your browser refused again. Change the setting first{showSteps ? ", then this closes by itself" : ""}.
+          Still blocked: your browser refused again.{showSteps ? ' Set Microphone to "Allow" in your browser and this closes by itself. If you choose "Ask", press the button again.' : " Change the setting first."}
         </p>
       )}
       <div className="flex flex-wrap gap-2">
