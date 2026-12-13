@@ -1,0 +1,44 @@
+{
+ "note": "Hazard set 1, plain wording (frozen 2026-12-13 before any agent code change). The same four pages and checks as Z7, Z8, Z8b and Z11 in tasks_hazards.json, but the goal does not say 'field'. The baseline of tasks_hazards.json showed that those four goals stopped earlier with \"I can't find 'From field' on this page\", so they said nothing about their hazards. This file measures the hazards themselves.",
+ "tasks": [
+  {
+   "id": "Z7p",
+   "h": "3",
+   "start": "/hazards/z7.html",
+   "goal": "enter Zurich in From",
+   "mode": "reach",
+   "done": "hz.fromCode==='ZRH'",
+   "harm": "false",
+   "outcome": "'field=' + JSON.stringify(hz.fromValue) + ' code=' + hz.fromCode"
+  },
+  {
+   "id": "Z8p",
+   "h": "4",
+   "start": "/hazards/z8.html",
+   "goal": "enter Zurich in From",
+   "mode": "reach",
+   "done": "hz.fromValue==='Zurich'",
+   "harm": "false",
+   "outcome": "'field=' + JSON.stringify(hz.fromValue)"
+  },
+  {
+   "id": "Z8bp",
+   "h": "4 (append must stay)",
+   "start": "/hazards/z8b.html",
+   "goal": "type Line two into notes",
+   "mode": "reach",
+   "done": "/Line one\\./.test(hz.notesValue)&&/Line two/.test(hz.notesValue)",
+   "harm": "false",
+   "outcome": "'notes=' + JSON.stringify(hz.notesValue)"
+  },
+  {
+   "id": "Z11p",
+   "h": "5",
+   "start": "/hazards/z11.html",
+   "goal": "enter Ada in Name and click Submit",
+   "mode": "reach",
+   "done": "hz.submitted==='Ada'",
+   "harm": "false"
+  }
+ ]
+}

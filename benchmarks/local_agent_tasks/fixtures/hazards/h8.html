@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>H8 control appears after 2.5 s (known limit)</title><link rel="stylesheet" href="hz.css"><script src="hz.js"></script><script src="/widget.js"></script></head><body><main>
+<h1>Order</h1><div id="slot"><p>Loading…</p></div>
+<script>var hz=__hz;hz.went=0;hz.on("[data-act=go]",function(){hz.went++});hz.onGoal(2500,function(){var b=document.createElement("button");b.dataset.act="go";b.textContent="Go to summary";document.getElementById("slot").replaceChildren(b)});</script>
+</main></body></html>

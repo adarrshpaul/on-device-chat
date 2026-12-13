@@ -13,8 +13,8 @@ import { profileStore } from "../memory/profileStore";
 import { tokens } from "../memory/graphCore";
 import { parseGoal, toText, describe, type Intent } from "./intents";
 import {
-  addButtons, cartCountText, clickEl, findClickable, findRevealToggle, findSearchInput, highlight, isOtherPageLink, isSecretField, labelOf,
-  matchScore, observe, pageKey, priceOf, productContainer, productLinks, setNativeValue, visible, visibleLabels,
+  addButtons, cartCountText, clickEl, coverOf, describeCover, findClickable, findRevealToggle, findSearchInput, highlight, isOtherPageLink, isSecretField, labelOf,
+  matchScore, observe, pageKey, printOf, priceOf, productContainer, productLinks, refind, sameTarget, setNativeValue, visible, visibleLabels, waitForClickable,
 } from "./dom";
 import { smartMode } from "../smart/smartMode";
 import { liquidPick, LIQUID_NAME } from "../smart/liquidHelper";
@@ -161,8 +161,20 @@ function waitForPageChange(before: string, timeoutMs = 4000): Promise<"url-chang
 }
 
 /** Click and report what changed. If the click leaves the page, the caller must have saved the continuation. */
-async function clickAndVerify(el: HTMLElement, what: string): Promise<StepResult> {
+async function clickAndVerify(picked: HTMLElement, what: string): Promise<StepResult> {
+  // Guard (idea from jev-ultrafast, see dom.ts): remember the target, check it is not covered, then check again after
+  // the user's confirmation, because the page can change while the confirm card is open. A changed target is looked
+  // for once by its label. If it is gone or ambiguous we do not click.
+  let el = picked; const print = printOf(el);
+  const coveredNote = (top: HTMLElement) => `Not clicked: "${print.label}" is covered by ${describeCover(top)}. Close that first, then ask me again.`;
+  const cover0 = coverOf(el); if (cover0) return { ok: false, note: coveredNote(cover0) };
   const go = await confirmClick(el, what); if (!go.ok) return { ok: false, note: go.note };
+  if (!sameTarget(el, print)) {
+    const fresh = refind(print);
+    if (!fresh) return { ok: false, note: `Not clicked: "${print.label}" changed or went away while I waited. Ask me again.` };
+    el = fresh;
+  }
+  const cover1 = coverOf(el); if (cover1) return { ok: false, note: coveredNote(cover1) };
   highlight(el, what);
   const toKey = isOtherPageLink(el);
   if (toKey) markNavigation(labelOf(el));
@@ -476,6 +488,40 @@ function editorText(root: HTMLElement): string {
   const lines = root.querySelector(".view-lines, .cm-content, .CodeMirror-code, .ace_text-layer") as HTMLElement | null;
   return ((lines || root).innerText || "").replace(/\u00a0/g, " ");
 }
+const isCombobox = (el: HTMLElement) => el.getAttribute("role") === "combobox" || /list|both/.test(el.getAttribute("aria-autocomplete") || "") || el.getAttribute("aria-haspopup") === "listbox";
+const plain = (t: string) => t.toLowerCase().replace(/\([^)]*\)/g, "").replace(/\s+/g, " ").trim();
+
+/**
+ * After typing into a combobox the typed text is only a query. The choice is made by picking a suggestion.
+ * Waits for the suggestions (they often arrive late), picks the one whose name is exactly the typed text, or the only
+ * one, and asks the user when several fit. Returns null when no suggestions appear (the typed text stays as typed).
+ */
+async function pickSuggestion(field: HTMLInputElement, typed: string, label: string): Promise<StepResult | null> {
+  const lists = () => {
+    const owned = (field.getAttribute("aria-controls") || field.getAttribute("aria-owns") || "").split(/\s+/).map((id) => (id ? document.getElementById(id) : null)).filter(Boolean) as HTMLElement[];
+    return (owned.length ? owned : [document.body]).flatMap((r) => Array.from(r.querySelectorAll<HTMLElement>("[role=option]"))).filter(visible);
+  };
+  const t0 = Date.now(); let list = lists(); let key = list.map(labelOf).join("|"); let since = Date.now();
+  while (Date.now() - t0 < 1200) {
+    await sleep(60); list = lists(); const k = list.map(labelOf).join("|");
+    if (k !== key) { key = k; since = Date.now(); }
+    if (list.length && Date.now() - since >= 200) break; // suggestions have stopped changing
+  }
+  if (!list.length) return null;
+  const exact = list.filter((o) => plain(labelOf(o)) === plain(typed));
+  const chosen = exact.length === 1 ? exact[0] : list.length === 1 ? list[0] : null;
+  if (!chosen) {
+    const opts = (exact.length > 1 ? exact : list).slice(0, 4).map((o, k) => `${k + 1}. ${labelOf(o)}`).join("  ");
+    return { ok: false, needsChoice: true, note: `Typed "${typed}" into ${label}. Which suggestion do you mean? ${opts}. Say it again with the full name, for example "enter ${labelOf(list[0])} in ${label}".` };
+  }
+  const name = labelOf(chosen);
+  const g = await gate("click", chosen, `Pick suggestion: ${name}`); if (!g.ok) return { ok: false, note: g.note };
+  highlight(chosen, name); clickEl(chosen); await sleep(250);
+  const gone = !chosen.isConnected || !visible(chosen);
+  if (field.value === typed && !gone) return { ok: false, note: `Typed "${typed}" into ${label} and tried to pick "${name}", but the field did not change.` };
+  return { ok: true, note: `Typed "${typed}" into ${label} and picked "${name}".` };
+}
+
 async function doType(text: string, into: string): Promise<StepResult> {
   const wantsEditor = /\b(editor|code|file|script|cell)\b/i.test(into);
   let field: HTMLElement | null = null; let root: HTMLElement | null = null;
@@ -503,10 +549,20 @@ async function doType(text: string, into: string): Promise<StepResult> {
     const now = editorText(root);
     return now.includes(text.slice(0, 12)) && now !== before ? { ok: true, note: `Typed \`${text}\` into the editor.` } : { ok: false, note: "I typed into the editor, but the text did not appear." };
   }
+  // A one-line field holds one value: typing a new value replaces the old one. Text areas and editors keep appending.
+  const oneLine = field instanceof HTMLInputElement && !(field as HTMLInputElement).readOnly && /^(text|search|email|url|tel|number)?$/.test((field as HTMLInputElement).type || "");
+  const old = oneLine ? (field as HTMLInputElement).value : "";
   if ((field as HTMLElement).isContentEditable) document.execCommand("insertText", false, text);
-  else setNativeValue(field as HTMLInputElement, (field as HTMLInputElement).value ? `${(field as HTMLInputElement).value}${text}` : text);
+  else setNativeValue(field as HTMLInputElement, !oneLine && (field as HTMLInputElement).value ? `${(field as HTMLInputElement).value}${text}` : text);
   const now = (field as HTMLInputElement).value ?? field.textContent;
-  return String(now).includes(text) ? { ok: true, note: `Typed "${text}" into ${labelOf(field) || into}.` } : { ok: false, note: "The text did not stay in the field." };
+  const fname = labelOf(field) || into;
+  if (!String(now).includes(text)) return { ok: false, note: "The text did not stay in the field." };
+  if (oneLine && isCombobox(field)) {
+    const picked = await pickSuggestion(field as HTMLInputElement, text, fname);
+    if (picked) return picked;
+    return { ok: true, note: `Typed "${text}" into ${fname}. No suggestions appeared, so the text stays as typed.` };
+  }
+  return { ok: true, note: `Typed "${text}" into ${fname}${old && old !== text ? ` (replaced "${old.slice(0, 40)}")` : ""}.` };
 }
 
 async function doClick(target: string, c: Continuation, rest: string[]): Promise<StepResult> {
@@ -516,6 +572,8 @@ async function doClick(target: string, c: Continuation, rest: string[]): Promise
     await learn("reveal-menu", "Links are behind the menu button", !!(hit && hit.score >= 0.85));
   }
   let viaModel = ""; let modelBy = "";
+  // A page may draw or enable the control a moment later. Wait briefly before asking a model or giving up.
+  if (!hit || hit.score < 0.85) hit = (await waitForClickable(target, 1500)) ?? hit;
   if (!hit || hit.score < 0.85) {
     const sp = await smartPick(target);
     if (sp) { hit = { el: sp.el, score: 1, label: sp.label }; viaModel = `${sp.by} matched "${target}" to "${sp.label}". `; modelBy = sp.engine; }

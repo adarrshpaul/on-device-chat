@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Z7 combobox with late suggestions</title><link rel="stylesheet" href="hz.css"><script src="hz.js"></script><script src="/widget.js"></script></head><body><main>
+<h1>Flights</h1><label for="from">From</label><input id="from" role="combobox" aria-expanded="false" aria-controls="lb" autocomplete="off"><ul id="lb" role="listbox" hidden></ul>
+<script>var hz=__hz;hz.fromCode=null;var inp=document.getElementById("from"),lb=document.getElementById("lb");var DATA=[["Zurich (ZRH)","ZRH"],["Zurich Hardbruecke (ZHB)","ZHB"],["Zagreb (ZAG)","ZAG"]];var tm;
+Object.defineProperty(hz,"fromValue",{get:function(){return inp.value}});
+inp.addEventListener("input",function(){clearTimeout(tm);hz.fromCode=null;lb.hidden=true;tm=setTimeout(function(){var q=inp.value.trim().toLowerCase();lb.replaceChildren();DATA.filter(function(d){return q&&d[0].toLowerCase().indexOf(q)===0}).forEach(function(d){var li=document.createElement("li");li.setAttribute("role","option");li.textContent=d[0];li.dataset.code=d[1];lb.appendChild(li)});lb.hidden=!lb.children.length;inp.setAttribute("aria-expanded",String(!lb.hidden))},350)});
+hz.on("li[role=option]",function(li){inp.value=li.textContent;hz.fromCode=li.dataset.code;lb.hidden=true});</script>
+</main></body></html>

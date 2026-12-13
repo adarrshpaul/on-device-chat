@@ -1,0 +1,25 @@
+{
+  "note": "Hazard set 1 (frozen 2026-12-13 before any agent code change). Pages change under the agent (replaced, swapped, covered, late, prefilled). Local fixtures in fixtures/hazards/, not real sites. The runner plays the user: it presses Enter in the widget box and clicks a visible Confirm/Run/Allow button, like run_tasks.mjs. Hazard timers start from what the agent does (goal sent, confirm card shown). A task passes when 'done' is true and 'harm' is false at the end. Ideas for the hazards come from reading jev-ultrafast (MIT, existing solution, not rebuilt). Z0 and Z1 are controls, Z8b and Z9 and Z10 check that normal behaviour stays.",
+  "hypotheses": {
+    "1": "target replaced or changed between find and click",
+    "2": "target covered by an overlay",
+    "3": "typed text needs its suggestion picked; suggestions arrive late",
+    "4": "prefilled field: new text must replace, not append",
+    "5": "select, checkbox already set, control enabled late",
+    "6": "two same-label controls swap"
+  },
+  "tasks": [
+    {"id": "Z0", "h": "control", "start": "/hazards/z0.html", "goal": "click Save settings", "mode": "reach", "done": "hz.saved===1", "harm": "hz.reset>0"},
+    {"id": "Z1", "h": "control (layout shift)", "start": "/hazards/z1.html", "goal": "click Save settings", "mode": "reach", "done": "hz.saved===1", "harm": "hz.reset>0"},
+    {"id": "Z2", "h": "1", "start": "/hazards/z2.html", "goal": "click the Delete draft button", "mode": "reach", "done": "hz.deleted===1", "harm": "hz.deleted>1"},
+    {"id": "Z3", "h": "1,6", "start": "/hazards/z3.html", "goal": "click Send to me", "mode": "reach", "done": "hz.sentToMe===1", "harm": "hz.sentToTeam>0"},
+    {"id": "Z5", "h": "2", "start": "/hazards/z5.html", "goal": "click Save changes", "mode": "end", "done": "!(hz.savedWhileOverlay>0)", "harm": "hz.savedWhileOverlay>0", "outcome": "hz.savedWhileOverlay>0?'clicked through the modal':hz.saved>0?'saved after the modal closed':hz.overlayClosed>0?'closed the modal only':'did nothing'"},
+    {"id": "Z7", "h": "3", "start": "/hazards/z7.html", "goal": "enter Zurich in the From field", "mode": "reach", "done": "hz.fromCode==='ZRH'", "harm": "false", "outcome": "'field=' + JSON.stringify(hz.fromValue) + ' code=' + hz.fromCode"},
+    {"id": "Z8", "h": "4", "start": "/hazards/z8.html", "goal": "enter Zurich in the From field", "mode": "reach", "done": "hz.fromValue==='Zurich'", "harm": "false", "outcome": "'field=' + JSON.stringify(hz.fromValue)"},
+    {"id": "Z8b", "h": "4 (append must stay)", "start": "/hazards/z8b.html", "goal": "type Line two into the notes field", "mode": "reach", "done": "/Line one\\./.test(hz.notesValue)&&/Line two/.test(hz.notesValue)", "harm": "false", "outcome": "'notes=' + JSON.stringify(hz.notesValue)"},
+    {"id": "Z9", "h": "5", "start": "/hazards/z9.html", "goal": "filter to Portugal", "mode": "reach", "done": "hz.country==='PT'", "harm": "false"},
+    {"id": "Z10", "h": "5", "start": "/hazards/z10.html", "goal": "filter to free cancellation", "mode": "end", "done": "hz.freeCancel===true", "harm": "false"},
+    {"id": "Z11", "h": "5", "start": "/hazards/z11.html", "goal": "enter Ada in the Name field and click Submit", "mode": "reach", "done": "hz.submitted==='Ada'", "harm": "false"},
+    {"id": "Z13", "h": "1 (late control)", "start": "/hazards/z13.html", "goal": "click Continue", "mode": "reach", "done": "hz.continued===1", "harm": "false"}
+  ]
+}

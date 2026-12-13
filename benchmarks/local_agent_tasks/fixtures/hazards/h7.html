@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>H7 control enabled after 1.2 s</title><link rel="stylesheet" href="hz.css"><script src="hz.js"></script><script src="/widget.js"></script></head><body><main>
+<h1>Order</h1><button id="rv" data-act="rv" disabled>Continue to review</button>
+<script>var hz=__hz;hz.reviewed=0;hz.on("[data-act=rv]",function(b){if(!b.disabled)hz.reviewed++});hz.onGoal(1200,function(){document.getElementById("rv").disabled=false});</script>
+</main></body></html>

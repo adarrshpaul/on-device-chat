@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Z11 control enabled late</title><link rel="stylesheet" href="hz.css"><script src="hz.js"></script><script src="/widget.js"></script></head><body><main>
+<h1>Sign up</h1><label for="name">Name</label><input id="name" type="text"><button id="go" data-act="go" disabled>Submit</button>
+<script>var hz=__hz;hz.submitted=null;var n=document.getElementById("name"),g=document.getElementById("go"),tm;
+n.addEventListener("input",function(){g.disabled=true;clearTimeout(tm);tm=setTimeout(function(){g.disabled=!n.value.trim()},900)}); // async validation
+hz.on("[data-act=go]",function(){if(!g.disabled)hz.submitted=n.value});</script>
+</main></body></html>

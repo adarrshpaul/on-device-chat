@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>H1 list re-renders while confirm is open</title><link rel="stylesheet" href="hz.css"><script src="hz.js"></script><script src="/widget.js"></script></head><body><main>
+<h1>Team</h1><ul id="list"></ul>
+<script>var hz=__hz;hz.removed=[];function render(){var ul=document.getElementById("list");ul.replaceChildren();["Ada","Ben","Cy"].forEach(function(n){var li=document.createElement("li");li.textContent=n+" ";var b=document.createElement("button");b.dataset.act="rm";b.dataset.name=n;b.textContent="Remove "+n;li.appendChild(b);ul.appendChild(li)})}
+render();hz.on("[data-act=rm]",function(b){hz.removed.push(b.dataset.name)});
+// 300 ms after the confirm card opens the whole list is drawn again with new nodes.
+hz.onConfirm(300,render);</script>
+</main></body></html>

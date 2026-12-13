@@ -31,6 +31,12 @@ export function reservedForOtherGates(goal: string): boolean {
     || /^(hi|hello|hey|help|what can you do)\b/.test(l);
 }
 
+/** "the From field" -> "From". Removes one trailing generic noun, and only when a word is left. */
+export function stripFieldNoun(s: string): string {
+  const t = s.replace(/\s+(?:text\s*)?(?:field|box|input|textbox|textarea|area)$/i, "").trim();
+  return t || s;
+}
+
 export function parseStep(raw: string): Intent | null {
   const s = raw.trim().replace(/[.!]+$/, "").replace(/^(?:please|can you|could you|now)\s+/i, "").trim();
   const l = s.toLowerCase();
@@ -41,7 +47,7 @@ export function parseStep(raw: string): Intent | null {
   let m = s.match(/^(?:create|make|add)\s+(?:a\s+)?(?:new\s+)?(file|folder|note|item|task|project|page|document|tab|list)\s+(?:called|named|with (?:the )?name)\s+(.+)$/i);
   if (m) return { kind: "create", thing: m[1].toLowerCase(), name: unquote(m[2]) };
   m = s.match(/^(?:type|write|enter|insert|paste)\s+(.+?)\s+(?:in|into|inside)\s+(?:the\s+)?(.+)$/i);
-  if (m) return { kind: "type", text: unquote(m[1]), into: m[2].trim() };
+  if (m) return { kind: "type", text: unquote(m[1]), into: stripFieldNoun(m[2].trim()) };
   m = l.match(/^(?:add|put)\s+(.*?)\s*(?:to|in|into)\s+(?:my\s+|the\s+)?(?:shopping\s+)?(?:cart|basket|bag|trolley)\b(.*)$/);
   if (m) {
     let p = (m[1] + " " + m[2]).replace(/\b(the|please)\b/g, " ").replace(/\s+/g, " ").trim();

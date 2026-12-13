@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>H4 combobox with div options, slow</title><link rel="stylesheet" href="hz.css"><script src="hz.js"></script><script src="/widget.js"></script></head><body><main>
+<h1>Trip</h1><label for="to">To</label><input id="to" role="combobox" aria-autocomplete="list" aria-controls="opts" autocomplete="off"><div id="opts" role="listbox" hidden></div>
+<script>var hz=__hz;hz.toCode=null;var inp=document.getElementById("to"),box=document.getElementById("opts");var DATA=[["Lisbon (LIS)","LIS"],["Lisbon Oriente (LSO)","LSO"],["Lille (LIL)","LIL"]];var tm;
+inp.addEventListener("input",function(){clearTimeout(tm);hz.toCode=null;box.hidden=true;tm=setTimeout(function(){var q=inp.value.trim().toLowerCase();box.replaceChildren();DATA.filter(function(d){return q&&d[0].toLowerCase().indexOf(q)===0}).forEach(function(d){var o=document.createElement("div");o.setAttribute("role","option");o.textContent=d[0];o.dataset.code=d[1];box.appendChild(o)});box.hidden=!box.children.length},600)});
+hz.on("div[role=option]",function(o){inp.value=o.textContent;hz.toCode=o.dataset.code;box.hidden=true});</script>
+</main></body></html>

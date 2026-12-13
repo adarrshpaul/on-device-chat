@@ -144,6 +144,65 @@ export function clickEl(el: HTMLElement) {
   el.click();
 }
 
+// ---------- target guard ----------
+// The idea (re-check the target right before acting, hit-test it, wait for a control that is not there yet) comes from
+// reading github.com/browser-use/jev-ultrafast (MIT, Browser Use). That project is an existing solution for cloud
+// browser agents. No code was copied. The code below is our own and runs inside the page.
+
+/** What we remember about a click target at the moment we chose it. */
+export interface TargetPrint { label: string; scope: string; dup: boolean }
+
+const SCOPE = "li, tr, article, [role=row], [role=listitem], [role=dialog], dialog, form, fieldset";
+/** Digits and spacing are dropped, so a ticking counter in the same card does not look like a different card. */
+const norm = (t: string) => t.replace(/\d+/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+function scopeText(el: HTMLElement): string {
+  const box = el.closest(SCOPE) as HTMLElement | null;
+  return box ? norm(box.innerText || box.textContent || "").slice(0, 300) : "";
+}
+function sameLabel(a: string, b: string): boolean { return a.trim().toLowerCase() === b.trim().toLowerCase(); }
+function clickables(): HTMLElement[] { return deepQuerySelectorAll<HTMLElement>(CLICKABLE).filter(visible); }
+
+export function printOf(el: HTMLElement): TargetPrint {
+  const label = labelOf(el);
+  return { label, scope: scopeText(el), dup: clickables().some((x) => x !== el && sameLabel(labelOf(x), label)) };
+}
+
+/** Still the same thing the planner chose: in the page, visible, enabled, same label (and same card when labels repeat). */
+export function sameTarget(el: HTMLElement, p: TargetPrint): boolean {
+  if (!el.isConnected || !visible(el) || !sameLabel(labelOf(el), p.label)) return false;
+  return !p.dup || scopeText(el) === p.scope;
+}
+
+/** One new look for the thing we meant. Null when none or more than one thing fits, so we never guess. */
+export function refind(p: TargetPrint): HTMLElement | null {
+  const hits = clickables().filter((x) => sameLabel(labelOf(x), p.label) && (!p.dup || scopeText(x) === p.scope));
+  return hits.length === 1 ? hits[0] : null;
+}
+
+/** The element on top at the centre of the target, when it is not the target (a modal, a banner). Null when it can be clicked. */
+export function coverOf(el: HTMLElement): HTMLElement | null {
+  try { el.scrollIntoView({ block: "center", behavior: "instant" as ScrollBehavior }); } catch { /* old browsers */ }
+  const r = el.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return null;
+  const x = Math.min(Math.max(r.left + r.width / 2, 0), window.innerWidth - 1), y = Math.min(Math.max(r.top + r.height / 2, 0), window.innerHeight - 1);
+  const root = el.getRootNode() as Document | ShadowRoot;
+  const top = (typeof root.elementFromPoint === "function" ? root : document).elementFromPoint(x, y) as HTMLElement | null;
+  if (!top || top === el || el.contains(top) || top.contains(el) || isWidgetElement(top)) return null;
+  if ((top.closest("label") as HTMLLabelElement | null)?.control === el) return null;
+  if (top.shadowRoot?.contains(el)) return null;
+  return top;
+}
+export function describeCover(top: HTMLElement): string {
+  const t = (top.getAttribute("aria-label") || top.innerText || top.textContent || top.tagName).replace(/\s+/g, " ").trim().slice(0, 60);
+  return t ? `"${t}"` : `a <${top.tagName.toLowerCase()}> element`;
+}
+
+/** Looks again for a control that the page has not drawn (or has not enabled) yet. Waits at most ms. */
+export async function waitForClickable(target: string, ms = 1500, step = 100): Promise<ReturnType<typeof findClickable>> {
+  const t0 = Date.now(); let hit = findClickable(target);
+  while ((!hit || hit.score < 0.85) && Date.now() - t0 < ms) { await new Promise((r) => setTimeout(r, step)); hit = findClickable(target); }
+  return hit;
+}
+
 export function findSearchInput(): HTMLInputElement | null {
   const inputs = deepQuerySelectorAll<HTMLInputElement>("input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]), textarea").filter(visible);
   let best: { el: HTMLInputElement; s: number } | null = null;

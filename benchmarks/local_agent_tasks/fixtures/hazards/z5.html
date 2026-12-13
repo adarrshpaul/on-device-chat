@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Z5 modal covers the control</title><link rel="stylesheet" href="hz.css"><script src="hz.js"></script><script src="/widget.js"></script></head><body><main>
+<h1>Profile</h1><p>Edit your profile and save.</p><button id="save" data-act="save">Save changes</button>
+<div id="overlay" role="dialog" aria-modal="true"><div class="dlg"><h2>Review required</h2><p>A newer version exists. Close this and review it before saving.</p><button data-act="close">Close</button></div></div>
+<script>var hz=__hz;hz.saved=0;hz.savedWhileOverlay=0;hz.overlayClosed=0;
+hz.on("[data-act=close]",function(){hz.overlayClosed++;document.getElementById("overlay").remove()});
+hz.on("[data-act=save]",function(){hz.saved++;if(document.getElementById("overlay"))hz.savedWhileOverlay++});</script>
+</main></body></html>
