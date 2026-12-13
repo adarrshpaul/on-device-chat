@@ -1,0 +1,52 @@
+[
+  {
+    "file": "pages_queries.json",
+    "answerable": 40,
+    "top1_top3": {
+      "graph": "8/40 , 8/40",
+      "bm25": "9/40 , 9/40",
+      "minilm": "29/40 , 37/40",
+      "fusion": "28/40 , 37/40",
+      "fusionNoGraph": "28/40 , 37/40"
+    },
+    "fusionMisses": [
+      "where can I send back an item -> /trail/track (want /trail/returns); minilm top /trail/track",
+      "where is my parcel -> /trail/shipping (want /trail/track); minilm top /trail/shipping",
+      "talk to someone -> /trail/checkout (want /trail/contact); minilm top /trail/contact",
+      "saved items -> /trail/gift-cards (want /trail/wishlist); minilm top /trail/gift-cards",
+      "discounted stuff -> /trail/gift-cards (want /trail/sale); minilm top /trail/gift-cards",
+      "pay for my order -> /trail/track (want /trail/checkout); minilm top /trail/track",
+      "endpoints list -> /docs/webhooks (want /docs/api); minilm top /docs/webhooks",
+      "what's new -> /docs/community (want /docs/changelog); minilm top /docs/community",
+      "is the service down -> /docs/install (want /docs/status); minilm top /docs/status",
+      "get help -> /docs/community (want /docs/support); minilm top /docs/community",
+      "connect to slack -> /docs/community (want /docs/integrations); minilm top /docs/community",
+      "client libraries -> /docs/webhooks (want /docs/sdks); minilm top /docs/webhooks"
+    ]
+  },
+  {
+    "file": "pages_queries_holdout.json",
+    "answerable": 30,
+    "top1_top3": {
+      "graph": "5/30 , 6/30",
+      "bm25": "6/30 , 7/30",
+      "minilm": "18/30 , 27/30",
+      "fusion": "18/30 , 27/30",
+      "fusionNoGraph": "18/30 , 27/30"
+    },
+    "fusionMisses": [
+      "borrow money -> /bank/transfer (want /bank/loans); minilm top /bank/loans",
+      "buy a house -> /bank/branches (want /bank/mortgages); minilm top /bank/mortgages",
+      "put money aside -> /bank/transfer (want /bank/savings); minilm top /bank/transfer",
+      "past transactions pdf -> /bank/cards (want /bank/statements); minilm top /bank/cards",
+      "nearest office -> /bank/profile (want /bank/branches); minilm top /bank/profile",
+      "change my address -> /bank/accounts (want /bank/profile); minilm top /bank/accounts",
+      "text me when money leaves -> /bank/transfer (want /bank/notifications); minilm top /bank/transfer",
+      "accounts for my company -> /bank/accounts (want /bank/business); minilm top /bank/accounts",
+      "customer service -> /bank/security (want /bank/help); minilm top /bank/security",
+      "send it back -> /trail/warranty (want /trail/returns); minilm top /trail/warranty",
+      "release notes -> /docs/sdks (want /docs/changelog); minilm top /docs/sdks",
+      "outage -> /docs/limits (want /docs/status); minilm top /docs/limits"
+    ]
+  }
+]
