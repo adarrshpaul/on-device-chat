@@ -70,7 +70,7 @@ Same lessons, 12 outcomes each, signed snapshot bytes:
 ## Deployed
 - Widget 81dc7fc692ef (907261 bytes) and style.css dd8917f43a1d are live. The custom domain and `pages.dev` both serve them. The page loads them with `?v=0.5.0-81dc7fc692ef`.
 - The build came from the branch commit 993ba5f. The bundle is newer than every source file. It holds the Phase 1 text, the hazard fixes and the mic button.
-- Live test in the built-in browser: the Profiles panel opens, the engine loads (3289 ms on the Paris route) and the panel shows "What I know about this site".
+- Live test in the built-in browser: the Profiles panel opens. The engine loads in 3289 ms on the Paris route. The panel shows "What I know about this site".
   Both buttons show. The site page text renders from stored data. The console has 0 errors.
 - Not done on the live site: no agent run made a lesson, so no lesson or evidence entry showed there.
 - The test opened the panel in the built-in browser. That browser now holds a Default profile and 5 page visits for paulcreates.online.
