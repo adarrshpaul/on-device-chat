@@ -11,7 +11,7 @@ builds_on: intention_hindsight_concepts_browser_memory_20261213
 
 # Phase 1 of the browser memory: observations, evidence and a site page
 
-Status: built and tested on a branch. NOT deployed. The widget on paulcreates.online has none of this.
+Status: built, tested and deployed (user approved, 2026-12-14). Widget 81dc7fc692ef is live as Pages a581c284. Showcase commit 96a2a0e (branch claude/portfolio-showcase).
 
 ## What the user gets
 - Each lesson now keeps the order of its outcomes. The panel says, for example, `Failed the last 2 times (since 2026-12-13). Before that it worked 3 times.`
@@ -66,3 +66,12 @@ Same lessons, 12 outcomes each, signed snapshot bytes:
 - The 11 times size growth is real. Whether it matters on a real profile is not known.
 - Not done from the plan: time questions (Phase 2), exact-word recall (Phase 3) and a reranker (Phase 4).
 - Also not done: a model that writes text (Phase 5) and other languages (Phase 6).
+
+## Deployed
+- Widget 81dc7fc692ef (907261 bytes) and style.css dd8917f43a1d are live. The custom domain and `pages.dev` both serve them. The page loads them with `?v=0.5.0-81dc7fc692ef`.
+- The build came from the branch commit 993ba5f. The bundle is newer than every source file. It holds the Phase 1 text, the hazard fixes and the mic button.
+- Live test in the built-in browser: the Profiles panel opens, the engine loads (3289 ms on the Paris route) and the panel shows "What I know about this site".
+  Both buttons show. The site page text renders from stored data. The console has 0 errors.
+- Not done on the live site: no agent run made a lesson, so no lesson or evidence entry showed there.
+- The test opened the panel in the built-in browser. That browser now holds a Default profile and 5 page visits for paulcreates.online.
+  It is not your Chrome.
