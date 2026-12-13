@@ -6,7 +6,7 @@
 //   M3 "prompt" state, the prompt was closed: "Allow microphone" asks again; allowing it starts listening
 //   M4 "prompt" state, but the browser refuses at once (no prompt shown): the steps appear
 //   M5 "Type instead" closes voice mode
-//   M1d "Try again" while still blocked says so; M1e Chrome shows the settings address to copy
+//   M1d the permission button while still blocked says so; M1e Chrome shows the settings address to copy
 // M6 uses Chromium's own stored "denied" decision (CDP Browser.setPermission), no replaced functions. Headless
 // Chromium has no audio capture and reports NotSupportedError there; the classifier reads the stored decision.
 // The browser's own permission prompt cannot be clicked from a test; M3 simulates the user's answer.
@@ -75,9 +75,9 @@ const listening = (w) => w.getByText(/Listening/).first().waitFor({ timeout: 500
   const t = await help.innerText();
   ok(/blocked for this site/.test(t) && /cannot ask\s+again/.test(t), "M1a blocked: says it is blocked and that a page cannot ask again");
   ok((await w.getByTestId("mic-steps").locator("li").count()) === 2 && /site settings icon/.test(t), "M1b blocked: shows the steps for this browser");
-  ok(await help.getByRole("button", { name: /Try again/ }).isVisible() && await help.getByRole("button", { name: "Type instead" }).isVisible(), "M1c blocked: Try again and Type instead");
-  // Pressing "Try again" while still blocked must show that the browser refused (it used to look like nothing happened).
-  await help.getByRole("button", { name: /Try again/ }).click();
+  ok(await help.getByRole("button", { name: /Ask for microphone permission/ }).isVisible() && await help.getByRole("button", { name: "Type instead" }).isVisible(), "M1c blocked: the permission button and Type instead");
+  // Pressing the permission button while still blocked must show that the browser refused (it used to look like nothing happened).
+  await help.getByRole("button", { name: /Ask for microphone permission/ }).click();
   ok(await w.getByTestId("mic-still-blocked").waitFor({ timeout: 3000 }).then(() => true, () => false), "M1d Try again while blocked: says 'Still blocked'");
   const addr = await w.getByTestId("mic-settings-address").innerText().catch(() => "");
   ok(/^chrome:\/\/settings\/content\/siteDetails\?site=http/.test(addr), "M1e Chrome: shows the site settings address to copy", addr);
@@ -90,12 +90,12 @@ const listening = (w) => w.getByText(/Listening/).first().waitFor({ timeout: 500
   const p = await mockedPage({ state: "prompt", allow: false, delay: 700 });
   const w = await startVoice(p);
   const help = w.getByTestId("mic-help"); await help.waitFor({ timeout: 8000 });
-  const btn = help.getByRole("button", { name: /Allow microphone/ });
-  ok(await btn.isVisible() && !(await w.getByTestId("mic-steps").isVisible().catch(() => false)), "M3a prompt closed: 'Allow microphone', no settings steps");
+  const btn = help.getByRole("button", { name: /Ask for microphone permission/ });
+  ok(await btn.isVisible() && !(await w.getByTestId("mic-steps").isVisible().catch(() => false)), "M3a prompt closed: 'Ask for microphone permission', no settings steps");
   await p.evaluate(() => { window.__mic.allow = true; window.__mic.state = "granted"; });
   const before = await p.evaluate(() => window.__gum);
   await btn.click();
-  ok(await listening(w) && (await p.evaluate(() => window.__gum)) === before + 1, "M3b 'Allow microphone' asks the browser again and listens after Allow");
+  ok(await listening(w) && (await p.evaluate(() => window.__gum)) === before + 1, "M3b 'Ask for microphone permission' asks the browser again and listens after Allow");
   await p.close();
 }
 // M4 + M5: prompt state but refused at once
@@ -103,7 +103,7 @@ const listening = (w) => w.getByText(/Listening/).first().waitFor({ timeout: 500
   const p = await mockedPage({ state: "prompt", allow: false, delay: 0 });
   const w = await startVoice(p);
   const help = w.getByTestId("mic-help"); await help.waitFor({ timeout: 5000 });
-  await help.getByRole("button", { name: /Allow microphone/ }).click();
+  await help.getByRole("button", { name: /Ask for microphone permission/ }).click();
   await w.getByTestId("mic-steps").waitFor({ timeout: 3000 }).catch(() => {});
   ok(/did not show a prompt/.test(await help.innerText().catch(() => "")), "M4 refused without a prompt: the settings steps appear");
   await help.getByRole("button", { name: "Type instead" }).click();

@@ -464,7 +464,9 @@ const MicHelp: React.FC<{ issue: MicIssue; onRetry?: () => Promise<boolean>; onT
     // A real prompt takes the user longer than this to answer.
     if (!ok && performance.now() - t0 < 400) setNoPrompt(true);
   };
-  const primary = issue.kind === "ask" && !noPrompt ? "Allow microphone" : "Try again";
+  // One label in every state: the button asks the browser for the microphone again. If the browser shows its prompt,
+  // the user answers it. If the site is blocked, the browser refuses at once and the panel says so.
+  const primary = "Ask for microphone permission";
   return (
     <div data-testid="mic-help" role="alert" className="mt-2 p-3 rounded-2xl bg-[#090d18] border border-white/10 text-[13px] leading-snug text-gray-200 space-y-2">
       {showSteps ? (

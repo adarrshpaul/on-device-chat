@@ -44,7 +44,7 @@ export function blockedSteps(ua: string = typeof navigator !== "undefined" ? nav
     return [`In the menu bar, open Safari > Settings for ${host}.`, `Set Microphone to "Allow" or "Ask".`];
   if (isFirefox)
     return ["Click the crossed-out microphone icon in the address bar.", `Remove the "Blocked" setting next to "Use the microphone".`];
-  return ["Click the site settings icon at the left of the web address.", `Set Microphone to "Allow" (or "Ask", then press Try again).`];
+  return ["Click the site settings icon at the left of the web address.", `Set Microphone to "Allow" (or "Ask", then press "Ask for microphone permission").`];
 }
 
 /**
