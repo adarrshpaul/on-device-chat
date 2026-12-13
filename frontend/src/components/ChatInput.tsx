@@ -6,7 +6,7 @@ import type { ListenMode } from "../lib/voiceConversation";
 import { VoiceLoopState } from "../lib/voiceConversation";
 import { ask, grantModel, hasModelConsent, resetDecision } from "../lib/permissions";
 import { MODEL_REGISTRY, formatSize } from "../lib/modelRegistry";
-import { blockedSteps, type MicIssue } from "../lib/micPermission";
+import { blockedSteps, siteSettingsAddress, type MicIssue } from "../lib/micPermission";
 
 interface ChatInputProps {
   inputValue: string;
@@ -448,6 +448,10 @@ const MicHelp: React.FC<{ issue: MicIssue; onRetry?: () => Promise<boolean>; onT
   const [busy, setBusy] = useState(false);
   // The browser answered at once without showing a prompt (it stopped asking after earlier refusals).
   const [noPrompt, setNoPrompt] = useState(false);
+  // The user pressed the button and the browser still refused: say so, otherwise the press looks like nothing happened.
+  const [refused, setRefused] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const settingsAddress = siteSettingsAddress();
   const showSteps = issue.kind === "blocked" || noPrompt;
   const steps = issue.steps ?? blockedSteps();
   const retry = async () => {
@@ -456,6 +460,7 @@ const MicHelp: React.FC<{ issue: MicIssue; onRetry?: () => Promise<boolean>; onT
     const t0 = performance.now();
     const ok = await onRetry();
     setBusy(false);
+    setRefused(!ok);
     // A real prompt takes the user longer than this to answer.
     if (!ok && performance.now() - t0 < 400) setNoPrompt(true);
   };
@@ -473,12 +478,31 @@ const MicHelp: React.FC<{ issue: MicIssue; onRetry?: () => Promise<boolean>; onT
               <li key={st}>{st}</li>
             ))}
           </ol>
+          {settingsAddress && (
+            <div className="flex flex-wrap items-center gap-2">
+              <code data-testid="mic-settings-address" className="px-2 py-1 rounded bg-white/5 text-[12px] break-all select-all">{settingsAddress}</code>
+              <button
+                type="button"
+                className="g4-perm-btn g4-perm-btn-inline"
+                onClick={() => {
+                  void navigator.clipboard?.writeText(settingsAddress).then(() => setCopied(true), () => undefined);
+                }}
+              >
+                {copied ? "Copied. Paste it in the address bar" : "Copy settings address"}
+              </button>
+            </div>
+          )}
           <p className="text-gray-400">Voice mode starts again by itself when the microphone is allowed.</p>
         </>
       ) : issue.kind === "ask" ? (
         <p>Your browser will ask for the microphone. Choose "Allow". Audio is used only while voice mode is on.</p>
       ) : (
         <p>{issue.message}</p>
+      )}
+      {refused && !busy && (
+        <p data-testid="mic-still-blocked" role="status" className="text-amber-300">
+          Still blocked: your browser refused again. Change the setting first{showSteps ? ", then this closes by itself" : ""}.
+        </p>
       )}
       <div className="flex flex-wrap gap-2">
         {onRetry && issue.kind !== "insecure" && (

@@ -6,6 +6,7 @@
 //   M3 "prompt" state, the prompt was closed: "Allow microphone" asks again; allowing it starts listening
 //   M4 "prompt" state, but the browser refuses at once (no prompt shown): the steps appear
 //   M5 "Type instead" closes voice mode
+//   M1d "Try again" while still blocked says so; M1e Chrome shows the settings address to copy
 // M6 uses Chromium's own stored "denied" decision (CDP Browser.setPermission), no replaced functions. Headless
 // Chromium has no audio capture and reports NotSupportedError there; the classifier reads the stored decision.
 // The browser's own permission prompt cannot be clicked from a test; M3 simulates the user's answer.
@@ -75,6 +76,11 @@ const listening = (w) => w.getByText(/Listening/).first().waitFor({ timeout: 500
   ok(/blocked for this site/.test(t) && /cannot ask\s+again/.test(t), "M1a blocked: says it is blocked and that a page cannot ask again");
   ok((await w.getByTestId("mic-steps").locator("li").count()) === 2 && /site settings icon/.test(t), "M1b blocked: shows the steps for this browser");
   ok(await help.getByRole("button", { name: /Try again/ }).isVisible() && await help.getByRole("button", { name: "Type instead" }).isVisible(), "M1c blocked: Try again and Type instead");
+  // Pressing "Try again" while still blocked must show that the browser refused (it used to look like nothing happened).
+  await help.getByRole("button", { name: /Try again/ }).click();
+  ok(await w.getByTestId("mic-still-blocked").waitFor({ timeout: 3000 }).then(() => true, () => false), "M1d Try again while blocked: says 'Still blocked'");
+  const addr = await w.getByTestId("mic-settings-address").innerText().catch(() => "");
+  ok(/^chrome:\/\/settings\/content\/siteDetails\?site=http/.test(addr), "M1e Chrome: shows the site settings address to copy", addr);
   await p.evaluate(() => { window.__mic.state = "granted"; window.__mic.allow = true; window.__permStatus.dispatchEvent(new Event("change")); });
   ok(await listening(w) && !(await help.isVisible().catch(() => false)), "M2 allowed in site settings: voice mode listens again by itself", `getUserMedia calls: ${await p.evaluate(() => window.__gum)}`);
   await p.close();

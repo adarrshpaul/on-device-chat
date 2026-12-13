@@ -47,6 +47,19 @@ export function blockedSteps(ua: string = typeof navigator !== "undefined" ? nav
   return ["Click the site settings icon at the left of the web address.", `Set Microphone to "Allow" (or "Ask", then press Try again).`];
 }
 
+/**
+ * The browser's own settings page for this site, for Chrome and Edge. A page cannot open it (browsers block links to
+ * chrome:// pages), so the user copies it into the address bar. Null for other browsers.
+ */
+export function siteSettingsAddress(
+  ua: string = typeof navigator !== "undefined" ? navigator.userAgent : "",
+  origin = typeof location !== "undefined" ? location.origin : "",
+): string | null {
+  if (!origin.startsWith("http")) return null;
+  const scheme = /Edg\//.test(ua) ? "edge" : /Chrome\/|Chromium\//.test(ua) && !/OPR\//.test(ua) ? "chrome" : null;
+  return scheme ? `${scheme}://settings/content/siteDetails?site=${encodeURIComponent(origin)}` : null;
+}
+
 /** Turns a getUserMedia() error (or a SpeechRecognition error code) into a MicIssue. */
 export async function classifyMicError(err: unknown): Promise<MicIssue> {
   const name = typeof err === "string" ? err : (err as { name?: string })?.name || "Error";
