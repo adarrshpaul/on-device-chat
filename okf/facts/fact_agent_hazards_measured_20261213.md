@@ -73,10 +73,10 @@ builds_on: fact_jev_ultrafast_assessed_20261213
 
 ## Deployed (2026-12-13, user approved)
 - Widget 40373b7aa264 is live on paulcreates.online as Pages 0b0be21e. Showcase commit b7f45e0 (branch claude/portfolio-showcase).
-- Build check before deploy: the source files are older than `dist/on-device-chat.min.js`. `src` has no uncommitted change. The bundle holds the
-  text "is covered by" (the new stop message) and "Ask for microphone permission" (the earlier mic button).
-- Live check after deploy: the custom domain and `pages.dev` both serve a file with sha256 prefix 40373b7aa264 (900228 bytes).
+- Build test before deploy: `dist/on-device-chat.min.js` is newer than every source file. `src` has no uncommitted change. The bundle holds the
+  text `covered by` (part of the new stop message). It also holds "Ask for microphone permission" (the earlier mic button).
+- Live test after deploy: the custom domain and `pages.dev` both serve a file with sha256 prefix 40373b7aa264 (900228 bytes).
   The page loads it with `?v=0.5.0-40373b7aa264`. The launcher "Open EdgeOperator" shows. The panel opens. The console has 0 errors.
-- Not done on the live site: no agent task was run there. The hazard results above come from local fixtures with this same file.
+- Not done on the live site: I ran no agent task there. The hazard results above come from local fixtures with this same file.
 - The widget file has `max-age=14400`. The `?v=` value in `index.html` (no-cache) makes each browser fetch the new file.
 - The route to the custom domain is still slow (Paris). This deploy does not change it. See `fact_custom_domain_slow_route_cdg_20261213`.
