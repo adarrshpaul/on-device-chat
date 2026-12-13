@@ -31,3 +31,10 @@ branch: claude/voice-mic-permission
 - `benchmarks/local_agent_tasks/test_mic_permission.mjs`: 10 checks (M1-M6). M1-M5 replace getUserMedia and
   permissions.query in the page. M6 uses Chromium's stored "denied" decision. The browser's own prompt cannot be
   clicked from a test, so M3 simulates the user's answer. Not tested on a real microphone or on the live site.
+
+## Live (checked 2026-12-13 16:30 IST, claude-code)
+- paulcreates.online serves widget 41220f16bc7c and style.css 8bbe1dc5f4af. Both hashes equal the build of branch
+  claude/voice-mic-permission (38ae0cf). Another session deployed it. I did not run the deploy.
+- With the microphone set to "denied" in real Chrome 158, the live widget shows the blocked help with steps, "Try again"
+  and "Type instead". Not tested on the live site: "Allow microphone" after a closed prompt, and a real microphone.
+- The deployed files in ~/code/web-apps/portfolio-showcase (branch claude/portfolio-showcase) are not committed yet.
