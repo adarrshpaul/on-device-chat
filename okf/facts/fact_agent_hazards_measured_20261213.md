@@ -69,5 +69,14 @@ builds_on: fact_jev_ultrafast_assessed_20261213
 - The agent does not close a covering modal or bar. It stops and tells the user.
 - The wait cap is 1.5 s. A control that appears later is not found.
 - The tests read page state set by the fixtures. The agent's own message can say "nothing changed" when only a counter moved.
-- Not measured: real sites, Chrome Nano or LFM3 paths, WebGPU, the live site.
-- NOT deployed. The widget on paulcreates.online is still d702f55cee06.
+- Not measured: real sites, Chrome Nano or LFM3 paths, WebGPU.
+
+## Deployed (2026-12-13, user approved)
+- Widget 40373b7aa264 is live on paulcreates.online as Pages 0b0be21e. Showcase commit b7f45e0 (branch claude/portfolio-showcase).
+- Build check before deploy: the source files are older than `dist/on-device-chat.min.js`. `src` has no uncommitted change. The bundle holds the
+  text "is covered by" (the new stop message) and "Ask for microphone permission" (the earlier mic button).
+- Live check after deploy: the custom domain and `pages.dev` both serve a file with sha256 prefix 40373b7aa264 (900228 bytes).
+  The page loads it with `?v=0.5.0-40373b7aa264`. The launcher "Open EdgeOperator" shows. The panel opens. The console has 0 errors.
+- Not done on the live site: no agent task was run there. The hazard results above come from local fixtures with this same file.
+- The widget file has `max-age=14400`. The `?v=` value in `index.html` (no-cache) makes each browser fetch the new file.
+- The route to the custom domain is still slow (Paris). This deploy does not change it. See `fact_custom_domain_slow_route_cdg_20261213`.
