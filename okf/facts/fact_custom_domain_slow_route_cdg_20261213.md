@@ -31,3 +31,12 @@ trust: machine-confirmed (one Mac, one network, 2026-12-13 17:30-18:00 IST)
 ## Open
 - Not measured: another network (phone hotspot). If the custom domain reaches BLR or BOM there, the cause is the ISP route.
 - Not measured: Lighthouse, and the Whisper or natural voice model downloads.
+
+## Start-sooner change (2026-12-13 18:30 IST, claude-code, user chose it)
+- Change: `src/index.html` in portfolio-showcase starts the widget when the page is idle after load, at most 1.5 s later.
+  Before it waited for idle plus 5 s. Commit 0675a26 (claude/portfolio-showcase). NOT deployed. The user decides.
+- Measured on localhost, Chrome 158, 4x CPU slowdown, 4 cold runs each: widget API ready 5.4 s (old) against 0.46 s (new).
+  Main-thread blocking (sum of long tasks above 50 ms) 0 ms (old) against 5 ms (new). The longest task was 51 ms (old)
+  and 71 ms (new). LCP 183 ms and 224 ms. Layout shift 0 for both. Run 4 of the new build was slower in load (608 ms).
+- Not measured: a Lighthouse score. An earlier commit added the 5 s delay to protect it. Lighthouse is not installed on this Mac.
+- Not changed: the network route. On the custom domain the 272 KB widget still needs about 3 s to download.
