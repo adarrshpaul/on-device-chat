@@ -40,3 +40,13 @@ trust: machine-confirmed (one Mac, one network, 2026-12-13 17:30-18:00 IST)
   and 71 ms (new). LCP 183 ms and 224 ms. Layout shift 0 for both. Run 4 of the new build was slower in load (608 ms).
 - Not measured: a Lighthouse score. An earlier commit added the 5 s delay to protect it. Lighthouse is not installed on this Mac.
 - Not changed: the network route. On the custom domain the 272 KB widget still needs about 3 s to download.
+
+## Deployed (2026-12-13 18:50 IST, claude-code, user approved)
+- Deployed commit 0675a26 as Pages b170c56c. The live HTML on both hostnames contains the new timing (idle, at most 1.5 s).
+- Live check, real Chrome 158, cold profile, 3 runs each, no CPU slowdown. Widget API ready after navigation:
+  pages.dev 0.6 s on average (0.27-1.25 s). It was 5.8 s before. Custom domain 9.1 s on average (7.9-11.5 s). It was 9.0 s before.
+- So the change helps where the route is fast. On the custom domain it did not help in this sample. The page load itself
+  took 2.5-10.3 s there (average 5.9 s, earlier sample 2.7 s), so route noise is larger than the gain. 3 runs is a small sample.
+- The earlier projection "about 3.5 s sooner on the custom domain" was wrong for this sample. Time from load event to
+  widget ready on the custom domain fell from 6.3 s to 3.2 s, but the load event itself came later.
+- Next step is the route (Cloudflare dashboard checks, phone-hotspot test). Not done by claude-code.
