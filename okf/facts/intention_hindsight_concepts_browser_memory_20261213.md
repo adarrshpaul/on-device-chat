@@ -74,3 +74,8 @@ that learns this site and this person. The memory stays in the browser. The pers
 ## Not done
 - TrustMRR and Startups.rip checks (global rule 8) were not run. This is a feature of an existing widget, not a new product.
 - A contribution idea: export a bank file that a Hindsight server can import. Not discussed with the project.
+
+## Status 2026-12-14
+- Phase 1 is built and tested on branch claude/memory-observations. It is NOT deployed.
+- Core gate 17 of 17 (3 of 17 before the change). Panel gate 8 of 8 (0 of 8 before). No agent task result moved.
+- The snapshot is about 11 times bigger for the same lessons. See facts/fact_memory_observations_phase1_20261214.

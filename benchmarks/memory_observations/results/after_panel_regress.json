@@ -1,0 +1,47 @@
+{
+  "pass": 8,
+  "fail": 0,
+  "out": [
+    {
+      "ok": true,
+      "m": "P1a the panel shows the order text for a new lesson",
+      "extra": "Worked 1 time. No failures."
+    },
+    {
+      "ok": true,
+      "m": "P1b the evidence list has a date, an outcome, the source and a run id",
+      "extra": "2026-12-13 worked (agent, run run-217509de79f3)"
+    },
+    {
+      "ok": true,
+      "m": "P1c a second run adds to the same lesson (2 wins, no duplicate)",
+      "extra": "Worked 2 times. No failures."
+    },
+    {
+      "ok": true,
+      "m": "P1d the panel counts the evidence entries",
+      "extra": "2 evidence entries kept (newest 10 per lesson)"
+    },
+    {
+      "ok": true,
+      "m": "P2a the panel has the section 'What I know about this site'",
+      "extra": ""
+    },
+    {
+      "ok": true,
+      "m": "P2b the markdown file holds the origin, the lesson note and its order text",
+      "extra": "# What I know about http://127.0.0.1:4322 Made from this browser's memory on 2026-12-13. It stays on your device unless you export it. ## Pages 3 pages and 4 li"
+    },
+    {
+      "ok": true,
+      "m": "P3 deleting a lesson deletes its evidence (count 0)",
+      "extra": "0 evidence entries kept (newest 10 per lesson)"
+    },
+    {
+      "ok": true,
+      "m": "P4 3 old lessons each show 'Order unknown (saved before evidence was recorded)'",
+      "extra": "Worked 2 times, failed 0 times. Order unknown (saved before evidence was recorded). | Worked 1 time, failed 2 times. Order unknown (saved before evidence was recorded). | Worked 4 times, failed 0 time"
+    }
+  ],
+  "errs": []
+}

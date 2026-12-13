@@ -1,0 +1,47 @@
+{
+  "pass": 0,
+  "fail": 8,
+  "out": [
+    {
+      "ok": false,
+      "m": "P1a the panel shows the order text for a new lesson",
+      "extra": ""
+    },
+    {
+      "ok": false,
+      "m": "P1b the evidence list has a date, an outcome, the source and a run id",
+      "extra": ""
+    },
+    {
+      "ok": false,
+      "m": "P1c a second run adds to the same lesson (2 wins, no duplicate)",
+      "extra": ""
+    },
+    {
+      "ok": false,
+      "m": "P1d the panel counts the evidence entries",
+      "extra": ""
+    },
+    {
+      "ok": false,
+      "m": "P2a the panel has the section 'What I know about this site'",
+      "extra": ""
+    },
+    {
+      "ok": false,
+      "m": "P2b the markdown file holds the origin, the lesson note and its order text",
+      "extra": ""
+    },
+    {
+      "ok": false,
+      "m": "P3 deleting a lesson deletes its evidence (count 0)",
+      "extra": ""
+    },
+    {
+      "ok": false,
+      "m": "P4 3 old lessons each show 'Order unknown (saved before evidence was recorded)'",
+      "extra": ""
+    }
+  ],
+  "errs": []
+}

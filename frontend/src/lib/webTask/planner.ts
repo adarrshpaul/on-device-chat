@@ -28,7 +28,7 @@ const CONT_KEY = "eo_plan_continuation";
 const MAX_HOPS = 6;
 
 export interface StepLog { step: string; ok: boolean; note: string }
-export interface Continuation { goal: string; remaining: string[]; log: StepLog[]; hops: number; expectKey?: string; ts: number; routineId?: string; pendingStep?: string; usedGraph?: boolean; viaModel?: boolean; modelBy?: string; planText?: string }
+export interface Continuation { goal: string; remaining: string[]; log: StepLog[]; hops: number; expectKey?: string; ts: number; routineId?: string; pendingStep?: string; usedGraph?: boolean; viaModel?: boolean; modelBy?: string; planText?: string; runId?: string }
 export type Emit = (text: string, meta?: { ok?: boolean; final?: boolean }) => void;
 type StepResult = { ok: boolean; note: string; usedGraph?: boolean; searchFirst?: string; nextRemaining?: string[]; needsChoice?: boolean; usedModel?: boolean; modelBy?: string };
 
@@ -39,13 +39,17 @@ function joinBy(a?: string, b?: string): string { return [...new Set([...(a ? a.
 const noHash = (u: string) => u.split("#")[0];
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
+/** The run that is going now. Each lesson outcome points back to it as evidence (an id only, no goal text). */
+let activeRun: { id: string; source: "agent" | "routine" } = { id: "", source: "agent" };
+function newRunId(): string { const a = new Uint8Array(6); crypto.getRandomValues(a); return "run-" + Array.from(a, (b) => b.toString(16).padStart(2, "0")).join(""); }
+
 /** Lessons: what this page needed before. Stored in graph memory of the active profile; never blocks a step. */
 async function learn(kind: string, note: string, ok: boolean): Promise<void> {
   try {
     if (!memoryActivated()) return;
     const prof = profileStore.peek() ?? (await profileStore.active());
     if (!prof.prefs.graphMemory) return;
-    await graphMemory.write(prof.id, (g) => g.recordLesson(location.pathname, kind, note, ok));
+    await graphMemory.write(prof.id, (g) => g.recordLesson(location.pathname, kind, note, ok, Date.now(), { source: activeRun.source, runId: activeRun.id }));
     await graphMemory.flushNow(); // the next click may leave the page; a delayed save would be lost
   } catch { /* graph unavailable: the Profiles panel shows why */ }
 }
@@ -612,6 +616,8 @@ export async function runWebTask(goal: string, emit: Emit, resume?: Continuation
     if (preset) emit(`Chrome's on-device AI read your request as: ${steps.map((x, k) => `${k + 1}. ${describe(x)}`).join(" · ")}. Rules now run each step and check it on the page.`);
     else if (steps.length > 1) emit(`Plan: ${steps.map((s, k) => `${k + 1}. ${describe(s)}`).join(" · ")}`);
   }
+  if (!c.runId) c.runId = newRunId();
+  activeRun = { id: c.runId, source: c.routineId ? "routine" : "agent" };
   await recordCurrentPage().catch(() => undefined);
 
   let usedGraph = !!c.usedGraph; let needsChoice = false; let usedModel = !!c.viaModel;

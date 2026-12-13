@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { profileStore, looksSensitive, type Profile } from "../lib/memory/profileStore";
 import { graphMemory, type GraphStatus } from "../lib/memory/graphMemory";
-import type { RoutineRecord, LessonRecord } from "../lib/memory/graphCore";
+import type { RoutineRecord, LessonRecord, EvidenceRecord } from "../lib/memory/graphCore";
+import { buildSitePage, describeEvidence, describeLesson } from "../lib/memory/observations";
 import { deleteAllLocalData, deleteProfile, exportAllLocalData, exportProfile, importProfile } from "../lib/memory/localData";
 import { activateMemory } from "../lib/webTask/recorder";
 import { disableLiquid, enableLiquid, liquidOn, webgpuAvailable } from "../lib/smart/liquidHelper";
@@ -19,6 +20,12 @@ function download(name: string, data: unknown) {
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 
+function downloadText(name: string, text: string) {
+  const url = URL.createObjectURL(new Blob([text], { type: "text/markdown" }));
+  const a = document.createElement("a"); a.href = url; a.download = name; a.style.display = "none";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
 const btn = "min-h-[44px] px-3 rounded-[8px] text-[13px] font-medium border border-white/10 bg-white/5 hover:bg-white/10 text-gray-100 cursor-pointer disabled:opacity-40";
 const danger = "min-h-[44px] px-3 rounded-[8px] text-[13px] font-medium border border-red-500/40 bg-red-950/40 hover:bg-red-900/50 text-red-100 cursor-pointer";
 const card = "rounded-[10px] border border-white/10 bg-white/[0.03] p-3 space-y-2";
@@ -27,8 +34,10 @@ export const ProfilePanel: React.FC<Props> = ({ onRunRoutine }) => {
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [active, setActive] = useState<Profile | null>(null);
   const [status, setStatus] = useState<GraphStatus>(graphMemory.status);
-  const [stats, setStats] = useState<{ pages: number; links: number; routines: number; lessons: number } | null>(null);
+  const [stats, setStats] = useState<{ pages: number; links: number; routines: number; lessons: number; evidence: number } | null>(null);
   const [lessons, setLessons] = useState<LessonRecord[]>([]);
+  const [evidence, setEvidence] = useState<Record<string, EvidenceRecord[]>>({});
+  const [sitePage, setSitePage] = useState("");
   const [routines, setRoutines] = useState<RoutineRecord[]>([]);
   const [newName, setNewName] = useState("");
   const [notes, setNotes] = useState("");
@@ -43,9 +52,12 @@ export const ProfilePanel: React.FC<Props> = ({ onRunRoutine }) => {
       setActive(a); setNotes(a.prefs.notes); setProfiles(await profileStore.list());
       if (a.prefs.graphMemory) {
         activateMemory();
-        const [s, r, l] = await graphMemory.read(a.id, (g) => [g.stats(), g.listRoutines(), g.listLessons()] as const);
-        setStats(s); setRoutines(r); setLessons(l);
-      } else { setStats(null); setRoutines([]); setLessons([]); }
+        const [s, r, l, ev, md] = await graphMemory.read(a.id, (g) => {
+          const les = g.listLessons();
+          return [g.stats(), g.listRoutines(), les, Object.fromEntries(les.map((x) => [x.id, g.evidenceFor(x.id)])), buildSitePage(g, { origin: location.origin, now: Date.now() })] as const;
+        });
+        setStats(s); setRoutines(r); setLessons(l); setEvidence(ev); setSitePage(md);
+      } else { setStats(null); setRoutines([]); setLessons([]); setEvidence({}); setSitePage(""); }
     } catch (e) { setMsg(`Error: ${(e as Error).message || e}`); }
   }, []);
 
@@ -77,6 +89,7 @@ export const ProfilePanel: React.FC<Props> = ({ onRunRoutine }) => {
           <h3 className="text-[13px] font-semibold text-white">This site</h3>
           <p className="text-[12px] text-gray-300" data-testid="graph-status">{status.engine}: {statusLine}</p>
           {stats && <p className="text-[12px] text-gray-400" data-testid="graph-stats">{stats.pages} pages · {stats.links} links · {stats.routines} routines · {stats.lessons} lessons</p>}
+          {stats && <p className="text-[12px] text-gray-400" data-testid="evidence-count">{stats.evidence} evidence {stats.evidence === 1 ? "entry" : "entries"} kept (newest 10 per lesson)</p>}
           <label className="flex items-center gap-3 min-h-[44px]">
             <input type="checkbox" className="w-5 h-5" checked={active.prefs.graphMemory}
               onChange={(e) => act(() => profileStore.update(active.id, { prefs: { graphMemory: e.target.checked } }), e.target.checked ? "Graph memory on." : "Graph memory off. Saved memory is kept until you delete it.")()} />
@@ -121,11 +134,32 @@ export const ProfilePanel: React.FC<Props> = ({ onRunRoutine }) => {
                 <div className="min-w-0 flex-1">
                   <div className="text-white text-[13px] break-words">{l.note}</div>
                   <div className="text-[11px] text-gray-400 break-all">{l.path} · worked {l.wins}×, failed {l.fails}×</div>
+                  <div className="text-[11px] text-gray-300" data-testid="lesson-order">{describeLesson(l)}</div>
+                  <details className="text-[11px] text-gray-400">
+                    <summary className="cursor-pointer min-h-[24px]">Evidence ({(evidence[l.id] || []).length})</summary>
+                    {!(evidence[l.id] || []).length && <p>None kept. This lesson was saved before evidence was recorded.</p>}
+                    <ul data-testid="lesson-evidence">{(evidence[l.id] || []).map((e) => <li key={e.id}>{describeEvidence(e)}</li>)}</ul>
+                  </details>
                 </div>
                 <button className={btn} aria-label={`Delete lesson ${l.note}`} onClick={act(() => graphMemory.write(active.id, (g) => g.deleteLesson(l.id)), "Lesson deleted.")}>Delete</button>
               </li>
             ))}
           </ul>
+        </section>
+      )}
+
+      {active?.prefs.graphMemory && (
+        <section className={card} aria-label="Site page">
+          <h3 className="text-[13px] font-semibold text-white">What I know about this site</h3>
+          <p className="text-[12px] text-gray-400">Written from the stored data each time you open this. No model writes it. Nothing is uploaded.</p>
+          <details className="text-[12px] text-gray-300">
+            <summary className="cursor-pointer min-h-[24px]">Read it</summary>
+            <pre className="whitespace-pre-wrap break-words text-[11px] text-gray-300 mt-2" data-testid="site-page">{sitePage}</pre>
+          </details>
+          <div className="flex flex-wrap gap-2">
+            <button className={btn} onClick={() => { downloadText(`edge-operator-memory-${location.hostname || "site"}.md`, sitePage); setMsg("Downloaded the site page as markdown."); }}>Download as markdown</button>
+            <button className={btn} onClick={async () => { try { await navigator.clipboard.writeText(sitePage); setMsg("Copied the site page."); } catch { setMsg("Could not copy. Use Download as markdown instead."); } }}>Copy</button>
+          </div>
         </section>
       )}
 

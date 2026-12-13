@@ -1,0 +1,109 @@
+{
+ "pass": 17,
+ "fail": 0,
+ "obsModule": "present",
+ "results": [
+  {
+   "id": "C1",
+   "name": "evidence link: one outcome gives one entry with time, outcome, source and run id",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C2",
+   "name": "cap: 100 wins give 1 lesson, wins 100, at most 10 evidence entries, the newest",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C3a",
+   "name": "order text: 3 wins then 2 fails is template 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C3b",
+   "name": "order text: win after fails is template 2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C3c",
+   "name": "order text: only wins is template 3, only fails is template 4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C4a",
+   "name": "contradiction record: 3 wins then 2 fails gives 1 change at the first fail",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C4b",
+   "name": "contradiction record: win, fail, win, fail gives 3 changes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C5a",
+   "name": "old snapshot loads and keeps wins, fails and lastSeen of all 3 lessons",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C5b",
+   "name": "old lessons have 0 evidence and show template 5",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C5c",
+   "name": "one new win on an old lesson: wins 5, 3 lessons, 1 evidence, 0 changes, order known for the last 1 only",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C6",
+   "name": "deleteLesson removes the lesson and its evidence; evidence count is 0 after all are deleted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C7",
+   "name": "signed snapshot round trip keeps evidence, streak and changes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C8",
+   "name": "a run id that looks like a secret is dropped; no node holds the secret",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C9",
+   "name": "size: snapshot after 100 repeats is at most 1.25 times the snapshot after 10 repeats",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C10a",
+   "name": "site page lists origin, page count, routines and lessons with their texts; empty graph says so",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C10b",
+   "name": "site page drops a title that looks like a secret; looksSensitive is false for the whole text",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C11",
+   "name": "knows() in the planner is unchanged (still wins > fails)",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}
