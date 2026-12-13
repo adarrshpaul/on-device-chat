@@ -38,3 +38,15 @@ branch: claude/voice-mic-permission
 - With the microphone set to "denied" in real Chrome 158, the live widget shows the blocked help with steps, "Try again"
   and "Type instead". Not tested on the live site: "Allow microphone" after a closed prompt, and a real microphone.
 - The deployed files in ~/code/web-apps/portfolio-showcase (branch claude/portfolio-showcase) are not committed yet.
+
+## Second round and deploy (2026-12-13 17:00 IST, claude-code, user approved)
+- Cause of "nothing happened": with the mic blocked, "Try again" gave the same panel again, so a press looked dead.
+  Fix: after a refused retry the panel says "Still blocked". Chrome and Edge also show the site settings address
+  (chrome://settings/content/siteDetails?site=<origin>) with a Copy button. Checked in Chrome 158: it opens the site's
+  settings page with the Microphone dropdown.
+- Deployed widget 07568e017561 (style.css cfc0da1b2793) as Pages d33a1a7f. Commit 115dff2 on claude/voice-mic-permission.
+  Commit b55064d in ~/code/web-apps/portfolio-showcase (claude/portfolio-showcase) holds the deployed files.
+- Live check in real Chrome 158 with the mic set to "denied": the panel shows. The "Still blocked" line shows after
+  Try again. The settings address shows. Not tested live: a real microphone, and "Allow microphone" after a closed prompt.
+- Tests: test_mic_permission 12/12, test:voice 16, test:siri 13, test:memory 32, test:tts 27, smart_mode 24,
+  profiles_memory 12, lessons 6, run_tasks and mobile exit 0.
