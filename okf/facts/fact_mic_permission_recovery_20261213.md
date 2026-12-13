@@ -50,3 +50,12 @@ branch: claude/voice-mic-permission
   Try again. The settings address shows. Not tested live: a real microphone, and "Allow microphone" after a closed prompt.
 - Tests: test_mic_permission 12/12, test:voice 16, test:siri 13, test:memory 32, test:tts 27, smart_mode 24,
   profiles_memory 12, lessons 6, run_tasks and mobile exit 0.
+
+## Third round (2026-12-13 17:30 IST, claude-code, user approved)
+- The user's screenshot still showed the OLD text "The microphone did not start (Permission denied)." The live bundle no
+  longer contains that text, and index.html is no-cache. So the user's tab or browser ran an old copy. Reload the page.
+- One button in every mic help state: "Ask for microphone permission". It calls getUserMedia() from the click.
+  If you blocked the site, the browser refuses at once and the panel says "Still blocked".
+- Deployed widget d702f55cee06 as Pages 9909b77a. Commit b08bddb on claude/voice-mic-permission. Commit in
+  portfolio-showcase: see git log (claude/portfolio-showcase).
+- Not observed: Chrome's real permission prompt after the user resets the site to "Ask". Automation cannot show it.
