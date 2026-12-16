@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind voice test</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f6f5f1; --fg:#1d1d1b; --mut:#5c5b57; --card:#fff; --line:#d9d6cc; --acc:#0b5d4b; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161614; --fg:#f0efe9; --mut:#a9a79e; --card:#1f1f1c; --line:#35342f; --acc:#5fd1b3; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 32px 0 4px; }
+  p { margin: 6px 0; }
+  .mut { color: var(--mut); font-size: 14px; }
+  .said { background: var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin:8px 0 14px; }
+  .clip { background: var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin:10px 0; display:grid; gap:8px; }
+  .clip header { display:flex; align-items:center; gap:10px; }
+  .tag { font-weight:700; font-size:18px; width:2em; height:2em; display:grid; place-items:center; border-radius:50%; border:2px solid var(--acc); color:var(--acc); }
+  audio { width:100%; min-height:44px; }
+  .rate { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .rate label.r { display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 12px; border:1px solid var(--line); border-radius:8px; cursor:pointer; }
+  .rate input { width:18px; height:18px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+  button { min-height:44px; padding:0 16px; border-radius:8px; border:1px solid var(--acc); background:var(--acc); color:#fff; font:inherit; font-weight:600; cursor:pointer; }
+  @media (prefers-color-scheme: dark) { button { color:#06231c; } }
+  button.ghost { background:transparent; color:var(--acc); }
+  button:focus-visible, input:focus-visible, audio:focus-visible { outline:3px solid var(--acc); outline-offset:2px; }
+  .name { font-weight:600; color:var(--acc); }
+  .hide { display:none; }
+  pre { white-space:pre-wrap; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Blind voice test</h1>
+  <p class="mut">Same sentences, different voices. The order is shuffled and the names are hidden until you press Reveal. Use headphones if you can. Rate each clip on how much it sounds like a live person, from 1 (robotic) to 5 (human). Nothing here leaves your browser.</p>
+  <div id="sets"></div>
+  <div class="row">
+    <button id="reveal" type="button">Reveal names</button>
+    <button id="copy" type="button" class="ghost">Copy my ratings</button>
+    <button id="reshuffle" type="button" class="ghost">Shuffle again (clears ratings)</button>
+  </div>
+  <p id="msg" class="mut" role="status"></p>
+  <pre id="out" class="hide"></pre>
+</main>
+<script>
+// Clips come from ../samples. Names are the real engines. Nothing is fetched from the network.
+const TEXTS = {
+  T1: "I added the wireless keyboard to your cart.",
+  T3: "I found three laptops on this page. The cheapest one has a fourteen inch screen. Do you want me to open it?"
+};
+const VOICES = [
+  { id: "kitten",   name: "KittenTTS 2 nano int8 on WebGPU (the opt-in Natural voice today)", file: "kitten-webgpu-int8-chrome" },
+  { id: "kokoro",   name: "Kokoro-82M fp32 on WebGPU, voice af_heart (326 MB)",                 file: "kokoro-webgpu-fp32" },
+  { id: "rishi",    name: "macOS voice Rishi, en-IN (the default browser voice today)",        file: "speechsynthesis-Rishi-via-say" },
+  { id: "samantha", name: "macOS voice Samantha, en-US",                                        file: "macos-samantha" },
+  { id: "daniel",   name: "macOS voice Daniel, en-GB",                                          file: "macos-daniel" }
+  // Added only after download approval: Pocket TTS.
+];
+const KEY = "blind-voice-test-v1";
+let state = JSON.parse(localStorage.getItem(KEY) || "null");
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function fresh() { return { order: { T1: shuffle(VOICES.map(v => v.id)), T3: shuffle(VOICES.map(v => v.id)) }, rating: {}, use: {}, revealed: false }; }
+if (!state) state = fresh();
+const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+const byId = Object.fromEntries(VOICES.map(v => [v.id, v]));
+const L = "ABCDEFGH";
+
+function render() {
+  const sets = document.getElementById("sets"); sets.textContent = "";
+  for (const t of ["T1", "T3"]) {
+    const h = document.createElement("h2"); h.textContent = t === "T1" ? "Sentence 1 (short)" : "Sentence 2 (three sentences)"; sets.appendChild(h);
+    const said = document.createElement("p"); said.className = "said"; said.textContent = TEXTS[t]; sets.appendChild(said);
+    state.order[t].forEach((vid, i) => {
+      const v = byId[vid]; const k = t + ":" + vid;
+      const c = document.createElement("section"); c.className = "clip"; c.setAttribute("aria-label", "Clip " + L[i] + " for " + (t === "T1" ? "sentence 1" : "sentence 2"));
+      const head = document.createElement("header");
+      const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = L[i]; head.appendChild(tag);
+      const nm = document.createElement("span"); nm.className = "name" + (state.revealed ? "" : " hide"); nm.textContent = v.name; head.appendChild(nm);
+      c.appendChild(head);
+      const au = document.createElement("audio"); au.controls = true; au.preload = "auto"; au.src = "../samples/" + v.file + "_" + t + ".wav"; au.setAttribute("aria-label", "Play clip " + L[i]); c.appendChild(au);
+      const rate = document.createElement("div"); rate.className = "rate"; rate.setAttribute("role", "radiogroup"); rate.setAttribute("aria-label", "How human is clip " + L[i] + "?");
+      for (let n = 1; n <= 5; n++) {
+        const lab = document.createElement("label"); lab.className = "r";
+        const inp = document.createElement("input"); inp.type = "radio"; inp.name = "r-" + k; inp.value = n; inp.checked = state.rating[k] === n;
+        inp.addEventListener("change", () => { state.rating[k] = n; save(); });
+        lab.appendChild(inp); lab.appendChild(document.createTextNode(n === 1 ? "1 robotic" : n === 5 ? "5 human" : String(n))); rate.appendChild(lab);
+      }
+      const use = document.createElement("label"); use.className = "r";
+      const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!state.use[k];
+      cb.addEventListener("change", () => { state.use[k] = cb.checked; save(); });
+      use.appendChild(cb); use.appendChild(document.createTextNode("I would use this voice")); rate.appendChild(use);
+      c.appendChild(rate); sets.appendChild(c);
+    });
+  }
+}
+function results() {
+  const rows = [];
+  for (const t of ["T1", "T3"]) state.order[t].forEach((vid, i) => { const k = t + ":" + vid; rows.push({ sentence: t, clip: L[i], voice: vid, humanness_1_to_5: state.rating[k] ?? null, would_use: !!state.use[k] }); });
+  return rows;
+}
+document.getElementById("reveal").addEventListener("click", () => { state.revealed = true; save(); render(); document.getElementById("msg").textContent = "Names shown."; });
+document.getElementById("copy").addEventListener("click", async () => {
+  const text = JSON.stringify(results(), null, 1); const out = document.getElementById("out");
+  out.textContent = text; out.classList.remove("hide");
+  try { await navigator.clipboard.writeText(text); document.getElementById("msg").textContent = "Copied. Paste it into the chat."; }
+  catch { document.getElementById("msg").textContent = "Could not copy. Select the text below and copy it."; }
+});
+document.getElementById("reshuffle").addEventListener("click", () => { state = fresh(); save(); render(); document.getElementById("out").classList.add("hide"); document.getElementById("msg").textContent = "Shuffled. Ratings cleared."; });
+render();
+</script>
+</body>
+</html>
