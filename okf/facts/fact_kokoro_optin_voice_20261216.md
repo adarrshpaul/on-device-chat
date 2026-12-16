@@ -4,7 +4,7 @@ layer: current
 valid_from: 2026-12-16
 valid_to: null
 author: claude-code
-trust: code written and tests run on 2026-12-16 with the real fp32 model on one Mac (Apple M-series, Playwright Chromium, WebGPU). Nothing is deployed. The sound of the word list front end is not rated.
+trust: code written and tests run on 2026-12-16 with the real fp32 model on one Mac (Apple M-series, Playwright Chromium, WebGPU). Deployed the same day (see Deployed). The sound of the word list front end is not rated.
 branch: claude/natural-voice-flow
 builds_on: fact_natural_voice_candidates_20261216.md
 ---
@@ -59,3 +59,19 @@ It does not approve a deploy. It does not approve eSpeak NG (gate V5). It does n
 - `test_natural_voice.mjs` (the Kitten flow) needs a 24 MB download. I did not run it after this change. Nobody approved that download.
 - No test with a real microphone. No deploy. The first-use download time on a slow network is not measured.
 - Pocket TTS stays unbuilt.
+
+# Deployed (2026-12-16, the user said "Yes, deploy")
+- Widget c10de04bc446 (920448 bytes) is live on paulcreates.online as Pages a824ee8e. Showcase commit: see `git log` of branch claude/portfolio-showcase.
+- The live widget before this was 81dc7fc692ef. Commit 993ba5f (its source) is in the history of this branch, so no earlier change was lost.
+  The new stylesheet drops 4 utility classes and adds 2.
+  They match the decision-card and voice-row changes.
+- The deploy covers the whole branch.
+  It includes spoken start and result lines, a spoken yes or no for plan approval and the greeting fix.
+  It also has the end of the fake confidence badge and the opt-in high quality voice.
+- Deploy method: copy `frontend/dist/on-device-chat.min.js` and `style.css` into the showcase `public/` and `src/` folders,
+  set `?v=0.5.0-c10de04bc446` in `src/index.html`, run `npm run build`, then
+  `env -u CLOUDFLARE_API_TOKEN npx wrangler pages deploy dist/cloudflare --project-name=cloudfare-portfolio-app --branch=main --commit-dirty=true`.
+- Check before the deploy: built site served locally, the new file loads with `?v=0.5.0-c10de04bc446`, no console error, both voice rows show Off.
+- Check after the deploy: the custom domain and the `pages.dev` host serve the same file (hash prefix c10de04bc446). The live page loads it.
+  The live Profile panel shows both voice rows Off and the Phase 1 memory panel. The console has no error.
+- Not done on the live site: I turned no voice on, so the 335 MB download and the voice itself did not run there. No agent task ran there.
