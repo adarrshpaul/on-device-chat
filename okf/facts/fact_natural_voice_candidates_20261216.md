@@ -46,6 +46,39 @@ Kyutai's page says its prohibited uses include voice cloning without consent and
   Voices: KittenTTS, Kokoro fp32 (voice af_heart), macOS Rishi, Samantha and Daniel.
 - Served it on `http://127.0.0.1:4360/listen/index.html` from `benchmarks/voice` for the user to open. All 10 clips load.
 
+## Measured on 2026-12-16 (Playwright Chromium, WebGPU, same harness as RESULTS.md)
+| Voice | Download | Warm T1 first audio (p50) | Warm T3 whole (p50) | Cold after load, cached | Cold on first use |
+|---|---|---|---|---|---|
+| Kokoro fp32 (earlier run) | 326 MB | 381 ms | 864 ms | 472 ms | 1957 ms |
+| Kokoro fp16 | 163.8 MB | 235 ms | 533 ms | 404 ms | 1899 ms |
+| Kokoro fp16, Kitten word list instead of eSpeak | 163.8 MB, plus the 3.4 MB word list | 239 ms | 592 ms | 322 ms | not run |
+
+- PLAN.md V2 says "cold TTFA after load". RESULTS.md reports the cached cold number first and the first-use number in brackets. I kept that format.
+  On first use fp16 is 1899 ms, over the 1500 ms limit. From the cache it is 404 ms.
+- The word list comes from the KittenTTS repo (`g2p/cmu_misaki_us.json`). Its phonemes use misaki symbols. All characters are in Kokoro's 115-character vocabulary.
+  T1 and T3 have no missing words. A word that is not in the list stays a known limit (`MissingWordsError`).
+- Whether the word-list spelling sounds as good as eSpeak is open. The user has not rated that clip.
+
+## User ratings (V6), 2026-12-16
+Source: `benchmarks/voice/results/listening_v1_20261216.json`, from the listening page (1 robotic to 5 human).
+The file does not say if the user rated before or after the page showed the names. The fp16 clips were not in that version of the page.
+| Voice | T1 | T3 |
+|---|---|---|
+| Kokoro fp32, voice af_heart | 5 | 5 |
+| KittenTTS 2 nano int8 | 5 | 4 |
+| macOS Rishi, Samantha, Daniel | 1 | 1 |
+- The user also said in chat that Kokoro fp32 "feels the best".
+- The default browser voice today is macOS Rishi, rated 1. The opt-in Natural voice is KittenTTS, rated 5 and 4.
+  One reading: the voice the user called robotic was the default browser voice, not Kitten. This is not verified. We do not know which voice they heard in the live app.
+
+## Gate conflict (decision for the user, not for the agent)
+- Kokoro fp32 fails V4 (326 MB against 100 MB) and V5 (eSpeak NG is GPL-3.0). V6 (the user's ear) passes.
+- A rating does not change V4 or V5. `frontend/bench/tts/kokoroEngine.ts` stays out of `src/` until the user decides.
+- Options to put to the user:
+  1. Keep KittenTTS. It passes all gates.
+  2. Ship Kokoro fp16 with the Kitten word list as an opt-in large download. It is still 163.8 MB, so V4 needs an explicit decision.
+  3. Use Kokoro with eSpeak as a separate, clearly licensed GPL opt-in asset. V5 allows this only on those terms.
+
 ## Not done
-- I downloaded and ran no new model. The user has not approved a download yet.
-- Naturalness is the user's call. We have no listening result yet.
+- The user approved the Pocket TTS download (65 MB). I did not build it. It needs its own engine: a flow-LM loop with a cache, a streaming Mimi decoder and a Unigram tokenizer. I held it back once the user named a favourite.
+- No test with a real microphone. No Whisper timing. No deploy.

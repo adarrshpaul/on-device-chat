@@ -29,6 +29,7 @@ import { SafetyGate, type SafetyClassification } from "../lib/safetyGate";
 import { CoreferenceResolver } from "../lib/coreferenceResolver";
 import { OnScreenPerception } from "../lib/onScreenPerception";
 import { voiceConversationManager, type VoiceLoopState, type ListenMode } from "../lib/voiceConversation";
+import { parseSpokenAnswer, toSpoken } from "../lib/spokenAnswer";
 import type { MicIssue } from "../lib/micPermission";
 import type { Gemma4Config } from "../main";
 import { runWebTask, pendingContinuation, shouldTake, planWithModel, type Continuation } from "../lib/webTask/planner";
@@ -119,6 +120,10 @@ export function useChat(config: Gemma4Config) {
   useEffect(() => {
     SafetyGate.setConfirmHandler((classification) => {
       return new Promise<boolean>((resolve) => {
+        // Irreversible actions (pay, delete, send) are approved by a tap only, never by voice: a misheard "yes" must not pay.
+        if (voiceConversationManager.isRunning()) {
+          voiceConversationManager.acknowledge(toSpoken(`This needs your tap in the chat: ${classification.targetDescription}.`));
+        }
         setPendingSafetyConfirmation({
           classification,
           resolve: (approved: boolean) => {
@@ -355,13 +360,33 @@ export function useChat(config: Gemma4Config) {
       customToolDefs: config.tools || [],
       onPlanApprovalRequired: (plan) => {
         return new Promise<boolean>((resolve) => {
-          setPendingPlanApproval({
-            plan,
-            resolve: (approved: boolean) => {
-              setPendingPlanApproval(null);
-              resolve(approved);
-            },
-          });
+          let settled = false;
+          const settle = (approved: boolean) => {
+            if (settled) return;
+            settled = true;
+            voiceConversationManager.cancelQuestion();
+            setPendingPlanApproval(null);
+            resolve(approved);
+          };
+          setPendingPlanApproval({ plan, resolve: settle });
+          // With the voice loop on, ask aloud. Only a short exact yes or no counts. No answer leaves the card open for a tap.
+          if (voiceConversationManager.isRunning()) {
+            void (async () => {
+              const steps = plan.tasks.slice(0, 3).map((t) => toSpoken(t.title, 60).replace(/[.!?]+$/, "")).filter(Boolean);
+              const lead = steps.length ? `${plan.tasks.length} steps. ${steps.join(", then ")}.` : "I have a plan.";
+              let q = `${lead} Say yes to go ahead, or no to cancel.`;
+              for (let attempt = 0; attempt < 2 && !settled; attempt++) {
+                const heard = await voiceConversationManager.askSpoken(q);
+                if (settled) return;
+                if (heard === null) break;
+                const a = parseSpokenAnswer(heard);
+                if (a === "yes") return settle(true);
+                if (a === "no") return settle(false);
+                q = "Sorry, I did not get that. Say yes or no.";
+              }
+              if (!settled) voiceConversationManager.holdForTask(); // the card stays open for a tap
+            })();
+          }
         });
       },
       onStepProgress: (step, tool, obs, meta) => {
@@ -695,7 +720,7 @@ export function useChat(config: Gemma4Config) {
    * Execute task through Agent Harness Loop
    */
   /** Runs a goal with the web task planner; all progress lines go into one assistant message. */
-  const runPlannerGoal = useCallback(async (content: string, resume?: Continuation, preset?: Intent[]) => {
+  const runPlannerGoal = useCallback(async (content: string, resume?: Continuation, preset?: Intent[]): Promise<string | undefined> => {
     const msgId = `plan_${Date.now()}`;
     setMessages((prev) => [
       ...prev,
@@ -706,14 +731,23 @@ export function useChat(config: Gemma4Config) {
     setError(null);
     const emit = (text: string) =>
       setMessages((prev) => prev.map((m) => (m.id === msgId ? { ...m, content: m.content ? `${m.content}\n\n${text}` : text } : m)));
+    // With the voice loop on: say what the task will do when it starts, and one sentence when it ends.
+    const voiceOn = voiceConversationManager.isRunning();
+    let spoken: string | undefined;
+    const voice = voiceOn ? { plan: (l: string) => voiceConversationManager.acknowledge(l), done: (l: string) => { spoken = l; } } : undefined;
     try {
-      const handled = await runWebTask(content, emit, resume, preset);
-      if (!handled) emit("I could not turn this into steps on this page. Try a more specific instruction.");
+      const handled = await runWebTask(content, emit, resume, preset, voice);
+      if (!handled) {
+        emit("I could not turn this into steps on this page. Try a more specific instruction.");
+        spoken = "I could not turn that into steps on this page. Try a more specific instruction.";
+      }
     } catch (err: any) {
       emit(`✗ Stopped with an error: ${err?.message || err}`);
+      spoken = "I stopped because of an error.";
     } finally {
       setIsLoading(false);
     }
+    return voiceOn ? spoken : undefined;
   }, []);
 
   const sendMessage = useCallback(
@@ -850,15 +884,14 @@ export function useChat(config: Gemma4Config) {
       // Web tasks (search, filter, add to cart, open pages, create/type/run) run on the live DOM with
       // per-step verification and graph memory; everything else goes to the model pipeline below.
       if (!resumeSnapshot && shouldTake(content)) {
-        await runPlannerGoal(content);
-        return;
+        return await runPlannerGoal(content);
       }
       // Smart mode: Chrome's on-device AI turns free wording into the same typed steps (guarded). If it is off,
       // not sure, or its output fails the guards, the older pipeline below handles the message as before.
       if (!resumeSnapshot) {
         setIsLoading(true);
         const modelSteps = await planWithModel(content);
-        if (modelSteps) { await runPlannerGoal(content, undefined, modelSteps); return; }
+        if (modelSteps) return await runPlannerGoal(content, undefined, modelSteps);
         setIsLoading(false);
       }
 

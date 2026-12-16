@@ -27,7 +27,25 @@
 
 import { transcribe } from "./whisperAsr.ts";
 import { classifyMicError, watchMicPermission, type MicIssue } from "./micPermission.ts";
-import { MissingWordsError, naturalVoiceOn, speakNatural, stopNaturalSpeech } from "./tts/naturalVoice.ts";
+import { MissingWordsError, getNaturalVoiceState, naturalVoiceOn, speakNatural, stopNaturalSpeech } from "./tts/naturalVoice.ts";
+
+/** Stage marks for the latency of one turn. Read them with voiceTimeline(). They hold no text. */
+function mark(name: string): void {
+  try {
+    if (typeof performance !== "undefined") performance.mark(name);
+  } catch {}
+}
+
+/** Time of each stage mark since the last "voice:speech-end", in ms. Empty if there is none. */
+export function voiceTimeline(): Array<{ name: string; ms: number }> {
+  if (typeof performance === "undefined") return [];
+  const marks = performance.getEntriesByType("mark").filter((m) => m.name.startsWith("voice:"));
+  // Entries are in time order. Cut by position, so marks made in the same millisecond keep their order.
+  const at = marks.map((m) => m.name).lastIndexOf("voice:speech-end");
+  if (at < 0) return [];
+  const t0 = marks[at].startTime;
+  return marks.slice(at).map((m) => ({ name: m.name, ms: Math.round(m.startTime - t0) }));
+}
 
 /** Which voice spoke the last reply. */
 export type SpeechEngine = "natural" | "browser";
@@ -78,6 +96,10 @@ export class VoiceConversationManager {
   private naturalActive = false;
   /** Increments on every natural speak() and on cancel; an older call that sees a newer value was stopped or replaced. */
   private naturalToken = 0;
+  /** Resolves when a short line from acknowledge() has finished. A later speak() waits for it, so the two do not cut each other. */
+  private ackDone: Promise<void> | null = null;
+  /** Set while askSpoken() waits. The next transcript answers the question and is not sent as a new request. */
+  private answerWaiter: ((text: string | null) => void) | null = null;
 
   private listenMode: ListenMode = "browser";
   // Whisper listening: PCM from the mic while listening, and the end-of-speech gate.
@@ -222,6 +244,7 @@ export class VoiceConversationManager {
    */
   public stopLoop(): void {
     this.isLoopActive = false;
+    this.resolveAnswer(null);
     this.stopWatchingMic();
     this.micIssue = null;
     this.clearSilenceTimer();
@@ -364,6 +387,11 @@ export class VoiceConversationManager {
     }
     if (this.speechStartAt && now - this.lastVoiceAt > END_SILENCE_MS) {
       const spokeMs = this.lastVoiceAt - this.speechStartAt;
+      // The user stopped talking at lastVoiceAt. The gate fires END_SILENCE_MS later.
+      try {
+        performance.mark("voice:speech-end", { startTime: this.lastVoiceAt });
+        performance.mark("voice:silence-gate");
+      } catch {}
       const audio = this.takePcm();
       this.speechStartAt = 0;
       this.lastVoiceAt = 0;
@@ -412,6 +440,18 @@ export class VoiceConversationManager {
   }
 
   private async handleAutoSend(query: string) {
+    mark("voice:transcribed");
+    // A question from askSpoken() is waiting: this transcript is the answer, not a new request.
+    if (this.answerWaiter) {
+      if (this.recognition) {
+        try {
+          this.recognition.stop();
+        } catch {}
+      }
+      this.setState("thinking");
+      this.resolveAnswer(query);
+      return;
+    }
     if (this.recognition) {
       try {
         this.recognition.stop();
@@ -425,6 +465,7 @@ export class VoiceConversationManager {
       if (this.config.onUserSpoke) {
         assistantReplyText = await this.config.onUserSpoke(query);
       }
+      mark("voice:reply-ready");
 
       if (this.isLoopActive) {
         if (typeof assistantReplyText === "string" && assistantReplyText.trim()) {
@@ -452,6 +493,8 @@ export class VoiceConversationManager {
       return;
     }
 
+    // Let a short line from acknowledge() finish first. It is at most one sentence.
+    if (this.ackDone) await this.ackDone;
     this.cancelSpeaking();
     this.setState("speaking");
 
@@ -466,7 +509,8 @@ export class VoiceConversationManager {
       this.naturalActive = true;
       this.lastEngine = "natural";
       try {
-        await speakNatural(cleanText, 1.05);
+        mark("voice:speak-called");
+        await speakNatural(cleanText, 1.05, () => mark("voice:audio-start"));
         // cancelSpeaking() (barge-in or stop) or a newer speak() ran during playback.
         const stopped = token !== this.naturalToken;
         if (stopped) return;
@@ -500,6 +544,7 @@ export class VoiceConversationManager {
         utterance.voice = this.preferredVoice;
       }
       utterance.rate = 1.05; // Slightly conversational pace
+      utterance.onstart = () => mark("voice:audio-start");
       utterance.pitch = 1.0;
 
       utterance.onend = () => {
@@ -530,6 +575,92 @@ export class VoiceConversationManager {
 
       window.speechSynthesis.speak(utterance);
     });
+  }
+
+  /**
+   * Says one short line while a task runs ("Okay, I'll search for keyboard."). It does not change the loop state and
+   * does not resume listening: the microphone stays off until the real reply is spoken. A later speak() waits for it.
+   * With the Natural voice on, the line is spoken only if that voice is already loaded. With it off, the browser voice speaks it.
+   */
+  public acknowledge(text: string): void {
+    if (!this.isLoopActive || typeof window === "undefined") return;
+    const clean = this.sanitizeTextForSpeech(text);
+    if (!clean) return;
+    this.cancelSpeaking();
+    mark("voice:ack-requested");
+    if (naturalVoiceOn()) {
+      // One voice per turn: if the Natural voice is on but not loaded yet, stay silent. The browser voice would sound different.
+      if (getNaturalVoiceState().status !== "ready") return;
+      const token = ++this.naturalToken;
+      this.naturalActive = true;
+      this.lastEngine = "natural";
+      const done = speakNatural(clean, 1.05, () => mark("voice:ack-audio-start"))
+        .catch(() => undefined)
+        .finally(() => {
+          if (token === this.naturalToken) this.naturalActive = false;
+          if (this.ackDone === done) this.ackDone = null;
+        });
+      this.ackDone = done;
+      return;
+    }
+    if (!("speechSynthesis" in window)) return;
+    this.lastEngine = "browser";
+    const u = new SpeechSynthesisUtterance(clean);
+    if (this.preferredVoice) u.voice = this.preferredVoice;
+    u.rate = 1.05;
+    let finish: () => void = () => undefined;
+    const done = new Promise<void>((resolve) => (finish = resolve)).then(() => {
+      if (this.ackDone === done) this.ackDone = null;
+    });
+    u.onstart = () => mark("voice:ack-audio-start");
+    u.onend = u.onerror = () => {
+      if (this.currentUtterance === u) this.currentUtterance = null;
+      finish();
+    };
+    this.currentUtterance = u;
+    this.ackDone = done;
+    window.speechSynthesis.speak(u);
+  }
+
+  /**
+   * Asks a question aloud, then listens. Resolves with the next transcript, or null on stop or after `timeoutMs`.
+   * Use it for a yes or no. The caller decides what counts as yes (see spokenAnswer.ts) and never treats null as yes.
+   */
+  public askSpoken(question: string, timeoutMs = 20000): Promise<string | null> {
+    if (!this.isLoopActive) return Promise.resolve(null);
+    this.resolveAnswer(null);
+    return new Promise<string | null>((resolve) => {
+      const timer = setTimeout(() => this.resolveAnswer(null), timeoutMs);
+      this.answerWaiter = (t) => {
+        clearTimeout(timer);
+        resolve(t);
+      };
+      // speak() starts listening again when it ends, which is where the answer comes in.
+      void this.speak(question);
+    });
+  }
+
+  /** Stops listening and shows "thinking" while a task waits (for example for a tap). The loop speaks again when the task ends. */
+  public holdForTask(): void {
+    if (!this.isLoopActive) return;
+    if (this.recognition) {
+      try {
+        this.recognition.stop();
+      } catch {}
+    }
+    this.clearSilenceTimer();
+    this.setState("thinking");
+  }
+
+  /** Drops the open question, for example when the user tapped the card instead. The next transcript is a new request again. */
+  public cancelQuestion(): void {
+    this.resolveAnswer(null);
+  }
+
+  private resolveAnswer(text: string | null): void {
+    const w = this.answerWaiter;
+    this.answerWaiter = null;
+    if (w) w(text);
   }
 
   public cancelSpeaking(): void {

@@ -21,6 +21,7 @@ import { liquidPick, LIQUID_NAME } from "../smart/liquidHelper";
 import { recallPage } from "../memory/semanticRecall";
 import { PLAN_SCHEMA, buildPickPrompt, buildPlanPrompt, looksActionable, pickSchema, validatePick, validatePlan } from "../smart/modelIntents";
 import { recordCurrentPage, markNavigation, exploreSite, memoryActivated } from "./recorder";
+import { spokenDoneLine, spokenPlanLine } from "../spokenAnswer";
 
 export const DECIDER = "Rule planner on the live page (no model)";
 export const GRAPH_DECIDER = "path from graph memory (GrafeoDB)";
@@ -595,7 +596,15 @@ async function doClick(target: string, c: Continuation, rest: string[]): Promise
  * Runs a goal (or resumes one after a page load). Returns false when the goal is not a web task this planner
  * knows, so the caller can use the normal chat pipeline.
  */
-export async function runWebTask(goal: string, emit: Emit, resume?: Continuation, preset?: Intent[]): Promise<boolean> {
+/** Short lines for the voice loop. Both are built from the real steps and notes of this run. */
+export interface VoiceLines {
+  /** Once, when a new task starts: what the agent will do. */
+  plan?: (line: string) => void;
+  /** Once, when the task ends: one sentence with the result. */
+  done?: (line: string) => void;
+}
+
+export async function runWebTask(goal: string, emit: Emit, resume?: Continuation, preset?: Intent[], voice?: VoiceLines): Promise<boolean> {
   let c: Continuation;
   if (resume) {
     c = resume; clearContinuation();
@@ -615,6 +624,7 @@ export async function runWebTask(goal: string, emit: Emit, resume?: Continuation
     c = { goal, remaining: steps.map(toText), log: [], hops: 0, ts: Date.now(), routineId, viaModel: !!preset, modelBy: preset ? "Chrome's on-device AI" : undefined, planText: preset ? steps.map((x, k) => `${k + 1}. ${describe(x)}`).join(" · ") : undefined };
     if (preset) emit(`Chrome's on-device AI read your request as: ${steps.map((x, k) => `${k + 1}. ${describe(x)}`).join(" · ")}. Rules now run each step and check it on the page.`);
     else if (steps.length > 1) emit(`Plan: ${steps.map((s, k) => `${k + 1}. ${describe(s)}`).join(" · ")}`);
+    voice?.plan?.(spokenPlanLine(steps.map((s) => describe(s))));
   }
   if (!c.runId) c.runId = newRunId();
   activeRun = { id: c.runId, source: c.routineId ? "routine" : "agent" };
@@ -675,5 +685,6 @@ export async function runWebTask(goal: string, emit: Emit, resume?: Continuation
   }
   if (usedModel && c.planText) emit(`I read "${c.goal}" as: ${c.planText}. If that is not what you meant, say it again with the exact steps.`);
   emit(`${allOk ? "Done" : needsChoice ? "Waiting for your choice" : "Stopped"}: ${c.log.filter((l) => l.ok).length}/${c.log.length} steps verified on the page. Decided by: ${usedModel ? `${c.modelBy || "Chrome's on-device AI"} chose the wording, label or page; rules found each element and checked the result` : DECIDER}${usedGraph ? `, ${GRAPH_DECIDER}` : ""}.`, { ok: allOk, final: true });
+  voice?.done?.(spokenDoneLine({ allOk, needsChoice, lastNote: c.log[c.log.length - 1]?.note }));
   return true;
 }

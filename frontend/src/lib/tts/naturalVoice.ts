@@ -160,7 +160,8 @@ export function stopNaturalSpeech(): void {
  * Throws MissingWordsError BEFORE any sound when a word cannot be said, so the caller can use the browser voice.
  * Resolves when playback ends or is stopped.
  */
-export async function speakNatural(text: string, rate = 1): Promise<void> {
+/** `onFirstAudio` runs when the first sentence is handed to the audio output (used for latency marks). */
+export async function speakNatural(text: string, rate = 1, onFirstAudio?: () => void): Promise<void> {
   if (!naturalVoiceOn()) throw new Error("Natural voice is off");
   await loadNaturalVoice();
   const e = engine;
@@ -186,6 +187,7 @@ export async function speakNatural(text: string, rate = 1): Promise<void> {
     src.connect(ctx.destination);
     at = Math.max(at, ctx.currentTime);
     src.start(at);
+    if (!last) onFirstAudio?.();
     at += buf.duration + gap;
     playing.push(src);
     last = src;
