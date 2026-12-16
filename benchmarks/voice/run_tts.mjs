@@ -1,6 +1,6 @@
 // Measures one TTS candidate in Playwright Chromium, following benchmarks/voice/PLAN.md (frozen).
 // Usage: node run_tts.mjs <engine> <profileDir> <outJson> [base=http://127.0.0.1:5288] [--headed] [--chrome]
-//   engine: kokoro:webgpu:fp32 | kokoro:wasm:q8 | kitten:wasm:int8 | kitten:wasm:int4 | kitten:webgpu:int8 | ...
+//   engine: kokoro:webgpu:fp32 | kokoro:webgpu:fp16:kitten (lexicon G2P, no eSpeak) | kokoro:wasm:q8 | kitten:wasm:int8 | kitten:wasm:int4 | kitten:webgpu:int8 | ...
 // Run twice with the same profileDir: the first run is "first use" (empty cache, download), the second "cached".
 // WAV files of the warm T1 / T3 output go to samples/<engine>_T1.wav and _T3.wav.
 import { chromium } from "playwright"; import fs from "node:fs"; import path from "node:path";
@@ -23,10 +23,10 @@ await page.goto(base + "/", { waitUntil: "load" });
 await page.evaluate(() => localStorage.setItem("eo_perm:model:kitten-tts", JSON.stringify({ decision: "always", at: Date.now() })));
 
 const res = await page.evaluate(async ({ engine, T1, T3 }) => {
-  const [kind, device, dtype] = engine.split(":");
+  const [kind, device, dtype, g2p] = engine.split(":");
   const util = await import("/src/lib/tts/audioUtil.ts");
   const Eng = kind === "kokoro" ? (await import("/bench/tts/kokoroEngine.ts")).KokoroEngine : (await import("/src/lib/tts/kittenEngine.ts")).KittenEngine;
-  const eng = kind === "kokoro" ? new Eng({ device, dtype }) : new Eng({ device, weights: dtype });
+  const eng = kind === "kokoro" ? new Eng({ device, dtype, g2p }) : new Eng({ device, weights: dtype });
   const longtasks = [];
   try { new PerformanceObserver((l) => longtasks.push(...l.getEntries().map((e) => ({ s: e.startTime, d: e.duration })))).observe({ type: "longtask", buffered: true }); } catch {}
   const ac = new AudioContext(); try { await ac.resume(); } catch {}

@@ -13,6 +13,10 @@
  */
 import { loadTransformers } from "../../src/lib/modelLoader";
 import { cachedFetch } from "../../src/lib/tts/audioUtil";
+import { kittenG2P, type Lexicon } from "../../src/lib/tts/kittenText";
+
+/** Lexicon G2P from the KittenTTS repo (CMU dictionary in misaki phonemes). It needs no eSpeak NG. */
+const KITTEN_LEXICON_URL = "https://huggingface.co/KittenML/kitten-tts-2-nano/resolve/main/g2p/cmu_misaki_us.json";
 
 export const KOKORO_MODEL_ID = "onnx-community/Kokoro-82M-v1.0-ONNX";
 const VOICE_URL = (v: string) => `https://huggingface.co/${KOKORO_MODEL_ID}/resolve/main/voices/${v}.bin`;
@@ -123,6 +127,8 @@ export interface SynthResult {
   phonemes: string;
   g2pMs: number;
   modelMs: number;
+  /** Words the lexicon G2P could not spell (only with g2p "kitten"). */
+  missing?: string[];
 }
 
 export class KokoroEngine {
@@ -130,7 +136,8 @@ export class KokoroEngine {
   private tokenizer: any = null;
   private tf: any = null;
   private voiceData: Float32Array | null = null;
-  constructor(readonly opts: { device: "webgpu" | "wasm"; dtype: "fp32" | "q8" | "fp16" | "q4f16" | "q8f16"; voice?: string }) {}
+  constructor(readonly opts: { device: "webgpu" | "wasm"; dtype: "fp32" | "q8" | "fp16" | "q4f16" | "q8f16"; voice?: string; g2p?: "espeak" | "kitten" }) {}
+  private lexicon: Lexicon | null = null;
 
   async load(progress_callback?: (e: any) => void): Promise<void> {
     this.tf = await loadTransformers();
@@ -138,7 +145,9 @@ export class KokoroEngine {
       this.tf.StyleTextToSpeech2Model.from_pretrained(KOKORO_MODEL_ID, { dtype: this.opts.dtype, device: this.opts.device, progress_callback }),
       this.tf.AutoTokenizer.from_pretrained(KOKORO_MODEL_ID, { progress_callback }),
       cachedFetch(VOICE_URL(this.opts.voice || "af_heart"), "eo-tts-voices"),
-      loadPhonemizer(),
+      this.opts.g2p === "kitten"
+        ? cachedFetch(KITTEN_LEXICON_URL, "eo-tts-kitten").then((b) => { this.lexicon = JSON.parse(new TextDecoder().decode(b)); })
+        : loadPhonemizer(),
     ]);
     this.model = model;
     this.tokenizer = tokenizer;
@@ -148,7 +157,15 @@ export class KokoroEngine {
   async synth(text: string, speed = 1): Promise<SynthResult> {
     if (!this.model || !this.voiceData) throw new Error("Kokoro is not loaded");
     const g0 = performance.now();
-    const phonemes = await kokoroPhonemize(text);
+    let missing: string[] | undefined;
+    let phonemes: string;
+    if (this.lexicon) {
+      const g = kittenG2P(this.lexicon, text);
+      phonemes = g.phonemes;
+      missing = g.missing;
+    } else {
+      phonemes = await kokoroPhonemize(text);
+    }
     const { input_ids } = this.tokenizer(phonemes, { truncation: true });
     const g1 = performance.now();
     const offset = 256 * Math.min(Math.max(input_ids.dims.at(-1) - 2, 0), 509);
@@ -159,6 +176,6 @@ export class KokoroEngine {
       speed: new this.tf.Tensor("float32", [speed], [1]),
     });
     const g2 = performance.now();
-    return { audio: Float32Array.from(waveform.data), sampleRate: SAMPLE_RATE, phonemes, g2pMs: g1 - g0, modelMs: g2 - g1 };
+    return { audio: Float32Array.from(waveform.data), sampleRate: SAMPLE_RATE, phonemes, g2pMs: g1 - g0, modelMs: g2 - g1, missing };
   }
 }

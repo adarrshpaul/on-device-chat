@@ -1,0 +1,64 @@
+{
+  "when": "2026-12-16",
+  "source": "benchmarks/voice/listen/index.html, localStorage key blind-voice-test-v1, read from the Browser pane",
+  "rater": "the user",
+  "scale": "1 robotic .. 5 human",
+  "note": "revealed=true: the names were shown at the time of reading. The file does not say if the user rated before or after the reveal. The fp16 clip was not in this version of the page.",
+  "raw": {
+    "order": {
+      "T1": [
+        "kitten",
+        "daniel",
+        "rishi",
+        "kokoro",
+        "samantha"
+      ],
+      "T3": [
+        "rishi",
+        "daniel",
+        "kitten",
+        "samantha",
+        "kokoro"
+      ]
+    },
+    "rating": {
+      "T1:kitten": 5,
+      "T1:daniel": 1,
+      "T1:rishi": 1,
+      "T1:kokoro": 5,
+      "T1:samantha": 1,
+      "T3:rishi": 1,
+      "T3:daniel": 1,
+      "T3:kitten": 4,
+      "T3:samantha": 1,
+      "T3:kokoro": 5
+    },
+    "use": {
+      "T1:kokoro": true
+    },
+    "revealed": true
+  },
+  "table": {
+    "kokoro fp32 (af_heart)": {
+      "T1": 5,
+      "T3": 5,
+      "would use": "T1 yes"
+    },
+    "KittenTTS 2 nano int8": {
+      "T1": 5,
+      "T3": 4
+    },
+    "macOS Rishi en-IN": {
+      "T1": 1,
+      "T3": 1
+    },
+    "macOS Samantha en-US": {
+      "T1": 1,
+      "T3": 1
+    },
+    "macOS Daniel en-GB": {
+      "T1": 1,
+      "T3": 1
+    }
+  }
+}
