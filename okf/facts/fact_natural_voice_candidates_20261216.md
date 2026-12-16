@@ -13,7 +13,7 @@ builds_on: benchmarks/voice/RESULTS.md
 
 The user said the chat should talk like a live human with no latency, and that the voice sounded very robotic.
 The parent session relayed this on 2026-12-16. The user wants more natural voices with low first-audio time.
-They also want the flow to be: the user speaks, the agent says in one short sentence what it will do, the user says yes, the agent acts at once.
+They also want this flow. The user speaks. The agent says in one short sentence what it will do. The user says yes. The agent acts at once.
 
 ## How the voice loop behaves today (read from code, not measured)
 - In `frontend/src/lib/voiceConversation.ts`, `handleAutoSend` awaits `onUserSpoke(query)`. That call returns the whole reply.
