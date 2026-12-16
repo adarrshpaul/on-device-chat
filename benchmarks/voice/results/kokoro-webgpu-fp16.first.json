@@ -1,4 +1,6 @@
 {
+  "valid": false,
+  "invalidReason": "INVALID (found 2026-12-16): the clips from this run are silent. Kokoro fp16 on WebGPU gives NaN for output longer than about 2 s (valid for 'Hello.' and 'Okay.', NaN for 'Okay, I will do that.' and every sentence of T1 and T3). The timings below describe a run with no usable audio. Do not use them.",
   "engine": "kokoro:webgpu:fp16",
   "when": "2026-12-16T04:10:35.193Z",
   "bytesByHost": {
@@ -54,8 +56,8 @@
     }
   },
   "phonemes": {
-    "T1": "aɪ ˈædᵻd ðə wˈaɪɚləs kˈiːboːɹd tə jʊɹ kˈɑːɹt.",
-    "T3": "aɪ fˈaʊnd θɹˈiː lˈæptɑːps ˌɔn ðɪs pˈeɪdʒ. ðə tʃˈiːpɪst wˈʌn hɐz ɐ fˈoːɹtiːn ˈɪntʃ skɹˈiːn. dˈuː juː wˈɔnt mˌiː tʊ ˈoʊpən ɪt?"
+    "T1": "a\u026a \u02c8\u00e6d\u1d7bd \u00f0\u0259 w\u02c8a\u026a\u025al\u0259s k\u02c8i\u02d0bo\u02d0\u0279d t\u0259 j\u028a\u0279 k\u02c8\u0251\u02d0\u0279t.",
+    "T3": "a\u026a f\u02c8a\u028and \u03b8\u0279\u02c8i\u02d0 l\u02c8\u00e6pt\u0251\u02d0ps \u02cc\u0254n \u00f0\u026as p\u02c8e\u026ad\u0292. \u00f0\u0259 t\u0283\u02c8i\u02d0p\u026ast w\u02c8\u028cn h\u0250z \u0250 f\u02c8o\u02d0\u0279ti\u02d0n \u02c8\u026ant\u0283 sk\u0279\u02c8i\u02d0n. d\u02c8u\u02d0 ju\u02d0 w\u02c8\u0254nt m\u02cci\u02d0 t\u028a \u02c8o\u028ap\u0259n \u026at?"
   },
   "missing": []
 }

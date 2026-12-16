@@ -28,7 +28,7 @@ They also want this flow. The user speaks. The agent says in one short sentence 
 |---|---|---|---|---|
 | KittenTTS 2 nano int8 | 23.6 MB | Apache-2.0 | WebGPU, measured | Today's opt-in voice. User called it robotic on 2026-12-16. |
 | Kokoro-82M fp32 | 325.5 MB | Apache-2.0 | WebGPU, measured 2026-12-10 | Samples exist. eSpeak NG phonemizer is GPL-3.0. Over the 100 MB rule. |
-| Kokoro-82M fp16 | 163.2 MB | Apache-2.0 | not measured | Over the 100 MB rule. |
+| Kokoro-82M fp16 | 163.2 MB | Apache-2.0 | WebGPU: gives NaN, no usable audio (see below) | Do not use. Over the 100 MB rule as well. |
 | Kokoro-82M q8f16 | 86.0 MB | Apache-2.0 | not measured | The q8 file ran slow on WebGPU earlier. q8f16 is a different file. |
 | Pocket TTS ONNX WebGPU port (community, danyalmalik) | 65.1 MB (flow_lm 53.1, mimi 8.6, text 2.6) | CC BY 4.0 on the port card | onnxruntime-web WebGPU | English, one voice (alba), streams 80 ms frames. Kyutai claims about 200 ms to first audio on a MacBook Air M4 CPU. Not measured by us. |
 | Supertonic 3 | about 398 MB (vector estimator 256.5, vocoder 101.4, text encoder 36.4, duration 3.7) | code MIT, weights OpenRAIL-M | onnxruntime-web WebGPU/WASM | 31 languages. The GitHub repo shows "archived by the owner on Sep 9, 2026". Over the 100 MB rule. |
@@ -50,14 +50,23 @@ Kyutai's page says its prohibited uses include voice cloning without consent and
 | Voice | Download | Warm T1 first audio (p50) | Warm T3 whole (p50) | Cold after load, cached | Cold on first use |
 |---|---|---|---|---|---|
 | Kokoro fp32 (earlier run) | 326 MB | 381 ms | 864 ms | 472 ms | 1957 ms |
-| Kokoro fp16 | 163.8 MB | 235 ms | 533 ms | 404 ms | 1899 ms |
-| Kokoro fp16, Kitten word list instead of eSpeak | 163.8 MB, plus the 3.4 MB word list | 239 ms | 592 ms | 322 ms | not run |
 
-- PLAN.md V2 says "cold TTFA after load". RESULTS.md reports the cached cold number first and the first-use number in brackets. I kept that format.
-  On first use fp16 is 1899 ms, over the 1500 ms limit. From the cache it is 404 ms.
-- The word list comes from the KittenTTS repo (`g2p/cmu_misaki_us.json`). Its phonemes use misaki symbols. All characters are in Kokoro's 115-character vocabulary.
-  T1 and T3 have no missing words. A word that is not in the list stays a known limit (`MissingWordsError`).
-- Whether the word-list spelling sounds as good as eSpeak is open. The user has not rated that clip.
+## CORRECTION (2026-12-16, later): the fp16 numbers I reported earlier are invalid
+- The user opened the listening page and wrote that nothing plays for "Kokoro-82M fp16 on WebGPU". The user was right.
+- All four fp16 clips (`kokoro-webgpu-fp16_T1/T3`, `kokoro-webgpu-fp16-kitten_T1/T3`) are digital silence: peak 0, every sample 0. I never played them or measured their level. The harness had no test for a signal.
+- Cause (measured, two fresh processes, same result, no download): the fp16 model on WebGPU outputs NaN when the audio is longer than about 2 s.
+  - "Hello." (1.35 s) and "Okay." (1.43 s) are valid, with peaks about 0.4.
+  - "Okay, I will do that." (2.1 s), "I found three laptops." (2.1 s), T1 (3.0 s) and T3 (7.3 s) are NaN (65529 NaN samples in T1).
+  - All 16 calls of the full harness run were NaN or silent.
+  - Likely reason (not tested): a value in the vocoder passes the fp16 limit of 65504 for longer audio. I did not look inside the model.
+- I reported fp16 timings of 235 ms, 533 ms, 404 ms and 1899 ms. I also reported timings for fp16 with the Kitten word list. Both sets describe a run with no usable audio.
+  They are not evidence about any voice.
+  I set `"valid": false` in the three result files. I deleted the four silent clips. I took both entries off the listening page.
+- I have not tested the Kitten word list for sound. It can feed the fp32 model, but I have no fp32 clip made with it. A new clip needs the 326 MB fp32 weights. No profile on this machine holds them now.
+- Fix to my process: `benchmarks/voice/run_tts.mjs` now counts NaN samples and the peak level on every call.
+  If any call has NaN or a peak under 0.01, the run is invalid, the harness writes no WAV, and the exit code is 2.
+  I tested the failing path on fp16. I did not test a passing path, because no good engine was in the cache.
+- One diagnostic run of mine in the same hour passed the dtype as a single string, so the engine used its default weights. That run looked like "fp16 works". It was wrong, and I did not use it.
 
 ## User ratings (V6), 2026-12-16
 Source: `benchmarks/voice/results/listening_v1_20261216.json`, from the listening page (1 robotic to 5 human).
@@ -76,8 +85,9 @@ The file does not say if the user rated before or after the page showed the name
 - A rating does not change V4 or V5. `frontend/bench/tts/kokoroEngine.ts` stays out of `src/` until the user decides.
 - Options to put to the user:
   1. Keep KittenTTS. It passes all gates.
-  2. Ship Kokoro fp16 with the Kitten word list as an opt-in large download. It is still 163.8 MB, so V4 needs an explicit decision.
-  3. Use Kokoro with eSpeak as a separate, clearly licensed GPL opt-in asset. V5 allows this only on those terms.
+  2. Ship Kokoro fp32 as an opt-in 326 MB download. V4 needs an explicit waiver. Spell the text with the Kitten word list (no GPL code) or with eSpeak as a separate GPL asset. The user has not rated the word list sound for fp32.
+  3. Look for a smaller Kokoro file that works (q8f16 is 86 MB and not measured). The q8 file ran slow on WebGPU earlier.
+  The earlier option to ship fp16 is gone, because fp16 gives no audio.
 
 ## Not done
 - The user approved the Pocket TTS download (65 MB). I did not build it. It needs its own engine: a flow-LM loop with a cache, a streaming Mimi decoder and a Unigram tokenizer. I held it back once the user named a favourite.

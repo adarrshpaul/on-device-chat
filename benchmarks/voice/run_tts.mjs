@@ -41,8 +41,10 @@ const res = await page.evaluate(async ({ engine, T1, T3 }) => {
     const src = ac.createBufferSource(); src.buffer = buf; src.connect(ac.destination); src.start(); const tStart = performance.now(); src.stop();
     on = false; await new Promise((ok) => requestAnimationFrame(() => ok()));
     const lt = longtasks.filter((e) => e.s >= t0 - 1 && e.s <= tStart);
+    // Signal check (added 2026-12-16 after Kokoro fp16 gave NaN and the old harness timed it anyway). Not part of the timed window.
+    let nan = 0, peak = 0; for (let i = 0; i < r.audio.length; i++) { const v = r.audio[i]; if (Number.isNaN(v) || !Number.isFinite(v)) nan++; else if (Math.abs(v) > peak) peak = Math.abs(v); }
     return { ttfaMs: tStart - t0, g2pMs: r.g2pMs, modelMs: r.modelMs, audioS: r.audio.length / r.sampleRate, rtf: (tStart - t0) / 1000 / (r.audio.length / r.sampleRate),
-      longTasks: lt.length, longTaskMs: Math.round(lt.reduce((a, e) => a + e.d, 0)), maxRafGapMs: Math.round(Math.max(0, ...gaps)), audio: r.audio, sr: r.sampleRate, phonemes: r.phonemes, missing: r.missing || [] };
+      longTasks: lt.length, longTaskMs: Math.round(lt.reduce((a, e) => a + e.d, 0)), maxRafGapMs: Math.round(Math.max(0, ...gaps)), audio: r.audio, sr: r.sampleRate, phonemes: r.phonemes, missing: r.missing || [], nan, peak, audioOk: nan === 0 && peak >= 0.01 };
   }
   const first = util.splitSentences(T3)[0];
   const cold = await once(T1); // first synth call after load
@@ -50,8 +52,10 @@ const res = await page.evaluate(async ({ engine, T1, T3 }) => {
   for (let i = 0; i < 5; i++) { runs.T1.push(await once(T1)); runs.T3whole.push(await once(T3)); runs.T3first.push(await once(first)); }
   const med = (a) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
   const sum = (rs) => ({ ttfaMsP50: Math.round(med(rs.map((r) => r.ttfaMs))), ttfaMsMax: Math.round(Math.max(...rs.map((r) => r.ttfaMs))), g2pMsP50: Math.round(med(rs.map((r) => r.g2pMs))), modelMsP50: Math.round(med(rs.map((r) => r.modelMs))), audioS: +rs[0].audioS.toFixed(2), rtfP50: +med(rs.map((r) => r.rtf)).toFixed(3), longTasksMax: Math.max(...rs.map((r) => r.longTasks)), longTaskMsMax: Math.max(...rs.map((r) => r.longTaskMs)), maxRafGapMs: Math.max(...rs.map((r) => r.maxRafGapMs)) });
+  const all = [cold, ...runs.T1, ...runs.T3whole, ...runs.T3first];
+  const audioCheck = { calls: all.length, badCalls: all.filter((r) => !r.audioOk).length, nanSamplesMax: Math.max(...all.map((r) => r.nan)), peakMin: +Math.min(...all.map((r) => r.peak)).toFixed(3) };
   const wav = (r) => { const b = util.encodeWav(r.audio, r.sr); let s = ""; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(s); };
-  return { loadMs: Math.round(loadMs), crossOriginIsolated: self.crossOriginIsolated, hw: navigator.hardwareConcurrency,
+  return { audioCheck, loadMs: Math.round(loadMs), crossOriginIsolated: self.crossOriginIsolated, hw: navigator.hardwareConcurrency,
     cold: { ttfaMs: Math.round(cold.ttfaMs), g2pMs: Math.round(cold.g2pMs), modelMs: Math.round(cold.modelMs), maxRafGapMs: cold.maxRafGapMs, longTaskMs: cold.longTaskMs },
     warm: { T1: sum(runs.T1), T3whole: sum(runs.T3whole), T3first: sum(runs.T3first) },
     phonemes: { T1: runs.T1[0].phonemes, T3: runs.T3whole[0].phonemes }, missing: [...new Set([...runs.T1[0].missing, ...runs.T3whole[0].missing])],
@@ -60,7 +64,9 @@ const res = await page.evaluate(async ({ engine, T1, T3 }) => {
 
 const samples = path.join(path.dirname(new URL(import.meta.url).pathname), "samples"); fs.mkdirSync(samples, { recursive: true });
 const tag = engine.replace(/:/g, "-") + (realChrome ? "-chrome" : "");
-for (const k of ["T1", "T3"]) fs.writeFileSync(path.join(samples, `${tag}_${k}.wav`), Buffer.from(res.wav[k], "base64"));
+const valid = res.audioCheck.badCalls === 0;
+if (valid) for (const k of ["T1", "T3"]) fs.writeFileSync(path.join(samples, `${tag}_${k}.wav`), Buffer.from(res.wav[k], "base64"));
 delete res.wav;
-const out = { engine, when: new Date().toISOString(), bytesByHost: bytes, ...res };
+const out = { engine, when: new Date().toISOString(), valid, ...(valid ? {} : { invalidReason: `${res.audioCheck.badCalls} of ${res.audioCheck.calls} calls gave NaN or silent audio (max NaN samples ${res.audioCheck.nanSamplesMax}, lowest peak ${res.audioCheck.peakMin}). The timings below are for a run with no usable audio. Do not use them.` }), bytesByHost: bytes, ...res };
 console.log(JSON.stringify(out, null, 1)); fs.writeFileSync(outFile, JSON.stringify(out, null, 2)); await ctx.close();
+if (!valid) { console.log(`\nFAIL: ${out.invalidReason}\nNo WAV written.`); process.exitCode = 2; }
