@@ -1,8 +1,11 @@
 /**
- * "Natural voice": opt-in on-device speech output with KittenTTS 2 nano (English), WebGPU only.
+ * "Natural voice": opt-in on-device speech output, WebGPU only. Two voices, the user picks (or turns on neither):
+ *   - standard: KittenTTS 2 nano (English), about 27 MB, consent scope "model:kitten-tts"
+ *   - high quality: Kokoro-82M (English), about 335 MB, consent scope "model:kokoro-tts". It is used when both are on.
+ *   Both use the same simplified word list as their text front end (kittenText.ts). Neither loads eSpeak NG (GPL).
  *
- * - Default is OFF. Nothing is downloaded until the user turns it on in the Profile panel (consent scope
- *   "model:kitten-tts", the standard consent card with name, size, source and licence).
+ * - Default is OFF. Nothing is downloaded until the user turns a voice on in the Profile panel (the standard consent
+ *   card with name, size, source and licence).
  * - window.speechSynthesis stays the default voice and the fallback. The caller falls back when this module throws:
  *   no WebGPU, no consent, load or synth error, or a reply that contains a word the front end cannot say
  *   (MissingWordsError). The caller shows why; no word is dropped silently.
@@ -11,10 +14,20 @@
  *   slower. See benchmarks/voice/RESULTS.md. The text front end is a simplified one
  *   (see kittenEngine.ts), so pronunciation is not the official KittenML pipeline's.
  */
-import { MODEL_REGISTRY, formatSize } from "../modelRegistry.ts";
+import { MODEL_REGISTRY, formatSize, type ModelId } from "../modelRegistry.ts";
 import { ask, grantModel, hasModelConsent, isAirgap, resetDecision } from "../permissions.ts";
 import { splitSentences } from "./audioUtil.ts";
 import { KITTEN_CACHE, KittenEngine } from "./kittenEngine.ts";
+import { KOKORO_MODEL_ID, KOKORO_VOICE_CACHE, KokoroEngine } from "./kokoroEngine.ts";
+
+export type NaturalVoiceKind = "kitten" | "kokoro";
+const CONSENT: Record<NaturalVoiceKind, ModelId> = { kitten: "kitten-tts", kokoro: "kokoro-tts" };
+
+/** What speakNatural needs from an engine. */
+interface SpeechEngine {
+  g2p(text: string): { missing: string[] };
+  synth(text: string, speed?: number): Promise<{ audio: Float32Array; sampleRate: number }>;
+}
 
 export type NaturalVoiceStatus = "idle" | "loading" | "ready" | "error";
 export interface NaturalVoiceState {
@@ -31,7 +44,13 @@ export class MissingWordsError extends Error {
   }
 }
 
-let engine: KittenEngine | null = null;
+let engine: SpeechEngine | null = null;
+let engineGapS = 0.15;
+let loadedKind: NaturalVoiceKind | null = null;
+/** After a failed load the next try waits this long. A large download must not restart on every spoken reply. */
+const RETRY_AFTER_ERROR_MS = 60_000;
+let errorKind: NaturalVoiceKind | null = null;
+let errorAt = 0;
 let loadPromise: Promise<void> | null = null;
 let state: NaturalVoiceState = { status: "idle" };
 const listeners = new Set<(s: NaturalVoiceState) => void>();
@@ -53,8 +72,14 @@ export function naturalVoiceSupported(): Promise<boolean> {
   return gpuCheck;
 }
 
-export function naturalVoiceOn(): boolean {
-  return hasModelConsent("kitten-tts");
+/** True when the given voice is allowed, or (no argument) when any voice is. */
+export function naturalVoiceOn(kind?: NaturalVoiceKind): boolean {
+  if (kind) return hasModelConsent(CONSENT[kind]);
+  return hasModelConsent("kokoro-tts") || hasModelConsent("kitten-tts");
+}
+/** The voice that speaks: high quality when it is allowed, else standard, else none. */
+export function activeNaturalVoice(): NaturalVoiceKind | null {
+  return naturalVoiceOn("kokoro") ? "kokoro" : naturalVoiceOn("kitten") ? "kitten" : null;
 }
 export function getNaturalVoiceState(): NaturalVoiceState {
   return state;
@@ -65,39 +90,55 @@ export function onNaturalVoiceState(l: (s: NaturalVoiceState) => void): () => vo
   return () => listeners.delete(l);
 }
 
-/** Downloads (or reads from the cache) and warms up the model. Needs consent and WebGPU. */
+/** Downloads (or reads from the cache) and warms up the active voice. Needs consent and WebGPU. */
 export function loadNaturalVoice(): Promise<void> {
-  if (loadPromise) return loadPromise;
-  if (!naturalVoiceOn()) return Promise.reject(new Error("Natural voice is off"));
-  loadPromise = (async () => {
+  const kind = activeNaturalVoice();
+  if (!kind) return Promise.reject(new Error("Natural voice is off"));
+  if (loadPromise && loadedKind === kind) return loadPromise;
+  if (errorKind === kind && Date.now() - errorAt < RETRY_AFTER_ERROR_MS) {
+    return Promise.reject(new Error(state.error ?? "the voice failed to load a moment ago"));
+  }
+  loadedKind = kind;
+  engine = null;
+  const p: Promise<void> = (async () => {
     if (!(await naturalVoiceSupported())) throw new Error("this browser has no usable WebGPU adapter");
     setState({ status: "loading" });
-    const e = new KittenEngine({ device: "webgpu", weights: "int8" });
+    const e: SpeechEngine & { load(): Promise<void> } =
+      kind === "kokoro" ? new KokoroEngine({ device: "webgpu", dtype: "fp32" }) : new KittenEngine({ device: "webgpu", weights: "int8" });
     await e.load();
     // Silent warm-up calls compile the GPU shaders, so the user's first reply is not the slow first call.
     // A one-word call alone was not enough: the next sentence-length call still took 0.8-1.0 s in fresh Chrome profiles
     // (benchmarks/voice/results/kitten-webgpu-int8.chrome.novel-*.json). The second call has a typical reply length.
     await e.synth("Ready.");
     await e.synth("I added the wireless keyboard to your cart.");
+    if (loadedKind !== kind) return; // turned off or switched while loading: do not install this engine
     engine = e;
+    errorKind = null;
+    engineGapS = (kind === "kokoro" ? KokoroEngine.gapSamples() : KittenEngine.gapSamples()) / 24000;
     setState({ status: "ready" });
   })().catch((err: unknown) => {
-    loadPromise = null;
-    engine = null;
-    setState({ status: "error", error: err instanceof Error ? err.message : String(err) });
+    if (loadedKind === kind) {
+      loadPromise = null;
+      loadedKind = null;
+      engine = null;
+      errorKind = kind;
+      errorAt = Date.now();
+      setState({ status: "error", error: err instanceof Error ? err.message : String(err) });
+    }
     throw err;
   });
-  return loadPromise;
+  loadPromise = p;
+  return p;
 }
 
 /** Shows the standard consent card. Resolves true when the user allowed the download (now or earlier). */
-export async function askNaturalVoiceConsent(): Promise<boolean> {
+export async function askNaturalVoiceConsent(kind: NaturalVoiceKind = "kitten"): Promise<boolean> {
   if (isAirgap()) return false;
-  if (naturalVoiceOn()) return true;
-  const m = MODEL_REGISTRY["kitten-tts"];
+  if (naturalVoiceOn(kind)) return true;
+  const m = MODEL_REGISTRY[CONSENT[kind]];
   const res = await ask({
     kind: "confirm",
-    scope: "model:kitten-tts",
+    scope: `model:${CONSENT[kind]}`,
     title: `Download ${m.name}?`,
     body: `${m.purpose}. Your browser's own voice stays available and is used when this one cannot speak a reply.`,
     facts: [
@@ -112,26 +153,51 @@ export async function askNaturalVoiceConsent(): Promise<boolean> {
     denyLabel: "Not now",
   });
   if (res.decision === "deny") return false;
-  grantModel("kitten-tts", res.decision === "always" ? "always" : "once", `${m.name} download`);
+  grantModel(CONSENT[kind], res.decision === "always" ? "always" : "once", `${m.name} download`);
   return true;
 }
 
-/** Turn on: consent card, then download and warm-up. Resolves false when the user said no. */
-export async function enableNaturalVoice(): Promise<boolean> {
-  if (!(await askNaturalVoiceConsent())) return false;
+/** Turn on one voice: consent card, then download and warm-up. Resolves false when the user said no. */
+export async function enableNaturalVoice(kind: NaturalVoiceKind = "kitten"): Promise<boolean> {
+  if (!(await askNaturalVoiceConsent(kind))) return false;
   await loadNaturalVoice();
   return true;
 }
 
-/** Turn off: forget the consent, unload, and delete the downloaded files. */
-export async function disableNaturalVoice(): Promise<void> {
-  resetDecision("model:kitten-tts");
-  stopNaturalSpeech();
-  engine = null;
-  loadPromise = null;
-  setState({ status: "idle" });
-  try {
+/** Deletes the files of the standard voice. The word list stays when the high quality voice still needs it. */
+async function purgeKittenFiles(keepWordList: boolean): Promise<void> {
+  if (!keepWordList) {
     await caches.delete(KITTEN_CACHE);
+    return;
+  }
+  const c = await caches.open(KITTEN_CACHE);
+  for (const r of await c.keys()) if (!r.url.includes("g2p/cmu_misaki_us.json")) await c.delete(r);
+}
+
+/** Turn off one voice (or both, with no argument): forget the consent, unload, and delete the downloaded files. */
+export async function disableNaturalVoice(kind?: NaturalVoiceKind): Promise<void> {
+  const kinds: NaturalVoiceKind[] = kind ? [kind] : ["kitten", "kokoro"];
+  for (const k of kinds) resetDecision(`model:${CONSENT[k]}`);
+  stopNaturalSpeech();
+  if (!kind || errorKind === kind) {
+    errorKind = null;
+    errorAt = 0;
+  }
+  if (!kind || loadedKind === kind || (state.status === "error" && errorKind === null)) {
+    engine = null;
+    loadPromise = null;
+    loadedKind = null;
+    setState({ status: "idle" });
+  }
+  try {
+    if (kinds.includes("kokoro")) {
+      await caches.delete(KOKORO_VOICE_CACHE);
+      // transformers.js keeps the model files in its own store, shared with other models: delete only the Kokoro ones.
+      const c = await caches.open("transformers-cache");
+      for (const r of await c.keys()) if (r.url.includes(KOKORO_MODEL_ID)) await c.delete(r);
+    }
+    if (kinds.includes("kitten")) await purgeKittenFiles(naturalVoiceOn("kokoro"));
+    else if (!naturalVoiceOn()) await caches.delete(KITTEN_CACHE); // word list: no voice needs it any more
   } catch {
     /* Cache API blocked: nothing was stored */
   }
@@ -174,7 +240,7 @@ export async function speakNatural(text: string, rate = 1, onFirstAudio?: () => 
   const myGen = generation;
   ctx ??= new AudioContext();
   if (ctx.state === "suspended") await ctx.resume().catch(() => undefined);
-  const gap = KittenEngine.gapSamples() / 24000;
+  const gap = engineGapS;
   let at = ctx.currentTime;
   let last: AudioBufferSourceNode | null = null;
   for (const s of sentences) {

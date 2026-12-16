@@ -96,6 +96,7 @@ export class VoiceConversationManager {
   private naturalActive = false;
   /** Increments on every natural speak() and on cancel; an older call that sees a newer value was stopped or replaced. */
   private naturalToken = 0;
+  private loadingNoted = false;
   /** Resolves when a short line from acknowledge() has finished. A later speak() waits for it, so the two do not cut each other. */
   private ackDone: Promise<void> | null = null;
   /** Set while askSpoken() waits. The next transcript answers the question and is not sent as a new request. */
@@ -504,7 +505,15 @@ export class VoiceConversationManager {
       return;
     }
 
-    if (naturalVoiceOn()) {
+    // A natural voice that is still downloading must not hold a reply back (the high quality voice is a large download):
+    // the browser voice speaks until it is ready, and the user is told once.
+    const nvLoading = naturalVoiceOn() && getNaturalVoiceState().status === "loading";
+    if (!nvLoading) this.loadingNoted = false;
+    else if (!this.loadingNoted) {
+      this.loadingNoted = true;
+      this.config.onSpeechNote?.("The natural voice is still downloading. Your browser's voice speaks until it is ready.");
+    }
+    if (naturalVoiceOn() && !nvLoading) {
       const token = ++this.naturalToken;
       this.naturalActive = true;
       this.lastEngine = "natural";

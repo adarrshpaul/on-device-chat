@@ -10,7 +10,7 @@ import { MODEL_REGISTRY, formatSize } from "../lib/modelRegistry";
 import { liquidDecisionModel } from "../lib/liquidDecisionModel";
 import { semanticOn, semanticCount, wipeSemantic } from "../lib/memory/semanticRecall";
 import { grantModel, resetDecision } from "../lib/permissions";
-import { disableNaturalVoice, enableNaturalVoice, getNaturalVoiceState, naturalVoiceOn, naturalVoiceSupported, onNaturalVoiceState } from "../lib/tts/naturalVoice";
+import { activeNaturalVoice, disableNaturalVoice, enableNaturalVoice, getNaturalVoiceState, naturalVoiceOn, naturalVoiceSupported, onNaturalVoiceState, type NaturalVoiceKind } from "../lib/tts/naturalVoice";
 
 interface Props { onRunRoutine: (goal: string) => void }
 
@@ -196,6 +196,7 @@ export const ProfilePanel: React.FC<Props> = ({ onRunRoutine }) => {
           <SemanticRow btn={btn} profileId={active.id} />
           <LiquidRow btn={btn} />
           <NaturalVoiceRow btn={btn} />
+          <NaturalVoiceRow btn={btn} kind="kokoro" />
           <div className="flex flex-wrap gap-2">
             <button className={btn} onClick={act(async () => download(`edgeoperator-profile-${active.name}.json`, await exportProfile(active.id)), "Profile exported.")}>Export profile</button>
             <label className={`${btn} inline-flex items-center`}>
@@ -258,21 +259,29 @@ const LiquidRow: React.FC<{ btn: string }> = ({ btn }) => {
   );
 };
 
-/** On/off for the opt-in natural voice (KittenTTS 2 nano, only on devices with WebGPU). Default off. */
-const NaturalVoiceRow: React.FC<{ btn: string }> = ({ btn }) => {
+/**
+ * On/off for an opt-in natural voice, only on devices with WebGPU. Default off.
+ * "kitten" = standard (KittenTTS 2 nano, small). "kokoro" = high quality (Kokoro-82M, a large download). When both are on,
+ * the high quality voice speaks, and the row of the other one says it waits.
+ */
+const NaturalVoiceRow: React.FC<{ btn: string; kind?: NaturalVoiceKind }> = ({ btn, kind = "kitten" }) => {
   const [gpu, setGpu] = useState<boolean | null>(null);
   const [st, setSt] = useState(getNaturalVoiceState());
   const [, force] = useState(0);
   useEffect(() => { naturalVoiceSupported().then(setGpu); return onNaturalVoiceState(setSt); }, []);
   if (!gpu) return null;
-  const m = MODEL_REGISTRY["kitten-tts"]; const on = naturalVoiceOn();
-  const status = !on ? "Off" : st.status === "ready" ? "On, loaded" : st.status === "loading" ? "Downloading" : st.status === "error" ? `Error: ${st.error}` : "On";
+  const hq = kind === "kokoro";
+  const m = MODEL_REGISTRY[hq ? "kokoro-tts" : "kitten-tts"]; const on = naturalVoiceOn(kind); const speaks = activeNaturalVoice() === kind;
+  const status = !on ? "Off"
+    : !speaks ? "On, waiting (the high quality voice speaks)"
+    : st.status === "ready" ? "On, loaded" : st.status === "loading" ? (hq ? "Downloading (large)" : "Downloading") : st.status === "error" ? `Error: ${st.error}` : "On";
+  const tid = hq ? "natural-voice-hq" : "natural-voice";
   return (
-    <div data-testid="natural-voice-row" className="flex flex-wrap items-center gap-2 text-[12.5px] text-gray-200">
-      <span>Natural voice for spoken replies ({m.name}, {formatSize(m.sizeMB)}, {m.license}): <b data-testid="natural-voice-status">{status}</b></span>
+    <div data-testid={`${tid}-row`} className="flex flex-wrap items-center gap-2 text-[12.5px] text-gray-200">
+      <span>{hq ? "High quality natural voice" : "Natural voice for spoken replies"} ({m.name}, {formatSize(m.sizeMB)}, {m.license}): <b data-testid={`${tid}-status`}>{status}</b></span>
       {on
-        ? <button className={btn} onClick={async () => { await disableNaturalVoice(); force((n) => n + 1); }}>Turn off</button>
-        : <button className={btn} onClick={() => { enableNaturalVoice().catch(() => undefined).finally(() => force((n) => n + 1)); }}>Turn on</button>}
+        ? <button className={btn} onClick={async () => { await disableNaturalVoice(kind); force((n) => n + 1); }}>Turn off</button>
+        : <button className={btn} onClick={() => { enableNaturalVoice(kind).catch(() => undefined).finally(() => force((n) => n + 1)); }}>Turn on</button>}
     </div>
   );
 };

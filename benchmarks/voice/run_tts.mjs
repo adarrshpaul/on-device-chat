@@ -20,7 +20,7 @@ cdp.on("Network.responseReceived", (e) => { urls.set(e.requestId, e.response.url
 cdp.on("Network.loadingFinished", (e) => { const u = urls.get(e.requestId) || ""; let h = "other"; try { h = new URL(u).host; } catch {} bytes[h] = (bytes[h] || 0) + e.encodedDataLength; });
 await page.goto(base + "/", { waitUntil: "load" });
 // The engine checks the same consent the Profile panel gives ("model:kitten-tts").
-await page.evaluate(() => localStorage.setItem("eo_perm:model:kitten-tts", JSON.stringify({ decision: "always", at: Date.now() })));
+await page.evaluate(() => { for (const id of ["kitten-tts", "kokoro-tts"]) localStorage.setItem("eo_perm:model:" + id, JSON.stringify({ decision: "always", at: Date.now() })); });
 
 const res = await page.evaluate(async ({ engine, T1, T3 }) => {
   const [kind, device, dtype, g2p] = engine.split(":");

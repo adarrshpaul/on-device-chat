@@ -1,26 +1,17 @@
 /**
- * Kokoro-82M text-to-speech on transformers.js 4.3.2 (the runtime the widget already loads).
+ * BENCHMARK ONLY: the Kokoro engine with the eSpeak NG front end, for benchmarks/voice/run_tts.mjs.
  *
- * Port of the generate path of kokoro-js 1.2.1 (Apache-2.0, hexgrad/kokoro): text normalisation, eSpeak NG phonemes
- * through the `phonemizer` package, Kokoro tokenizer, one style vector per input length from the voice file.
- * kokoro-js itself pins transformers.js 3.x, so it would load a second ONNX Runtime; this port avoids that.
+ * The shipping engine is src/lib/tts/kokoroEngine.ts (word list front end, no eSpeak). This subclass adds the kokoro-js
+ * front end: text normalisation and eSpeak NG phonemes through the `phonemizer` package. `phonemizer` declares
+ * Apache-2.0 but contains eSpeak NG compiled to WASM, and eSpeak NG is GPL-3.0-or-later, so it is NOT a dependency of
+ * the package and this file stays outside src/. To run it: `npm i --no-save phonemizer@1.2.1`, then
+ * benchmarks/voice/run_tts.mjs kokoro:<device>:<dtype>[:espeak|:kitten]. See okf/facts/fact_natural_voice_candidates_20261216.md.
  *
- * LICENCE NOTE: the model and kokoro-js are Apache-2.0. `phonemizer` declares Apache-2.0 but contains eSpeak NG
- * compiled to WASM, and eSpeak NG is GPL-3.0-or-later. See benchmarks/voice/RESULTS.md before shipping.
- *
- * BENCHMARK CODE (2026-12-11). Kept outside src/ on purpose: it needs `phonemizer` (eSpeak NG, GPL-3.0), which is NOT a
- * dependency of the package. To run it: `npm i --no-save phonemizer@1.2.1`, then benchmarks/voice/run_tts.mjs kokoro:<device>:<dtype>.
+ * It returns the model output raw (no NaN check, no trim), so the harness can mark an invalid run.
  */
-import { loadTransformers } from "../../src/lib/modelLoader";
-import { cachedFetch } from "../../src/lib/tts/audioUtil";
-import { kittenG2P, type Lexicon } from "../../src/lib/tts/kittenText";
+import { KokoroEngine as ShippingKokoroEngine, KOKORO_MODEL_ID, type KokoroOptions } from "../../src/lib/tts/kokoroEngine";
 
-/** Lexicon G2P from the KittenTTS repo (CMU dictionary in misaki phonemes). It needs no eSpeak NG. */
-const KITTEN_LEXICON_URL = "https://huggingface.co/KittenML/kitten-tts-2-nano/resolve/main/g2p/cmu_misaki_us.json";
-
-export const KOKORO_MODEL_ID = "onnx-community/Kokoro-82M-v1.0-ONNX";
-const VOICE_URL = (v: string) => `https://huggingface.co/${KOKORO_MODEL_ID}/resolve/main/voices/${v}.bin`;
-const SAMPLE_RATE = 24000;
+export { KOKORO_MODEL_ID };
 
 function splitNum(e: string): string {
   if (e.includes(".")) return e;
@@ -121,61 +112,20 @@ export async function kokoroPhonemize(text: string): Promise<string> {
     .trim();
 }
 
-export interface SynthResult {
-  audio: Float32Array;
-  sampleRate: number;
-  phonemes: string;
-  g2pMs: number;
-  modelMs: number;
-  /** Words the lexicon G2P could not spell (only with g2p "kitten"). */
-  missing?: string[];
-}
-
-export class KokoroEngine {
-  private model: any = null;
-  private tokenizer: any = null;
-  private tf: any = null;
-  private voiceData: Float32Array | null = null;
-  constructor(readonly opts: { device: "webgpu" | "wasm"; dtype: "fp32" | "q8" | "fp16" | "q4f16" | "q8f16"; voice?: string; g2p?: "espeak" | "kitten" }) {}
-  private lexicon: Lexicon | null = null;
-
-  async load(progress_callback?: (e: any) => void): Promise<void> {
-    this.tf = await loadTransformers();
-    const [model, tokenizer, voice] = await Promise.all([
-      this.tf.StyleTextToSpeech2Model.from_pretrained(KOKORO_MODEL_ID, { dtype: this.opts.dtype, device: this.opts.device, progress_callback }),
-      this.tf.AutoTokenizer.from_pretrained(KOKORO_MODEL_ID, { progress_callback }),
-      cachedFetch(VOICE_URL(this.opts.voice || "af_heart"), "eo-tts-voices"),
-      this.opts.g2p === "kitten"
-        ? cachedFetch(KITTEN_LEXICON_URL, "eo-tts-kitten").then((b) => { this.lexicon = JSON.parse(new TextDecoder().decode(b)); })
-        : loadPhonemizer(),
-    ]);
-    this.model = model;
-    this.tokenizer = tokenizer;
-    this.voiceData = new Float32Array(voice);
+export class KokoroEngine extends ShippingKokoroEngine {
+  private readonly mode: "espeak" | "kitten";
+  constructor(opts: Omit<KokoroOptions, "raw"> & { g2p?: "espeak" | "kitten" }) {
+    super({ ...opts, raw: true });
+    this.mode = opts.g2p === "kitten" ? "kitten" : "espeak";
   }
 
-  async synth(text: string, speed = 1): Promise<SynthResult> {
-    if (!this.model || !this.voiceData) throw new Error("Kokoro is not loaded");
-    const g0 = performance.now();
-    let missing: string[] | undefined;
-    let phonemes: string;
-    if (this.lexicon) {
-      const g = kittenG2P(this.lexicon, text);
-      phonemes = g.phonemes;
-      missing = g.missing;
-    } else {
-      phonemes = await kokoroPhonemize(text);
-    }
-    const { input_ids } = this.tokenizer(phonemes, { truncation: true });
-    const g1 = performance.now();
-    const offset = 256 * Math.min(Math.max(input_ids.dims.at(-1) - 2, 0), 509);
-    const style = this.voiceData.slice(offset, offset + 256);
-    const { waveform } = await this.model({
-      input_ids,
-      style: new this.tf.Tensor("float32", style, [1, 256]),
-      speed: new this.tf.Tensor("float32", [speed], [1]),
-    });
-    const g2 = performance.now();
-    return { audio: Float32Array.from(waveform.data), sampleRate: SAMPLE_RATE, phonemes, g2pMs: g1 - g0, modelMs: g2 - g1, missing };
+  protected override async loadFrontEnd(): Promise<void> {
+    if (this.mode === "kitten") await super.loadFrontEnd();
+    else await loadPhonemizer();
+  }
+
+  protected override async toPhonemes(text: string): Promise<{ phonemes: string; missing: string[] }> {
+    if (this.mode === "kitten") return super.toPhonemes(text);
+    return { phonemes: await kokoroPhonemize(text), missing: [] };
   }
 }

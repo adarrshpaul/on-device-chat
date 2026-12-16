@@ -7,7 +7,7 @@
 
 import { ModelTier } from "./types.ts";
 
-export type ModelId = "liquid-lfm3" | "minilm" | "minilm-memory" | "smollm2" | "gemma2-webllm" | "whisper-tiny" | "kitten-tts";
+export type ModelId = "liquid-lfm3" | "minilm" | "minilm-memory" | "smollm2" | "gemma2-webllm" | "whisper-tiny" | "kitten-tts" | "kokoro-tts";
 
 export interface ModelEntry {
   id: ModelId;
@@ -79,6 +79,19 @@ export const MODEL_REGISTRY: Record<ModelId, ModelEntry> = {
     sizeMB: 27,
     runsOn: "This browser (WebGPU)",
     source: "Hugging Face · KittenML/kitten-tts-2-nano",
+    license: "Apache-2.0",
+  },
+  "kokoro-tts": {
+    id: "kokoro-tts",
+    name: "Kokoro-82M, high quality voice (English)",
+    purpose: "Natural voice, high quality: a fuller, more human voice than the standard natural voice. A large download",
+    // Measured 2026-12-10 on first use: 326.2 MB from Hugging Face (model.onnx fp32 325.5 + voice file + tokenizer) and
+    // 5.6 MB of runtime from jsDelivr when no other model loaded it. Plus the 3.4 MB word list (g2p/cmu_misaki_us.json),
+    // which the standard natural voice shares. benchmarks/voice/RESULTS.md, okf/facts/fact_natural_voice_candidates_20261216.md
+    sizeMB: 335,
+    runsOn: "This browser (WebGPU)",
+    source: "Hugging Face · onnx-community/Kokoro-82M-v1.0-ONNX and KittenML/kitten-tts-2-nano (word list)",
+    // Model and kokoro-js: Apache-2.0. The word list is the CMU dictionary in misaki phonemes. eSpeak NG (GPL-3.0) is NOT used.
     license: "Apache-2.0",
   },
   "whisper-tiny": {
