@@ -23,7 +23,7 @@
  *   execution moves seamlessly to the SECONDARY decision layer (Laya System 1).
  */
 
-import { targetFact } from "./decisionFacts";
+import { targetFact } from "./decisionFacts.ts";
 import { layaDecisionEngine, LayaDecisionEngine } from "./layaEngine";
 import type { DecisionAlternative, DecisionTrace } from "./types";
 import { smartQuerySelector } from "./domUtils";

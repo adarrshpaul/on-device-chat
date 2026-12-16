@@ -258,8 +258,7 @@ export async function associativeRecall(
 
   let narrative = "";
   if (matched) {
-    const pct = Math.round(confidence * 100);
-    narrative = `🧠 **Associative Recall [${pct}% confidence]**: Reconstructed target node **${matched.title}** (${matched.category}) from partial cue \`"${cue}"\`. Settled on destination selector \`${matched.selector}\`.`;
+    narrative = `🧠 **Associative Recall [keyword match score ${confidence.toFixed(2)}]**: Best match for the cue is node **${matched.title}** (${matched.category}) from partial cue \`"${cue}"\`. Settled on destination selector \`${matched.selector}\`.`;
   } else {
     narrative = `No matching engram found on this page for cue \`"${cue}"\`. Try keywords like "sections", "3D", or button names.`;
   }

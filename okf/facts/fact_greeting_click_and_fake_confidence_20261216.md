@@ -33,19 +33,30 @@ The reply spoke about "the user" in the third person. The card showed "+50% marg
   `useChat` keeps the offer. A spoken or typed yes runs that exact action through `executeTool` (the SafetyGate hooks still run). A no drops it.
 - The harness prompt now says: reply in the second person, never write "the user", do not act unless asked. Replies also pass through `secondPerson`.
 - Both existing greeting regexes now read the text after `stripFillers`.
+- `parseGoal` drops a leading filler before it reads a goal (`stripLeadingFiller`). "um, go to projects" gives the same plan as "go to projects". Before this, a spoken goal with a filler skipped the planner and went to the older click-decision path.
 - The decision card shows no percent, margin chip, "P(true)" or shield. It shows `measured` facts in plain words, for example
   "5 of 5 ran without an error" and "Result checked against your goal: no". Ranking scores read "score 0.99" with a tooltip.
   The percent and margin appear only if `calibrated` is true. No code sets it, so they never appear today.
 - `hallucinationShield` is gone from the type and from all code. Vega, Laya and the ensemble now report "Target found on the page: yes/no".
 - The ensemble counts only real model votes and its title reads "Ensemble of N models (K agreed on the pick)".
+- Other places that showed a score as a percent now show a plain score.
+  - The vote rows and the header of the ensemble box in the card. The header reads "Ensemble of 2 models" and "2 of 2 agreed on the pick". The count comes from the real votes.
+  - The choice buttons in `UISpecRenderer`.
+  - The Vega guide overlay. It shows "score 0.87" in place of "87% conf".
+  - The Vega bridge reasoning text.
+  - The engram recall line. It shows "keyword match score 0.60". The old figure was keyword overlap divided by 15, shown as "% confidence".
 - Vega and Laya yes/no explanations say "score for true" and "not checked against real outcomes". Their old wording said "Calibrated P(true)".
 
 # Tests (all pass unless noted)
 - `npm run test:social`: 55 checks (fillers, social kinds, action verbs, second person).
-- `npm run test:honesty`: 9 checks, including a scan that fails if a fake label or a fixed probability returns.
+- `npm run test:honesty`: 9 checks, including a scan that fails if a fake label, a fixed probability or a score-as-percent pattern returns.
 - `benchmarks/local_agent_tasks/test_harness_no_click_without_request.mjs`: real harness, stub model that always clicks. "Ah, hello." gives 0 clicks and a question. "click the blue button" clicks. A yes runs the offered click.
-- `benchmarks/local_agent_tasks/test_decision_card_honesty.mjs`: real card in Chromium, 8 checks.
-- `benchmarks/local_agent_tasks/test_social_messages.mjs`: real widget, 7 phrases, no agent text, no click event, no URL, scroll or cart change, reply in under 3 s.
+- `benchmarks/local_agent_tasks/test_decision_card_honesty.mjs`: real card in Chromium, 10 checks (adds the vote rows and the ensemble header).
+- `benchmarks/local_agent_tasks/test_social_messages.mjs`: real widget, 7 phrases, 29 checks. Each phrase gets the short reply and no agent text. The page gets no click, and its URL, scroll and cart stay the same. The reply comes in under 3 s. A request with a filler goes to the planner.
+  The first run of this test failed 22 checks. All 22 were test bugs. The widget text gets shorter after a send, and the widget's own Send button receives a click. I fixed the test and did not change the widget for those.
+- `tests/test_web_task_intents.mjs`: 46 checks (7 new, for leading fillers).
+- Full regression on the final build: 31 steps, all exit 0. Planner and hazard pass counts equal the earlier baseline. The hazards file has 21 pass and 3 fail in both runs.
+- A regression found on the way: my first import of `speechNormalize` had no `.ts` extension. Plain Node could not load `webTask/intents.ts` any more, and `test:memory` exited 1. All imports of the two new modules now end in `.ts`, as in `safetyGate.ts`.
 - `tsc` note: `tsc -p .` checks nothing in this repo because the root config has `files: []`. Use `tsc --noEmit -p tsconfig.app.json`.
   My earlier "type-check passes" lines on 2026-12-16 used the empty config. I re-ran the real one after finding this. It passes.
 

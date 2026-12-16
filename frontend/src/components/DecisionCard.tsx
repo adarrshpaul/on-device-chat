@@ -205,10 +205,10 @@ export const DecisionCard: React.FC<DecisionCardProps> = ({
                 <div className="flex items-center justify-between text-[10px]">
                   <div className="flex items-center gap-1.5 text-purple-300 font-semibold font-mono">
                     <Cpu size={12} className="text-purple-400" />
-                    <span>Ensemble Consensus: {Math.round(decision.ensemble.consensusConfidence * 100)}%</span>
+                    <span>Ensemble of {decision.ensemble.votes.length} {decision.ensemble.votes.length === 1 ? "model" : "models"}</span>
                   </div>
                   <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-purple-900/50 text-purple-200 border border-purple-500/30">
-                    {Math.round(decision.ensemble.agreementRatio * 100)}% model agreement
+                    {decision.ensemble.votes.filter((v) => v.selectedChoice === decision.ensemble!.consensusWinner).length} of {decision.ensemble.votes.length} agreed on the pick
                   </span>
                 </div>
 
@@ -221,7 +221,7 @@ export const DecisionCard: React.FC<DecisionCardProps> = ({
                       <span className="text-gray-400 truncate font-sans font-medium">{vote.modelName}</span>
                       <div className="flex items-center justify-between mt-1 text-purple-200">
                         <span className="truncate max-w-[85px]">{vote.selectedChoice}</span>
-                        <span className="text-emerald-400">{Math.round(vote.confidence * 100)}%</span>
+                        <span className="text-gray-300" title={showScores ? undefined : "Ranking score, not a probability"}>{scoreLabel(vote.confidence)}</span>
                       </div>
                     </div>
                   ))}

@@ -33,6 +33,10 @@ const bad = [
   [/Calibrated Confidence/, "Calibrated Confidence"],
   [/probability:\s*\d/, "probability: <number>"],
   [/Empirical success rate/, "Empirical success rate"],
+  [/% conf\b|% confidence/, "% conf / % confidence"],
+  [/% model agreement/, "% model agreement"],
+  [/Ensemble Consensus:/, "Ensemble Consensus: <percent>"],
+  [/Math\.round\((?:vote|opt)\.(?:confidence|score) \* 100\)/, "vote or option score shown as percent"],
 ];
 const hits = [];
 for (const f of files) {

@@ -181,7 +181,7 @@ export const VegaGuideOverlay: React.FC<VegaGuideOverlayProps> = ({
                 Vega System 1 Assist
               </span>
               <span className="text-[10px] text-zinc-400 font-mono">
-                {(activeDirective.confidence * 100).toFixed(0)}% conf
+                score {activeDirective.confidence.toFixed(2)}
               </span>
             </div>
             <p className="mt-1 text-xs text-zinc-200">

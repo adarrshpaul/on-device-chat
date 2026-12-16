@@ -13,7 +13,7 @@ export type Intent =
   | { kind: "click"; target: string }
   | { kind: "remove"; item: string };
 
-import { stripFillers } from "../speechNormalize";
+import { stripFillers, stripLeadingFiller } from "../speechNormalize.ts";
 
 const NUM: Record<string, number> = { once: 1, one: 1, a: 1, an: 1, twice: 2, two: 2, three: 3, thrice: 3, four: 4, five: 5 };
 
@@ -79,7 +79,9 @@ export function parseStep(raw: string): Intent | null {
 }
 
 /** Splits "search for X and add the cheapest one to cart" into parts; null when any part is not a known step. */
-export function parseGoal(goal: string): Intent[] | null {
+export function parseGoal(rawGoal: string): Intent[] | null {
+  // A spoken goal often starts with a filler ("um, add the keyboard to cart"). The planner reads the sentence without it.
+  const goal = stripLeadingFiller(rawGoal);
   if (reservedForOtherGates(goal)) return null;
   const whole = parseStep(goal);
   const parts = goal.split(/\s*(?:,\s*)?\b(?:and then|then|and|after that)\b\s*/i).map((p) => p.trim()).filter(Boolean);

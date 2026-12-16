@@ -18,26 +18,29 @@ const cases = [
 const browser = await chromium.launch();
 let pass = 0, fail = 0;
 const check = (name, ok, extra = "") => { ok ? pass++ : fail++; console.log(`${ok ? "PASS" : "FAIL"} ${name}${ok ? "" : "  " + extra}`); };
+// Text the widget shows after the last copy of the user's phrase. (The panel text gets shorter after a send, so a length slice does not work.)
+const afterPhrase = async (p, phrase) => { const t = await widgetText(p); const i = t.lastIndexOf(phrase); return i < 0 ? "" : t.slice(i + phrase.length); };
 const widgetText = (p) => p.evaluate(() => { const h = document.querySelector("[data-g4-widget]"); return ((h?.shadowRoot || h)?.textContent || "").replace(/\s+/g, " "); });
 async function open(path) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 } }); const p = await ctx.newPage();
   p.on("pageerror", (e) => console.log("pageerror:", e.message.slice(0, 160)));
   await p.goto(base + path); await p.waitForFunction(() => window.__widgetReady);
-  await p.evaluate(() => { localStorage.setItem("fx_cart", "[]"); window.__clickEvents = 0; document.addEventListener("click", () => { window.__clickEvents++; }, true); window.EdgeOperator.open(); });
+  await p.evaluate(() => { localStorage.setItem("fx_cart", "[]"); window.__clickEvents = 0; // Count only clicks on the page. The widget's own "Send message" button also gets a click when Enter submits.
+    document.addEventListener("click", (e) => { if (!e.composedPath().some((n) => n.hasAttribute?.("data-g4-widget"))) window.__clickEvents++; }, true); window.EdgeOperator.open(); });
   const box = p.getByPlaceholder(/^Ask about anything/).first(); await box.waitFor();
   return { ctx, p, box };
 }
 for (const [phrase, want] of cases) {
   const { ctx, p, box } = await open("/shop/search.html?q=headphones");
   const before = await p.evaluate(() => ({ y: Math.round(scrollY), url: location.pathname + location.search, cart: localStorage.getItem("fx_cart") }));
-  const t0 = (await widgetText(p)).length; const start = Date.now();
+  const start = Date.now();
   await box.fill(phrase); await box.press("Enter");
-  let txt = ""; for (let i = 0; i < 30; i++) { await p.waitForTimeout(100); txt = (await widgetText(p)).slice(t0); if (want.test(txt)) break; }
+  let txt = ""; for (let i = 0; i < 30; i++) { await p.waitForTimeout(100); txt = await afterPhrase(p, phrase); if (want.test(txt)) break; }
   const ms = Date.now() - start;
   await p.waitForTimeout(600);
   const after = await p.evaluate(() => ({ y: Math.round(scrollY), url: location.pathname + location.search, cart: localStorage.getItem("fx_cart"), clicks: window.__clickEvents }));
   check(`reply: ${phrase}`, want.test(txt), txt.slice(0, 160));
-  check(`no agent card / third person: ${phrase}`, !/Agent Harness|Agent Execution|steps|Zero Hallucination|the user/i.test(txt), txt.slice(0, 160));
+  check(`no agent card / third person: ${phrase}`, !/Agent Harness|Agent Execution|ReAct|Zero Hallucination|the user/i.test(txt), txt.slice(0, 160));
   check(`no page action: ${phrase}`, after.clicks === 0 && after.url === before.url && after.y === before.y && after.cart === before.cart, JSON.stringify({ before, after }));
   check(`fast (<3 s): ${phrase}`, ms < 3000, `${ms} ms`);
   await ctx.close();
@@ -45,10 +48,9 @@ for (const [phrase, want] of cases) {
 // Not social: a request that starts with a filler still goes to the planner.
 {
   const { ctx, p, box } = await open("/shop/search.html?q=headphones");
-  const t0 = (await widgetText(p)).length;
   await box.fill("um, click the Frobnicate button"); await box.press("Enter"); await p.waitForTimeout(3500);
-  const txt = (await widgetText(p)).slice(t0);
-  check("request with a filler goes to the planner", /Frobnicate/.test(txt) && !/Hello! Tell me/.test(txt), txt.slice(0, 200));
+  const txt = await afterPhrase(p, "um, click the Frobnicate button");
+  check("request with a filler goes to the planner, which says it cannot find the button", /Frobnicate/.test(txt) && /Decided by: Rule planner/.test(txt) && !/Hello! Tell me/.test(txt), txt.slice(0, 260));
   await ctx.close();
 }
 await browser.close();

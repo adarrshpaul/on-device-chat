@@ -19,8 +19,8 @@
 declare const chrome: any;
 
 import { recipeStore, isActionGoal } from "./recipeStore";
-import { hasActionRequest, secondPerson } from "./speechNormalize";
-import { executionFacts, executionExplanation, countFact } from "./decisionFacts";
+import { hasActionRequest, secondPerson } from "./speechNormalize.ts";
+import { executionFacts, executionExplanation, countFact } from "./decisionFacts.ts";
 import { expertJudge, AgentStepTrace, EvalTrace } from "./expertJudge";
 import { ModelTier, ToolDefinition, DEFAULT_BROWSER_TOOLS, DecisionTrace } from "./types";
 import { smartQuerySelector, smartQuerySelectorAll, getCleanElementSelector, isWidgetElement } from "./domUtils";

@@ -22,6 +22,8 @@ check("2 harness card has no %, margin, P(true), Zero Hallucination, verified", 
 check("3a old-style trace shows no percent", !/%/.test(o.replace(/\d+ ?ms/g, "")), o);
 check("3b old-style trace shows no margin chip", !/margin/i.test(o), o);
 check("3c old-style trace reads as a score", /score 0\.99/.test(o), o);
+check("3e vote rows read as scores, not percents", !/97%|81%/.test(o) && /score 0\.97/.test(o) && /score 0\.81/.test(o), o);
+check("3f ensemble header counts real votes, no consensus or agreement percent", /Ensemble of 2 models/.test(o) && /2 of 2 agreed on the pick/.test(o) && !/consensus:|% model agreement/i.test(o), o);
 check("3d old-style trace shows the target fact", /Target found on the page:\s*yes, on screen/.test(o), o);
 check("4 calibrated trace still shows the percent", /99%/.test(c) && /margin/i.test(c), c);
 console.log(`\n${pass} pass, ${fail} fail`);

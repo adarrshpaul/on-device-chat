@@ -8,7 +8,7 @@
  * 4. A live lookup of the chosen target. It reports found or not found, and does not say the action is right.
  */
 
-import { targetFact } from "./decisionFacts";
+import { targetFact } from "./decisionFacts.ts";
 import { DecisionTrace, DecisionAlternative, EnsembleConsensus, EnsembleModelVote } from "./types";
 import { layaDecisionEngine } from "./layaEngine";
 import { CompactEngine } from "./compactEngine";

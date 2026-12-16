@@ -13,7 +13,7 @@
  * - Limits: ~20 options, options must fit within 192 tokens, state cut at 512 tokens. English only.
  */
 
-import { targetFact } from "./decisionFacts";
+import { targetFact } from "./decisionFacts.ts";
 import { loadOrt } from "./modelLoader";
 import type { DecisionAlternative, DecisionTrace } from "./types";
 import { smartQuerySelector } from "./domUtils";

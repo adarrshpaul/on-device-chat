@@ -380,7 +380,7 @@ const SingleUISpecCard: React.FC<{
               <span>{opt.label}</span>
               {typeof opt.score === "number" && (
                 <span className="text-[9px] font-mono px-1 rounded bg-black/40 text-purple-300">
-                  {Math.round(opt.score * 100)}%
+                  <span title="Ranking score, not a probability">{opt.score.toFixed(2)}</span>
                 </span>
               )}
             </button>

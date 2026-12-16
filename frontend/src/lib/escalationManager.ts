@@ -7,8 +7,8 @@
  * - Tier 2: SmolLM2-135M-Instruct (Q4 ONNX via WebGPU) — ~80 MB lazy-loaded
  * - Tier 3: Gemma 2 2B via WebLLM (q4f16) — about 1.5 GB
  */
-import { stripFillers } from "./speechNormalize";
-import { countFact } from "./decisionFacts";
+import { stripFillers } from "./speechNormalize.ts";
+import { countFact } from "./decisionFacts.ts";
 import { evaluateSafeExpression } from "./safeExpression";
 import { hasModelConsent } from "./permissions";
 import { TIER_MODEL } from "./modelRegistry";

@@ -205,7 +205,7 @@ export class VegaEdgeBridge {
         confidence,
         candidate_label: bestAction,
         model,
-        reasoning: `Vega resolved ${bestAction} with confidence ${(confidence * 100).toFixed(1)}%`,
+        reasoning: `Vega picked ${bestAction} (ranking score ${confidence.toFixed(2)}, not a probability)`,
       };
     }
 

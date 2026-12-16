@@ -26,6 +26,14 @@ eq("go to projects", [{ kind: "navigate", target: "projects" }]);
 eq("search for black and white headphones", [{ kind: "search", term: "black and white headphones" }]);
 eq("go to my cart and proceed to checkout", [{ kind: "navigate", target: "cart" }, { kind: "click", target: "proceed to checkout" }]);
 eq("fill in the card number 4242 4242 4242 4242", [{ kind: "pay", text: "fill in the card number 4242 4242 4242 4242" }]);
+// A leading filler (spoken goals) does not change the plan. Social messages and plain fillers still go to no plan.
+eq("um, go to projects", [{ kind: "navigate", target: "projects" }]);
+eq("Ah, search for black and white headphones", [{ kind: "search", term: "black and white headphones" }]);
+eq("okay so add this to cart", [{ kind: "addToCart", product: "", pick: "this", qty: 1 }]);
+eq("Ah, hello.", null);
+eq("um hi", null);
+eq("okay thanks", null);
+eq("um", null);
 eq("remove Zen Wireless Buds from my cart", [{ kind: "remove", item: "Zen Wireless Buds" }]);
 eq("go to pricing and tell me the cheapest plan", null);
 for (const g of ["switch to dark mode", "show me around", "go to top", "scroll to bottom", "show me what's on my screen", "what's on this page", "site tour", "hi", "what can you do", "find the contact form", "take me to the top", "summarize this page"]) eq(g, null);
