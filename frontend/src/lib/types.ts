@@ -543,23 +543,30 @@ export interface WebWorkflow {
   isSystemStarter?: boolean;
 }
 
+/** One fact the code measured or did, in plain words. The decision card shows these instead of scores. */
+export interface MeasuredFact {
+  label: string;
+  value: string;
+  /** true: good, false: a problem, absent: neutral. */
+  ok?: boolean;
+}
+
 export interface DecisionTrace {
   type: "macro" | "system1_gate" | "semantic_route" | "model_decision" | "ensemble_consensus";
   title: string;
   selectedOption: string;
-  confidence: number; // 0.0 to 1.0
+  /** A ranking score from 0 to 1. It is a probability only if `calibrated` is true. */
+  confidence: number;
+  /** True only if `confidence` was checked against real outcomes. No code sets it today, so the card hides the %, margin and P(true). */
+  calibrated?: boolean;
+  /** What the code measured or did, in plain words. */
+  measured?: MeasuredFact[];
   latencyMs?: number;
   engineUsed?: string;
   distribution?: DecisionAlternative[];
   needsClarification?: boolean;
   margin?: number; // Margin between top-1 and top-2 candidate probability
   primitive?: "choice" | "noul" | "score" | "boolean";
-  hallucinationShield?: {
-    verified: boolean;
-    check: string;
-    evidenceSelector?: string;
-    probability: number;
-  };
   ensemble?: EnsembleConsensus;
   executableAction?: {
     tool: string;

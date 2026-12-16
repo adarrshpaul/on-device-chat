@@ -30,6 +30,7 @@ import { CoreferenceResolver } from "../lib/coreferenceResolver";
 import { OnScreenPerception } from "../lib/onScreenPerception";
 import { voiceConversationManager, type VoiceLoopState, type ListenMode } from "../lib/voiceConversation";
 import { parseSpokenAnswer, toSpoken } from "../lib/spokenAnswer";
+import { socialKind, socialReply } from "../lib/speechNormalize";
 import type { MicIssue } from "../lib/micPermission";
 import type { Gemma4Config } from "../main";
 import { runWebTask, pendingContinuation, shouldTake, planWithModel, type Continuation } from "../lib/webTask/planner";
@@ -169,6 +170,8 @@ export function useChat(config: Gemma4Config) {
 
   const escalationManagerRef = useRef<EscalationManager | null>(null);
   const harnessRef = useRef<AgentHarness | null>(null);
+  /** The agent asked "Do you want me to click X?" and waits for a yes or no. */
+  const offerRef = useRef<{ tool: string; args: Record<string, unknown>; description: string } | null>(null);
 
   // Load stored sessions on init
   const refreshSessions = useCallback(async () => {
@@ -756,6 +759,31 @@ export function useChat(config: Gemma4Config) {
 
       const cleanLower = content.toLowerCase().trim();
 
+      // The agent asked "Do you want me to ...?" and the next message is the answer. Yes does exactly that action; anything else drops it.
+      if (offerRef.current && !resumeSnapshot) {
+        const offer = offerRef.current;
+        offerRef.current = null;
+        const answer = parseSpokenAnswer(content);
+        if (answer === "yes" || answer === "no") {
+          let reply = "Okay, I won't.";
+          if (answer === "yes") {
+            const obs = harnessRef.current ? await harnessRef.current.executeTool(offer.tool, offer.args) : "";
+            reply = !harnessRef.current ? "I am still starting up. Please ask again in a moment." : AgentHarness.isFailureObservation(obs) ? `I could not do that. ${toSpoken(obs)}` : `Done. I did ${offer.description}.`;
+          }
+          setMessages((prev) => [...prev, { id: `user_${Date.now()}`, role: "user" as const, content }, { id: `asst_${Date.now()}`, role: "assistant" as const, content: reply }]);
+          return reply;
+        }
+      }
+
+      // Short social messages ("Ah, hello.", "okay thanks", "how are you") get a short reply. They never reach the agent loop,
+      // so they cannot become a click or a 70 second run.
+      const social = !resumeSnapshot ? socialKind(content) : null;
+      if (social) {
+        const reply = socialReply(social);
+        setMessages((prev) => [...prev, { id: `user_${Date.now()}`, role: "user" as const, content }, { id: `asst_${Date.now()}`, role: "assistant" as const, content: reply }]);
+        return reply;
+      }
+
       // Check if user requests macro recording demonstration ("Teach 1 -> Batch N")
       if (
         /\b(record macro|record workflow|watch me|watch what i do|teach 1|teach macro|record action|start recording)\b/i.test(cleanLower) ||
@@ -977,6 +1005,7 @@ export function useChat(config: Gemma4Config) {
           resumeSnapshot
         );
 
+        offerRef.current = harnessResult.offer ?? null;
         const decisionTrace = harnessResult.decision || escalationManagerRef.current.lastDecisionTrace || undefined;
         const managerSpecs = escalationManagerRef.current.lastUiSpecs;
         let generatedUiSpecs: UISpec[] | undefined = managerSpecs && managerSpecs.length > 0 ? UISpecEngine.bindOrDrop(managerSpecs) : undefined;

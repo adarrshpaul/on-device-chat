@@ -13,6 +13,7 @@
  * - Limits: ~20 options, options must fit within 192 tokens, state cut at 512 tokens. English only.
  */
 
+import { targetFact } from "./decisionFacts";
 import { loadOrt } from "./modelLoader";
 import type { DecisionAlternative, DecisionTrace } from "./types";
 import { smartQuerySelector } from "./domUtils";
@@ -472,8 +473,8 @@ export class LayaDecisionEngine {
 
     const winnerLabel = alternatives.find((a) => a.isWinner)?.label || (targetSelector ? `${targetSelector}` : opChoice);
 
-    // Jev Hallucination Shield (Noul DOM Evidence Verification)
-    let hallucinationShield: DecisionTrace["hallucinationShield"] = undefined;
+    // Live lookup of the chosen target (found or not found).
+    let measured: DecisionTrace["measured"] = undefined;
     if (typeof document !== "undefined" && targetSelector) {
       const verifiedEl = smartQuerySelector(targetSelector);
       const isFound = Boolean(verifiedEl);
@@ -482,16 +483,7 @@ export class LayaDecisionEngine {
         const rect = verifiedEl.getBoundingClientRect();
         isVisible = rect.width > 0 && rect.height > 0;
       }
-      hallucinationShield = {
-        verified: isFound && isVisible,
-        check: isFound
-          ? isVisible
-            ? "Verified on active viewport"
-            : "Element in DOM (scrolled/offscreen)"
-          : "Element not found in DOM",
-        evidenceSelector: targetSelector,
-        probability: isFound ? 0.98 : 0.04,
-      };
+      measured = [targetFact(isFound, isVisible, targetSelector)];
     }
 
     const needsClarification = combinedConf < 0.68 || margin < 0.15 || targetChoice === "none";
@@ -507,8 +499,8 @@ export class LayaDecisionEngine {
       engineUsed: res.engineUsed === "laya-wasm-q8" ? "Laya WASM Q8" : "Laya Calibrated Gate (<10ms)",
       distribution: alternatives.slice(0, 5),
       needsClarification,
-      hallucinationShield,
-      explanation: `Evaluated ${shortlisted.length} DOM elements. Top candidate "${winnerLabel}" with margin +${margin}. Verified against live DOM (${res.latencyMs}ms, 0 prompt tokens).`,
+      measured,
+      explanation: `Evaluated ${shortlisted.length} DOM elements. Top candidate "${winnerLabel}" with margin +${margin}. Looked up on the live page (${res.latencyMs}ms, 0 prompt tokens).`,
     };
 
     return {
@@ -621,7 +613,7 @@ export class LayaDecisionEngine {
         { label: "Contradicted (False)", score: Math.round((1 - prob) * 1000) / 1000, isWinner: !value },
       ],
       needsClarification: Math.abs(prob - 0.5) < 0.15,
-      explanation: `Calibrated P(true) = ${prob}. Evidence ${value ? "confirms" : "does not establish"} claim.`,
+      explanation: `Score for true = ${prob} (not checked against real outcomes). Evidence ${value ? "confirms" : "does not establish"} claim.`,
     };
 
     return {

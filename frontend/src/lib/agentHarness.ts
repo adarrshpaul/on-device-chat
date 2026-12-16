@@ -19,6 +19,8 @@
 declare const chrome: any;
 
 import { recipeStore, isActionGoal } from "./recipeStore";
+import { hasActionRequest, secondPerson } from "./speechNormalize";
+import { executionFacts, executionExplanation, countFact } from "./decisionFacts";
 import { expertJudge, AgentStepTrace, EvalTrace } from "./expertJudge";
 import { ModelTier, ToolDefinition, DEFAULT_BROWSER_TOOLS, DecisionTrace } from "./types";
 import { smartQuerySelector, smartQuerySelectorAll, getCleanElementSelector, isWidgetElement } from "./domUtils";
@@ -49,6 +51,29 @@ export interface HarnessExecutionResult {
   plan?: PlanState | null;
   thinking?: string;
   tokensSavedPct?: number;
+  /** Set when the loop stopped before a click, type or navigation because the message did not ask for one. */
+  offer?: { tool: string; args: Record<string, unknown>; description: string };
+}
+
+const SIDE_EFFECT_ACTIONS = new Set(["click", "type", "navigate", "select", "submit"]);
+
+/** The action name when this tool call changes the page, else null. */
+function sideEffectOf(tool: string, args: unknown): string | null {
+  if (SIDE_EFFECT_ACTIONS.has(tool)) return tool;
+  if (tool === "browse") {
+    const a = String((args as { action?: unknown } | null)?.action ?? "");
+    if (SIDE_EFFECT_ACTIONS.has(a)) return a;
+  }
+  return null;
+}
+
+/** Short words for a question: what the agent was about to do. */
+function describeOffer(action: string, args: unknown): string {
+  const a = (args ?? {}) as Record<string, unknown>;
+  const raw = String(a.label ?? a.text ?? a.target ?? a.selector ?? "").trim();
+  const target = raw && !/^\[?\d+\]?$/.test(raw) && raw.length <= 60 ? `"${raw}"` : "something on the page";
+  const verb = action === "type" ? "type into" : action === "navigate" ? "open" : action === "submit" ? "submit" : action === "select" ? "select" : "click";
+  return `${verb} ${target}`;
 }
 
 export interface HarnessConfig {
@@ -1067,6 +1092,7 @@ export class AgentHarness {
     if (planLine) {
       prompt += `\n${planLine}\nUpdate task status: {"tool": "update_task", "args": {"taskId": "<id>", "status": "completed"}}`;
     }
+    prompt += `\nWrite every reply to the person in the second person (you, your). Never write "the user". Do not click, type or open anything unless the person asked you to. If it is not clear what they want, ask one short question.`;
     return prompt;
   }
 
@@ -1208,11 +1234,7 @@ export class AgentHarness {
             distribution: [
               { label: `Recipe: "${matchingMacro.triggerPhrase}"`, score: 1.0, isWinner: true },
             ],
-            hallucinationShield: {
-              verified: true,
-              check: `Deterministic ${matchingMacro.actions.length}-step macro executed without neural sampling`,
-              probability: 1.0,
-            },
+            measured: [countFact("Recorded steps run", matchingMacro.actions.length), { label: "Result checked against your goal", value: "no" }],
             explanation: `Executed cached zero-token verified recipe for "${matchingMacro.triggerPhrase}". Deterministic execution on live DOM.`,
           };
           this.todoManager.updateTaskStatus("task_1", "completed");
@@ -1363,6 +1385,8 @@ export class AgentHarness {
           cleanFinal = `I inspected the current page elements for "${scene.title}". If you would like me to navigate, click a control, or find information, please let me know!`;
         }
 
+        cleanFinal = secondPerson(cleanFinal);
+
         // Strands Pattern: Automatic Macro Compilation
         // When a multi-step trajectory successfully achieves a user action without failures,
         // automatically compile and save it into recipeStore as a zero-latency deterministic site macro.
@@ -1419,21 +1443,13 @@ export class AgentHarness {
           executionDecision = {
             type: "system1_gate",
             title: `Agent Execution (${trajectory.length} steps)`,
-            selectedOption: `Completed trajectory (${trajectory.length} steps, ${duration}ms)`,
+            selectedOption: `Ran ${trajectory.length} steps in ${duration}ms`,
             confidence: Number(successRatio.toFixed(2)),
-            margin: Number(Math.max(0, successRatio - 0.5).toFixed(2)),
             primitive: "choice",
             latencyMs: duration,
             engineUsed: "Agent Harness ReAct Loop",
-            distribution: [
-              { label: `Observed Action Trajectory (${successfulSteps.length}/${trajectory.length} steps succeeded)`, score: Number(successRatio.toFixed(2)), isWinner: true },
-            ],
-            hallucinationShield: {
-              verified: successRatio > 0.6,
-              check: `Empirical DOM state delta verification (${trajectory.length} steps executed on live DOM)`,
-              probability: Number(successRatio.toFixed(2)),
-            },
-            explanation: `Executed ${trajectory.length} steps on DOM. Empirical success rate: ${Math.round(successRatio * 100)}%.`,
+            measured: executionFacts(trajectory.length, successfulSteps.length),
+            explanation: executionExplanation(trajectory.length, successfulSteps.length),
           };
         }
 
@@ -1500,6 +1516,19 @@ export class AgentHarness {
           };
         }
         continue;
+      }
+
+      // A message with no action verb ("Ah, hello.") must never become a click. Ask first; the caller keeps the offer.
+      const sideEffect = sideEffectOf(decision.tool, decision.args);
+      if (sideEffect && !hasActionRequest(userGoal)) {
+        const description = describeOffer(sideEffect, decision.args);
+        return {
+          final: `I was about to ${description}, but your message did not ask me to do anything. Do you want me to?`,
+          trajectory,
+          isMacro: false,
+          totalDurationMs: Math.round(performance.now() - startTime),
+          offer: { tool: decision.tool, args: (decision.args ?? {}) as Record<string, unknown>, description },
+        };
       }
 
       // Host runs the tool with pre/post environment state delta capture (bounded by OpenHarness 8s watchdog)
@@ -1704,7 +1733,7 @@ export class AgentHarness {
       // Inngest Utah Pattern: Step Budget Warning
       const remainingSteps = this.maxSteps - (step + 1);
       const budgetWarning = (remainingSteps <= 2 && remainingSteps > 0)
-        ? `\n⏳ Step Budget Warning: Only ${remainingSteps} step(s) remaining in execution budget. Synthesize gathered observations and emit {"final": "<summary>"} now.`
+        ? `\n⏳ Step Budget Warning: Only ${remainingSteps} step(s) remaining in execution budget. Synthesize gathered observations and emit {"final": "<one or two short sentences to the person, using you and your>"} now.`
         : "";
 
       const stateNotebookSummary = workingMemory.discoveredSelectors.length > 0
@@ -1713,7 +1742,7 @@ export class AgentHarness {
 
       messages.push({
         role: "user",
-        content: `Tool Result (${decision.tool}): ${observation}${failureWarning}${budgetWarning}${supervisorAdvice}${stateNotebookSummary}\n\nTask Goal was: "${userGoal}". If the goal has been fulfilled, respond with {"final": "<user summary>"}. Otherwise emit next tool call.`,
+        content: `Tool Result (${decision.tool}): ${observation}${failureWarning}${budgetWarning}${supervisorAdvice}${stateNotebookSummary}\n\nTask Goal was: "${userGoal}". If the goal has been fulfilled, respond with {"final": "<one or two short sentences, spoken to the person: use you and your, never the user>"}. Otherwise emit next tool call.`,
       });
 
       // Context Engineering & Backpressure (HumanLayer & Manus pattern from awesome-harness-engineering):

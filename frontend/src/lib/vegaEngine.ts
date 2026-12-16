@@ -23,6 +23,7 @@
  *   execution moves seamlessly to the SECONDARY decision layer (Laya System 1).
  */
 
+import { targetFact } from "./decisionFacts";
 import { layaDecisionEngine, LayaDecisionEngine } from "./layaEngine";
 import type { DecisionAlternative, DecisionTrace } from "./types";
 import { smartQuerySelector } from "./domUtils";
@@ -744,7 +745,7 @@ export class VegaDecisionEngine {
       }
       alternatives.sort((a, b) => b.score - a.score);
 
-      let hallucinationShield: DecisionTrace["hallucinationShield"] = undefined;
+      let measured: DecisionTrace["measured"] = undefined;
       if (typeof document !== "undefined" && targetSelector) {
         const verifiedEl = smartQuerySelector(targetSelector);
         const isFound = Boolean(verifiedEl);
@@ -753,16 +754,7 @@ export class VegaDecisionEngine {
           const rect = verifiedEl.getBoundingClientRect();
           isVisible = rect.width > 0 && rect.height > 0;
         }
-        hallucinationShield = {
-          verified: isFound && isVisible,
-          check: isFound
-            ? isVisible
-              ? "Verified on active viewport"
-              : "Element in DOM (scrolled/offscreen)"
-            : "Element not found in DOM",
-          evidenceSelector: targetSelector,
-          probability: isFound ? 0.98 : 0.04,
-        };
+        measured = [targetFact(isFound, isVisible, targetSelector)];
       }
 
       const decisionTrace: DecisionTrace = {
@@ -776,7 +768,7 @@ export class VegaDecisionEngine {
         engineUsed: engineLabelFor(vegaRes),
         distribution: alternatives.slice(0, 5),
         needsClarification: combinedConf < 0.68 || targetAnswer.margin < 0.15,
-        hallucinationShield,
+        measured,
         vegaMetrics: {
           kineticEnergy: 0,
           settleSteps: targetAnswer.settle_steps,
@@ -787,8 +779,8 @@ export class VegaDecisionEngine {
           tau: targetAnswer.tau,
         },
         explanation: usedLiquid
-          ? `${LIQUID_MODEL_LABEL} picked this element with p=${targetAnswer.confidence.toFixed(2)} (margin ${targetAnswer.margin.toFixed(2)}). Verified against live DOM.`
-          : `Keyword-overlap heuristic picked this element (candidate set: [${targetAnswer.prediction_set.join(", ")}]). Verified against live DOM.`,
+          ? `${LIQUID_MODEL_LABEL} picked this element with score ${targetAnswer.confidence.toFixed(2)} (margin ${targetAnswer.margin.toFixed(2)}; a ranking score, not a probability). Looked up on the live page.`
+          : `Keyword-overlap heuristic picked this element (candidate set: [${targetAnswer.prediction_set.join(", ")}]). Looked up on the live page.`,
       };
 
       // Tie-break only applies to the keyword heuristic; a real model's answer is never overridden by word matching.
@@ -1005,7 +997,7 @@ export class VegaDecisionEngine {
           unbound: ans.unbound,
           tau: ans.tau,
         },
-        explanation: `Vega estimated P(true) = ${prob} (settle steps: ${ans.settle_steps}, tau: ${ans.tau}).`,
+        explanation: `Vega's score for true = ${prob}, not checked against real outcomes (settle steps: ${ans.settle_steps}, tau: ${ans.tau}).`,
       };
 
       return {

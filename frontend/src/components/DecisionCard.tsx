@@ -32,6 +32,10 @@ export const DecisionCard: React.FC<DecisionCardProps> = ({
   const [showEvidence, setShowEvidence] = useState<boolean>(false);
 
   const confidencePct = Math.round(decision.confidence * 100);
+  // Percent, margin and P(true) are shown only for a calibrated probability. No code sets `calibrated` today, so the card shows
+  // what was measured (decision.measured) and plain ranking scores.
+  const showScores = decision.calibrated === true;
+  const scoreLabel = (score: number): string => (showScores ? `${Math.round(score * 100)}%` : `score ${score.toFixed(2)}`);
 
   // Confidence color grading
   const getConfidenceTheme = (pct: number) => {
@@ -72,8 +76,6 @@ export const DecisionCard: React.FC<DecisionCardProps> = ({
           <div className="p-1 rounded-md bg-purple-500/10 border border-purple-500/20 text-purple-400 shrink-0">
             {decision.type === "macro" ? (
               <Zap size={13} className="text-amber-400" />
-            ) : decision.hallucinationShield?.verified ? (
-              <ShieldCheck size={13} className="text-emerald-400" />
             ) : (
               <Compass size={13} className="text-cyan-400" />
             )}
@@ -81,7 +83,7 @@ export const DecisionCard: React.FC<DecisionCardProps> = ({
           <div className="min-w-0">
             <div className="text-[11px] font-semibold text-gray-200 truncate flex items-center gap-1.5">
               <span>{decision.title}</span>
-              {decision.margin !== undefined && (
+              {showScores && decision.margin !== undefined && (
                 <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-purple-950/50 text-purple-300 border border-purple-500/30">
                   +{Math.round(decision.margin * 100)}% margin
                 </span>
@@ -96,14 +98,23 @@ export const DecisionCard: React.FC<DecisionCardProps> = ({
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
-          {/* Calibrated Confidence Badge */}
-          <div
-            className={`flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-mono font-medium ${theme.badgeBg} ${theme.glow}`}
-            title={`Calibrated Confidence: ${confidencePct}%`}
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
-            <span>{confidencePct}%</span>
-          </div>
+          {/* Confidence badge: only for a calibrated probability. Otherwise the first measured fact, in plain words. */}
+          {showScores ? (
+            <div
+              className={`flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-mono font-medium ${theme.badgeBg} ${theme.glow}`}
+              title={`Calibrated confidence: ${confidencePct}%`}
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
+              <span>{confidencePct}%</span>
+            </div>
+          ) : decision.measured && decision.measured.length > 0 ? (
+            <div
+              className="px-2 py-0.5 rounded-full border border-white/10 bg-black/30 text-[10px] text-gray-300 max-w-[190px] truncate"
+              title={`${decision.measured[0].label}: ${decision.measured[0].value}`}
+            >
+              {decision.measured[0].value}
+            </div>
+          ) : null}
 
           {/* Expand/Collapse Toggle */}
           <button
@@ -128,7 +139,6 @@ export const DecisionCard: React.FC<DecisionCardProps> = ({
               </div>
               <div className="flex flex-wrap gap-1.5 pt-0.5">
                 {decision.distribution?.map((alt, idx) => {
-                  const altScorePct = Math.round(alt.score * 100);
                   return (
                     <button
                       key={idx}
@@ -140,7 +150,7 @@ export const DecisionCard: React.FC<DecisionCardProps> = ({
                       }`}
                     >
                       <span>{alt.label}</span>
-                      <span className="text-[9px] font-mono opacity-70">({altScorePct}%)</span>
+                      <span className="text-[9px] font-mono opacity-70" title={showScores ? undefined : "Ranking score, not a probability"}>({scoreLabel(alt.score)})</span>
                     </button>
                   );
                 })}
@@ -228,7 +238,6 @@ export const DecisionCard: React.FC<DecisionCardProps> = ({
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {decision.distribution.map((alt, idx) => {
-                    const altScorePct = Math.round(alt.score * 100);
                     const isWinner = Boolean(alt.isWinner);
                     return (
                       <button
@@ -253,7 +262,7 @@ export const DecisionCard: React.FC<DecisionCardProps> = ({
                           <Zap size={9} className="text-gray-400" />
                         )}
                         <span className="truncate max-w-[140px]">{alt.label}</span>
-                        <span className="text-[9px] font-mono opacity-60">{altScorePct}%</span>
+                        <span className="text-[9px] font-mono opacity-60" title={showScores ? undefined : "Ranking score, not a probability"}>{scoreLabel(alt.score)}</span>
                       </button>
                     );
                   })}
@@ -261,40 +270,22 @@ export const DecisionCard: React.FC<DecisionCardProps> = ({
               </div>
             )}
 
-          {/* Jev Hallucination Shield Notice (Noul DOM Evidence Verification) */}
-          {decision.hallucinationShield && (
-            <div
-              className={`flex items-start gap-1.5 p-2 rounded-[6px] border text-[11px] ${
-                decision.hallucinationShield.verified
-                  ? "bg-emerald-950/20 border-emerald-500/30 text-emerald-300"
-                  : "bg-amber-950/30 border-amber-500/30 text-amber-300"
-              }`}
-            >
-              {decision.hallucinationShield.verified ? (
-                <ShieldCheck size={14} className="text-emerald-400 mt-0.5 shrink-0" />
-              ) : (
-                <ShieldAlert size={14} className="text-amber-400 mt-0.5 shrink-0" />
-              )}
-              <div className="min-w-0 flex-1">
-                <div className="font-medium flex items-center justify-between">
-                  <span>
-                    {decision.hallucinationShield.verified
-                      ? "Zero Hallucination Shield: Verified"
-                      : "Unverified Target Warning"}
-                  </span>
-                  <span className="font-mono text-[9px] opacity-75">
-                    P(true) = {decision.hallucinationShield.probability}
-                  </span>
-                </div>
-                <div className="text-[10px] opacity-85 mt-0.5">
-                  {decision.hallucinationShield.check}
-                  {decision.hallucinationShield.evidenceSelector && (
-                    <span className="font-mono ml-1 text-gray-300">
-                      [`{decision.hallucinationShield.evidenceSelector}`]
-                    </span>
+          {/* What the code measured or did, in plain words. Nothing here is a probability. */}
+          {decision.measured && decision.measured.length > 0 && (
+            <div data-testid="measured-facts" className="p-2 rounded-[6px] border border-white/10 bg-black/20 text-[11px] space-y-1">
+              {decision.measured.map((f, i) => (
+                <div key={i} className="flex items-start gap-1.5">
+                  {f.ok === true ? (
+                    <ShieldCheck size={12} className="text-emerald-400 mt-0.5 shrink-0" />
+                  ) : f.ok === false ? (
+                    <ShieldAlert size={12} className="text-amber-400 mt-0.5 shrink-0" />
+                  ) : (
+                    <span className="w-3 text-center text-gray-500 shrink-0">•</span>
                   )}
+                  <span className="text-gray-400">{f.label}:</span>
+                  <span className="text-gray-200 min-w-0 break-words">{f.value}</span>
                 </div>
-              </div>
+              ))}
             </div>
           )}
 
@@ -362,7 +353,7 @@ export const DecisionCard: React.FC<DecisionCardProps> = ({
                             <span className={isWinner ? "text-white font-medium" : "text-gray-400"}>
                               {alt.label}
                             </span>
-                            <span className="font-mono text-gray-400">{altScorePct}%</span>
+                            <span className="font-mono text-gray-400" title={showScores ? undefined : "Ranking score, not a probability"}>{scoreLabel(alt.score)}</span>
                           </div>
                         </div>
                       );

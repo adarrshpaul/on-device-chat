@@ -5,9 +5,10 @@
  * 1. Laya System 1: Non-autoregressive RLCD decision head for fast reflex probabilities.
  * 2. MiniLM-L6-v2: Dense neural sentence embeddings for semantic similarity alignment.
  * 3. System 2 (Gemini Nano / SmolLM2): Logical verification and precondition checking.
- * 4. Zero Hallucination Shield: Noul live DOM verification before action execution.
+ * 4. A live lookup of the chosen target. It reports found or not found, and does not say the action is right.
  */
 
+import { targetFact } from "./decisionFacts";
 import { DecisionTrace, DecisionAlternative, EnsembleConsensus, EnsembleModelVote } from "./types";
 import { layaDecisionEngine } from "./layaEngine";
 import { CompactEngine } from "./compactEngine";
@@ -63,9 +64,9 @@ export class EnsembleDecisionEngine {
     // 2. Model B: MiniLM-L6-v2 Semantic Router (Embedding Cosine Similarity)
     let minilmWinner = candidates[0];
     let minilmMaxSim = 0.5;
+    let minilmVoted = false;
 
     try {
-      modelsUsed.push("MiniLM-L6-v2 Router");
       const textsToEmbed = [userGoal, ...candidates.map((c) => `${c.label} ${c.description}`)];
       const embeddings = await compactEngine.embed(textsToEmbed);
       const goalVec = embeddings[0];
@@ -91,26 +92,19 @@ export class EnsembleDecisionEngine {
         confidence: Math.round(minilmMaxSim * 100) / 100,
         rationale: `Semantic vector alignment cosine similarity: ${(minilmMaxSim * 100).toFixed(1)}%`,
       });
+      modelsUsed.push("MiniLM-L6-v2 Router");
+      minilmVoted = true;
     } catch {
-      // Fallback heuristic if embedding model not loaded
-      minilmWinner = candidates[0];
-      modelVotes.push({
-        modelName: "MiniLM-L6-v2 Router",
-        role: "semantic_vector",
-        selectedChoice: minilmWinner.label,
-        confidence: 0.72,
-        rationale: "Lexical engram alignment fallback",
-      });
+      // The embedding model is not loaded: no vote from it. (An earlier version voted for the first candidate here.)
     }
 
-    // 3. Model C: System 2 (Gemini Nano / SmolLM2 Verifier)
+    // 3. Model C: Gemini Nano, only if it is ready and gives a valid pick. Without it there is no third vote.
+    // (An earlier version added a "System 2 Verifier" vote that copied Laya's pick, so the models seemed to agree.)
     let system2Winner = candidates[0];
-    let system2Conf = 0.8;
+    const system2Conf = 0.88;
+    let system2Voted = false;
     const nanoAvail = await GeminiNanoEngine.checkAvailability();
-    const isNanoReady = nanoAvail.status === "readily";
-
-    if (isNanoReady) {
-      modelsUsed.push("Gemini Nano (System 2)");
+    if (nanoAvail.status === "readily") {
       try {
         const candidateSummary = candidates.map((c, i) => `[${i + 1}] ${c.label} (${c.description})`).join("\n");
         const prompt = `User Goal: "${userGoal}"\nOptions:\n${candidateSummary}\nWhich single number [1..${candidates.length}] best accomplishes this goal? Output only the number.`;
@@ -120,25 +114,23 @@ export class EnsembleDecisionEngine {
           const pickedIdx = parseInt(match[0], 10) - 1;
           if (pickedIdx >= 0 && pickedIdx < candidates.length) {
             system2Winner = candidates[pickedIdx];
-            system2Conf = 0.88;
+            system2Voted = true;
           }
         }
       } catch {
-        system2Winner = layaChoiceWinner;
+        // No vote from Nano this time.
       }
-    } else {
-      modelsUsed.push("Local System 2 Logic Verifier");
-      system2Winner = layaChoiceWinner;
-      system2Conf = 0.82;
     }
-
-    modelVotes.push({
-      modelName: isNanoReady ? "Gemini Nano" : "System 2 Verifier",
-      role: "system2_verifier",
-      selectedChoice: system2Winner.label,
-      confidence: system2Conf,
-      rationale: "Pre-condition and DOM validity verification passed",
-    });
+    if (system2Voted) {
+      modelsUsed.push("Gemini Nano (System 2)");
+      modelVotes.push({
+        modelName: "Gemini Nano",
+        role: "system2_verifier",
+        selectedChoice: system2Winner.label,
+        confidence: system2Conf,
+        rationale: `Gemini Nano picked "${system2Winner.label}" from ${candidates.length} options`,
+      });
+    }
 
     // 4. Compute Ensemble Consensus & Distribution
     const candidateScoreMap: Map<string, { totalWeight: number; candidate: CandidateAction }> = new Map();
@@ -148,11 +140,15 @@ export class EnsembleDecisionEngine {
     const layaEntry = candidateScoreMap.get(layaChoiceWinner.label);
     if (layaEntry) layaEntry.totalWeight += layaResult.confidence * 0.45;
 
-    const minilmEntry = candidateScoreMap.get(minilmWinner.label);
-    if (minilmEntry) minilmEntry.totalWeight += minilmMaxSim * 0.35;
+    if (minilmVoted) {
+      const minilmEntry = candidateScoreMap.get(minilmWinner.label);
+      if (minilmEntry) minilmEntry.totalWeight += minilmMaxSim * 0.35;
+    }
 
-    const sys2Entry = candidateScoreMap.get(system2Winner.label);
-    if (sys2Entry) sys2Entry.totalWeight += system2Conf * 0.2;
+    if (system2Voted) {
+      const sys2Entry = candidateScoreMap.get(system2Winner.label);
+      if (sys2Entry) sys2Entry.totalWeight += system2Conf * 0.2;
+    }
 
     const alternatives: DecisionAlternative[] = Array.from(candidateScoreMap.entries())
       .map(([label, val]) => ({
@@ -181,10 +177,9 @@ export class EnsembleDecisionEngine {
       margin,
     };
 
-    // 5. Zero Hallucination Shield (Noul live DOM verification)
+    // 5. Live lookup of the chosen target. It reports what was found and nothing else.
     const winningCandidate = candidates.find((c) => c.label === winner.label);
-    let hallucinationShield: DecisionTrace["hallucinationShield"] = undefined;
-
+    let measured: DecisionTrace["measured"] = undefined;
     if (winningCandidate?.targetSelector && typeof document !== "undefined") {
       const el = smartQuerySelector(winningCandidate.targetSelector);
       const isFound = Boolean(el);
@@ -193,29 +188,14 @@ export class EnsembleDecisionEngine {
         const rect = el.getBoundingClientRect();
         isVisible = rect.width > 0 && rect.height > 0;
       }
-      hallucinationShield = {
-        verified: isFound && isVisible,
-        check: isFound
-          ? isVisible
-            ? "Verified on active viewport"
-            : "Element present in DOM (offscreen/scrolled)"
-          : "Element not found in live DOM",
-        evidenceSelector: winningCandidate.targetSelector,
-        probability: isFound ? 0.99 : 0.03,
-      };
-    } else {
-      hallucinationShield = {
-        verified: true,
-        check: "Logical navigation path verified",
-        probability: 0.96,
-      };
+      measured = [targetFact(isFound, isVisible, winningCandidate.targetSelector)];
     }
 
     const durationMs = Math.round(performance.now() - t0);
 
     return {
       type: "ensemble_consensus",
-      title: `Multi-Model Ensemble Consensus (${Math.round(agreementRatio * 100)}% Agreement)`,
+      title: `Ensemble of ${modelVotes.length} models (${agreementCount} agreed on the pick)`,
       selectedOption: winner.label,
       confidence: winner.score,
       margin,
@@ -224,10 +204,10 @@ export class EnsembleDecisionEngine {
       distribution: alternatives,
       needsClarification: winner.score < 0.65 || margin < 0.12,
       primitive: "choice",
-      hallucinationShield,
+      measured,
       ensemble: consensus,
       executableAction: winningCandidate?.actionPayload,
-      explanation: `Pool consensus across ${modelsUsed.join(", ")}. Winner "${winner.label}" received ${(winner.score * 100).toFixed(0)}% consensus score (+${Math.round(margin * 100)}% margin). Verified live in ${durationMs}ms.`,
+      explanation: `Pool consensus across ${modelsUsed.join(", ")}. Winner "${winner.label}" got an agreement score of ${(winner.score * 100).toFixed(0)}% (a ranking score, not a probability). Took ${durationMs}ms.`,
     };
   }
 

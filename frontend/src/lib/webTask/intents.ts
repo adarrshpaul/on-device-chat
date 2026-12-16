@@ -13,6 +13,8 @@ export type Intent =
   | { kind: "click"; target: string }
   | { kind: "remove"; item: string };
 
+import { stripFillers } from "../speechNormalize";
+
 const NUM: Record<string, number> = { once: 1, one: 1, a: 1, an: 1, twice: 2, two: 2, three: 3, thrice: 3, four: 4, five: 5 };
 
 function unquote(s: string): string { return s.trim().replace(/^["'“‘`](.*)["'”’`]$/s, "$1").trim(); }
@@ -28,7 +30,7 @@ export function reservedForOtherGates(goal: string): boolean {
     || /^(?:go|scroll|jump|move|take\s+me)\s+(?:back\s+)?(?:to\s+)?(?:the\s+)?(top|bottom|up|down|start|end)\b/.test(l)
     || /\b(what'?s|what\s+is|what\s+do\s+you\s+see|describe|summari[sz]e|read)\b.*\b(screen|page|here|this)\b/.test(l)
     || /^(?:show|tell)\s+me\s+(?:what|how|why|who|where|when)\b/.test(l)
-    || /^(hi|hello|hey|help|what can you do)\b/.test(l);
+    || /^(hi|hello|hey|help|what can you do)\b/.test(stripFillers(l));
 }
 
 /** "the From field" -> "From". Removes one trailing generic noun, and only when a word is left. */

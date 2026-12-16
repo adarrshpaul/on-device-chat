@@ -7,6 +7,8 @@
  * - Tier 2: SmolLM2-135M-Instruct (Q4 ONNX via WebGPU) — ~80 MB lazy-loaded
  * - Tier 3: Gemma 2 2B via WebLLM (q4f16) — about 1.5 GB
  */
+import { stripFillers } from "./speechNormalize";
+import { countFact } from "./decisionFacts";
 import { evaluateSafeExpression } from "./safeExpression";
 import { hasModelConsent } from "./permissions";
 import { TIER_MODEL } from "./modelRegistry";
@@ -511,11 +513,7 @@ export class EscalationManager {
         distribution: [
           { label: "Autonomous Guided Tour", score: 1.0, isWinner: true },
         ],
-        hallucinationShield: {
-          verified: true,
-          check: `Verified ${tourResult.stops.length} physical landmarks in live DOM`,
-          probability: 1.0,
-        },
+        measured: [countFact("Landmarks found on the page", tourResult.stops.length)],
         explanation: `Mapped and spotlighted ${tourResult.stops.length} physical landmarks physically present in live DOM.`,
       };
       return JSON.stringify({
@@ -625,12 +623,7 @@ export class EscalationManager {
         distribution: [
           { label: `Switch to ${resolvedTheme}`, score: 1.0, isWinner: true },
         ],
-        hallucinationShield: {
-          verified: true,
-          check: `Verified theme updated to '${resolvedTheme}' across Angular State, DOM classes, and LocalStorage`,
-          evidenceSelector: cleanSel,
-          probability: 1.0,
-        },
+        measured: [{ label: "Theme set to", value: resolvedTheme }],
         explanation: `Theme switched to ${resolvedTheme} mode via deterministic theme grammar rule.`,
       };
       return JSON.stringify({
@@ -807,12 +800,7 @@ export class EscalationManager {
           distribution: [
             { label: `Download ${fileName}`, score: 1.0, isWinner: true },
           ],
-          hallucinationShield: {
-            verified: true,
-            check: `Download element '${cleanSel}' verified in DOM and click dispatched`,
-            evidenceSelector: cleanSel,
-            probability: 1.0,
-          },
+          measured: [{ label: "Download target found on the page", value: cleanSel, ok: true }, { label: "Click sent", value: "yes" }],
           explanation: `Dispatched direct download execution to '${cleanSel}' (${fileName}) via deterministic file download grammar.`,
         };
 
@@ -869,11 +857,7 @@ export class EscalationManager {
             distribution: [
               { label: `Formulate ${targetForm.title}`, score: 1.0, isWinner: true },
             ],
-            hallucinationShield: {
-              verified: true,
-              check: `Scanned ${targetForm.fields.length} form fields physically present on page`,
-              probability: 1.0,
-            },
+            measured: [countFact("Form fields found on the page", targetForm.fields.length)],
             explanation: `Synthesized live form into interactive OpenUI component directly from live DOM.`,
           };
           return JSON.stringify({
@@ -978,12 +962,7 @@ export class EscalationManager {
           distribution: [
             { label: navCheck.sectionName, score: 1.0, isWinner: true },
           ],
-          hallucinationShield: {
-            verified: true,
-            check: `Element '${cleanSel}' physically verified in live DOM`,
-            evidenceSelector: cleanSel,
-            probability: 1.0,
-          },
+          measured: [{ label: "Target found on the page", value: cleanSel, ok: true }],
           explanation: `Dispatched human-paced navigation to physical element '${cleanSel}' with 0 token overhead.`,
         };
 
@@ -1105,7 +1084,7 @@ export class EscalationManager {
 
     // 3. Conversational Intent Handling: Greetings & Capabilities
     const lowerQuery = cleanQuery.toLowerCase().trim();
-    if (!hasObservation && /^(hi|hello|hey|greetings|good\s+(morning|afternoon|evening))\b/i.test(lowerQuery)) {
+    if (!hasObservation && /^(hi|hello|hey|greetings|good\s+(morning|afternoon|evening))\b/i.test(stripFillers(lowerQuery))) {
       return JSON.stringify({
         final: `Hello! I am EdgeOperator, your autonomous on-device web operator running locally in your browser. I can navigate this website, inspect page elements, answer questions about its content, calculate math formulas, and execute browser actions.`
       });
@@ -1394,11 +1373,7 @@ export class EscalationManager {
               distribution: [
                 { label: `Formulate ${targetForm.title}`, score: 1.0, isWinner: true },
               ],
-              hallucinationShield: {
-                verified: true,
-                check: `Scanned ${targetForm.fields.length} form fields physically present on page`,
-                probability: 1.0,
-              },
+              measured: [countFact("Form fields found on the page", targetForm.fields.length)],
               explanation: `Synthesized live form into interactive OpenUI component directly from live DOM.`,
             };
             return JSON.stringify({
@@ -1584,11 +1559,7 @@ export class EscalationManager {
               distribution: [
                 { label: `Formulate ${targetForm.title}`, score: 1.0, isWinner: true },
               ],
-              hallucinationShield: {
-                verified: true,
-                check: `Scanned ${targetForm.fields.length} form fields physically present on page`,
-                probability: 1.0,
-              },
+              measured: [countFact("Form fields found on the page", targetForm.fields.length)],
               explanation: `Synthesized live form into interactive OpenUI component directly from live DOM.`,
             };
             return JSON.stringify({
