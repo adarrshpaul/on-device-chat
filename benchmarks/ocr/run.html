@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>ocr bench</title><body>
+<script type="module">
+import Tesseract from "/node_modules/tesseract.js/dist/tesseract.esm.min.js"; const { createWorker } = Tesseract;
+const READER = new URLSearchParams(location.search).get("reader");
+let gaps = [], lastT = 0, measuring = false;
+function tick(t) { if (measuring && lastT) gaps.push(t - lastT); lastT = t; requestAnimationFrame(tick); } requestAnimationFrame(tick);
+let adapter;
+if (READER === "tess") {
+  adapter = {
+    async init() {
+      const t0 = performance.now();
+      this.w = await createWorker("eng", 1, { workerPath: "/node_modules/tesseract.js/dist/worker.min.js", corePath: "/node_modules/tesseract.js/node_modules/tesseract.js-core/", langPath: "/node_modules/@tesseract.js-data/eng/4.0.0_best_int", gzip: true, workerBlobURL: false });
+      return performance.now() - t0;
+    },
+    async run(bytes) { const t0 = performance.now(); const { data } = await this.w.recognize(new Uint8Array(bytes)); return { ms: performance.now() - t0, text: data.text }; },
+  };
+} else if (READER === "paddle") {
+  adapter = {
+    init() { return new Promise((res, rej) => { this.w = new Worker("/dist/paddle.worker.js", { type: "module" }); this.pending = new Map(); this.w.onmessage = (e) => { const m = e.data; if (m.type === "ready") res(m.ms); else if (m.type === "error") { if (m.id !== undefined && this.pending.has(m.id)) this.pending.get(m.id).rej(new Error(m.error)); else rej(new Error(m.error)); } else if (m.type === "result") this.pending.get(m.id).res(m); }; this.w.onerror = (e) => rej(new Error("worker error " + e.message)); this.w.postMessage({ type: "init" }); }); },
+    run(bytes) { const id = Math.random(); return new Promise((res, rej) => { this.pending.set(id, { res, rej }); const copy = bytes.slice(0); this.w.postMessage({ type: "run", id, bytes: copy }, [copy]); }).then((m) => ({ ms: m.ms, text: m.text })); },
+  };
+}
+window.bench = {
+  async init() { const t0 = performance.now(); const innerMs = await adapter.init(); return { initMs: performance.now() - t0, innerMs }; },
+  async run(b64) { const bin = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)); const wall0 = performance.now(); const r = await adapter.run(bin.buffer); return { ms: r.ms, wallMs: performance.now() - wall0, text: r.text }; },
+  startFrames() { gaps = []; lastT = 0; measuring = true; }, stopFrames() { measuring = false; const s = [...gaps].sort((a, b) => a - b); return { n: s.length, max: s[s.length - 1] || 0, p95: s[Math.floor(s.length * 0.95)] || 0 }; },
+};
+window.benchReady = true;
+</script>

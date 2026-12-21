@@ -1,0 +1,398 @@
+{
+ "reader": "tess",
+ "when": "2026-12-21T22:31:42.531Z",
+ "engine": "headless Chromium (Playwright), WASM only, no cross-origin isolation",
+ "initMs": 194.19999998807907,
+ "warmupMs": 45.700000047683716,
+ "setR": {
+  "images": 20,
+  "wordRecall": 0.9312320916905444,
+  "words": 349,
+  "meanCER": 0.07543820960206252,
+  "medianMs": 35.84999996423721
+ },
+ "setS": {
+  "images": 12,
+  "wordRecall": 0.9590163934426229,
+  "words": 122,
+  "meanCER": 0.006985294117647059,
+  "medianMs": 37.75
+ },
+ "medianMsAll": 35.84999996423721,
+ "frames": {
+  "n": 238,
+  "max": 16.800000000000182,
+  "p95": 16.700000000000728
+ },
+ "downloadBytes": 4456452,
+ "downloadBytesStored": 7035763,
+ "files": {
+  "/": 1090,
+  "/node_modules/tesseract.js/dist/tesseract.esm.min.js": 10718,
+  "/node_modules/tesseract.js/dist/worker.min.js": 33865,
+  "/node_modules/tesseract.js/node_modules/tesseract.js-core/tesseract-core-relaxedsimd-lstm.wasm.js": 1457906,
+  "/node_modules/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz": 2952873
+ },
+ "filesStored": {
+  "/": 2596,
+  "/node_modules/tesseract.js/dist/tesseract.esm.min.js": 63220,
+  "/node_modules/tesseract.js/dist/worker.min.js": 111307,
+  "/node_modules/tesseract.js/node_modules/tesseract.js-core/tesseract-core-relaxedsimd-lstm.wasm.js": 3905767,
+  "/node_modules/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz": 2952873
+ },
+ "errors": [],
+ "rows": [
+  {
+   "id": "R-paulcreates-heading1-0",
+   "set": "R",
+   "kind": "heading1",
+   "ms": 56.90000003576279,
+   "out": "Industrial\ntools that run\nin a browser.\nAl that runs\n\non your device\n",
+   "ans": "Industrial tools that run in a browser. AI that runs on your device.",
+   "ms2": 53.30000001192093,
+   "recall": 0.9230769230769231,
+   "cer": 0.029411764705882353
+  },
+  {
+   "id": "R-paulcreates-heading2-1",
+   "set": "R",
+   "kind": "heading2",
+   "ms": 12.399999976158142,
+   "out": "OpenPLC Web Studio\n",
+   "ans": "OpenPLC Web Studio",
+   "ms2": 12.200000047683716,
+   "recall": 1,
+   "cer": 0
+  },
+  {
+   "id": "R-paulcreates-paragraph-2",
+   "set": "R",
+   "kind": "paragraph",
+   "ms": 57.09999996423721,
+   "out": "| write process-automation software at Siemens.\nOn my own time | build these, and you can open\nevery one.\n",
+   "ans": "I write process-automation software at Siemens. On my own time I build these, and you can open every one.",
+   "ms2": 56.69999998807907,
+   "recall": 0.9,
+   "cer": 0.01904761904761905
+  },
+  {
+   "id": "R-paulcreates-paragraph-3",
+   "set": "R",
+   "kind": "paragraph",
+   "ms": 48.39999997615814,
+   "out": "PLC editor for ladder, structured text\nand function blocks (IEC 6131-3). A\nRust/WASM runtime runs your\nprogram in the tab.\n",
+   "ans": "PLC editor for ladder, structured text and function blocks (IEC 61131-3). A Rust/WASM runtime runs your program in the tab.",
+   "ms2": 47.5,
+   "recall": 0.9545454545454546,
+   "cer": 0.008130081300813009
+  },
+  {
+   "id": "R-paulcreates-navstrip-4",
+   "set": "R",
+   "kind": "navstrip",
+   "ms": 18.30000001192093,
+   "out": "Work Blog Experience Résumé Email\n",
+   "ans": "Work Blog Experience Résumé Email",
+   "ms2": 17.5,
+   "recall": 1,
+   "cer": 0
+  },
+  {
+   "id": "R-wikipedia-heading1-0",
+   "set": "R",
+   "kind": "heading1",
+   "ms": 17.599999964237213,
+   "out": "Programmable logic controller\n",
+   "ans": "Programmable logic controller",
+   "ms2": 17.80000001192093,
+   "recall": 1,
+   "cer": 0
+  },
+  {
+   "id": "R-wikipedia-heading2-1",
+   "set": "R",
+   "kind": "heading2",
+   "ms": 20,
+   "out": "Invention and early development\n",
+   "ans": "Invention and early development",
+   "ms2": 19.80000001192093,
+   "recall": 1,
+   "cer": 0
+  },
+  {
+   "id": "R-wikipedia-paragraph-2",
+   "set": "R",
+   "kind": "paragraph",
+   "ms": 213.80000001192093,
+   "out": "A programmable logic controller (PLC) or programmable ~ ——\n\ncontroller is an industrial computer that has been ruggedized and ==\n\nadapted for the control of manufacturing processes, such as - ow a\n\nassembly lines, machines, robotic devices, or any activity that | LL Ee mee\n\nrequires high reliability, ease of programming, and process fault I diy Ji we\n\ni : EY ii lo, [GR\nagnosis. [SMe Tg LE\n",
+   "ans": "A programmable logic controller (PLC) or programmable controller is an industrial computer that has been ruggedized and adapted for the control of manufacturing processes, such as assembly lines, machines, robotic devices, or any activity that requires high reliability, ease of programming, and process fault diagnosis.",
+   "ms2": 222,
+   "recall": 0.9777777777777777,
+   "cer": 0.20625
+  },
+  {
+   "id": "R-wikipedia-paragraph-3",
+   "set": "R",
+   "kind": "paragraph",
+   "ms": 239.5,
+   "out": "ices wit ——\nPLCs can range from small modular devices with tens of inputs PLCs for a monitoring system in the\nand outputs (0), in a housing integral with the processor, to large pharmaceutical industry\nrack-mounted modular devices with thousands of 1/0, and which\nare often networked to other PLC and SCADA systems. \"!\nPart of a series of articles on\nThey can be designed for many arrangements of digital and Machine industry\nanalog 1/0, extended temperature ranges, immunity to\nelectrical noise, and resistance to vibration and impact. 1\n",
+   "ans": "PLCs can range from small modular devices with tens of inputs and outputs (I/O), in a housing integral with the processor, to large rack-mounted modular devices with thousands of I/O, and which are often networked to other PLC and SCADA systems.[1] They can be designed for many arrangements of digital and analog I/O, extended temperature ranges, immunity to electrical noise, and resistance to vibration and impact.",
+   "ms2": 251.5999999642372,
+   "recall": 0.9154929577464789,
+   "cer": 0.31894484412470026
+  },
+  {
+   "id": "R-wikipedia-navstrip-4",
+   "set": "R",
+   "kind": "navstrip",
+   "ms": 20.80000001192093,
+   "out": "Donate Create account Login\n",
+   "ans": "Donate Create account Log in",
+   "ms2": 22,
+   "recall": 0.6,
+   "cer": 0.03571428571428571
+  },
+  {
+   "id": "R-mozilla-heading1-0",
+   "set": "R",
+   "kind": "heading1",
+   "ms": 23.399999976158142,
+   "out": "HTML: HyperText Markup Language\n",
+   "ans": "HTML: HyperText Markup Language",
+   "ms2": 24.900000035762787,
+   "recall": 1,
+   "cer": 0
+  },
+  {
+   "id": "R-mozilla-heading2-1",
+   "set": "R",
+   "kind": "heading2",
+   "ms": 12.5,
+   "out": "Beginner's tutorials\n",
+   "ans": "Beginner's tutorials",
+   "ms2": 13.299999952316284,
+   "recall": 1,
+   "cer": 0
+  },
+  {
+   "id": "R-mozilla-paragraph-2",
+   "set": "R",
+   "kind": "paragraph",
+   "ms": 108.19999998807907,
+   "out": "HTML (HyperText Markup Language) is the most basic building block of the Web. It defines\nthe meaning and structure of web content. Other technologies besides HTML are generally\nused to describe a web page's appearance/presentation (CSS) or functionality/behavior\n(JavaScript).\n",
+   "ans": "HTML (HyperText Markup Language) is the most basic building block of the Web. It defines the meaning and structure of web content. Other technologies besides HTML are generally used to describe a web page's appearance/presentation (CSS) or functionality/behavior (JavaScript).",
+   "ms2": 112.5,
+   "recall": 1,
+   "cer": 0
+  },
+  {
+   "id": "R-mozilla-paragraph-3",
+   "set": "R",
+   "kind": "paragraph",
+   "ms": 120.69999998807907,
+   "out": "\"Hypertext\" refers to text containing links that connect web pages to one another, either\nwithin a single website or between websites. Links are a fundamental aspect of the Web. By\nuploading content to the Internet and linking it to pages created by other people, you\nbecome an active participant in the World Wide Web.\n",
+   "ans": "\"Hypertext\" refers to text containing links that connect web pages to one another, either within a single website or between websites. Links are a fundamental aspect of the Web. By uploading content to the Internet and linking it to pages created by other people, you become an active participant in the World Wide Web.",
+   "ms2": 130.69999998807907,
+   "recall": 1,
+   "cer": 0
+  },
+  {
+   "id": "R-mozilla-navstrip-4",
+   "set": "R",
+   "kind": "navstrip",
+   "ms": 58,
+   "out": "Jl mdn_ HTMLv CSSv JavaScriptv WebAPIsv Allv <Slearnv Tools v Aboutv Blog _ QQ\n",
+   "ans": "HTML CSS JavaScript Web APIs All Learn Tools About Blog",
+   "ms2": 57.09999996423721,
+   "recall": 0.2,
+   "cer": 0.45454545454545453
+  },
+  {
+   "id": "R-python-heading1-0",
+   "set": "R",
+   "kind": "heading1",
+   "ms": 24.899999976158142,
+   "out": "Functions Defined\n",
+   "ans": "Functions Defined",
+   "ms2": 24.69999998807907,
+   "recall": 1,
+   "cer": 0
+  },
+  {
+   "id": "R-python-heading2-1",
+   "set": "R",
+   "kind": "heading2",
+   "ms": 7.300000011920929,
+   "out": "O Get Started\n",
+   "ans": "Get Started",
+   "ms2": 7.300000011920929,
+   "recall": 1,
+   "cer": 0.18181818181818182
+  },
+  {
+   "id": "R-python-paragraph-2",
+   "set": "R",
+   "kind": "paragraph",
+   "ms": 34.90000003576279,
+   "out": "Whether you're new to\nprogramming or an experienced\ndeveloper, it's easy to learn and use\nPython.\n",
+   "ans": "Whether you're new to programming or an experienced developer, it's easy to learn and use Python.",
+   "ms2": 36.39999997615814,
+   "recall": 1,
+   "cer": 0
+  },
+  {
+   "id": "R-python-paragraph-3",
+   "set": "R",
+   "kind": "paragraph",
+   "ms": 35.299999952316284,
+   "out": "Documentation for Python's\nstandard library, along with tutorials\nand guides, are available online.\n",
+   "ans": "Documentation for Python's standard library, along with tutorials and guides, are available online.",
+   "ms2": 37.40000003576279,
+   "recall": 1,
+   "cer": 0
+  },
+  {
+   "id": "R-python-navstrip-4",
+   "set": "R",
+   "kind": "navstrip",
+   "ms": 252.69999998807907,
+   "out": "BEER. AEE\nPython PSF Docs PyPI Jobs Community\n",
+   "ans": "Skip to content Python PSF Docs PyPI Jobs Community",
+   "ms2": 252.70000004768372,
+   "recall": 0.6666666666666666,
+   "cer": 0.2549019607843137
+  },
+  {
+   "id": "S-bold-large",
+   "set": "S",
+   "kind": "synthetic",
+   "ms": 89.89999997615814,
+   "out": "Industrial tools that run in a browser. Al that runs\non your device.\n",
+   "ans": "Industrial tools that run in a browser. AI that runs on your device.",
+   "ms2": 93.5,
+   "recall": 0.9230769230769231,
+   "cer": 0.014705882352941176
+  },
+  {
+   "id": "S-small-gray-ui",
+   "set": "S",
+   "kind": "synthetic",
+   "ms": 18.599999964237213,
+   "out": "Industrial tools that run n a browser. Al tha runs on your device.\n",
+   "ans": "Industrial tools that run in a browser. AI that runs on your device.",
+   "ms2": 19.30000001192093,
+   "recall": 0.7692307692307693,
+   "cer": 0.04411764705882353
+  },
+  {
+   "id": "S-low-contrast",
+   "set": "S",
+   "kind": "synthetic",
+   "ms": 32.19999998807907,
+   "out": "Open the OpenPLC Web Studio and run the demo program\n",
+   "ans": "Open the OpenPLC Web Studio and run the demo program",
+   "ms2": 34,
+   "recall": 1,
+   "cer": 0
+  },
+  {
+   "id": "S-rotated-4deg",
+   "set": "S",
+   "kind": "synthetic",
+   "ms": 32.80000001192093,
+   "out": "Programmable logic controllers scan inputs and set outputs\n",
+   "ans": "Programmable logic controllers scan inputs and set outputs",
+   "ms2": 33.60000002384186,
+   "recall": 1,
+   "cer": 0
+  },
+  {
+   "id": "S-blur-noise",
+   "set": "S",
+   "kind": "synthetic",
+   "ms": 25.600000023841858,
+   "out": "Downioad resume as PDF or write an email\n",
+   "ans": "Download resume as PDF or write an email",
+   "ms2": 26.600000023841858,
+   "recall": 0.875,
+   "cer": 0.025
+  },
+  {
+   "id": "S-gradient-photo-bg",
+   "set": "S",
+   "kind": "synthetic",
+   "ms": 60.09999996423721,
+   "out": "Save 20 percent on all keyboards this week\n",
+   "ans": "Save 20 percent on all keyboards this week",
+   "ms2": 63.60000002384186,
+   "recall": 1,
+   "cer": 0
+  },
+  {
+   "id": "S-button",
+   "set": "S",
+   "kind": "synthetic",
+   "ms": 25.19999998807907,
+   "out": "Download resume (PDF)\n",
+   "ans": "Download resume (PDF)",
+   "ms2": 26.899999976158142,
+   "recall": 1,
+   "cer": 0
+  },
+  {
+   "id": "S-italic-serif",
+   "set": "S",
+   "kind": "synthetic",
+   "ms": 44.5,
+   "out": "Programmable logic controllers scan inputs, run the program, and set outputs.\n",
+   "ans": "Programmable logic controllers scan inputs, run the program, and set outputs.",
+   "ms2": 47.30000001192093,
+   "recall": 1,
+   "cer": 0
+  },
+  {
+   "id": "S-monospace-code",
+   "set": "S",
+   "kind": "synthetic",
+   "ms": 41.5,
+   "out": "const result = await parser.parse(pdfBytes);\n",
+   "ans": "const result = await parser.parse(pdfBytes);",
+   "ms2": 43.5,
+   "recall": 1,
+   "cer": 0
+  },
+  {
+   "id": "S-three-line-paragraph",
+   "set": "S",
+   "kind": "synthetic",
+   "ms": 55.39999997615814,
+   "out": "A router sends each text line to one of four recognizers. The\nrecognizers read small crops of text. Results are merged into one\npage of Markdown.\n",
+   "ans": "A router sends each text line to one of four recognizers. The recognizers read small crops of text. Results are merged into one page of Markdown.",
+   "ms2": 55.39999997615814,
+   "recall": 1,
+   "cer": 0
+  },
+  {
+   "id": "S-prices-numbers",
+   "set": "S",
+   "kind": "synthetic",
+   "ms": 25.299999952316284,
+   "out": "Total: $1,249.50 - Order #48213 - 12 Dec 2026\n",
+   "ans": "Total: $1,249.50 - Order #48213 - 12 Dec 2026",
+   "ms2": 26.399999976158142,
+   "recall": 1,
+   "cer": 0
+  },
+  {
+   "id": "S-spaced-capitals",
+   "set": "S",
+   "kind": "synthetic",
+   "ms": 61,
+   "out": "SAVE 20% ON ALL KEYBOARDS THIS WEEK\n",
+   "ans": "SAVE 20% ON ALL KEYBOARDS THIS WEEK",
+   "ms2": 64,
+   "recall": 1,
+   "cer": 0
+  }
+ ]
+}

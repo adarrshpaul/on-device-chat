@@ -1,0 +1,262 @@
+{
+  "note": "Answers are element innerText (R) or the string drawn (S, synthetic).",
+  "created": "2026-12-21T22:28:17.330Z",
+  "cases": [
+    {
+      "id": "R-paulcreates-heading1-0",
+      "set": "R",
+      "kind": "heading1",
+      "source": "https://paulcreates.online/",
+      "text": "Industrial tools that run in a browser. AI that runs on your device.",
+      "sha256": "26a5754f5630766c5ce9f31bb1ee555d228469cc1bd4c1fa5b6a878de46014df"
+    },
+    {
+      "id": "R-paulcreates-heading2-1",
+      "set": "R",
+      "kind": "heading2",
+      "source": "https://paulcreates.online/",
+      "text": "OpenPLC Web Studio",
+      "sha256": "425e86c19d776e9c86bbfaa2c85b7cd4f849f3036f636f62abc7e0f8836caf52"
+    },
+    {
+      "id": "R-paulcreates-paragraph-2",
+      "set": "R",
+      "kind": "paragraph",
+      "source": "https://paulcreates.online/",
+      "text": "I write process-automation software at Siemens. On my own time I build these, and you can open every one.",
+      "sha256": "939889de90e800f01118efbc34d843695834755a72811dd658eb37f8705a7cb4"
+    },
+    {
+      "id": "R-paulcreates-paragraph-3",
+      "set": "R",
+      "kind": "paragraph",
+      "source": "https://paulcreates.online/",
+      "text": "PLC editor for ladder, structured text and function blocks (IEC 61131-3). A Rust/WASM runtime runs your program in the tab.",
+      "sha256": "64dca93c11ecfbba2871d02e6d7eadaebd3893c6a1e79053fe8bc23b492fe84f"
+    },
+    {
+      "id": "R-paulcreates-navstrip-4",
+      "set": "R",
+      "kind": "navstrip",
+      "source": "https://paulcreates.online/",
+      "text": "Work Blog Experience Résumé Email",
+      "sha256": "fc8629050e8462066a49ac48157fc91993cae8c1128d918ac02914fb763b69cb"
+    },
+    {
+      "id": "R-wikipedia-heading1-0",
+      "set": "R",
+      "kind": "heading1",
+      "source": "https://en.wikipedia.org/wiki/Programmable_logic_controller",
+      "text": "Programmable logic controller",
+      "sha256": "1a22a29eef8e2d7676b48f95e71cf31c636a074b5ac4ee746de896a2dffa9113"
+    },
+    {
+      "id": "R-wikipedia-heading2-1",
+      "set": "R",
+      "kind": "heading2",
+      "source": "https://en.wikipedia.org/wiki/Programmable_logic_controller",
+      "text": "Invention and early development",
+      "sha256": "5ff1b55fb451e469fd51626ea01dc19d033c0fe73a7c2ec4dab93187219b7aaa"
+    },
+    {
+      "id": "R-wikipedia-paragraph-2",
+      "set": "R",
+      "kind": "paragraph",
+      "source": "https://en.wikipedia.org/wiki/Programmable_logic_controller",
+      "text": "A programmable logic controller (PLC) or programmable controller is an industrial computer that has been ruggedized and adapted for the control of manufacturing processes, such as assembly lines, machines, robotic devices, or any activity that requires high reliability, ease of programming, and process fault diagnosis.",
+      "sha256": "c83f3e869c9d124719db829d18ca3cab846b340d0e6a445adce9cf8f5943d602"
+    },
+    {
+      "id": "R-wikipedia-paragraph-3",
+      "set": "R",
+      "kind": "paragraph",
+      "source": "https://en.wikipedia.org/wiki/Programmable_logic_controller",
+      "text": "PLCs can range from small modular devices with tens of inputs and outputs (I/O), in a housing integral with the processor, to large rack-mounted modular devices with thousands of I/O, and which are often networked to other PLC and SCADA systems.[1] They can be designed for many arrangements of digital and analog I/O, extended temperature ranges, immunity to electrical noise, and resistance to vibration and impact.",
+      "sha256": "6bfc68a5ed5bf6b987d63139826b0589e78acccf87bd3fcbf8ccc00869d14838"
+    },
+    {
+      "id": "R-wikipedia-navstrip-4",
+      "set": "R",
+      "kind": "navstrip",
+      "source": "https://en.wikipedia.org/wiki/Programmable_logic_controller",
+      "text": "Donate Create account Log in",
+      "sha256": "164d29c335585b6abb0eb34c6f6cbbf069bc3338de57a6f6848d5afe43e301e4"
+    },
+    {
+      "id": "R-mozilla-heading1-0",
+      "set": "R",
+      "kind": "heading1",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+      "text": "HTML: HyperText Markup Language",
+      "sha256": "1a73c8bc6e97d152f5b696329968428b1e28c3d21752aa632c3a12abbc7c0d6f"
+    },
+    {
+      "id": "R-mozilla-heading2-1",
+      "set": "R",
+      "kind": "heading2",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+      "text": "Beginner's tutorials",
+      "sha256": "1f8fe60a942861676034888b17625252543b7ab1d83cd34d2eb4cbd3989017e7"
+    },
+    {
+      "id": "R-mozilla-paragraph-2",
+      "set": "R",
+      "kind": "paragraph",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+      "text": "HTML (HyperText Markup Language) is the most basic building block of the Web. It defines the meaning and structure of web content. Other technologies besides HTML are generally used to describe a web page's appearance/presentation (CSS) or functionality/behavior (JavaScript).",
+      "sha256": "f6078cc2aaf504452274c8304ffae87696478124b6aaa71a3a970a0a2e9611c3"
+    },
+    {
+      "id": "R-mozilla-paragraph-3",
+      "set": "R",
+      "kind": "paragraph",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+      "text": "\"Hypertext\" refers to text containing links that connect web pages to one another, either within a single website or between websites. Links are a fundamental aspect of the Web. By uploading content to the Internet and linking it to pages created by other people, you become an active participant in the World Wide Web.",
+      "sha256": "ae6257664cf5df24934c7426ac8988140a416ace49b70a171bf65c7916c6bb16"
+    },
+    {
+      "id": "R-mozilla-navstrip-4",
+      "set": "R",
+      "kind": "navstrip",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+      "text": "HTML CSS JavaScript Web APIs All Learn Tools About Blog",
+      "sha256": "f31358502a345720ee3463df36b2162e59733ea10f88f105838a6ff35a9cd812"
+    },
+    {
+      "id": "R-python-heading1-0",
+      "set": "R",
+      "kind": "heading1",
+      "source": "https://www.python.org/",
+      "text": "Functions Defined",
+      "sha256": "c0c803f5308bc7b324b9f28a0d620e3e41c1cdee6d7c9112bb4557eb721bc5b2"
+    },
+    {
+      "id": "R-python-heading2-1",
+      "set": "R",
+      "kind": "heading2",
+      "source": "https://www.python.org/",
+      "text": "Get Started",
+      "sha256": "86eec6ca827cca1cc018d72e9a612c6a66b9ea899b270e5f031a911da59b5cdc"
+    },
+    {
+      "id": "R-python-paragraph-2",
+      "set": "R",
+      "kind": "paragraph",
+      "source": "https://www.python.org/",
+      "text": "Whether you're new to programming or an experienced developer, it's easy to learn and use Python.",
+      "sha256": "022585b9834483d85c99e360dd3a5ad477898a4df6e4fbead1345ab75f0faae9"
+    },
+    {
+      "id": "R-python-paragraph-3",
+      "set": "R",
+      "kind": "paragraph",
+      "source": "https://www.python.org/",
+      "text": "Documentation for Python's standard library, along with tutorials and guides, are available online.",
+      "sha256": "17cf3a7afdef46ed05705f2094a67fee9b494954ebedf24fd8ae77aeda531abb"
+    },
+    {
+      "id": "R-python-navstrip-4",
+      "set": "R",
+      "kind": "navstrip",
+      "source": "https://www.python.org/",
+      "text": "Skip to content Python PSF Docs PyPI Jobs Community",
+      "sha256": "187d87eafe43459bec89d319e21f34d187cfcabdaecf3da24b24b3a7646ab08e"
+    },
+    {
+      "id": "S-bold-large",
+      "set": "S",
+      "kind": "synthetic",
+      "source": "canvas",
+      "text": "Industrial tools that run in a browser. AI that runs on your device.",
+      "sha256": "4828fca7dd02e8d0c8d8e4e0a5e6f1c50ab11db230e2fed77ce27cbca9f03ce7"
+    },
+    {
+      "id": "S-small-gray-ui",
+      "set": "S",
+      "kind": "synthetic",
+      "source": "canvas",
+      "text": "Industrial tools that run in a browser. AI that runs on your device.",
+      "sha256": "5f41b7fde8c1c78667ab08687328fdc7153e9809e8d21120200e3d180f665526"
+    },
+    {
+      "id": "S-low-contrast",
+      "set": "S",
+      "kind": "synthetic",
+      "source": "canvas",
+      "text": "Open the OpenPLC Web Studio and run the demo program",
+      "sha256": "2d4203b0dd7430fafe1ed9f6549f686c96b2a1a5797cf9dd3fbd14bb0d85517b"
+    },
+    {
+      "id": "S-rotated-4deg",
+      "set": "S",
+      "kind": "synthetic",
+      "source": "canvas",
+      "text": "Programmable logic controllers scan inputs and set outputs",
+      "sha256": "e661aac55aacb4bfbbfe2176c64fe89f9a3f948680694a3ac6ae0e5a3829f1cb"
+    },
+    {
+      "id": "S-blur-noise",
+      "set": "S",
+      "kind": "synthetic",
+      "source": "canvas",
+      "text": "Download resume as PDF or write an email",
+      "sha256": "2d6a5a6771741eba98b5251072024b4c6e2a862270e2afec10d31408f3ca8a2b"
+    },
+    {
+      "id": "S-gradient-photo-bg",
+      "set": "S",
+      "kind": "synthetic",
+      "source": "canvas",
+      "text": "Save 20 percent on all keyboards this week",
+      "sha256": "3c0c84855b2c17dad2fadeb7f6deaf06c04ac8f309f28048cca4d42ec425064d"
+    },
+    {
+      "id": "S-button",
+      "set": "S",
+      "kind": "synthetic",
+      "source": "canvas",
+      "text": "Download resume (PDF)",
+      "sha256": "3bc2b32958250af5db79b734375e7e7733b4da4672dcdb008b44a891a281c908"
+    },
+    {
+      "id": "S-italic-serif",
+      "set": "S",
+      "kind": "synthetic",
+      "source": "canvas",
+      "text": "Programmable logic controllers scan inputs, run the program, and set outputs.",
+      "sha256": "f6208d51dcd3b0ff6ccca56525e7043651ad9d755d870091b905c24e81f55225"
+    },
+    {
+      "id": "S-monospace-code",
+      "set": "S",
+      "kind": "synthetic",
+      "source": "canvas",
+      "text": "const result = await parser.parse(pdfBytes);",
+      "sha256": "726094c084f3cf290bc545975efad0693d0c5bbb5d14d0eca850fca6f1036be5"
+    },
+    {
+      "id": "S-three-line-paragraph",
+      "set": "S",
+      "kind": "synthetic",
+      "source": "canvas",
+      "text": "A router sends each text line to one of four recognizers. The recognizers read small crops of text. Results are merged into one page of Markdown.",
+      "sha256": "e1c03849cf54b9c66dca17da1e69627d90abd45bfe11b7ed939a0bfc3a5a774c"
+    },
+    {
+      "id": "S-prices-numbers",
+      "set": "S",
+      "kind": "synthetic",
+      "source": "canvas",
+      "text": "Total: $1,249.50 - Order #48213 - 12 Dec 2026",
+      "sha256": "0fde56042f6fd93613fd393edd2a2401b4f9b3ac44bcf6e2ab2b32de2fa434da"
+    },
+    {
+      "id": "S-spaced-capitals",
+      "set": "S",
+      "kind": "synthetic",
+      "source": "canvas",
+      "text": "SAVE 20% ON ALL KEYBOARDS THIS WEEK",
+      "sha256": "d009bf1bce772de6a6442870a040ce8a114676800acbe3262de1a58bc3ab25cc"
+    }
+  ]
+}
