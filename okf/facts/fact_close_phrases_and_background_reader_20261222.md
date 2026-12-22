@@ -4,7 +4,7 @@ title: The chat closes on request, and the page reader downloads in the backgrou
 author: claude-code
 layer: current
 valid_from: 2026-12-22
-status: built and tested on branch claude/voice-close-phrases, not deployed
+status: live on paulcreates.online since 2026-12-22 (widget 463300b4781a, Pages 71280414), branch claude/voice-close-phrases, not pushed
 ---
 
 # User decision
