@@ -4,6 +4,8 @@
  *
  * - "always" decisions persist in localStorage under `eo_perm:<scope>` and can be reset from the Permissions list.
  * - "once" means this time only; for model downloads it lasts the page session (the model stays loaded).
+ * - One model can start without a prompt: the page reader (llm/pageReader.ts), after a question without an answer, on a device that
+ *   can take it. The chat says so with the size and a Stop button (user decision 2026-12-22). A stored "deny" stops that for good.
  * - Every download site checks `hasModelConsent()` itself, so no code path can fetch a model without consent,
  *   whether or not the prompt was shown.
  * - Air-gap mode (`eo_airgap_mode` / `window.EO_AIRGAP`) blocks every download, even with consent.
@@ -145,6 +147,14 @@ export function grantModel(id: ModelId, decision: "once" | "always", label?: str
   const scope = `model:${id}`;
   sessionGrants.set(scope, { decision });
   if (decision === "always") setStored(scope, { decision: "always", at: Date.now(), label });
+  notifyChange();
+}
+
+/** The user turned this model off. It never starts by itself again; "Turn on" in the settings still works. */
+export function denyModel(id: ModelId, label?: string) {
+  const scope = `model:${id}`;
+  sessionGrants.delete(scope);
+  setStored(scope, { decision: "deny", at: Date.now(), label });
   notifyChange();
 }
 

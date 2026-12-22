@@ -35,6 +35,7 @@ import { YES_NO } from "../lib/llm/pageSupport";
 import { askReader, getReaderState, noteMissed } from "../lib/llm/pageReader";
 import { parseSpokenAnswer, spokenReply, toSpoken } from "../lib/spokenAnswer";
 import { socialKind, socialReply } from "../lib/speechNormalize.ts";
+import { closeAnswer, closeRequest } from "../lib/closeRequest.ts";
 import type { MicIssue } from "../lib/micPermission";
 import type { Gemma4Config } from "../main";
 import { answerFromOffers, isAboutOffers, takeOffer } from "../lib/webTask/offers";
@@ -117,6 +118,25 @@ export function useChat(config: Gemma4Config) {
   const [voiceLoopError, setVoiceLoopError] = useState<string | null>(null);
   /** Set when voice mode stopped because the microphone did not start; the voice bar offers a fix. */
   const [micIssue, setMicIssue] = useState<MicIssue | null>(null);
+
+  /** "Do you want to close this chat?" is open. The ref is for the voice loop, which keeps an older sendMessage. */
+  const [closeAsked, setCloseAsked] = useState(false);
+  const closeAskRef = useRef(false);
+  const closeAskTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const askToClose = useCallback((on: boolean) => {
+    clearTimeout(closeAskTimer.current);
+    closeAskRef.current = on;
+    setCloseAsked(on);
+    // The user is finished with the assistant. Without an answer, the microphone does not stay on.
+    if (on) closeAskTimer.current = setTimeout(() => { if (closeAskRef.current && voiceConversationManager.isRunning()) voiceConversationManager.stopLoop(); }, 20000);
+  }, []);
+  /** The answer to the question, from a button, a typed message or the voice. Yes turns the microphone off and closes the chat. */
+  const answerClose = useCallback((yes: boolean) => {
+    askToClose(false);
+    if (!yes) return;
+    voiceConversationManager.stopLoop();
+    window.dispatchEvent(new CustomEvent("eo:close"));
+  }, [askToClose]);
 
   useEffect(() => {
     const unsub = globalTodoManager.onPlanChange((plan) => {
@@ -778,6 +798,29 @@ export function useChat(config: Gemma4Config) {
 
       const cleanLower = content.toLowerCase().trim();
 
+      // "Stop listening", "I don't need you": about the assistant itself. First, because the questions below read "stop" and "don't" as a no.
+      if (!resumeSnapshot) {
+        const say = (reply: string) => {
+          const id = Date.now();
+          setMessages((prev) => [...prev, { id: `user_${id}`, role: "user" as const, content }, { id: `asst_${id}`, role: "assistant" as const, content: reply }]);
+          return reply;
+        };
+        if (closeAskRef.current) {
+          const a = closeAnswer(content);
+          if (a === "yes") { say("Okay. Closing the chat."); answerClose(true); return; }
+          answerClose(false);
+          if (a === "no") return say(voiceConversationManager.isRunning() ? "Okay, I'm still here." : "Okay, the chat stays open.");
+        }
+        const kind = closeRequest(content);
+        if (kind) {
+          // Drop older open questions, so that a "yes" can only mean this one.
+          offerRef.current = null; takeOffer(); takeGuess();
+          if (kind === "mic") voiceConversationManager.stopLoop();
+          askToClose(true);
+          return say(kind === "mic" ? "The microphone is off. Do you want to close this chat?" : "Do you want to close this chat?");
+        }
+      }
+
       // The agent asked "Do you want me to ...?" and the next message is the answer. Yes does exactly that action; anything else drops it.
       if (offerRef.current && !resumeSnapshot) {
         const offer = offerRef.current;
@@ -1384,6 +1427,8 @@ export function useChat(config: Gemma4Config) {
       onAudioLevel: (lvl) => setVoiceAudioLevel(lvl),
       onInterimTranscript: (text) => setVoiceTranscript(text),
       onSpeechNote: (note) => setVoiceNote(note),
+      isAskingToClose: () => closeAskRef.current,
+      onMicOffPhrase: (text) => { setVoiceTranscript(""); setVoiceAudioLevel(0); void sendMessage(text); },
       onUserSpoke: async (query) => {
         setVoiceTranscript("");
         const reply = await sendMessage(query);
@@ -1470,6 +1515,8 @@ export function useChat(config: Gemma4Config) {
     retryVoiceMic,
     startVoiceLoop,
     stopVoiceLoop,
+    closeAsked,
+    answerClose,
     isLocalTTS: voiceConversationManager.isLocalTTS(),
     listenLabel: voiceConversationManager.getListenLabel(),
     speechEngine: voiceConversationManager.getSpeechEngine(),

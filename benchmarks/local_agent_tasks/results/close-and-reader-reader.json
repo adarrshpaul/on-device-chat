@@ -1,0 +1,60 @@
+{
+ "when": "2026-12-22T15:48:39.335Z",
+ "rows": [
+  {
+   "name": "nothing downloads before a question",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "a missed question starts the download, no click",
+   "ok": true,
+   "note": "I'm downloading Qwen3.5-0.8B (489 MB) in the background, to answer more questions on this device. 10%\n\nStop"
+  },
+  {
+   "name": "no consent card",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "the chat answers during the download",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "Stop ends it",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "after Stop it never starts by itself again",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "a full download ends ready",
+   "ok": true,
+   "note": "22 s"
+  },
+  {
+   "name": "and the chat says so",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "answer after that",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "4 GB device: no download, no notice",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "note": ""
+  }
+ ]
+}

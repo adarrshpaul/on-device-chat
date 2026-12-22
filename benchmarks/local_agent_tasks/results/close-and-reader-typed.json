@@ -1,0 +1,30 @@
+{
+ "when": "2026-12-22T15:46:21.312Z",
+ "rows": [
+  {
+   "name": "typed: asks",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "typed yes closes",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "another question drops it and is answered",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "Keep open keeps it",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "note": ""
+  }
+ ]
+}

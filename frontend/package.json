@@ -89,7 +89,7 @@
     "test:giskard": "node --experimental-strip-types tests/giskard_stress_test.mjs",
     "test:safety": "node --experimental-strip-types tests/test_safety_gate.mjs",
     "test:todo": "node --experimental-strip-types tests/test_task_116_todo_and_reasoning.mjs",
-    "test:voice": "node --experimental-strip-types tests/test_task_115_voice_input.mjs && node --experimental-strip-types tests/test_turn_gate.mjs",
+    "test:voice": "node --experimental-strip-types tests/test_close_request.mjs && node --experimental-strip-types tests/test_task_115_voice_input.mjs && node --experimental-strip-types tests/test_turn_gate.mjs",
     "test:grounding": "node --experimental-strip-types tests/test_numeric_grounding_and_a11y.mjs",
     "test:vega": "node --experimental-strip-types tests/test_vega_engine.mjs",
     "test:universal": "node tests/test_universal_harness_architecture.mjs",

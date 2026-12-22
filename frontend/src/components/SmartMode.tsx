@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Sparkles, Zap } from "lucide-react";
 import { smartMode, type SmartStatus } from "../lib/smart/smartMode";
-import { enableReader, getReaderState, onReaderState, readerOn } from "../lib/llm/pageReader";
+import { disableReader, getReaderState, onReaderState } from "../lib/llm/pageReader";
+import { isPhone } from "../lib/deviceCheck";
 import { dismissLiquid, enableLiquid, liquidDismissed, liquidOn, webgpuAvailable } from "../lib/smart/liquidHelper";
 import { onPermissionsChange } from "../lib/permissions";
 import { MODEL_REGISTRY, formatSize } from "../lib/modelRegistry";
@@ -76,29 +77,22 @@ export const SmartBanner: React.FC = () => {
   return null;
 };
 
-/** A phone visitor should not meet a download of hundreds of MB first. The settings still offer the models. */
-const isPhone = () => window.matchMedia("(max-width: 640px), (max-height: 500px) and (pointer: coarse)").matches;
-
-/** Offered once a page question got no answer. The button is the consent for the download. */
-export const ReaderOffer: React.FC = () => {
-  const [gpu, setGpu] = useState<boolean | null>(null);
+/** Says what the page reader does in the background after a question without an answer. It asks nothing; Stop turns it off for good. */
+export const ReaderNotice: React.FC = () => {
   const [st, setSt] = useState(getReaderState());
-  const [hidden, setHidden] = useState(false);
-  useEffect(() => { webgpuAvailable().then(setGpu); return onReaderState(setSt); }, []);
+  useEffect(() => onReaderState(setSt), []);
   const m = MODEL_REGISTRY["qwen35-reader"];
-  if (st.status === "loading") return <p data-testid="reader-status" role="status" className="text-[12px] text-gray-300 px-1">Downloading {m.name}: {Math.round(st.progress * 100)}%. Fast rules work meanwhile.</p>;
   if (st.status === "error") return <p data-testid="reader-status" role="status" className="text-[12px] text-amber-200 px-1">{m.name} could not start: {st.error}. Fast rules still work.</p>;
-  if (!gpu || !st.missed || hidden || readerOn() || isPhone()) return null;
+  if (st.status === "ready" && st.askAgain) return <p data-testid="reader-status" role="status" className="text-[12px] text-gray-300 px-1">I can now read this page more closely. Ask me again.</p>;
+  if (st.status !== "loading") return null;
   return (
-    <div data-testid="reader-offer" className="p-3 rounded-xl bg-[var(--eo-bg-raised,#121a2b)] border border-white/10 text-gray-200 space-y-2">
-      <p className="text-[12.5px] leading-snug">
-        <b className="text-white">Answer more questions.</b> {m.name} can read this page and answer in its own words. It is a {formatSize(m.sizeMB)} download,
-        runs on this device's GPU, and nothing leaves it. Answers without support in the page text are not shown. Licence: {m.license}.
+    <div data-testid="reader-status" className="flex items-center justify-between gap-2 px-1 text-[12px] leading-snug text-gray-300">
+      <p>
+        {st.progress > 0
+          ? <>I'm downloading {m.name} ({formatSize(m.sizeMB)}) in the background, to answer more questions on this device. <span className="tabular-nums">{Math.round(st.progress * 100)}%</span></>
+          : <>Starting {m.name} on this device.</>}
       </p>
-      <div className="flex items-center gap-2">
-        <button type="button" className="neo-btn-run text-[13px] min-h-[44px] px-3" onClick={() => { enableReader().catch(() => undefined); }}>Turn on ({formatSize(m.sizeMB)})</button>
-        <button type="button" className="text-[13px] text-gray-300 hover:text-white px-3 min-h-[44px] cursor-pointer" onClick={() => setHidden(true)}>Not now</button>
-      </div>
+      <button type="button" aria-label={`Stop ${m.name}`} className="shrink-0 min-h-[44px] px-3 text-gray-300 hover:text-white cursor-pointer" onClick={() => { disableReader().catch(() => undefined); }}>Stop</button>
     </div>
   );
 };

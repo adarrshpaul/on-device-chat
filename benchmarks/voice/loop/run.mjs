@@ -20,7 +20,7 @@ await p.addInitScript(([voice, reader]) => {
   if (voice === "kokoro") localStorage.setItem("eo_perm:model:kokoro-tts", JSON.stringify({ decision: "always", at: 1 })); else if (!sessionStorage.eoFirst) { localStorage.removeItem("eo_perm:model:kokoro-tts"); sessionStorage.eoFirst = "1"; }
   localStorage.setItem("eo_perm:voice:mode", JSON.stringify({ decision: "always", choice: "on-device", at: 1 }));
   for (const m of ["whisper-tiny", "whisper-base"]) localStorage.setItem("eo_perm:model:" + m, JSON.stringify({ decision: "always", at: 1 }));
-  if (reader) { localStorage.setItem("eo_perm:model:qwen35-reader", JSON.stringify({ decision: "always", at: 1 })); localStorage.setItem("eo_smart_debug", "1"); } else localStorage.removeItem("eo_perm:model:qwen35-reader");
+  if (reader) { localStorage.setItem("eo_perm:model:qwen35-reader", JSON.stringify({ decision: "always", at: 1 })); localStorage.setItem("eo_smart_debug", "1"); } else localStorage.setItem("eo_perm:model:qwen35-reader", JSON.stringify({ decision: "deny", at: 1 }));
   const T = window.__t = { events: [], ev(n, x) { this.events.push({ n, at: performance.now(), ...x }); } };
   new PerformanceObserver(l => l.getEntries().forEach(e => e.name.startsWith("voice:") && T.events.push({ n: e.name, at: e.startTime }))).observe({ type: "mark", buffered: true });
   let ac, dest; const init = () => { if (!ac) { ac = new AudioContext({ sampleRate: 48000 }); dest = ac.createMediaStreamDestination(); } return ac; };

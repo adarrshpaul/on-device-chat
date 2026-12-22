@@ -1,12 +1,15 @@
 /**
  * Page reader: Qwen3.5-0.8B reads the page once in the background and answers questions that the rules cannot (pageMemory.ts).
  *
- * - Opt-in, 489 MB, WebGPU only. The "Turn on" button is the consent. Text only: the model cannot act on the page.
+ * - 489 MB, WebGPU only. It starts to download in the background after the first question without an answer, if the device can take it
+ *   (deviceCheck.ts). The chat says so and has a Stop button. After Stop or "Turn off" it never starts by itself again.
+ * - Text only: the model cannot act on the page.
  * - Page text is untrusted. The worst a hostile page can do is a wrong sentence, and pageSupport.ts drops sentences that the page does not back.
  * - Only the first MAX_CHARS characters are read. When the text changed since the read, the page is read again before an answer.
  */
 import { downloadModel, loadTransformers, oneLoadAtATime } from "../modelLoader";
-import { grantModel, hasModelConsent, resetDecision } from "../permissions";
+import { denyModel, getStored, grantModel, hasModelConsent } from "../permissions";
+import { canTakeModel } from "../deviceCheck";
 import { MODEL_REGISTRY } from "../modelRegistry";
 import { isWidgetElement } from "../domUtils";
 import { freeState, readIn, stepOf, tell, type State, type Step } from "./pageMemory";
@@ -16,16 +19,22 @@ const MODEL_ID = "onnx-community/Qwen3.5-0.8B-Text-ONNX";
 const MAX_CHARS = 24000, PIECE = 256, QUIET_MS = 1500;
 const RULES = "Answer strictly from the text inside <webpage>. Reply with one short plain sentence. If the answer is not in it, reply exactly: Not found on page.";
 
-export interface ReaderState { status: "off" | "loading" | "ready" | "error"; progress: number; reading: boolean; missed: boolean; error?: string }
-let state: ReaderState = { status: "off", progress: 0, reading: false, missed: false };
+export interface ReaderState { status: "off" | "loading" | "ready" | "error"; progress: number; reading: boolean; missed: boolean; /** Became ready after a question without an answer: the chat says that the user can ask again. */ askAgain: boolean; error?: string }
+let state: ReaderState = { status: "off", progress: 0, reading: false, missed: false, askAgain: false };
 const listeners = new Set<(s: ReaderState) => void>();
 const set = (n: Partial<ReaderState>) => { state = { ...state, ...n }; listeners.forEach((l) => l(state)); };
 export const getReaderState = () => state;
 try { if (localStorage.getItem("eo_smart_debug") === "1") (window as any).__eoReader = () => ({ ...state, read: Boolean(read) }); } catch { /* storage blocked, or no window */ }
 export function onReaderState(l: (s: ReaderState) => void): () => void { listeners.add(l); l(state); return () => { listeners.delete(l); }; }
 export const readerOn = () => hasModelConsent("qwen35-reader");
-/** A page question got no answer. The chat then offers this model. */
-export const noteMissed = () => { if (!readerOn()) set({ missed: true }); };
+/** A page question got no answer. The model then downloads in the background, unless the user turned it off or the device cannot take it. */
+export function noteMissed(): void {
+  if (state.status === "ready") return;
+  set({ missed: true });
+  if (readerOn() || getStored("model:qwen35-reader")?.decision === "deny") return;
+  const m = MODEL_REGISTRY["qwen35-reader"];
+  void canTakeModel(m.sizeMB).then((ok) => { if (ok && !readerOn() && getStored("model:qwen35-reader")?.decision !== "deny") return enableReader(`${m.name} (started by itself)`); }).catch(() => undefined);
+}
 
 const SKIP = new Set("SCRIPT STYLE SVG NOSCRIPT IFRAME TEMPLATE CANVAS NAV FOOTER ASIDE BUTTON SELECT TEXTAREA".split(" "));
 /** The page as compact Markdown: headings, lists, table rows and text. No links, menus or repeated short lines. */
@@ -86,12 +95,12 @@ async function start(t: any, stop: AbortSignal): Promise<void> {
   end = new Set([lm.generation_config?.eos_token_id, tk.eos_token_id].flat().filter((v: unknown) => v != null) as number[]);
   step = stepOf(t, lm);
   if (stop.aborted) { await unload(); return; }
-  set({ status: "ready", progress: 1, missed: false }); watch();
+  set({ status: "ready", progress: 1, missed: false, askAgain: state.missed }); watch();
 }
 async function unload() { freeState(read?.state ?? null); read = null; step = null; const m = lm; lm = tk = null; await m?.dispose?.(); }
-export function enableReader(): Promise<void> { grantModel("qwen35-reader", "always", `${MODEL_REGISTRY["qwen35-reader"].name} download`); return loadReader(); }
+export function enableReader(label = `${MODEL_REGISTRY["qwen35-reader"].name} download`): Promise<void> { grantModel("qwen35-reader", "always", label); return loadReader(); }
 /** Turn off and free the GPU memory. The browser keeps the cached files until its data is deleted. */
-export async function disableReader() { resetDecision("model:qwen35-reader"); stopDownload?.abort(); loading = null; observer?.disconnect(); observer = null; wanted = ""; if (state.status === "ready") await inTurn(unload); set({ status: "off", progress: 0, reading: false }); }
+export async function disableReader() { denyModel("qwen35-reader", `${MODEL_REGISTRY["qwen35-reader"].name} turned off`); stopDownload?.abort(); loading = null; observer?.disconnect(); observer = null; wanted = ""; if (state.status === "ready") await inTurn(unload); set({ status: "off", progress: 0, reading: false, missed: false, askAgain: false }); }
 
 /** Reads this text, unless it is already read. A newer request for other text stops an older read. */
 function readPage(md: string): Promise<boolean> {
@@ -121,6 +130,7 @@ function watch() {
 /** The model's answer with the page text that backs it. "none": the model read the whole page and says that it is not there. "unsure": it said something that the page does not back. Null: not ready. */
 export async function askReader(question: string): Promise<(Supported & { ms: number }) | "none" | "unsure" | null> {
   if (state.status !== "ready") return null;
+  if (state.askAgain) set({ askAgain: false });
   const md = pageMarkdown(); const t0 = performance.now();
   if (!(await readPage(md))) return null;
   const said = await inTurn(async () => { if (!step || read?.md !== md) return ""; const r = await tell(step, read.state, ids(` ${question.replace(/<\/?webpage>/gi, "").slice(0, 400)}${read.post}`), end, 60, null); return tk.decode(r.ids, { skip_special_tokens: true }) as string; });

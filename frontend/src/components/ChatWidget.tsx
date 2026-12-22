@@ -31,7 +31,7 @@ import { EvalsStudio } from "./EvalsStudio";
 import { NavigationHub } from "./NavigationHub";
 import { WorkflowStudio } from "./WorkflowStudio";
 import { ProfilePanel } from "./ProfilePanel";
-import { ReaderOffer, SmartBanner } from "./SmartMode";
+import { ReaderNotice, SmartBanner } from "./SmartMode";
 import { loadReader, readerOn, setReaderActive } from "../lib/llm/pageReader";
 import { smartMode } from "../lib/smart/smartMode";
 import { pendingContinuation } from "../lib/webTask/planner";
@@ -253,6 +253,8 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
     voiceAudioLevel,
     startVoiceLoop,
     stopVoiceLoop,
+    closeAsked,
+    answerClose,
     isLocalTTS,
     listenLabel,
     voiceLoopError,
@@ -274,6 +276,20 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
     approveSafetyAction,
     rejectSafetyAction,
   } = useChat(config);
+
+  // A closed chat never listens: every way to close it (✕, eo:close, "yes, close it") turns the microphone off.
+  const isOpenRef = useRef(isOpen);
+  useEffect(() => {
+    isOpenRef.current = isOpen;
+    if (isOpen) return;
+    stopVoiceLoop();
+    answerClose(false);
+  }, [isOpen, stopVoiceLoop, answerClose]);
+  // The voice models can finish loading after the user closed the chat.
+  const startVoiceLoopIfOpen = useCallback(
+    (listen?: Parameters<typeof startVoiceLoop>[0]) => (isOpenRef.current ? startVoiceLoop(listen) : Promise.resolve(false)),
+    [startVoiceLoop]
+  );
   // The routine strip only mounts once a conversation starts (the home view lists the same routines),
   // so the strip's scroll/wheel effects must re-run when it appears.
   const showWorkflowBar = messages.length > 0;
@@ -1070,7 +1086,13 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
                   </div>
                 )}
 
-                <ReaderOffer />
+                {closeAsked && (
+                  <div data-testid="close-ask" role="group" aria-label="Close this chat?" className="flex items-center gap-2">
+                    <button type="button" className="neo-btn-run text-[13px] min-h-[44px] px-3" onClick={() => answerClose(true)}>Close chat</button>
+                    <button type="button" className="text-[13px] text-gray-300 hover:text-white px-3 min-h-[44px] cursor-pointer" onClick={() => answerClose(false)}>Keep open</button>
+                  </div>
+                )}
+                <ReaderNotice />
                 <div ref={messagesEndRef} />
                 {/* Sticky inside the message list, so it never covers the routines bar or the input row */}
                 {/* Standard Section 2.3: Floating "New message ↓" chip when user has scrolled up */}
@@ -1216,7 +1238,7 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
                 voiceLoopState={voiceLoopState}
                 voiceTranscript={voiceTranscript}
                 voiceAudioLevel={voiceAudioLevel}
-                onStartVoiceLoop={startVoiceLoop}
+                onStartVoiceLoop={startVoiceLoopIfOpen}
                 onStopVoiceLoop={stopVoiceLoop}
                 isLocalTTS={isLocalTTS}
                 listenLabel={listenLabel}

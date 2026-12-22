@@ -242,7 +242,7 @@ export const ProfilePanel: React.FC<Props> = ({ onRunRoutine }) => {
   );
 };
 
-/** On/off for the opt-in page reader (only on devices with WebGPU). */
+/** On/off for the page reader (only on devices with WebGPU). Off is remembered: it does not start by itself again. */
 const ReaderRow: React.FC<{ btn: string }> = ({ btn }) => {
   const [gpu, setGpu] = useState<boolean | null>(null);
   const [st, setSt] = useState(getReaderState());

@@ -17,6 +17,7 @@
  * 4. Continuous Conversation Loop:
  *    - Listening -> Auto-Send -> Thinking -> Speaking -> Listening.
  *    - Can be stopped at any time by saying "stop" or clicking the ✕ button.
+ *    - "Stop listening" turns the microphone off at once. "I don't need you" asks if the chat should close (closeRequest.ts).
  *
  * Follows Rule §7: Never pretends a cloud voice is on-device; localService flag is checked and surfaced.
  *
@@ -26,6 +27,7 @@
  */
 
 import { transcribe } from "./whisperAsr.ts";
+import { closeRequest } from "./closeRequest.ts";
 import { classifyMicError, watchMicPermission, type MicIssue } from "./micPermission.ts";
 import { loadSpeechDetector, SpeechDetector } from "./speechDetector.ts";
 import { captureMic, type MicCapture } from "./micCapture.ts";
@@ -75,6 +77,10 @@ export interface VoiceConversationConfig {
   onAudioLevel?: (level: number) => void;
   onInterimTranscript?: (text: string) => void;
   onUserSpoke?: (finalQuery: string) => Promise<string | void>; // Triggered on auto-send; returns assistant response
+  /** The microphone is off now, because the user said `text` ("stop listening"). The chat then asks if it should close. */
+  onMicOffPhrase?: (text: string) => void;
+  /** True while the chat waits for the answer to "Do you want to close this chat?". Then "stop" and "cancel" are answers. */
+  isAskingToClose?: () => boolean;
   /** Why the natural voice did not speak a reply (the browser voice spoke it instead). */
   onSpeechNote?: (note: string) => void;
 }
@@ -392,11 +398,7 @@ export class VoiceConversationManager {
       const clean = textToSubmit.trim();
       if (!clean) return;
 
-      // Check if user said "stop" or "cancel"
-      if (/^(stop|cancel|exit|goodbye|bye)$/i.test(clean)) {
-        this.stopLoop();
-        return;
-      }
+      if (this.stoppedBy(clean)) return;
 
       await this.handleAutoSend(clean);
     }, 850);
@@ -476,11 +478,23 @@ export class VoiceConversationManager {
 
   private async sendTranscript(clean: string) {
     this.config.onInterimTranscript?.(clean);
-    if (/^(stop|cancel|exit|goodbye|bye)[.!]?$/i.test(clean)) {
-      this.stopLoop();
-      return;
-    }
+    if (this.stoppedBy(clean)) return;
     await this.handleAutoSend(clean);
+  }
+
+  /** "Stop", "cancel" and "exit" end voice mode. "Stop listening" also makes the chat ask if it should close. True when the mic is off now. */
+  private stoppedBy(text: string): boolean {
+    if (this.config.isAskingToClose?.()) return false;
+    if (/^(stop|cancel|exit)[.!]?$/i.test(text)) {
+      this.stopLoop();
+      return true;
+    }
+    const kind = closeRequest(text);
+    // "I don't need you" goes to the chat, which asks aloud. While another question is open, its answer would be lost, so stop here.
+    if (kind !== "mic" && !(kind && this.answerWaiter)) return false;
+    this.stopLoop();
+    this.config.onMicOffPhrase?.(text);
+    return true;
   }
 
   private async handleAutoSend(query: string) {
@@ -759,6 +773,12 @@ export class VoiceConversationManager {
       this.mediaStream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: true, noiseSuppression: true },
       });
+      if (!this.isLoopActive) {
+        // Voice mode ended while the browser opened the microphone.
+        for (const track of this.mediaStream.getTracks()) track.stop();
+        this.mediaStream = null;
+        return;
+      }
 
       const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
       if (!AudioCtx) return;
