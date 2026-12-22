@@ -43,9 +43,9 @@ Rules act. Models only suggest. Each planner step is checked on the page.
 - A message with no action verb cannot cause a click. The agent asks first.
 
 ## Problems found in this review
-1. FIXED 2026-12-22 (not deployed). Ten decision cards had fixed `latencyMs` values, and the Gemini Nano card had one. Now a card shows a time only when the code measured it.
+1. FIXED 2026-12-22 (live, Pages f82da161). Ten decision cards had fixed `latencyMs` values, and the Gemini Nano card had one. Now a card shows a time only when the code measured it.
    The "(<5ms)" and "(<10ms)" engine labels and the "0 tokens" text on the card are gone.
-2. FIXED 2026-12-22 (not deployed). The guide sent a UI snapshot (route, hovered element, cursor position, recent routes) to `/api/vega/route` on the host site by default.
+2. FIXED 2026-12-22 (live, Pages f82da161). The guide sent a UI snapshot (route, hovered element, cursor position, recent routes) to `/api/vega/route` on the host site by default.
    Now it has no endpoint, sends nothing and does not track the pointer. A site owner can opt in with `vegaEdgeBridge.setEndpoint(url)`. Air-gap mode blocks it.
    Chromium run, same page: the old widget sent 3 requests, the new widget sent 0.
 3. OPEN. The harness creates its plans with `autoApprove` true. So the plan approval gate does not run for them.
