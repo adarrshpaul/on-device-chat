@@ -63,3 +63,16 @@ Results of steps 1 to 3 are in `fact_trip_search_steps_1_to_3_20261222.md`.
 - **WebMCP:** use the site's own tools when a page offers them. No production travel site is confirmed.
 - **Techniques to adopt** (from papers, not measured here): a site map per site, a checklist for each task,
   small page views, and a check of the page after each action.
+
+## Update 2026-12-22 (later): price comparison is built. Future work from the user
+
+Price comparison: see `fact_price_comparison_20261222.md`.
+The user asked for these as future work, after price comparison. None is built, and no site rules are checked yet:
+
+- Hotels.
+- Villas, homestays and Airbnb.
+- Holiday packages.
+- Trains, buses and cabs.
+- Tourist destinations (Wikivoyage) and style search, from the earlier list.
+
+For each one, read the rules of the site first. Use an official link or API where one exists. The user signs in and pays.

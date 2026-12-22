@@ -223,6 +223,15 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         .then(() => sendResponse({ ok: true }))
         .catch((err) => sendResponse({ ok: false, error: String(err && err.message ? err.message : err) }));
       return true;
+    } else if (message.type === "PRODUCT_CATALOG_SEARCH") {
+      // Shopify's catalogue refuses cross-origin calls from pages. The address is fixed: a page cannot use this as an open proxy.
+      fetch("https://catalog.shopify.com/api/ucp/mcp", {
+        method: "POST", credentials: "omit", signal: AbortSignal.timeout(12000), headers: { "content-type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "search_catalog", arguments: message.args } }),
+      })
+        .then(async (r) => { if (!r.ok) throw new Error(`the catalogue answered with status ${r.status}`); sendResponse({ ok: true, data: await r.json() }); })
+        .catch((err) => sendResponse({ ok: false, error: /catalogue/.test(String(err && err.message)) ? err.message : "the catalogue did not answer" }));
+      return true;
     } else if (message.type === "TAB_OPERATION") {
       const { action, url, tabId, urlPattern } = message;
       if (action === "openTab") {

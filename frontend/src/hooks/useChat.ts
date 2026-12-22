@@ -36,6 +36,7 @@ import { socialKind, socialReply } from "../lib/speechNormalize.ts";
 import type { MicIssue } from "../lib/micPermission";
 import type { Gemma4Config } from "../main";
 import { answerFromOffers, isAboutOffers, takeOffer } from "../lib/webTask/offers";
+import { handleShop } from "../lib/shop/shopRun";
 import { checkReview, choseFlight, handleTrip, resumeTrip } from "../lib/trip/tripRun";
 import { openOffer, runWebTask, runGuess, takeGuess, guessFromSentence, pendingContinuation, shouldTake, planWithModel, type Continuation } from "../lib/webTask/planner";
 import { parseStep, type Intent } from "../lib/webTask/intents";
@@ -823,7 +824,7 @@ export function useChat(config: Gemma4Config) {
           setIsLoading(true);
         };
         try {
-          const reply = await handleTrip(content, show);
+          const reply = (await handleShop(content, show)) ?? (await handleTrip(content, show));
           if (reply) { show(reply); return reply; }
         } finally { if (shown) setIsLoading(false); }
       }
