@@ -1,0 +1,37 @@
+{
+ "part": "noise",
+ "startMs": 4884,
+ "rows": [
+  {
+   "noiseDb": null,
+   "gateMs": 961,
+   "heard": "Go to the pricing section."
+  },
+  {
+   "noiseDb": -50,
+   "gateMs": null,
+   "heard": null
+  },
+  {
+   "noiseDb": -40,
+   "gateMs": null,
+   "heard": null
+  },
+  {
+   "noiseDb": -35,
+   "gateMs": null,
+   "heard": null
+  },
+  {
+   "noiseDb": -30,
+   "gateMs": null,
+   "heard": null
+  },
+  {
+   "noiseDb": -25,
+   "gateMs": null,
+   "heard": null
+  }
+ ],
+ "errs": []
+}

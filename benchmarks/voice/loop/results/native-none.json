@@ -1,0 +1,17 @@
+{
+ "part": "native",
+ "startMs": 5214,
+ "rows": [
+  {
+   "wav": "mic-none.wav",
+   "gates": 3,
+   "heard": [
+    "Go to the pricing section.",
+    "Go to the pricing section.",
+    "Go to the pricing section."
+   ],
+   "settings": "echoCancellation+noiseSuppression requested by the widget"
+  }
+ ],
+ "errs": []
+}

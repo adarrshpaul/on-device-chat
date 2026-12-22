@@ -1,0 +1,361 @@
+{
+ "part": "turns",
+ "startMs": 2416,
+ "rows": [
+  {
+   "v": "Aman",
+   "i": 1,
+   "rel": {
+    "clip-start": -1097,
+    "clip-end": 0,
+    "voice:speech-end": 220,
+    "voice:silence-gate": 1087,
+    "voice:transcribed": 1327,
+    "tts-text": 1357,
+    "voice:reply-ready": 1357,
+    "voice:audio-start": 1369
+   },
+   "said": [
+    "📍 Navigated with human gaze to what is on this page? (button 'Compare plans'). Section is spotlighted on your screen."
+   ],
+   "heard": "What is on this page?",
+   "recall": 1
+  },
+  {
+   "v": "Aman",
+   "i": 2,
+   "rel": {
+    "clip-start": -1269,
+    "clip-end": 0,
+    "voice:speech-end": 135,
+    "voice:silence-gate": 1000,
+    "voice:transcribed": 1205,
+    "tts-text": 1217,
+    "voice:reply-ready": 1217,
+    "voice:audio-start": 1219
+   },
+   "said": [
+    "📍 Navigated with human gaze to Pricing (#pricing). Section is spotlighted on your screen."
+   ],
+   "heard": "Go to the pricing section.",
+   "recall": 1
+  },
+  {
+   "v": "Aman",
+   "i": 3,
+   "rel": {
+    "clip-start": -1425,
+    "clip-end": 0,
+    "voice:speech-end": 104,
+    "voice:silence-gate": 970,
+    "tts-text": 1177,
+    "voice:transcribed": 1174,
+    "voice:ack-requested": 1177,
+    "voice:ack-audio-start": 1179,
+    "voice:reply-ready": 2708,
+    "tts-end": 3610,
+    "voice:audio-start": 3613
+   },
+   "said": [
+    "Okay, I'll click \"compare flines\".",
+    "I stopped. I can't find \"compare flines\" on this page."
+   ],
+   "heard": "Click the compare flines button.",
+   "recall": 0.8
+  },
+  {
+   "v": "Aman",
+   "i": 4,
+   "rel": {
+    "clip-start": -1287,
+    "clip-end": 0,
+    "voice:speech-end": 254,
+    "voice:silence-gate": 1120,
+    "voice:transcribed": 1314,
+    "tts-text": 1328,
+    "voice:reply-ready": 1328,
+    "voice:audio-start": 1329
+   },
+   "said": [
+    "📍 Navigated with human gaze to Shipping (#shipping). Section is spotlighted on your screen."
+   ],
+   "heard": "How much does shipping cost?",
+   "recall": 1
+  },
+  {
+   "v": "Aman",
+   "i": 5,
+   "rel": {
+    "clip-start": -1559,
+    "clip-end": 0,
+    "voice:speech-end": 203,
+    "voice:silence-gate": 1054,
+    "voice:transcribed": 1263,
+    "tts-text": 1268,
+    "voice:reply-ready": 1268,
+    "voice:audio-start": 1269
+   },
+   "said": [
+    "📍 Navigated with human gaze to Return policy (#returns). Section is spotlighted on your screen."
+   ],
+   "heard": "Tell me about return policy.",
+   "recall": 0.8333333333333334
+  },
+  {
+   "v": "Aman",
+   "i": 6,
+   "rel": {
+    "clip-start": -1398,
+    "clip-end": 0,
+    "voice:speech-end": 104,
+    "voice:silence-gate": 970,
+    "voice:transcribed": 1174,
+    "tts-text": 1185,
+    "voice:reply-ready": 1185,
+    "voice:audio-start": 1186
+   },
+   "said": [
+    "Inspected element \"body\": Tag: <body> | Visible: true | Bounds: 1084x334 at (x:8, y:21) | Text: \"Plan shopPricingPlans cost ten dollars a month.Compare plansShi"
+   ],
+   "heard": "Samurai's this page for me.",
+   "recall": 0.8
+  },
+  {
+   "v": "Daniel",
+   "i": 1,
+   "rel": {
+    "clip-start": -1195,
+    "clip-end": 0,
+    "voice:speech-end": 237,
+    "voice:silence-gate": 1103,
+    "voice:transcribed": 1299,
+    "tts-text": 1306,
+    "voice:reply-ready": 1306,
+    "voice:audio-start": 1307
+   },
+   "said": [
+    "📍 Navigated with human gaze to what is on this page? (button 'Compare plans'). Section is spotlighted on your screen."
+   ],
+   "heard": "What is on this page?",
+   "recall": 1
+  },
+  {
+   "v": "Daniel",
+   "i": 2,
+   "rel": {
+    "clip-start": -1550,
+    "clip-end": 0,
+    "voice:speech-end": 99,
+    "voice:silence-gate": 965,
+    "voice:transcribed": 1164,
+    "tts-text": 1172,
+    "voice:reply-ready": 1172,
+    "voice:audio-start": 1173
+   },
+   "said": [
+    "📍 Navigated with human gaze to Pricing (#pricing). Section is spotlighted on your screen."
+   ],
+   "heard": "Go to the pricing section.",
+   "recall": 1
+  },
+  {
+   "v": "Daniel",
+   "i": 3,
+   "rel": {
+    "clip-start": -1729,
+    "clip-end": 0,
+    "voice:speech-end": 87,
+    "voice:silence-gate": 954,
+    "tts-text": 1149,
+    "voice:transcribed": 1149,
+    "voice:ack-requested": 1149,
+    "voice:ack-audio-start": 1156,
+    "voice:reply-ready": 1858,
+    "tts-end": 3459,
+    "voice:audio-start": 3462
+   },
+   "said": [
+    "Okay, I'll click \"compare plans\".",
+    "Clicked \"Compare plans\"; the page changed."
+   ],
+   "heard": "Click the compare plans button.",
+   "recall": 1
+  },
+  {
+   "v": "Daniel",
+   "i": 4,
+   "rel": {
+    "clip-start": -1508,
+    "clip-end": 0,
+    "voice:speech-end": 209,
+    "voice:silence-gate": 1075,
+    "voice:transcribed": 1269,
+    "tts-text": 1275,
+    "voice:reply-ready": 1275,
+    "voice:audio-start": 1277
+   },
+   "said": [
+    "📍 Navigated with human gaze to Shipping (#shipping). Section is spotlighted on your screen."
+   ],
+   "heard": "How much does shipping cost?",
+   "recall": 1
+  },
+  {
+   "v": "Daniel",
+   "i": 5,
+   "rel": {
+    "clip-start": -1863,
+    "clip-end": 0,
+    "voice:speech-end": 149,
+    "voice:silence-gate": 1016,
+    "voice:transcribed": 1214,
+    "tts-text": 1222,
+    "voice:reply-ready": 1222,
+    "voice:audio-start": 1223
+   },
+   "said": [
+    "📍 Navigated with human gaze to Return policy (#returns). Section is spotlighted on your screen."
+   ],
+   "heard": "Tell me about the return policy.",
+   "recall": 1
+  },
+  {
+   "v": "Daniel",
+   "i": 6,
+   "rel": {
+    "clip-start": -1730,
+    "clip-end": 0,
+    "voice:speech-end": 67,
+    "voice:silence-gate": 933,
+    "voice:transcribed": 1139,
+    "tts-text": 1142,
+    "voice:reply-ready": 1142,
+    "voice:audio-start": 1144
+   },
+   "said": [
+    "Looking at Plan shop: Main sections: Pricing, Shipping, Return policy Visible actions: \"Compare plans\" You can tap any of these, ask me to click one, or ask for"
+   ],
+   "heard": "Summarize this page for me.",
+   "recall": 1
+  },
+  {
+   "v": "Samantha",
+   "i": 1,
+   "rel": {
+    "clip-start": -1138,
+    "clip-end": 0,
+    "voice:speech-end": 171,
+    "voice:silence-gate": 1037,
+    "voice:transcribed": 1272,
+    "tts-text": 1280,
+    "voice:reply-ready": 1280,
+    "voice:audio-start": 1281
+   },
+   "said": [
+    "📍 Navigated with human gaze to what is on this page? (button 'Compare plans'). Section is spotlighted on your screen."
+   ],
+   "heard": "What is on this page?",
+   "recall": 1
+  },
+  {
+   "v": "Samantha",
+   "i": 2,
+   "rel": {
+    "clip-start": -1445,
+    "clip-end": 0,
+    "voice:speech-end": 152,
+    "voice:silence-gate": 1019,
+    "voice:transcribed": 1216,
+    "tts-text": 1225,
+    "voice:reply-ready": 1225,
+    "voice:audio-start": 1227
+   },
+   "said": [
+    "📍 Navigated with human gaze to Pricing (#pricing). Section is spotlighted on your screen."
+   ],
+   "heard": "Go to the pricing section.",
+   "recall": 1
+  },
+  {
+   "v": "Samantha",
+   "i": 3,
+   "rel": {
+    "clip-start": -1619,
+    "clip-end": 0,
+    "voice:speech-end": 54,
+    "voice:silence-gate": 921,
+    "tts-text": 1123,
+    "voice:transcribed": 1123,
+    "voice:ack-requested": 1123,
+    "voice:ack-audio-start": 1127,
+    "voice:reply-ready": 2665,
+    "tts-end": 3750,
+    "voice:audio-start": 3754
+   },
+   "said": [
+    "Okay, I'll click \"Compare Plan Spotten\".",
+    "I stopped. I can't find \"Compare Plan Spotten\" on this page."
+   ],
+   "heard": "Click the Compare Plan Spotten.",
+   "recall": 0.6
+  },
+  {
+   "v": "Samantha",
+   "i": 4,
+   "rel": {
+    "clip-start": -1513,
+    "clip-end": 0,
+    "voice:speech-end": 190,
+    "voice:silence-gate": 1057,
+    "voice:transcribed": 1258,
+    "tts-text": 1264,
+    "voice:reply-ready": 1264,
+    "voice:audio-start": 1266
+   },
+   "said": [
+    "📍 Navigated with human gaze to Shipping (#shipping). Section is spotlighted on your screen."
+   ],
+   "heard": "How much does shipping cost?",
+   "recall": 1
+  },
+  {
+   "v": "Samantha",
+   "i": 5,
+   "rel": {
+    "clip-start": -1855,
+    "clip-end": 0,
+    "voice:speech-end": 155,
+    "voice:silence-gate": 1006,
+    "voice:transcribed": 1214,
+    "tts-text": 1224,
+    "voice:reply-ready": 1224,
+    "voice:audio-start": 1226
+   },
+   "said": [
+    "📍 Navigated with human gaze to Return policy (#returns). Section is spotlighted on your screen."
+   ],
+   "heard": "Tell me about the return policy.",
+   "recall": 1
+  },
+  {
+   "v": "Samantha",
+   "i": 6,
+   "rel": {
+    "clip-start": -1553,
+    "clip-end": 0,
+    "voice:speech-end": 128,
+    "voice:silence-gate": 978,
+    "voice:transcribed": 1189,
+    "tts-text": 1202,
+    "voice:reply-ready": 1202,
+    "voice:audio-start": 1203
+   },
+   "said": [
+    "Inspected element \"body\": Tag: <body> | Visible: true | Bounds: 1084x368 at (x:8, y:21) | Text: \"Plan shopPricingPlans cost ten dollars a month.Compare plansTwo"
+   ],
+   "heard": "Summerize this page for me.",
+   "recall": 0.8
+  }
+ ],
+ "errs": []
+}

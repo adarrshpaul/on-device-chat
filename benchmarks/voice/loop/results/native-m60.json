@@ -1,0 +1,17 @@
+{
+ "part": "native",
+ "startMs": 5089,
+ "rows": [
+  {
+   "wav": "mic-m60.wav",
+   "gates": 3,
+   "heard": [
+    "Go to the pricing section.",
+    "Go to the pricing section.",
+    "Go to the pricing section."
+   ],
+   "settings": "echoCancellation+noiseSuppression requested by the widget"
+  }
+ ],
+ "errs": []
+}

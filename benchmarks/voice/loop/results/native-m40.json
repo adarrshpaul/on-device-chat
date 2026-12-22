@@ -1,0 +1,13 @@
+{
+ "part": "native",
+ "startMs": 5205,
+ "rows": [
+  {
+   "wav": "mic-m40.wav",
+   "gates": 0,
+   "heard": [],
+   "settings": "echoCancellation+noiseSuppression requested by the widget"
+  }
+ ],
+ "errs": []
+}

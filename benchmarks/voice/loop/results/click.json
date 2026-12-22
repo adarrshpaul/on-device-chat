@@ -1,0 +1,31 @@
+{
+ "part": "click",
+ "startMs": 4890,
+ "rows": [
+  {
+   "speaking": true,
+   "stopped": true
+  },
+  {
+   "speaking": true,
+   "stopped": true
+  },
+  {
+   "speaking": true,
+   "stopped": true
+  },
+  {
+   "speaking": true,
+   "stopped": true
+  },
+  {
+   "speaking": true,
+   "stopped": true
+  },
+  {
+   "speaking": true,
+   "stopped": true
+  }
+ ],
+ "errs": []
+}

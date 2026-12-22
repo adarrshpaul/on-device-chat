@@ -1,0 +1,49 @@
+{
+ "part": "barge",
+ "startMs": 4796,
+ "rows": [
+  {
+   "i": 1,
+   "speaking": true,
+   "cancelAfterMs": 79,
+   "heard": "What is on this page?",
+   "recall": 1
+  },
+  {
+   "i": 2,
+   "speaking": true,
+   "cancelAfterMs": 76,
+   "heard": "Go to the pricing section.",
+   "recall": 1
+  },
+  {
+   "i": 3,
+   "speaking": true,
+   "cancelAfterMs": 34,
+   "heard": "Click the compare plans button.",
+   "recall": 1
+  },
+  {
+   "i": 4,
+   "speaking": true,
+   "cancelAfterMs": 45,
+   "heard": "How much does shipping cost?",
+   "recall": 1
+  },
+  {
+   "i": 5,
+   "speaking": true,
+   "cancelAfterMs": 31,
+   "heard": "Tell me about the return policy.",
+   "recall": 1
+  },
+  {
+   "i": 6,
+   "speaking": true,
+   "cancelAfterMs": 28,
+   "heard": "summarise this page for me.",
+   "recall": 0.8
+  }
+ ],
+ "errs": []
+}
