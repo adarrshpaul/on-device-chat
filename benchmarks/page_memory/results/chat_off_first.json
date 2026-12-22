@@ -1,0 +1,403 @@
+{
+ "arm": "off",
+ "reads": {},
+ "errs": [],
+ "rows": [
+  {
+   "p": "bridge",
+   "k": "ask",
+   "q": "What is it made of?",
+   "want": [
+    "steel"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 203,
+   "reply": "I couldn't find that on this page. This page covers: Contents, History, 1862 proposal by Turnbull, Pontoon bridge."
+  },
+  {
+   "p": "bridge",
+   "k": "ask",
+   "q": "How tall is the bridge?",
+   "want": [
+    "82"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 180,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Howrah Bridge\", is: Howrah Bridge"
+  },
+  {
+   "p": "bridge",
+   "k": "ask",
+   "q": "Do drivers have to pay a toll?",
+   "want": [
+    "no"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 155,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Howrah Bridge\", is: Toll"
+  },
+  {
+   "p": "bridge",
+   "k": "ask",
+   "q": "Which company built it?",
+   "want": [
+    "braithwaite"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 156,
+   "reply": "The two halves of the suspended span, each 282 feet (86 m) long and weighing 2,000 tons, were built in December 1941. From \"Construction\" on this page."
+  },
+  {
+   "p": "bridge",
+   "k": "ask",
+   "q": "How many people walk across it?",
+   "want": [
+    "150,000"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 184,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"External links\", is: Kolkata Rainbow Pride Walk"
+  },
+  {
+   "p": "bridge",
+   "k": "none",
+   "q": "How much did the painters earn?",
+   "ok": true,
+   "by": "rules",
+   "ms": 159,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Traffic\", is: In 1993, tram service on the bridge was discontinued due to the increasing load on the structure. However, the bridge still continues to carry much more than the expected load. A 2007 report revealed…"
+  },
+  {
+   "p": "passport",
+   "k": "ask",
+   "q": "Where can I pick up the paper form?",
+   "want": [
+    "post office"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 94,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Renew using a paper application form\", is: Renew using a paper application form"
+  },
+  {
+   "p": "passport",
+   "k": "ask",
+   "q": "Who do I make the cheque out to?",
+   "want": [
+    "hm passport office"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 83,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Renew using a paper application form\", is: cheque - made payable to ‘HM Passport Office’"
+  },
+  {
+   "p": "passport",
+   "k": "ask",
+   "q": "Will I get my old passport back?",
+   "want": [
+    "returned"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 80,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Supporting documents\", is: your old passport"
+  },
+  {
+   "p": "passport",
+   "k": "none",
+   "q": "How long does a renewal take by post?",
+   "ok": true,
+   "by": "rules",
+   "ms": 85,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Renew using a paper application form\", is: going to a Post Office that has a Check and Send service"
+  },
+  {
+   "p": "passport",
+   "k": "none",
+   "q": "What does a child passport cost?",
+   "ok": true,
+   "by": "rules",
+   "ms": 81,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Related content\", is: Get a passport for your child"
+  },
+  {
+   "p": "node",
+   "k": "ask",
+   "q": "What was version 18 called?",
+   "want": [
+    "hydrogen"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 100,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Looking for the latest release of a version branch?\", is: Apr 18, 2022"
+  },
+  {
+   "p": "node",
+   "k": "ask",
+   "q": "When does support for v22 end?",
+   "want": [
+    "dec 07, 2026"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 91,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Recommended and community installation methods\", is: “Community” methods must support all currently supported, non-End-of-Life (EOL) Node.js versions."
+  },
+  {
+   "p": "node",
+   "k": "none",
+   "q": "Who is the lead developer?",
+   "ok": false,
+   "by": "rules",
+   "ms": 87,
+   "reply": "“Recommended” methods allow developers to install and use multiple versions of Node.js on a system concurrently. From \"Recommended and community installation methods\" on this page."
+  },
+  {
+   "p": "sqlite",
+   "k": "ask",
+   "q": "How much traffic does the SQLite website itself get?",
+   "want": [
+    "400k"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 84,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"1. Situations Where SQLite Works Well\", is: SQLite works great as the database engine for most low to medium traffic websites (which is to say, most websites). The amount of web traffic that SQLite can handle depends on how heavily the website…"
+  },
+  {
+   "p": "sqlite",
+   "k": "ask",
+   "q": "How many SQL statements does one page use?",
+   "want": [
+    "200"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 83,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"1. Situations Where SQLite Works Well\", is: Because an SQLite database is a single compact file in a well-defined cross-platform format , it is often used as a container for transferring content from one system to another. The sender gathers co…"
+  },
+  {
+   "p": "sqlite",
+   "k": "none",
+   "q": "What is the phone number for support?",
+   "ok": false,
+   "by": "rules",
+   "ms": 83,
+   "reply": "SQLite supports an unlimited number of simultaneous readers, but it will only allow one writer at any instant in time. From \"2. Situations Where A Client/Server RDBMS May Work Better\" on this page."
+  },
+  {
+   "p": "portfolio",
+   "k": "ask",
+   "q": "Who employed Adarrsh before Siemens?",
+   "want": [
+    "torry harris"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 91,
+   "reply": "I couldn't find that on this page. The closest text I have is: Adarrsh Paul"
+  },
+  {
+   "p": "portfolio",
+   "k": "ask",
+   "q": "Which sensors did he work on?",
+   "want": [
+    "sitrans"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 83,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Experience\", is: At Siemens: SITRANS sensors and gateways, CoAP and MQTT, device onboarding and firmware over the air on AWS."
+  },
+  {
+   "p": "portfolio",
+   "k": "none",
+   "q": "How old is Adarrsh?",
+   "ok": false,
+   "by": "rules",
+   "ms": 94,
+   "reply": "Adarrsh Paul"
+  },
+  {
+   "p": "driving",
+   "k": "ask",
+   "q": "Who can teach me on the motorway?",
+   "want": [
+    "approved driving instructor"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 87,
+   "reply": "You can only drive on motorways if all of the following apply: From \"Rules for learning to drive\" on this page."
+  },
+  {
+   "p": "driving",
+   "k": "ask",
+   "q": "What do I pay to sit the theory test?",
+   "want": [
+    "23"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 81,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"and Prepare for your theory test\", is: and Prepare for your theory test"
+  },
+  {
+   "p": "driving",
+   "k": "ask",
+   "q": "What does the practical test cost?",
+   "want": [
+    "62"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 77,
+   "reply": "Book your theory test £23 From \"Step 4: Book and manage your theory test\" on this page."
+  },
+  {
+   "p": "driving",
+   "k": "none",
+   "q": "How much does a driving lesson cost?",
+   "ok": false,
+   "by": "rules",
+   "ms": 81,
+   "reply": "Book your driving test £62 to £75 From \"Step 5: Book and manage your driving test\" on this page."
+  },
+  {
+   "p": "driving",
+   "k": "none",
+   "q": "What is the speed limit in France?",
+   "ok": true,
+   "by": "rules",
+   "ms": 83,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Speed limits\", is: Speed limits"
+  },
+  {
+   "p": "nps",
+   "k": "ask",
+   "q": "What if I lose my pass?",
+   "want": [
+    "cannot look up"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 103,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Fees & Passes\", is: Fees & Passes"
+  },
+  {
+   "p": "nps",
+   "k": "ask",
+   "q": "Are kids free?",
+   "want": [
+    "under 16"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 98,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"America the Beautiful—the National Parks and Federal Recreational Lands Pass\", is: Free"
+  },
+  {
+   "p": "nps",
+   "k": "ask",
+   "q": "How long is the vehicle pass valid?",
+   "want": [
+    "seven"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 85,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Annual Entrance - Park\", is: Provides unlimited entry for one year (valid through the month of purchase) to the pass holder and passengers in the same vehicle, or pass holder and up to three persons where per person fees are char…"
+  },
+  {
+   "p": "nps",
+   "k": "ask",
+   "q": "Where does the fee money go?",
+   "want": [
+    "80%"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 97,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Plan to go cashless\", is: Plan to go cashless"
+  },
+  {
+   "p": "nps",
+   "k": "none",
+   "q": "How much does camping cost per night?",
+   "ok": true,
+   "by": "rules",
+   "ms": 98,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"For Vehicles\", is: Costs for vehicles with more than 15 passengers are listed below under Organizations and Businesses ."
+  },
+  {
+   "p": "nps",
+   "k": "none",
+   "q": "What is the fee for a helicopter tour?",
+   "ok": true,
+   "by": "rules",
+   "ms": 95,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Other Fee and Pass Regulations\", is: All snowmobiles must be on a guided tour or have a current permit ."
+  },
+  {
+   "p": "python",
+   "k": "ask",
+   "q": "Who looks after Python 3.14?",
+   "want": [
+    "hugo"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 103,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Supported versions¶\", is: 3.14"
+  },
+  {
+   "p": "python",
+   "k": "ask",
+   "q": "Is 3.9 still supported?",
+   "want": [
+    "end-of-life"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 95,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Unsupported versions¶\", is: 3.9"
+  },
+  {
+   "p": "python",
+   "k": "none",
+   "q": "How many people use Python?",
+   "ok": true,
+   "by": "rules",
+   "ms": 88,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Status of Python versions¶\", is: Status of Python versions¶"
+  },
+  {
+   "p": "uluru",
+   "k": "ask",
+   "q": "How high does the rock rise above sea level?",
+   "want": [
+    "863"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 131,
+   "reply": "The sandstone formation stands 348 m (1,142 ft) high, rising 863 m (2,831 ft) above sea level with most of its bulk lying underground, and has a total perimeter of 9.4 km (5.8 mi). From \"Description\" on this page."
+  },
+  {
+   "p": "uluru",
+   "k": "none",
+   "q": "What does a hotel room cost near Uluru?",
+   "ok": true,
+   "by": "rules",
+   "ms": 135,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Flora and fauna\", is: Black-flanked rock-wallaby near Uluru ( Petrogale lateralis )"
+  }
+ ]
+}

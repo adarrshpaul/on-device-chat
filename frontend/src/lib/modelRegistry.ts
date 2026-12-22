@@ -7,7 +7,7 @@
 
 import { ModelTier } from "./types.ts";
 
-export type ModelId = "liquid-lfm3" | "minilm" | "minilm-memory" | "smollm2" | "gemma2-webllm" | "whisper-base" | "kitten-tts" | "kokoro-tts";
+export type ModelId = "liquid-lfm3" | "qwen35-reader" | "minilm" | "minilm-memory" | "smollm2" | "gemma2-webllm" | "whisper-base" | "kitten-tts" | "kokoro-tts";
 
 export interface ModelEntry {
   id: ModelId;
@@ -33,6 +33,15 @@ export const MODEL_REGISTRY: Record<ModelId, ModelEntry> = {
     runsOn: "This browser (WebGPU)",
     source: "Hugging Face · onnx-community/LFM3-1.7B-ONNX",
     license: "LFM Open License v1.0",
+  },
+  "qwen35-reader": {
+    id: "qwen35-reader",
+    name: "Qwen3.5-0.8B",
+    purpose: "Reads the page and answers questions the fast rules cannot",
+    sizeMB: 489, // onnx/model_q4f16.onnx + .onnx_data 469.9 MB + tokenizer.json 19.2 MB (HF API, 2026-12-22)
+    runsOn: "This browser (WebGPU)",
+    source: "Hugging Face · onnx-community/Qwen3.5-0.8B-Text-ONNX",
+    license: "Apache-2.0",
   },
   "minilm-memory": {
     id: "minilm-memory",

@@ -31,6 +31,8 @@ import { OnScreenPerception } from "../lib/onScreenPerception";
 import { voiceConversationManager, type VoiceLoopState, type ListenMode } from "../lib/voiceConversation";
 import { isPageQuestion } from "../lib/pageAnswer";
 import { answerOnPage } from "../lib/pageAnswerDom";
+import { YES_NO } from "../lib/llm/pageSupport";
+import { askReader, getReaderState, noteMissed } from "../lib/llm/pageReader";
 import { parseSpokenAnswer, spokenReply, toSpoken } from "../lib/spokenAnswer";
 import { socialKind, socialReply } from "../lib/speechNormalize.ts";
 import type { MicIssue } from "../lib/micPermission";
@@ -1000,9 +1002,32 @@ export function useChat(config: Gemma4Config) {
       // Web tasks (search, filter, add to cart, open pages, create/type/run) run on the live DOM with
       // per-step verification and graph memory; everything else goes to the model pipeline below.
       // A question ("Can I pay by card?") is not a task for the rule planner. If the page answers it, Smart mode is skipped too.
-      const answerable = !resumeSnapshot && answerOnPage(content) !== null;
+      const ruleAnswer = resumeSnapshot ? null : answerOnPage(content);
+      const answerable = ruleAnswer !== null;
       if (!resumeSnapshot && !isPageQuestion(content) && shouldTake(content)) {
         return await runPlannerGoal(content);
+      }
+      // The rules found no answer on the page, or a weak one. The page reader (opt-in model) tries, and its answer must be backed by the page text.
+      if (!resumeSnapshot && (!ruleAnswer || (ruleAnswer.score < 0.8 && !ruleAnswer.label && !YES_NO.test(content))) && isPageQuestion(content) && !OnScreenPerception.isScreenQuery(content)) {
+        if (getReaderState().status === "ready") {
+          const id = `asst_${Date.now()}`;
+          const user = { id: `user_${Date.now()}`, role: "user" as const, content };
+          setMessages((prev) => [...prev, user, { id, role: "assistant" as const, content: "Reading this page…" }]);
+          setIsLoading(true);
+          const found = await askReader(content).catch(() => null);
+          setIsLoading(false);
+          if (typeof found === "string" && ruleAnswer) { // a weak rule answer that the model does not back
+            const reply = "I couldn't find that on this page.";
+            setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, content: reply } : m)));
+            return reply;
+          }
+          if (found && typeof found !== "string") {
+            const from = found.text === found.quote ? "" : `\n\n> ${found.quote}`;
+            setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, content: `${found.text}${from}\n\n_${found.text === found.quote ? "From this page, found" : "Written"} by Qwen3.5-0.8B on this device._` } : m)));
+            return found.text;
+          }
+          setMessages((prev) => prev.filter((m) => m.id !== id && m.id !== user.id)); // the steps below answer this message
+        } else if (!ruleAnswer) noteMissed();
       }
       // Smart mode: Chrome's on-device AI turns free wording into the same typed steps (guarded). If it is off,
       // not sure, or its output fails the guards, the older pipeline below handles the message as before.

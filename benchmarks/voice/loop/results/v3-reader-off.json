@@ -1,0 +1,194 @@
+{
+ "part": "reader",
+ "startMs": 4531,
+ "rows": [
+  {
+   "i": 1,
+   "rel": {
+    "clip-start": -1097,
+    "voice:words": -92,
+    "clip-end": 0,
+    "voice:speech-end": 5,
+    "voice:silence-gate": 652,
+    "voice:transcribed": 653,
+    "voice:reply-ready": 691,
+    "voice:speak-called": 691,
+    "nat-start": 895,
+    "voice:audio-start": 895
+   },
+   "said": [],
+   "heard": "What is on this page?"
+  },
+  {
+   "i": 2,
+   "rel": {
+    "clip-start": -1269,
+    "voice:words": -287,
+    "clip-end": 0,
+    "voice:speech-end": 16,
+    "voice:silence-gate": 668,
+    "voice:transcribed": 668,
+    "voice:reply-ready": 697,
+    "voice:speak-called": 697,
+    "nat-start": 921,
+    "voice:audio-start": 921
+   },
+   "said": [],
+   "heard": "Go to the pricing section."
+  },
+  {
+   "i": 3,
+   "rel": {
+    "clip-start": -1425,
+    "voice:words": -391,
+    "clip-end": 0,
+    "voice:speech-end": 25,
+    "voice:silence-gate": 692,
+    "voice:transcribed": 692,
+    "voice:ack-requested": 700,
+    "nat-start": 1045,
+    "voice:ack-audio-start": 1045,
+    "voice:reply-ready": 2241,
+    "voice:speak-called": 2932,
+    "voice:audio-start": 3235
+   },
+   "said": [],
+   "heard": "Click the Compare Fliens button."
+  },
+  {
+   "i": 4,
+   "rel": {
+    "clip-start": -1287,
+    "voice:words": -236,
+    "clip-end": 0,
+    "voice:speech-end": 35,
+    "voice:silence-gate": 693,
+    "voice:transcribed": 693,
+    "voice:reply-ready": 712,
+    "voice:speak-called": 712,
+    "nat-start": 1020,
+    "voice:audio-start": 1020
+   },
+   "said": [],
+   "heard": "How much does shipping cost?"
+  },
+  {
+   "i": 5,
+   "rel": {
+    "clip-start": -1559,
+    "voice:words": -590,
+    "clip-end": 0,
+    "voice:speech-end": 49,
+    "voice:silence-gate": 706,
+    "voice:transcribed": 706,
+    "voice:reply-ready": 723,
+    "voice:speak-called": 723,
+    "nat-start": 1122,
+    "voice:audio-start": 1122
+   },
+   "said": [],
+   "heard": "Tell me about the return policy."
+  },
+  {
+   "i": 6,
+   "rel": {
+    "clip-start": -1398,
+    "voice:words": -332,
+    "clip-end": 0,
+    "voice:speech-end": 0,
+    "voice:silence-gate": 671,
+    "voice:transcribed": 671,
+    "voice:reply-ready": 685,
+    "voice:speak-called": 685,
+    "nat-start": 915,
+    "voice:audio-start": 915
+   },
+   "said": [],
+   "heard": "Samurai's Dispace for Me"
+  }
+ ],
+ "gpuVoice": "Google Chrome Helper (Aperitif GPU) [76033]: 64-bit    Footprint: 1790 MB (16384 bytes per page)",
+ "asked": {
+  "rel": {
+   "clip-start": -2501,
+   "voice:words": -1386,
+   "clip-end": 0,
+   "voice:speech-end": -275,
+   "voice:silence-gate": 390,
+   "voice:transcribed": 390,
+   "voice:reply-ready": 412,
+   "voice:speak-called": 412,
+   "nat-start": 743,
+   "voice:audio-start": 743
+  },
+  "said": [],
+  "heard": "How long do I have to send something back?"
+ },
+ "text": " layout & targeting elem...\nDirect Grounded Q&A\nVega Keyword Heuristic Router\nSelected Action\nGrounded Knowledge Retrieval\nRun\nWhy this action? (Inspect evidence)\n\nI couldn't find that on this page.\n\nThis page covers: Pricing, Shipping, Return policy.\n\nNew message\n↓\nRoutines on this page\n3\nAdd\nðŸ§­ Explore pricing & shipping\n4 steps\nExplore pricing & shipping\n4 steps\nExplore Plan shop\n4 steps\nlocalhost\nListening… speak naturally\nWhisper on this device\n•\nAuto-sends on silence\n•\nSay \"stop\" to exit",
+ "gpuEnd": "Google Chrome Helper (Aperitif GPU) [76033]: 64-bit    Footprint: 1802 MB (16384 bytes per page)",
+ "errs": [],
+ "nat": [
+  {
+   "ms": 753,
+   "after": null
+  },
+  {
+   "ms": 1769,
+   "after": 62
+  },
+  {
+   "ms": 1021,
+   "after": 61
+  },
+  {
+   "ms": 1345,
+   "after": 57
+  },
+  {
+   "ms": 1490,
+   "after": 62
+  },
+  {
+   "ms": 2645,
+   "after": 57
+  },
+  {
+   "ms": 990,
+   "after": 3119
+  },
+  {
+   "ms": 1885,
+   "after": 3313
+  },
+  {
+   "ms": 1455,
+   "after": 305
+  },
+  {
+   "ms": 1524,
+   "after": 3132
+  },
+  {
+   "ms": 2207,
+   "after": 3628
+  },
+  {
+   "ms": 989,
+   "after": 3146
+  },
+  {
+   "ms": 3294,
+   "after": 63
+  },
+  {
+   "ms": 1494,
+   "after": 4216
+  },
+  {
+   "ms": 3096,
+   "after": 65
+  }
+ ],
+ "browserVoice": 0,
+ "note": null
+}

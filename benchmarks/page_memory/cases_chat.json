@@ -1,0 +1,254 @@
+[
+{
+"p": "bridge",
+"k": "ask",
+"q": "What is it made of?",
+"want": [
+"steel"
+]
+},
+{
+"p": "bridge",
+"k": "ask",
+"q": "How tall is the bridge?",
+"want": [
+"82"
+]
+},
+{
+"p": "bridge",
+"k": "ask",
+"q": "Do drivers have to pay a toll?",
+"want": [
+"no"
+]
+},
+{
+"p": "bridge",
+"k": "ask",
+"q": "Which company built it?",
+"want": [
+"braithwaite"
+]
+},
+{
+"p": "bridge",
+"k": "ask",
+"q": "How many people walk across it?",
+"want": [
+"150,000"
+]
+},
+{
+"p": "passport",
+"k": "ask",
+"q": "Where can I pick up the paper form?",
+"want": [
+"post office"
+]
+},
+{
+"p": "passport",
+"k": "ask",
+"q": "Who do I make the cheque out to?",
+"want": [
+"hm passport office"
+]
+},
+{
+"p": "passport",
+"k": "ask",
+"q": "Will I get my old passport back?",
+"want": [
+"returned"
+]
+},
+{
+"p": "node",
+"k": "ask",
+"q": "What was version 18 called?",
+"want": [
+"hydrogen"
+]
+},
+{
+"p": "node",
+"k": "ask",
+"q": "When does support for v22 end?",
+"want": [
+"dec 07, 2026"
+]
+},
+{
+"p": "sqlite",
+"k": "ask",
+"q": "How much traffic does the SQLite website itself get?",
+"want": [
+"400k"
+]
+},
+{
+"p": "sqlite",
+"k": "ask",
+"q": "How many SQL statements does one page use?",
+"want": [
+"200"
+]
+},
+{
+"p": "portfolio",
+"k": "ask",
+"q": "Who employed Adarrsh before Siemens?",
+"want": [
+"torry harris"
+]
+},
+{
+"p": "portfolio",
+"k": "ask",
+"q": "Which sensors did he work on?",
+"want": [
+"sitrans"
+]
+},
+{
+"p": "driving",
+"k": "ask",
+"q": "Who can teach me on the motorway?",
+"want": [
+"approved driving instructor"
+]
+},
+{
+"p": "driving",
+"k": "ask",
+"q": "What do I pay to sit the theory test?",
+"want": [
+"23"
+]
+},
+{
+"p": "driving",
+"k": "ask",
+"q": "What does the practical test cost?",
+"want": [
+"62"
+]
+},
+{
+"p": "nps",
+"k": "ask",
+"q": "What if I lose my pass?",
+"want": [
+"cannot look up"
+]
+},
+{
+"p": "nps",
+"k": "ask",
+"q": "Are kids free?",
+"want": [
+"under 16"
+]
+},
+{
+"p": "nps",
+"k": "ask",
+"q": "How long is the vehicle pass valid?",
+"want": [
+"seven"
+]
+},
+{
+"p": "nps",
+"k": "ask",
+"q": "Where does the fee money go?",
+"want": [
+"80%"
+]
+},
+{
+"p": "python",
+"k": "ask",
+"q": "Who looks after Python 3.14?",
+"want": [
+"hugo"
+]
+},
+{
+"p": "python",
+"k": "ask",
+"q": "Is 3.9 still supported?",
+"want": [
+"end-of-life"
+]
+},
+{
+"p": "uluru",
+"k": "ask",
+"q": "How high does the rock rise above sea level?",
+"want": [
+"863"
+]
+},
+{
+"p": "bridge",
+"k": "none",
+"q": "How much did the painters earn?"
+},
+{
+"p": "passport",
+"k": "none",
+"q": "How long does a renewal take by post?"
+},
+{
+"p": "passport",
+"k": "none",
+"q": "What does a child passport cost?"
+},
+{
+"p": "node",
+"k": "none",
+"q": "Who is the lead developer?"
+},
+{
+"p": "sqlite",
+"k": "none",
+"q": "What is the phone number for support?"
+},
+{
+"p": "portfolio",
+"k": "none",
+"q": "How old is Adarrsh?"
+},
+{
+"p": "driving",
+"k": "none",
+"q": "How much does a driving lesson cost?"
+},
+{
+"p": "driving",
+"k": "none",
+"q": "What is the speed limit in France?"
+},
+{
+"p": "nps",
+"k": "none",
+"q": "How much does camping cost per night?"
+},
+{
+"p": "nps",
+"k": "none",
+"q": "What is the fee for a helicopter tour?"
+},
+{
+"p": "python",
+"k": "none",
+"q": "How many people use Python?"
+},
+{
+"p": "uluru",
+"k": "none",
+"q": "What does a hotel room cost near Uluru?"
+}
+]

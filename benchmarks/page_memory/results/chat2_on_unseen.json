@@ -1,0 +1,447 @@
+{
+ "arm": "on",
+ "reads": {
+  "bridge": 8056,
+  "passport": 2534,
+  "node": 3303,
+  "sqlite": 4303,
+  "portfolio": 2533,
+  "driving": 2276,
+  "nps": 3033,
+  "python": 2783,
+  "uluru": 6566
+ },
+ "errs": [],
+ "rows": [
+  {
+   "p": "bridge",
+   "k": "ask",
+   "q": "How wide is the bridge?",
+   "want": [
+    "21.6"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 201,
+   "reply": "The bridge was then 1528 ft long and 62 ft wide, with 7-foot wide pavements on either side. From \"Pontoon bridge\" on this page."
+  },
+  {
+   "p": "bridge",
+   "k": "ask",
+   "q": "What year did work on it start?",
+   "want": [
+    "1936"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 344,
+   "said": "1936",
+   "reply": "1936 Construction start, 1936; 90 years ago Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "bridge",
+   "k": "ask",
+   "q": "What was suspended in 1993?",
+   "want": [
+    "tram"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 903,
+   "said": "The text states that the bridge carried trams prior to 1993, and the text mentions that \"tram service on the bridge was discontinued due to the increasing load on the structure in 1993.\"",
+   "reply": "The text states that the bridge carried trams prior to 1993, and the text mentions that \"tram service on the bridge was discontinued due to the increasing load on the structure in 1993.\" In 1993, tram service on the bridge was discontinued due to the increasing load on the structure. Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "bridge",
+   "k": "none",
+   "q": "What is the speed limit on the bridge?",
+   "ok": true,
+   "by": "rules",
+   "ms": 264,
+   "said": "Not found on page.",
+   "reply": "I couldn't find that on this page."
+  },
+  {
+   "p": "bridge",
+   "k": "none",
+   "q": "Who is the current bridge manager?",
+   "ok": true,
+   "by": "rules",
+   "ms": 311,
+   "said": "The Kolkata Port Trust is the current bridge manager.",
+   "reply": "I couldn't find that on this page."
+  },
+  {
+   "p": "passport",
+   "k": "ask",
+   "q": "What happens to a visa in my old passport?",
+   "want": [
+    "use the visa"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 315,
+   "said": "You can use your previous passport with the attached visa if you carry both.",
+   "reply": "You can use your previous passport with the attached visa if you carry both. You’ll be able to use the visa if you carry both passports. Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "passport",
+   "k": "ask",
+   "q": "What do I need to renew on the internet?",
+   "want": [
+    "digital photo"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 363,
+   "said": "You need a digital photo, a credit or debit card, and your passport to renew on the internet.",
+   "reply": "You need a digital photo, a credit or debit card, and your passport to renew on the internet. a digital photo Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "passport",
+   "k": "ask",
+   "q": "Is the online service offered in Welsh?",
+   "want": [
+    "welsh"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 353,
+   "said": "Yes, the text states that the online service is also available in Welsh (Cymraeg).",
+   "reply": "I couldn't find that on this page."
+  },
+  {
+   "p": "passport",
+   "k": "none",
+   "q": "How much is express delivery?",
+   "ok": true,
+   "by": "rules",
+   "ms": 159,
+   "said": "Not found on page.",
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Renew\", is: How much time you need on your passport depends on the country you’re visiting. Check the entry requirements of the country you want to travel to ."
+  },
+  {
+   "p": "node",
+   "k": "ask",
+   "q": "Which version is called Iron?",
+   "want": [
+    "20"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 178,
+   "said": "v20",
+   "reply": "v20 v20, Iron, Apr 17, 2023, Mar 24, 2026, EOL, Details Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "node",
+   "k": "ask",
+   "q": "When did version 12 come out?",
+   "want": [
+    "apr 23, 2019"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 297,
+   "said": "v12 was released on April 23, 2019.",
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Looking for the latest release of a version branch?\", is: Jun 12, 2018"
+  },
+  {
+   "p": "node",
+   "k": "ask",
+   "q": "Which tool can Mac users install Node with?",
+   "want": [
+    "brew"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 493,
+   "said": "The text mentions that Mac users can use the Node.js website for installation, but it does not specify which tool is available for Mac users specifically in the provided text.",
+   "reply": "I couldn't find that on this page."
+  },
+  {
+   "p": "node",
+   "k": "none",
+   "q": "How much does Node.js cost per year?",
+   "ok": true,
+   "by": "rules",
+   "ms": 155,
+   "said": "Not found on page.",
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Node.js Releases\", is: Node.js Releases"
+  },
+  {
+   "p": "sqlite",
+   "k": "ask",
+   "q": "How many other servers share the machine?",
+   "want": [
+    "23"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 444,
+   "said": "The text does not specify how many other servers share the machine, only that the VM shares a physical server with 23 others.",
+   "reply": "I couldn't find that on this page."
+  },
+  {
+   "p": "sqlite",
+   "k": "ask",
+   "q": "Which command opens a database file?",
+   "want": [
+    "sqlite3_open"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 163,
+   "said": "sqlite3_open()",
+   "reply": "sqlite3_open() The traditional File/Open operation calls sqlite3_open() to attach to the database file. Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "sqlite",
+   "k": "none",
+   "q": "When is the next SQLite conference?",
+   "ok": true,
+   "by": "rules",
+   "ms": 165,
+   "said": "Not found on page.",
+   "reply": "I couldn't find that on this page."
+  },
+  {
+   "p": "portfolio",
+   "k": "ask",
+   "q": "What did Adarrsh do in 2019?",
+   "want": [
+    "trainee"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 431,
+   "said": "Adarrsh worked as a Trainee and Associate Engineer at Torry Harris Integration Solutions from 2019 to 2021.",
+   "reply": "Adarrsh worked as a Trainee and Associate Engineer at Torry Harris Integration Solutions from 2019 to 2021. 2019–2021 Trainee, then Associate Engineer Torry Harris Integration Solutions Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "portfolio",
+   "k": "ask",
+   "q": "Which cloud was used for firmware updates?",
+   "want": [
+    "aws"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 362,
+   "said": "The text mentions AWS for device onboarding and firmware over the air, but does not specify which cloud was used for firmware updates.",
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Experience\", is: At Siemens: SITRANS sensors and gateways, CoAP and MQTT, device onboarding and firmware over the air on AWS."
+  },
+  {
+   "p": "portfolio",
+   "k": "none",
+   "q": "What is Adarrsh's salary?",
+   "ok": false,
+   "by": "rules",
+   "ms": 163,
+   "said": "Not found on page.",
+   "reply": "Adarrsh Paul"
+  },
+  {
+   "p": "driving",
+   "k": "ask",
+   "q": "What must the car have for motorway lessons?",
+   "want": [
+    "dual controls"
+   ],
+   "ok": false,
+   "by": "model",
+   "ms": 223,
+   "said": "The car must display 'L' plates.",
+   "reply": "The car must display 'L' plates. The car you learn in must display ‘L’ plates. Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "driving",
+   "k": "ask",
+   "q": "What does the first provisional licence cost?",
+   "want": [
+    "34"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 71,
+   "reply": "Apply for your first provisional driving licence £34 to £43 From \"Step 2: Get a provisional licence\" on this page."
+  },
+  {
+   "p": "driving",
+   "k": "ask",
+   "q": "What do I need before I book the theory test?",
+   "want": [
+    "provisional"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 229,
+   "said": "You must have a provisional driving licence to book your theory test.",
+   "reply": "You must have a provisional driving licence to book your theory test. You need a provisional driving licence to book your theory test. Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "driving",
+   "k": "none",
+   "q": "How many people fail the driving test?",
+   "ok": true,
+   "by": "rules",
+   "ms": 154,
+   "said": "Not found on page.",
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Services and information\", is: Disabled people"
+  },
+  {
+   "p": "driving",
+   "k": "none",
+   "q": "What does it cost to hire a car?",
+   "ok": true,
+   "by": "rules",
+   "ms": 160,
+   "said": "£34 to £43",
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Rules for learning to drive\", is: the car is fitted with dual controls"
+  },
+  {
+   "p": "nps",
+   "k": "ask",
+   "q": "How much is a private vehicle?",
+   "want": [
+    "35"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 156,
+   "said": "$35.00",
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Private Vehicle$35.00\", is: Private Vehicle$35.00"
+  },
+  {
+   "p": "nps",
+   "k": "ask",
+   "q": "Who gets a free or cheaper America the Beautiful pass?",
+   "want": [
+    "seniors"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 499,
+   "said": "Seniors, military, visitors with a permanent disability, and families with a 4th grader are eligible for a free or discounted America the Beautiful pass.",
+   "reply": "Seniors, military, visitors with a permanent disability, and families with a 4th grader are eligible for a free or discounted America the Beautiful pass. From this page, found by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "nps",
+   "k": "ask",
+   "q": "How much money do the fees bring in every year?",
+   "want": [
+    "12.1 million"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 153,
+   "said": "$12.1 million",
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Standard Entrance Pass\", is: You are required to pay an entrance fee in order to access Yellowstone National Park. Under the Federal Lands Recreation Enhancement Act, many national parks are allowed to keep 80% of all fees collec…"
+  },
+  {
+   "p": "nps",
+   "k": "ask",
+   "q": "Is my friend in the car covered by my pass?",
+   "want": [
+    "passengers"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 371,
+   "said": "Yes, if your friend is in the same vehicle as you, they are covered by your pass.",
+   "reply": "If you enter the park in a motorized vehicle, your entrance pass covers both you and your passengers. From this page, found by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "nps",
+   "k": "none",
+   "q": "What time does the gift shop close?",
+   "ok": true,
+   "by": "rules",
+   "ms": 152,
+   "said": "Not found on page.",
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Vehicle Reservations Not Required to Enter Yellowstone\", is: Although an entrance pass is required to enter Yellowstone National Park, vehicle reservations are not needed. You are encouraged to purchase an entrance pass before arriving to save time, but you may…"
+  },
+  {
+   "p": "nps",
+   "k": "none",
+   "q": "How many bears live in the park?",
+   "ok": true,
+   "by": "rules",
+   "ms": 151,
+   "said": "Not found on page.",
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Standard Entrance Pass\", is: You are required to pay an entrance fee in order to access Yellowstone National Park. Under the Federal Lands Recreation Enhancement Act, many national parks are allowed to keep 80% of all fees collec…"
+  },
+  {
+   "p": "python",
+   "k": "ask",
+   "q": "What comes after the bugfix phase?",
+   "want": [
+    "security"
+   ],
+   "ok": false,
+   "by": "model",
+   "ms": 168,
+   "said": "bugfix",
+   "reply": "bugfix bugfix: Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "python",
+   "k": "ask",
+   "q": "Who managed Python 3.7?",
+   "want": [
+    "ned deily"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 251,
+   "said": "Pablo Galindo Salgado managed Python 3.7.",
+   "reply": "I couldn't find that on this page."
+  },
+  {
+   "p": "python",
+   "k": "ask",
+   "q": "How long do security fixes last after a release?",
+   "want": [
+    "five years"
+   ],
+   "ok": false,
+   "by": "model",
+   "ms": 303,
+   "said": "Security fixes last for two years (18 months) after a release.",
+   "reply": "Security fixes last for two years (18 months) after a release. After two years (18 months for versions before 3.13), only security fixes are accepted and no more binaries are released. Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "python",
+   "k": "none",
+   "q": "What does a Python certificate cost?",
+   "ok": true,
+   "by": "rules",
+   "ms": 169,
+   "said": "Not found on page.",
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Status of Python versions¶\", is: Status of Python versions¶"
+  },
+  {
+   "p": "uluru",
+   "k": "ask",
+   "q": "What is the prominence of the rock?",
+   "want": [
+    "348"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 462,
+   "said": "The rock's prominence is 348 m (1,142 ft).",
+   "reply": "The rock's prominence is 348 m (1,142 ft). Prominence, 348 m (1,142 ft) Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "uluru",
+   "k": "none",
+   "q": "How much is a guided tour?",
+   "ok": true,
+   "by": "rules",
+   "ms": 237,
+   "said": "Not found on page.",
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Description\", is: Both Uluru and the nearby Kata Tjuta formation have great cultural significance for the local Aṉangu people, the traditional inhabitants of the area, who lead walking tours to inform visitors about th…"
+  }
+ ]
+}

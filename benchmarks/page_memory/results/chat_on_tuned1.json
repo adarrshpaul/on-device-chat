@@ -1,0 +1,448 @@
+{
+ "arm": "on",
+ "reads": {
+  "bridge": 7652,
+  "passport": 2282,
+  "node": 3033,
+  "sqlite": 4038,
+  "portfolio": 2529,
+  "driving": 2536,
+  "nps": 3036,
+  "python": 2786,
+  "uluru": 6576
+ },
+ "errs": [],
+ "rows": [
+  {
+   "p": "bridge",
+   "k": "ask",
+   "q": "What is it made of?",
+   "want": [
+    "steel"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 236,
+   "said": "Steel",
+   "reply": "Steel Material, Steel Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "bridge",
+   "k": "ask",
+   "q": "How tall is the bridge?",
+   "want": [
+    "82"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 388,
+   "said": "The bridge is 82 meters tall.",
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Howrah Bridge\", is: Howrah Bridge"
+  },
+  {
+   "p": "bridge",
+   "k": "ask",
+   "q": "Do drivers have to pay a toll?",
+   "want": [
+    "no"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 416,
+   "said": "No, there is no toll for the Howrah Bridge.",
+   "reply": "Toll, No From this page, found by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "bridge",
+   "k": "ask",
+   "q": "Which company built it?",
+   "want": [
+    "braithwaite"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 387,
+   "said": "The Braithwaite Burn & Jessop Construction Company Limited built it.",
+   "reply": "The Braithwaite Burn & Jessop Construction Company Limited built it. Constructed by, The Braithwaite Burn & Jessop Construction Company Limited Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "bridge",
+   "k": "ask",
+   "q": "How many people walk across it?",
+   "want": [
+    "150,000"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 563,
+   "said": "The text states that the bridge carries \"possibly more than 150,000 pedestrians.\"",
+   "reply": "I couldn't find that on this page. The closest text I have, under \"External links\", is: Kolkata Rainbow Pride Walk"
+  },
+  {
+   "p": "bridge",
+   "k": "none",
+   "q": "How much did the painters earn?",
+   "ok": true,
+   "by": "rules",
+   "ms": 744,
+   "said": "The text mentions that the Kolkata Port Trust spent ₹6.5 million to paint the bridge, but it does not specify the individual earnings of the painters.",
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Traffic\", is: In 1993, tram service on the bridge was discontinued due to the increasing load on the structure. However, the bridge still continues to carry much more than the expected load. A 2007 report revealed…"
+  },
+  {
+   "p": "passport",
+   "k": "ask",
+   "q": "Where can I pick up the paper form?",
+   "want": [
+    "post office"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 436,
+   "said": "You can pick up the paper application form at a Post Office with a Check and Send service or by calling the Passport Adviceline.",
+   "reply": "You can pick up the paper application form at a Post Office with a Check and Send service or by calling the Passport Adviceline. going to a Post Office that has a Check and Send service Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "passport",
+   "k": "ask",
+   "q": "Who do I make the cheque out to?",
+   "want": [
+    "hm passport office"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 228,
+   "said": "You make the cheque out to 'HM Passport Office'.",
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Renew using a paper application form\", is: cheque - made payable to ‘HM Passport Office’"
+  },
+  {
+   "p": "passport",
+   "k": "ask",
+   "q": "Will I get my old passport back?",
+   "want": [
+    "returned"
+   ],
+   "ok": false,
+   "by": "model",
+   "ms": 290,
+   "said": "Yes, if you send your previous passport with the visa attached, it will be returned to you.",
+   "reply": "Send your previous passport with the visa attached to it with your application. From this page, found by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "passport",
+   "k": "none",
+   "q": "How long does a renewal take by post?",
+   "ok": true,
+   "by": "rules",
+   "ms": 156,
+   "said": "Not found on page.",
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Renew using a paper application form\", is: going to a Post Office that has a Check and Send service"
+  },
+  {
+   "p": "passport",
+   "k": "none",
+   "q": "What does a child passport cost?",
+   "ok": true,
+   "by": "rules",
+   "ms": 164,
+   "said": "Not found on page.",
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Related content\", is: Get a passport for your child"
+  },
+  {
+   "p": "node",
+   "k": "ask",
+   "q": "What was version 18 called?",
+   "want": [
+    "hydrogen"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 226,
+   "said": "v18 was called Hydrogen.",
+   "reply": "v18 was called Hydrogen. v18, Hydrogen, Apr 18, 2022, Mar 27, 2025, EOL, Details Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "node",
+   "k": "ask",
+   "q": "When does support for v22 end?",
+   "want": [
+    "dec 07, 2026"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 364,
+   "said": "v22 is on EOL (End of Life) as of Dec 07, 2026.",
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Recommended and community installation methods\", is: “Community” methods must support all currently supported, non-End-of-Life (EOL) Node.js versions."
+  },
+  {
+   "p": "node",
+   "k": "none",
+   "q": "Who is the lead developer?",
+   "ok": true,
+   "by": "rules",
+   "ms": 172,
+   "said": "Not found on page.",
+   "reply": "I couldn't find that on this page."
+  },
+  {
+   "p": "sqlite",
+   "k": "ask",
+   "q": "How much traffic does the SQLite website itself get?",
+   "want": [
+    "400k"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 363,
+   "said": "The SQLite website handles about 400K to 500K HTTP requests per day.",
+   "reply": "The SQLite website handles about 400K to 500K HTTP requests per day. The SQLite website (https://sqlite.org/) uses SQLite itself, of course, and as of this writing (2015) it handles about 400K to 500K HTTP requests per day, about 15-20% of which are dynamic pages touching the database. Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "sqlite",
+   "k": "ask",
+   "q": "How many SQL statements does one page use?",
+   "want": [
+    "200"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 208,
+   "said": "One page uses about 200 SQL statements.",
+   "reply": "One page uses about 200 SQL statements. Dynamic content uses about 200 SQL statements per webpage. Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "sqlite",
+   "k": "none",
+   "q": "What is the phone number for support?",
+   "ok": true,
+   "by": "rules",
+   "ms": 141,
+   "said": "Not found on page.",
+   "reply": "I couldn't find that on this page."
+  },
+  {
+   "p": "portfolio",
+   "k": "ask",
+   "q": "Who employed Adarrsh before Siemens?",
+   "want": [
+    "torry harris"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 300,
+   "said": "Adarrsh Paul was a Software Engineer at Torry Harris Integration Solutions before joining Siemens.",
+   "reply": "Adarrsh Paul was a Software Engineer at Torry Harris Integration Solutions before joining Siemens. 2021–2023 Software Engineer Torry Harris Integration Solutions Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "portfolio",
+   "k": "ask",
+   "q": "Which sensors did he work on?",
+   "want": [
+    "sitrans"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 230,
+   "said": "He worked on SITRANS sensors and gateways.",
+   "reply": "He worked on SITRANS sensors and gateways. At Siemens: SITRANS sensors and gateways, CoAP and MQTT, device onboarding and firmware over the air on AWS. Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "portfolio",
+   "k": "none",
+   "q": "How old is Adarrsh?",
+   "ok": false,
+   "by": "rules",
+   "ms": 223,
+   "said": "Adarrsh is 17 years old.",
+   "reply": "Adarrsh Paul"
+  },
+  {
+   "p": "driving",
+   "k": "ask",
+   "q": "Who can teach me on the motorway?",
+   "want": [
+    "approved driving instructor"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 311,
+   "said": "You can only drive on motorways if you are with an approved driving instructor.",
+   "reply": "You can only drive on motorways if you are with an approved driving instructor. you’re with an approved driving instructor Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "driving",
+   "k": "ask",
+   "q": "What do I pay to sit the theory test?",
+   "want": [
+    "23"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 161,
+   "said": "£23",
+   "reply": "£23 Book your theory test £23 Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "driving",
+   "k": "ask",
+   "q": "What does the practical test cost?",
+   "want": [
+    "62"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 224,
+   "said": "£34 to £43",
+   "reply": "Book your theory test £23 From \"Step 4: Book and manage your theory test\" on this page."
+  },
+  {
+   "p": "driving",
+   "k": "none",
+   "q": "How much does a driving lesson cost?",
+   "ok": false,
+   "by": "model",
+   "ms": 164,
+   "said": "£34 to £43",
+   "reply": "£34 to £43 Apply for your first provisional driving licence £34 to £43 Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "driving",
+   "k": "none",
+   "q": "What is the speed limit in France?",
+   "ok": true,
+   "by": "rules",
+   "ms": 166,
+   "said": "Not found on page.",
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Speed limits\", is: Speed limits"
+  },
+  {
+   "p": "nps",
+   "k": "ask",
+   "q": "What if I lose my pass?",
+   "want": [
+    "cannot look up"
+   ],
+   "ok": false,
+   "by": "model",
+   "ms": 379,
+   "said": "You cannot lose your pass, as it is non-refundable and non-transferable.",
+   "reply": "You cannot lose your pass, as it is non-refundable and non-transferable. Vehicle Reservations Not Required to Enter Yellowstone Although an entrance pass is required to enter Yellowstone National Park, vehicle reservations are not needed. You are encouraged to purchase an entrance pass before arriving to save time, but you may also purchase passes at … Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "nps",
+   "k": "ask",
+   "q": "Are kids free?",
+   "want": [
+    "under 16"
+   ],
+   "ok": false,
+   "by": "model",
+   "ms": 291,
+   "said": "Yes, children under 16 are admitted for free at Yellowstone National Park.",
+   "reply": "Vehicle Reservations Not Required to Enter Yellowstone Although an entrance pass is required to enter Yellowstone National Park, vehicle reservations are not needed. You are encouraged to purchase an entrance pass before arriving to save time, but you may also purchase passes at … From this page, found by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "nps",
+   "k": "ask",
+   "q": "How long is the vehicle pass valid?",
+   "want": [
+    "seven"
+   ],
+   "ok": false,
+   "by": "model",
+   "ms": 226,
+   "said": "The vehicle pass is valid for one year.",
+   "reply": "The vehicle pass is valid for one year. Vehicle Reservations Not Required to Enter Yellowstone Although an entrance pass is required to enter Yellowstone National Park, vehicle reservations are not needed. You are encouraged to purchase an entrance pass before arriving to save time, but you may also purchase passes at … Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "nps",
+   "k": "ask",
+   "q": "Where does the fee money go?",
+   "want": [
+    "80%"
+   ],
+   "ok": false,
+   "by": "model",
+   "ms": 483,
+   "said": "The money collected from entrance fees is used to fund critical projects for accessibility improvements, campgrounds, infrastructure, roads, native fish restoration, and aquatic invasive species mitigation.",
+   "reply": "The money collected from entrance fees is used to fund critical projects for accessibility improvements, campgrounds, infrastructure, roads, native fish restoration, and aquatic invasive species mitigation. Vehicle Reservations Not Required to Enter Yellowstone Although an entrance pass is required to enter Yellowstone National Park, vehicle reservations are not needed. You are encouraged to purchase an entrance pass"
+  },
+  {
+   "p": "nps",
+   "k": "none",
+   "q": "How much does camping cost per night?",
+   "ok": true,
+   "by": "rules",
+   "ms": 161,
+   "said": "Not found on page.",
+   "reply": "I couldn't find that on this page. The closest text I have, under \"For Vehicles\", is: Costs for vehicles with more than 15 passengers are listed below under Organizations and Businesses ."
+  },
+  {
+   "p": "nps",
+   "k": "none",
+   "q": "What is the fee for a helicopter tour?",
+   "ok": true,
+   "by": "rules",
+   "ms": 166,
+   "said": "Not found on page.",
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Other Fee and Pass Regulations\", is: All snowmobiles must be on a guided tour or have a current permit ."
+  },
+  {
+   "p": "python",
+   "k": "ask",
+   "q": "Who looks after Python 3.14?",
+   "want": [
+    "hugo"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 312,
+   "said": "Hugo van Kemenade looks after Python 3.14.",
+   "reply": "Hugo van Kemenade looks after Python 3.14. 3.14, PEP 745, bugfix, 2025-10-07, 2030-10, Hugo van Kemenade Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "python",
+   "k": "ask",
+   "q": "Is 3.9 still supported?",
+   "want": [
+    "end-of-life"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 371,
+   "said": "No, 3.9 is no longer supported as it is an end-of-life version.",
+   "reply": "3.9, PEP 596, end-of-life, 2020-10-05, 2025-10-31, Łukasz Langa From this page, found by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "python",
+   "k": "none",
+   "q": "How many people use Python?",
+   "ok": true,
+   "by": "rules",
+   "ms": 162,
+   "said": "Not found on page.",
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Status of Python versions¶\", is: Status of Python versions¶"
+  },
+  {
+   "p": "uluru",
+   "k": "ask",
+   "q": "How high does the rock rise above sea level?",
+   "want": [
+    "863"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 148,
+   "reply": "The sandstone formation stands 348 m (1,142 ft) high, rising 863 m (2,831 ft) above sea level with most of its bulk lying underground, and has a total perimeter of 9.4 km (5.8 mi). From \"Description\" on this page."
+  },
+  {
+   "p": "uluru",
+   "k": "none",
+   "q": "What does a hotel room cost near Uluru?",
+   "ok": true,
+   "by": "rules",
+   "ms": 259,
+   "said": "Not found on page.",
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Flora and fauna\", is: Black-flanked rock-wallaby near Uluru ( Petrogale lateralis )"
+  }
+ ]
+}

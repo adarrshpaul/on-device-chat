@@ -1,0 +1,254 @@
+[
+{
+"p": "bridge",
+"k": "ask",
+"q": "How wide is the bridge?",
+"want": [
+"21.6"
+]
+},
+{
+"p": "bridge",
+"k": "ask",
+"q": "What year did work on it start?",
+"want": [
+"1936"
+]
+},
+{
+"p": "bridge",
+"k": "ask",
+"q": "What was suspended in 1993?",
+"want": [
+"tram"
+]
+},
+{
+"p": "passport",
+"k": "ask",
+"q": "What happens to a visa in my old passport?",
+"want": [
+"use the visa"
+]
+},
+{
+"p": "passport",
+"k": "ask",
+"q": "What do I need to renew on the internet?",
+"want": [
+"digital photo"
+]
+},
+{
+"p": "passport",
+"k": "ask",
+"q": "Is the online service offered in Welsh?",
+"want": [
+"welsh"
+]
+},
+{
+"p": "node",
+"k": "ask",
+"q": "Which version is called Iron?",
+"want": [
+"20"
+]
+},
+{
+"p": "node",
+"k": "ask",
+"q": "When did version 12 come out?",
+"want": [
+"apr 23, 2019"
+]
+},
+{
+"p": "node",
+"k": "ask",
+"q": "Which tool can Mac users install Node with?",
+"want": [
+"brew"
+]
+},
+{
+"p": "sqlite",
+"k": "ask",
+"q": "How many other servers share the machine?",
+"want": [
+"23"
+]
+},
+{
+"p": "sqlite",
+"k": "ask",
+"q": "Which command opens a database file?",
+"want": [
+"sqlite3_open"
+]
+},
+{
+"p": "portfolio",
+"k": "ask",
+"q": "What did Adarrsh do in 2019?",
+"want": [
+"trainee"
+]
+},
+{
+"p": "portfolio",
+"k": "ask",
+"q": "Which cloud was used for firmware updates?",
+"want": [
+"aws"
+]
+},
+{
+"p": "driving",
+"k": "ask",
+"q": "What must the car have for motorway lessons?",
+"want": [
+"dual controls"
+]
+},
+{
+"p": "driving",
+"k": "ask",
+"q": "What does the first provisional licence cost?",
+"want": [
+"34"
+]
+},
+{
+"p": "driving",
+"k": "ask",
+"q": "What do I need before I book the theory test?",
+"want": [
+"provisional"
+]
+},
+{
+"p": "nps",
+"k": "ask",
+"q": "How much is a private vehicle?",
+"want": [
+"35"
+]
+},
+{
+"p": "nps",
+"k": "ask",
+"q": "Who gets a free or cheaper America the Beautiful pass?",
+"want": [
+"seniors"
+]
+},
+{
+"p": "nps",
+"k": "ask",
+"q": "How much money do the fees bring in every year?",
+"want": [
+"12.1 million"
+]
+},
+{
+"p": "nps",
+"k": "ask",
+"q": "Is my friend in the car covered by my pass?",
+"want": [
+"passengers"
+]
+},
+{
+"p": "python",
+"k": "ask",
+"q": "What comes after the bugfix phase?",
+"want": [
+"security"
+]
+},
+{
+"p": "python",
+"k": "ask",
+"q": "Who managed Python 3.7?",
+"want": [
+"ned deily"
+]
+},
+{
+"p": "python",
+"k": "ask",
+"q": "How long do security fixes last after a release?",
+"want": [
+"five years"
+]
+},
+{
+"p": "uluru",
+"k": "ask",
+"q": "What is the prominence of the rock?",
+"want": [
+"348"
+]
+},
+{
+"p": "bridge",
+"k": "none",
+"q": "What is the speed limit on the bridge?"
+},
+{
+"p": "bridge",
+"k": "none",
+"q": "Who is the current bridge manager?"
+},
+{
+"p": "passport",
+"k": "none",
+"q": "How much is express delivery?"
+},
+{
+"p": "node",
+"k": "none",
+"q": "How much does Node.js cost per year?"
+},
+{
+"p": "sqlite",
+"k": "none",
+"q": "When is the next SQLite conference?"
+},
+{
+"p": "portfolio",
+"k": "none",
+"q": "What is Adarrsh's salary?"
+},
+{
+"p": "driving",
+"k": "none",
+"q": "How many people fail the driving test?"
+},
+{
+"p": "driving",
+"k": "none",
+"q": "What does it cost to hire a car?"
+},
+{
+"p": "nps",
+"k": "none",
+"q": "What time does the gift shop close?"
+},
+{
+"p": "nps",
+"k": "none",
+"q": "How many bears live in the park?"
+},
+{
+"p": "python",
+"k": "none",
+"q": "What does a Python certificate cost?"
+},
+{
+"p": "uluru",
+"k": "none",
+"q": "How much is a guided tour?"
+}
+]

@@ -4,7 +4,7 @@ title: Page memory in the browser, after a review of NeuralSplice
 author: claude-code
 layer: current
 valid_from: 2026-12-22
-status: measured prototype, not used by the chat yet
+status: used by the chat since 2026-12-22, see fact_page_reader_in_chat_20261222.md
 ---
 
 # What NeuralSplice is

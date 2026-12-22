@@ -1,0 +1,632 @@
+{
+ "arm": "on",
+ "reads": {
+  "bridge": 8309,
+  "passport": 2539,
+  "node": 3300,
+  "sqlite": 4298,
+  "portfolio": 2533,
+  "uluru": 6573,
+  "driving": 2534,
+  "vatreg": 2281,
+  "python": 2787,
+  "nps": 3291
+ },
+ "errs": [],
+ "rows": [
+  {
+   "p": "bridge",
+   "q": "How long is the Howrah Bridge?",
+   "k": "ask",
+   "want": [
+    "705"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 207,
+   "reply": "Total length: 705 m (2,313.0 ft) From \"Howrah Bridge\" on this page."
+  },
+  {
+   "p": "bridge",
+   "q": "When was the bridge opened?",
+   "k": "ask",
+   "want": [
+    "1943"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 168,
+   "reply": "The bridge was complete in 1874, at a total cost of ₹ 2.2 million, and opened to traffic on 17 October of that year. From \"Pontoon bridge\" on this page."
+  },
+  {
+   "p": "bridge",
+   "q": "How many lanes does it have?",
+   "k": "ask",
+   "want": [
+    "6"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 146,
+   "reply": "No. of lanes: 6 From \"Howrah Bridge\" on this page."
+  },
+  {
+   "p": "bridge",
+   "q": "Who designed the bridge?",
+   "k": "ask",
+   "want": [
+    "rendel"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 145,
+   "reply": "The bridge was designed by one Mr. Walton of M/s Rendel, Palmer & Tritton. From \"Construction\" on this page."
+  },
+  {
+   "p": "bridge",
+   "q": "Which river does it cross?",
+   "k": "ask",
+   "want": [
+    "hooghly"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 145,
+   "reply": "Crosses: Hooghly River From \"Howrah Bridge\" on this page."
+  },
+  {
+   "p": "bridge",
+   "q": "What is the wifi password?",
+   "k": "none",
+   "ok": true,
+   "by": "rules",
+   "ms": 385,
+   "said": "Not found on page.",
+   "reply": "I couldn't find that on this page. This page covers: Contents, History, 1862 proposal by Turnbull, Pontoon bridge."
+  },
+  {
+   "p": "passport",
+   "q": "How much does it cost to renew online?",
+   "k": "ask",
+   "want": [
+    "102"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 192,
+   "said": "£102",
+   "reply": "£102 It costs £102. Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "passport",
+   "q": "How much is the paper application?",
+   "k": "ask",
+   "want": [
+    "115.50"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 157,
+   "said": "£115.50",
+   "reply": "£115.50 It costs £115.50. Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "passport",
+   "q": "Can I pay by cheque?",
+   "k": "ask",
+   "want": [
+    "cheque"
+   ],
+   "ok": false,
+   "by": "model",
+   "ms": 156,
+   "said": "Yes, you can pay by cheque.",
+   "reply": "It costs £102. From this page, found by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "passport",
+   "q": "How many photos do I need?",
+   "k": "ask",
+   "want": [
+    "2 new"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 86,
+   "reply": "You’ll need 2 new and identical printed photos of yourself. From \"Renew using a paper application form\" on this page."
+  },
+  {
+   "p": "passport",
+   "q": "Can I still use a burgundy passport?",
+   "k": "ask",
+   "want": [
+    "still use it"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 74,
+   "reply": "If your passport is burgundy or has ‘European Union’ on the cover, you can still use it as long as it’s valid for travel. From \"Renew\" on this page."
+  },
+  {
+   "p": "passport",
+   "q": "Do I get a discount for students?",
+   "k": "none",
+   "ok": true,
+   "by": "rules",
+   "ms": 152,
+   "said": "Not found on page.",
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Government activity\", is: Get involved"
+  },
+  {
+   "p": "node",
+   "q": "When was Node 24 released?",
+   "k": "ask",
+   "want": [
+    "may 06, 2025"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 87,
+   "reply": "v24, First released: May 06, 2025 From \"Looking for the latest release of a version branch?\" on this page."
+  },
+  {
+   "p": "node",
+   "q": "What is the codename of version 22?",
+   "k": "ask",
+   "want": [
+    "jod"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 75,
+   "reply": "v22, Codename: Jod From \"Looking for the latest release of a version branch?\" on this page."
+  },
+  {
+   "p": "node",
+   "q": "What does LTS mean?",
+   "k": "ask",
+   "want": [
+    "long-term support"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 77,
+   "reply": "LTS release status is \"long-term support\", which typically guarantees that critical bugs will be fixed for a total of 30 months. From \"Node.js Releases\" on this page."
+  },
+  {
+   "p": "node",
+   "q": "Which releases should production applications use?",
+   "k": "ask",
+   "want": [
+    "active lts"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 80,
+   "reply": "Production applications should only use Active LTS or Maintenance LTS releases. From \"Node.js Releases\" on this page."
+  },
+  {
+   "p": "node",
+   "q": "Who founded the company?",
+   "k": "none",
+   "ok": true,
+   "by": "rules",
+   "ms": 166,
+   "said": "Not found on page.",
+   "reply": "I couldn't find that on this page. This page covers: Release Schedule, Looking for the latest release of a version branch?, Recommended and community installation methods."
+  },
+  {
+   "p": "sqlite",
+   "q": "Does SQLite compete with client/server databases?",
+   "k": "ask",
+   "want": [
+    "does not compete"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 84,
+   "reply": "SQLite does not compete with client/server databases."
+  },
+  {
+   "p": "sqlite",
+   "q": "How many hits a day can a website get with SQLite?",
+   "k": "ask",
+   "want": [
+    "100k"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 73,
+   "reply": "Generally speaking, any site that gets fewer than 100K hits/day should work fine with SQLite. From \"1. Situations Where SQLite Works Well\" on this page."
+  },
+  {
+   "p": "sqlite",
+   "q": "Is SQLite good for embedded devices?",
+   "k": "ask",
+   "want": [
+    "devices"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 626,
+   "said": "Yes, SQLite is a good fit for use in embedded devices and the internet of things, as it requires no administration and works well in devices that must operate without expert human support.",
+   "reply": "Because an SQLite database requires no administration, it works well in devices that must operate without expert human support. From this page, found by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "sqlite",
+   "q": "How much does the enterprise plan cost?",
+   "k": "none",
+   "ok": true,
+   "by": "rules",
+   "ms": 159,
+   "said": "Not found on page.",
+   "reply": "I couldn't find that on this page. The closest text I have, under \"1. Situations Where SQLite Works Well\", is: Cache for enterprise data"
+  },
+  {
+   "p": "portfolio",
+   "q": "Where does Adarrsh work?",
+   "k": "ask",
+   "want": [
+    "siemens"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 396,
+   "said": "Adarrsh works at Siemens in Bengaluru as a Senior Software Engineer in the Process Automation field.",
+   "reply": "I couldn't find that on this page. The closest text I have is: Adarrsh Paul"
+  },
+  {
+   "p": "portfolio",
+   "q": "What is OpenPLC Web Studio?",
+   "k": "ask",
+   "want": [
+    "plc editor"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 81,
+   "reply": "PLC editor for ladder, structured text and function blocks (IEC 61131-3). A Rust/WASM runtime runs your program in the tab. Open the studio Slides Prototype. From \"OpenPLC Web Studio\" on this page."
+  },
+  {
+   "p": "portfolio",
+   "q": "How do I install on-device-chat?",
+   "k": "ask",
+   "want": [
+    "npm install"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 85,
+   "reply": "$ npm install on-device-chat From \"EdgeOperator\" on this page."
+  },
+  {
+   "p": "portfolio",
+   "q": "What are your hourly rates?",
+   "k": "none",
+   "ok": true,
+   "by": "rules",
+   "ms": 236,
+   "said": "I am a Senior Software Engineer at Siemens with no stated hourly rates.",
+   "reply": "I couldn't find that on this page. This page covers: OpenPLC Web Studio, AASX Voyager Web, EdgeOperator, on-device-chat."
+  },
+  {
+   "p": "uluru",
+   "q": "What type of rock is it?",
+   "k": "ask",
+   "want": [
+    "arkose"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 143,
+   "reply": "Rock type: Arkose From \"Uluru\" on this page."
+  },
+  {
+   "p": "uluru",
+   "q": "Where is Uluru?",
+   "k": "ask",
+   "want": [
+    "northern territory"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 137,
+   "reply": "Black-flanked rock-wallaby near Uluru ( Petrogale lateralis ) From \"Flora and fauna\" on this page."
+  },
+  {
+   "p": "uluru",
+   "q": "Who named it Ayers Rock?",
+   "k": "ask",
+   "want": [
+    "william gosse"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 83,
+   "reply": "\"Place Names Register Extract: Uluru / Ayers Rock\". From \"Citations\" on this page."
+  },
+  {
+   "p": "uluru",
+   "q": "When was it renamed?",
+   "k": "ask",
+   "want": [
+    "1993"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 112,
+   "reply": "On 15 December 1993, it was renamed \"Ayers Rock / Uluru\" and became the first official dual-named feature in the Northern Territory. From \"Name\" on this page."
+  },
+  {
+   "p": "uluru",
+   "q": "How far is it from Alice Springs?",
+   "k": "ask",
+   "want": [
+    "335"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 499,
+   "said": "It is 335 km (208 mi) south-west of Alice Springs.",
+   "reply": "It is 335 km (208 mi) south-west of Alice Springs. It crops out near the centre of Australia in the southern part of the Northern Territory, 335 km (208 mi) south-west of Alice Springs. Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "uluru",
+   "q": "Is there a gift shop discount?",
+   "k": "none",
+   "ok": true,
+   "by": "rules",
+   "ms": 446,
+   "said": "No, the text does not mention a gift shop discount for visiting Uluru.",
+   "reply": "I couldn't find that on this page. This page covers: Contents, Name, Description, History."
+  },
+  {
+   "p": "driving",
+   "q": "What age can I start driving a car?",
+   "k": "ask",
+   "want": [
+    "17"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 304,
+   "said": "You can usually start driving a car when you're 17.",
+   "reply": "You can usually start driving a car when you're 17. You can usually start driving a car when you’re 17. Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "driving",
+   "q": "Can I drive on motorways?",
+   "k": "ask",
+   "want": [
+    "only drive on motorways"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 80,
+   "reply": "You can only drive on motorways if all of the following apply: From \"Rules for learning to drive\" on this page."
+  },
+  {
+   "p": "driving",
+   "q": "What is the speed limit in Northern Ireland?",
+   "k": "ask",
+   "want": [
+    "45"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 86,
+   "reply": "In Northern Ireland the speed limit is 45 miles per hour when you’re learning to drive a car. From \"Speed limits\" on this page."
+  },
+  {
+   "p": "driving",
+   "q": "Do I need a provisional licence?",
+   "k": "ask",
+   "want": [
+    "provisional"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 80,
+   "reply": "You need a provisional driving licence to book your theory test. From \"Step 4: Book and manage your theory test\" on this page."
+  },
+  {
+   "p": "driving",
+   "q": "Can I drive at night?",
+   "k": "ask",
+   "want": [
+    "day and night"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 84,
+   "reply": "You can drive at any time, day and night. From \"Rules for learning to drive\" on this page."
+  },
+  {
+   "p": "driving",
+   "q": "How much is car insurance?",
+   "k": "none",
+   "ok": true,
+   "by": "rules",
+   "ms": 234,
+   "said": "£34 to £43",
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Step 6: When you pass\", is: You must have an insurance policy that allows you to drive without supervision."
+  },
+  {
+   "p": "vatreg",
+   "q": "What is the standard VAT rate?",
+   "k": "ask",
+   "want": [
+    "20%"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 101,
+   "reply": "The standard VAT rate is 20% From \"VAT rates\" on this page."
+  },
+  {
+   "p": "vatreg",
+   "q": "What is the reduced rate?",
+   "k": "ask",
+   "want": [
+    "5%"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 82,
+   "reply": "Reduced rate: 5%, Some goods and services, for example, children’s car seats and home energy From \"VAT rates for goods and services\" on this page."
+  },
+  {
+   "p": "vatreg",
+   "q": "Are postage stamps exempt?",
+   "k": "ask",
+   "want": [
+    "postage stamps"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 80,
+   "reply": "Some things are exempt from VAT, such as postage stamps, financial and property transactions. From \"VAT rates for goods and services\" on this page."
+  },
+  {
+   "p": "vatreg",
+   "q": "When did the rate increase?",
+   "k": "ask",
+   "want": [
+    "2011"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 80,
+   "reply": "The standard rate of VAT increased to 20% on 4 January 2011 (from 17.5%). From \"VAT rates for goods and services\" on this page."
+  },
+  {
+   "p": "vatreg",
+   "q": "Who is the finance minister?",
+   "k": "none",
+   "ok": true,
+   "by": "rules",
+   "ms": 220,
+   "said": "Not found on page.",
+   "reply": "I couldn't find that on this page. This page covers: Navigation menu, VAT rates for goods and services, Related content, Explore the topic."
+  },
+  {
+   "p": "python",
+   "q": "When does Python 3.13 reach end of life?",
+   "k": "ask",
+   "want": [
+    "2029-10"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 109,
+   "reply": "3.13, End of life: 2029-10 From \"Supported versions\" on this page."
+  },
+  {
+   "p": "python",
+   "q": "Who is the release manager for 3.12?",
+   "k": "ask",
+   "want": [
+    "thomas wouters"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 99,
+   "reply": "3.12, Release manager: Thomas Wouters From \"Supported versions\" on this page."
+  },
+  {
+   "p": "python",
+   "q": "What is the status of 3.11?",
+   "k": "ask",
+   "want": [
+    "security"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 94,
+   "reply": "3.11, Status: security From \"Supported versions\" on this page."
+  },
+  {
+   "p": "python",
+   "q": "Which branch accepts new features?",
+   "k": "ask",
+   "want": [
+    "main branch"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 100,
+   "reply": "The main branch is currently the future Python 3.16, and is the only branch that accepts new features. From \"Status of Python versions\" on this page."
+  },
+  {
+   "p": "python",
+   "q": "Does Python have a mobile app?",
+   "k": "none",
+   "ok": true,
+   "by": "rules",
+   "ms": 314,
+   "said": "No, the provided text does not mention any mobile apps for Python.",
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Status of Python versions¶\", is: Status of Python versions¶"
+  },
+  {
+   "p": "nps",
+   "q": "How much is a standard entrance pass?",
+   "k": "ask",
+   "want": [
+    "20.00"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 314,
+   "said": "$20.00–$35.00",
+   "reply": "$20.00–$35.00 The fee for a Standard entrance pass is $20.00–$35.00. Written by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "nps",
+   "q": "Can I pay with cash?",
+   "k": "ask",
+   "want": [
+    "not accept cash"
+   ],
+   "ok": true,
+   "by": "model",
+   "ms": 235,
+   "said": "No, the text states that the park does not accept cash.",
+   "reply": "This park does not accept cash. From this page, found by Qwen3.5-0.8B on this device."
+  },
+  {
+   "p": "nps",
+   "q": "Do I need a vehicle reservation?",
+   "k": "ask",
+   "want": [
+    "not needed"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 548,
+   "said": "No, you do not need a vehicle reservation for Yellowstone National Park; you only need to ensure your vehicle is on a guided tour or has a current permit if you are using a snowmobile.",
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Vehicle Reservations Not Required to Enter Yellowstone\", is: Vehicle Reservations Not Required to Enter Yellowstone"
+  },
+  {
+   "p": "nps",
+   "q": "How much extra do non-US residents pay?",
+   "k": "ask",
+   "want": [
+    "100"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 91,
+   "reply": "Non-Resident Annual Pass, Price: $250.00 From \"America the Beautiful—the National Parks and Federal Recreational Lands Pass\" on this page."
+  },
+  {
+   "p": "nps",
+   "q": "Are there vegan restaurants?",
+   "k": "none",
+   "ok": true,
+   "by": "rules",
+   "ms": 176,
+   "said": "Not found on page.",
+   "reply": "I couldn't find that on this page. This page covers: Vehicle Reservations Not Required to Enter Yellowstone, Heads Up: Two Parks, Two Fees, Key Information, Get an entrance pass."
+  }
+ ]
+}

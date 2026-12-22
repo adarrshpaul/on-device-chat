@@ -1,7 +1,7 @@
 /**
  * Page memory for the small language models: read a page once, then answer many questions from that point.
  * It can also draft words from the page text and let the model check them. Leave that off: with our short answers it was slower
- * (benchmarks/page_memory/RESULTS.md). NOT YET USED by the chat.
+ * (benchmarks/page_memory/RESULTS.md). The chat uses it through pageReader.ts.
  *
  * Qwen3.5 and LFM3 keep rolling state (convolution, recurrent) next to the key-value cache. Such state cannot be cut back after a wrong draft.
  * So no state is ever changed in place: each step makes a new one, and a step back is the use of the older one.

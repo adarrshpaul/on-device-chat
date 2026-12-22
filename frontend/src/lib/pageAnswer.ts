@@ -20,6 +20,8 @@ export interface PageAnswerPick {
   text: string;
   heading: string;
   el?: Element;
+  /** Set when the answer is a table row: the first cell. A row lookup is exact, so it needs no second opinion. */
+  label?: string;
   score: number;
 }
 
@@ -54,7 +56,7 @@ GROUPS.forEach((g, i) => g.split(" ").forEach((w) => GROUP_OF.set(stemWord(w), i
 const words = (t: string): string[] => t.toLowerCase().replace(/['’]s\b/g, "").match(/[\p{L}\p{N}]+/gu) || [];
 export const contentWords = (t: string): string[] => words(t).filter((w) => !STOP.has(w)).map((w) => stemWord(w.replace(/^v(?=\d)/, "")));
 
-function sameWord(a: string, b: string): boolean {
+export function sameWord(a: string, b: string): boolean {
   if (a === b) return true;
   if (Math.min(a.length, b.length) >= 5 && (a.startsWith(b) || b.startsWith(a))) return true;
   const g = GROUP_OF.get(a);

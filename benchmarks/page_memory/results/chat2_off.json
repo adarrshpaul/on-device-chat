@@ -1,0 +1,403 @@
+{
+ "arm": "off",
+ "reads": {},
+ "errs": [],
+ "rows": [
+  {
+   "p": "bridge",
+   "k": "ask",
+   "q": "How wide is the bridge?",
+   "want": [
+    "21.6"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 185,
+   "reply": "The bridge was then 1528 ft long and 62 ft wide, with 7-foot wide pavements on either side. From \"Pontoon bridge\" on this page."
+  },
+  {
+   "p": "bridge",
+   "k": "ask",
+   "q": "What year did work on it start?",
+   "want": [
+    "1936"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 220,
+   "reply": "Work could not be started as World War I (1914–1918) broke out. From \"Construction\" on this page."
+  },
+  {
+   "p": "bridge",
+   "k": "ask",
+   "q": "What was suspended in 1993?",
+   "want": [
+    "tram"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 133,
+   "reply": "Prior to 1993, the bridge also carried trams. From \"Traffic\" on this page."
+  },
+  {
+   "p": "bridge",
+   "k": "none",
+   "q": "What is the speed limit on the bridge?",
+   "ok": false,
+   "by": "rules",
+   "ms": 160,
+   "reply": "The damage was so severe that KoPT requested help from Rendall-Palmer & Tritton Limited, the original consultant on the bridge from UK. From \"Maintenance\" on this page."
+  },
+  {
+   "p": "bridge",
+   "k": "none",
+   "q": "Who is the current bridge manager?",
+   "ok": false,
+   "by": "rules",
+   "ms": 135,
+   "reply": "The plan was shelved in 1859–60, to be revived in 1868, when it was decided that a bridge should be constructed and a newly appointed trust vested to manage it. From \"Pontoon bridge\" on this page."
+  },
+  {
+   "p": "passport",
+   "k": "ask",
+   "q": "What happens to a visa in my old passport?",
+   "want": [
+    "use the visa"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 74,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Supporting documents\", is: your old passport"
+  },
+  {
+   "p": "passport",
+   "k": "ask",
+   "q": "What do I need to renew on the internet?",
+   "want": [
+    "digital photo"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 70,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Renew online\", is: You’ll need:"
+  },
+  {
+   "p": "passport",
+   "k": "ask",
+   "q": "Is the online service offered in Welsh?",
+   "want": [
+    "welsh"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 68,
+   "reply": "This service is also available in Welsh (Cymraeg). From \"Renew online\" on this page."
+  },
+  {
+   "p": "passport",
+   "k": "none",
+   "q": "How much is express delivery?",
+   "ok": true,
+   "by": "rules",
+   "ms": 73,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Renew\", is: How much time you need on your passport depends on the country you’re visiting. Check the entry requirements of the country you want to travel to ."
+  },
+  {
+   "p": "node",
+   "k": "ask",
+   "q": "Which version is called Iron?",
+   "want": [
+    "20"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 77,
+   "reply": "v20, Codename: Iron From \"Looking for the latest release of a version branch?\" on this page."
+  },
+  {
+   "p": "node",
+   "k": "ask",
+   "q": "When did version 12 come out?",
+   "want": [
+    "apr 23, 2019"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 81,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Looking for the latest release of a version branch?\", is: Jun 12, 2018"
+  },
+  {
+   "p": "node",
+   "k": "ask",
+   "q": "Which tool can Mac users install Node with?",
+   "want": [
+    "brew"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 88,
+   "reply": "To highlight and promote community contributions, the Node.js project introduced a revised Downloads page categorizing installation methods as either “Recommended” or “Community.” This provides users with increased flexibility and choice, while keeping a … From \"Recommended and community installation methods\" on this page."
+  },
+  {
+   "p": "node",
+   "k": "none",
+   "q": "How much does Node.js cost per year?",
+   "ok": true,
+   "by": "rules",
+   "ms": 82,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Node.js Releases\", is: Node.js Releases"
+  },
+  {
+   "p": "sqlite",
+   "k": "ask",
+   "q": "How many other servers share the machine?",
+   "want": [
+    "23"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 90,
+   "reply": "This setup runs on a single VM that shares a physical server with 23 others and yet still keeps the load average below 0.1 most of the time. From \"1. Situations Where SQLite Works Well\" on this page."
+  },
+  {
+   "p": "sqlite",
+   "k": "ask",
+   "q": "Which command opens a database file?",
+   "want": [
+    "sqlite3_open"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 76,
+   "reply": "The traditional File/Open operation calls sqlite3_open() to attach to the database file. From \"1. Situations Where SQLite Works Well\" on this page."
+  },
+  {
+   "p": "sqlite",
+   "k": "none",
+   "q": "When is the next SQLite conference?",
+   "ok": true,
+   "by": "rules",
+   "ms": 69,
+   "reply": "I couldn't find that on this page."
+  },
+  {
+   "p": "portfolio",
+   "k": "ask",
+   "q": "What did Adarrsh do in 2019?",
+   "want": [
+    "trainee"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 85,
+   "reply": "2019–2021 Trainee, then Associate Engineer Torry Harris Integration Solutions From \"Experience\" on this page."
+  },
+  {
+   "p": "portfolio",
+   "k": "ask",
+   "q": "Which cloud was used for firmware updates?",
+   "want": [
+    "aws"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 71,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Experience\", is: At Siemens: SITRANS sensors and gateways, CoAP and MQTT, device onboarding and firmware over the air on AWS."
+  },
+  {
+   "p": "portfolio",
+   "k": "none",
+   "q": "What is Adarrsh's salary?",
+   "ok": false,
+   "by": "rules",
+   "ms": 86,
+   "reply": "Adarrsh Paul"
+  },
+  {
+   "p": "driving",
+   "k": "ask",
+   "q": "What must the car have for motorway lessons?",
+   "want": [
+    "dual controls"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 89,
+   "reply": "Practise vehicle safety questions From \"Step 3: Driving lessons and practice\" on this page."
+  },
+  {
+   "p": "driving",
+   "k": "ask",
+   "q": "What does the first provisional licence cost?",
+   "want": [
+    "34"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 82,
+   "reply": "Apply for your first provisional driving licence £34 to £43 From \"Step 2: Get a provisional licence\" on this page."
+  },
+  {
+   "p": "driving",
+   "k": "ask",
+   "q": "What do I need before I book the theory test?",
+   "want": [
+    "provisional"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 73,
+   "reply": "You must pass your theory test before you can book your driving test. From \"Step 5: Book and manage your driving test\" on this page."
+  },
+  {
+   "p": "driving",
+   "k": "none",
+   "q": "How many people fail the driving test?",
+   "ok": true,
+   "by": "rules",
+   "ms": 71,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Services and information\", is: Disabled people"
+  },
+  {
+   "p": "driving",
+   "k": "none",
+   "q": "What does it cost to hire a car?",
+   "ok": true,
+   "by": "rules",
+   "ms": 74,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Rules for learning to drive\", is: the car is fitted with dual controls"
+  },
+  {
+   "p": "nps",
+   "k": "ask",
+   "q": "How much is a private vehicle?",
+   "want": [
+    "35"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 82,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Private Vehicle$35.00\", is: Private Vehicle$35.00"
+  },
+  {
+   "p": "nps",
+   "k": "ask",
+   "q": "Who gets a free or cheaper America the Beautiful pass?",
+   "want": [
+    "seniors"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 94,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"How to Get an America the Beautiful Pass\", is: How to Get an America the Beautiful Pass"
+  },
+  {
+   "p": "nps",
+   "k": "ask",
+   "q": "How much money do the fees bring in every year?",
+   "want": [
+    "12.1 million"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 78,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Standard Entrance Pass\", is: You are required to pay an entrance fee in order to access Yellowstone National Park. Under the Federal Lands Recreation Enhancement Act, many national parks are allowed to keep 80% of all fees collec…"
+  },
+  {
+   "p": "nps",
+   "k": "ask",
+   "q": "Is my friend in the car covered by my pass?",
+   "want": [
+    "passengers"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 95,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"For Vehicles\", is: If you enter the park in a motorized vehicle, your entrance pass covers both you and your passengers. Your passengers do not need a separate pass."
+  },
+  {
+   "p": "nps",
+   "k": "none",
+   "q": "What time does the gift shop close?",
+   "ok": true,
+   "by": "rules",
+   "ms": 100,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Vehicle Reservations Not Required to Enter Yellowstone\", is: Although an entrance pass is required to enter Yellowstone National Park, vehicle reservations are not needed. You are encouraged to purchase an entrance pass before arriving to save time, but you may…"
+  },
+  {
+   "p": "nps",
+   "k": "none",
+   "q": "How many bears live in the park?",
+   "ok": true,
+   "by": "rules",
+   "ms": 83,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Standard Entrance Pass\", is: You are required to pay an entrance fee in order to access Yellowstone National Park. Under the Federal Lands Recreation Enhancement Act, many national parks are allowed to keep 80% of all fees collec…"
+  },
+  {
+   "p": "python",
+   "k": "ask",
+   "q": "What comes after the bugfix phase?",
+   "want": [
+    "security"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 104,
+   "reply": "bugfix:: Once a version has been fully released, bug fixes and security fixes are accepted. New binaries are built and released roughly every two months. This phase is also called maintenance mode or stable release. From \"Status key\" on this page."
+  },
+  {
+   "p": "python",
+   "k": "ask",
+   "q": "Who managed Python 3.7?",
+   "want": [
+    "ned deily"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 88,
+   "reply": "3.7, Release manager: Ned Deily From \"Unsupported versions\" on this page."
+  },
+  {
+   "p": "python",
+   "k": "ask",
+   "q": "How long do security fixes last after a release?",
+   "want": [
+    "five years"
+   ],
+   "ok": false,
+   "by": "rules",
+   "ms": 93,
+   "reply": "security:: After two years (18 months for versions before 3.13), only security fixes are accepted and no more binaries are released. New source-only versions can be released as needed. From \"Status key\" on this page."
+  },
+  {
+   "p": "python",
+   "k": "none",
+   "q": "What does a Python certificate cost?",
+   "ok": true,
+   "by": "rules",
+   "ms": 91,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Status of Python versions¶\", is: Status of Python versions¶"
+  },
+  {
+   "p": "uluru",
+   "k": "ask",
+   "q": "What is the prominence of the rock?",
+   "want": [
+    "348"
+   ],
+   "ok": true,
+   "by": "rules",
+   "ms": 140,
+   "reply": "Prominence: 348 m (1,142 ft) From \"Uluru\" on this page."
+  },
+  {
+   "p": "uluru",
+   "k": "none",
+   "q": "How much is a guided tour?",
+   "ok": true,
+   "by": "rules",
+   "ms": 114,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Description\", is: Both Uluru and the nearby Kata Tjuta formation have great cultural significance for the local Aṉangu people, the traditional inhabitants of the area, who lead walking tours to inform visitors about th…"
+  }
+ ]
+}

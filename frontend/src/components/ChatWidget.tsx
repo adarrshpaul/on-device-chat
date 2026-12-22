@@ -31,7 +31,8 @@ import { EvalsStudio } from "./EvalsStudio";
 import { NavigationHub } from "./NavigationHub";
 import { WorkflowStudio } from "./WorkflowStudio";
 import { ProfilePanel } from "./ProfilePanel";
-import { SmartBanner } from "./SmartMode";
+import { ReaderOffer, SmartBanner } from "./SmartMode";
+import { loadReader, readerOn, setReaderActive } from "../lib/llm/pageReader";
 import { smartMode } from "../lib/smart/smartMode";
 import { pendingContinuation } from "../lib/webTask/planner";
 import { activateMemory, recordCurrentPage } from "../lib/webTask/recorder";
@@ -100,6 +101,9 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
   const [sitePersona, setSitePersona] = useState<SitePersona>(() => detectSitePersona());
   useEffect(() => { try { migrateLegacyConsent(); } catch { /* storage blocked */ } }, []);
   const [liquidState, setLiquidState] = useState<LiquidProgress>(() => liquidDecisionModel.getState());
+
+  // The page reader: load it again (from browser cache) when the user turned it on before, and read pages only while the chat is open.
+  useEffect(() => { setReaderActive(isOpen); if (isOpen && readerOn()) loadReader().catch(() => undefined); }, [isOpen]);
 
   // Track the on-device decision model; reload it (from browser cache) if the user enabled it before.
   useEffect(() => {
@@ -1066,6 +1070,7 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
                   </div>
                 )}
 
+                <ReaderOffer />
                 <div ref={messagesEndRef} />
                 {/* Sticky inside the message list, so it never covers the routines bar or the input row */}
                 {/* Standard Section 2.3: Floating "New message ↓" chip when user has scrolled up */}

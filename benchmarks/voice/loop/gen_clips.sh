@@ -10,3 +10,5 @@ How much does shipping cost
 Tell me about the return policy
 Summarize this page for me
 P
+# The spoken question of the "reader" part of run.mjs.
+say -v Daniel -o "$T/r.aiff" "how long do I have to send something back" && ffmpeg -loglevel error -y -i "$T/r.aiff" -ar 48000 -ac 1 clips/reader_1.wav </dev/null

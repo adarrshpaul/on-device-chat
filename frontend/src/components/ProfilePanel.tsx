@@ -8,6 +8,7 @@ import { activateMemory } from "../lib/webTask/recorder";
 import { disableLiquid, enableLiquid, liquidOn, webgpuAvailable } from "../lib/smart/liquidHelper";
 import { MODEL_REGISTRY, formatSize } from "../lib/modelRegistry";
 import { liquidDecisionModel } from "../lib/liquidDecisionModel";
+import { disableReader, enableReader, getReaderState, onReaderState, readerOn } from "../lib/llm/pageReader";
 import { semanticOn, semanticCount, wipeSemantic } from "../lib/memory/semanticRecall";
 import { grantModel, resetDecision } from "../lib/permissions";
 import { activeNaturalVoice, disableNaturalVoice, enableNaturalVoice, getNaturalVoiceState, naturalVoiceOn, naturalVoiceSupported, onNaturalVoiceState, type NaturalVoiceKind } from "../lib/tts/naturalVoice";
@@ -194,6 +195,7 @@ export const ProfilePanel: React.FC<Props> = ({ onRunRoutine }) => {
         <section className={card} aria-label="Your data">
           <h3 className="text-[13px] font-semibold text-white">Your data</h3>
           <SemanticRow btn={btn} profileId={active.id} />
+          <ReaderRow btn={btn} />
           <LiquidRow btn={btn} />
           <NaturalVoiceRow btn={btn} />
           <NaturalVoiceRow btn={btn} kind="kokoro" />
@@ -236,6 +238,24 @@ export const ProfilePanel: React.FC<Props> = ({ onRunRoutine }) => {
         </section>
       )}
       {msg && <p role="status" className="text-[12px] text-emerald-300">{msg}</p>}
+    </div>
+  );
+};
+
+/** On/off for the opt-in page reader (only on devices with WebGPU). */
+const ReaderRow: React.FC<{ btn: string }> = ({ btn }) => {
+  const [gpu, setGpu] = useState<boolean | null>(null);
+  const [st, setSt] = useState(getReaderState());
+  useEffect(() => { webgpuAvailable().then(setGpu); return onReaderState(setSt); }, []);
+  if (!gpu) return null;
+  const m = MODEL_REGISTRY["qwen35-reader"]; const on = readerOn();
+  const status = !on ? "Off" : st.status === "ready" ? (st.reading ? "On, reading this page" : "On, loaded") : st.status === "loading" ? `Downloading ${Math.round(st.progress * 100)}%` : st.status === "error" ? `Error: ${st.error}` : "On";
+  return (
+    <div data-testid="reader-row" className="flex flex-wrap items-center gap-2 text-[12.5px] text-gray-200">
+      <span>{m.name} page reader ({formatSize(m.sizeMB)}, this device's GPU): <b data-testid="reader-row-status">{status}</b></span>
+      {on
+        ? <button className={btn} onClick={() => { disableReader().catch(() => undefined); }}>Turn off</button>
+        : <button className={btn} onClick={() => { enableReader().catch(() => undefined); }}>Turn on</button>}
     </div>
   );
 };

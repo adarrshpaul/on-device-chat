@@ -15,11 +15,12 @@ await p.route("http://localhost:4999/**", r => { const u = new URL(r.request().u
   if (!f || !fs.existsSync(f)) return r.fulfill({ status: 404, body: "" });
   return r.fulfill({ contentType: f.endsWith(".js") ? "text/javascript" : f.endsWith(".css") ? "text/css" : f.endsWith(".wav") ? "audio/wav" : "application/octet-stream", body: fs.readFileSync(f) }); });
 if (process.env.MIC_WAV) await p.addInitScript(() => { window.__nativeMic = true; });
-await p.addInitScript(voice => {
+await p.addInitScript(([voice, reader]) => {
   if (!voice) localStorage.setItem("eo_natural_voice_off", "1"); else localStorage.removeItem("eo_natural_voice_off");
   if (voice === "kokoro") localStorage.setItem("eo_perm:model:kokoro-tts", JSON.stringify({ decision: "always", at: 1 })); else if (!sessionStorage.eoFirst) { localStorage.removeItem("eo_perm:model:kokoro-tts"); sessionStorage.eoFirst = "1"; }
   localStorage.setItem("eo_perm:voice:mode", JSON.stringify({ decision: "always", choice: "on-device", at: 1 }));
   for (const m of ["whisper-tiny", "whisper-base"]) localStorage.setItem("eo_perm:model:" + m, JSON.stringify({ decision: "always", at: 1 }));
+  if (reader) { localStorage.setItem("eo_perm:model:qwen35-reader", JSON.stringify({ decision: "always", at: 1 })); localStorage.setItem("eo_smart_debug", "1"); } else localStorage.removeItem("eo_perm:model:qwen35-reader");
   const T = window.__t = { events: [], ev(n, x) { this.events.push({ n, at: performance.now(), ...x }); } };
   new PerformanceObserver(l => l.getEntries().forEach(e => e.name.startsWith("voice:") && T.events.push({ n: e.name, at: e.startTime }))).observe({ type: "mark", buffered: true });
   let ac, dest; const init = () => { if (!ac) { ac = new AudioContext({ sampleRate: 48000 }); dest = ac.createMediaStreamDestination(); } return ac; };
@@ -39,7 +40,7 @@ await p.addInitScript(voice => {
   T.noise = (db) => { init(); const b = ac.createBuffer(1, 48000 * 2, 48000); const d = b.getChannelData(0); let y = 0; for (let i = 0; i < d.length; i++) { y = 0.9 * y + 0.1 * (Math.random() * 2 - 1); d[i] = y; }
     const rms = Math.sqrt(d.reduce((a, x) => a + x * x, 0) / d.length); const g = ac.createGain(); g.gain.value = 10 ** (db / 20) / rms; const s = ac.createBufferSource(); s.buffer = b; s.loop = true; s.connect(g).connect(dest); s.start(); T.stopNoise = () => s.stop(); };
   T.click = (db) => { init(); const b = ac.createBuffer(1, 2880, 48000); const d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * 10 ** (db / 20) * 1.73; const s = ac.createBufferSource(); s.buffer = b; s.connect(dest); s.start(); T.ev("click"); };
-}, process.env.VOICE || "");
+}, [process.env.VOICE || "", Boolean(process.env.READER)]);
 const widgetText = () => p.evaluate(() => { const h = document.querySelector("[data-g4-widget],#edge-operator-root"); return ((h?.shadowRoot || h)?.innerText || ""); });
 const events = () => p.evaluate(() => window.__t.events); const count = async (n) => (await events()).filter(e => e.n === n).length;
 const out0 = {}; async function start() { await p.goto("http://localhost:4999/"); await p.evaluate(() => { window.EdgeOperator.init({ defaultOpen: true }); window.EdgeOperator.open(); });
@@ -61,6 +62,11 @@ const lastBubble = async (n) => { const b = await bubbles(); return b.length > n
 if (part === "turns" || part === "quiet") for (const v of VOICES) for (let i = 1; i <= 6; i++) { const n = (await bubbles()).length;
   const r = await turn(`/clips/${v}_${i}.wav`, part === "quiet" ? -32 : -20, part === "quiet" ? 6000 : 15000); const heard = await lastBubble(n);
   out.rows.push({ v, i, ...r, wordsShown: r.rel["voice:words"] !== undefined && r.rel["voice:words"] < r.rel["voice:silence-gate"], heard, recall: heard ? recall(PHRASES[i - 1], heard) : 0 }); r.idle = await hush(); }
+// reader: six turns, then a spoken question that the rules cannot answer. READER=1 also loads the page reader (Qwen3.5-0.8B). GPU memory is the footprint of Chrome's GPU process.
+if (part === "reader") { const { execSync } = await import("node:child_process"); const gpu = () => { try { const pid = execSync(`pgrep -f -- "--type=gpu-process.*${path.basename(profile)}"`).toString().trim().split("\n")[0]; return execSync(`footprint -p ${pid} | grep -m1 -i footprint`).toString().trim().slice(0, 120); } catch (e) { return String(e).slice(0, 120); } };
+  out.gpuVoice = gpu(); if (process.env.READER) { const t0 = Date.now(); await p.waitForFunction(() => { const s = window.__eoReader?.(); return s && (s.status === "error" || (s.status === "ready" && s.read && !s.reading)); }, null, { timeout: 60000 }).catch(() => {}); out.reader = await p.evaluate(() => window.__eoReader?.()); out.readerWaitMs = Date.now() - t0; out.gpuAll = gpu(); }
+  for (let i = 1; i <= 6; i++) { const n = (await bubbles()).length; const r = await turn(`/clips/Aman_${i}.wav`); out.rows.push({ i, ...r, heard: await lastBubble(n) }); await hush(); }
+  const n = (await bubbles()).length; out.asked = { ...(await turn("/clips/reader_1.wav")), heard: await lastBubble(n), model: await p.evaluate(() => window.__eoReaderSaid) }; await hush(); out.text = (await widgetText()).slice(-500); out.gpuEnd = gpu(); }
 if (part === "barge") for (let i = 1; i <= 6; i++) { await turn("/clips/Samantha_5.wav"); await p.waitForTimeout(700); const n = (await bubbles()).length; const e0 = (await events()).length;
   const speaking = await p.evaluate(() => window.__t.speaking()); const clip = `/clips/Daniel_${i}.wav`; await p.evaluate(u => window.__t.play(u, -20), clip); await p.waitForTimeout(5000);
   const e = (await events()).slice(e0); const st = e.find(x => x.n === "clip-start").at, c = e.find(x => x.n === "tts-cancel"); const heard = await lastBubble(n);

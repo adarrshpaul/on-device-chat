@@ -1,0 +1,200 @@
+{
+ "part": "reader",
+ "startMs": 32646,
+ "rows": [
+  {
+   "i": 1,
+   "rel": {
+    "clip-start": -1097,
+    "voice:words": -50,
+    "clip-end": 0,
+    "voice:speech-end": 40,
+    "voice:silence-gate": 705,
+    "voice:transcribed": 705,
+    "voice:reply-ready": 753,
+    "voice:speak-called": 753,
+    "nat-start": 965,
+    "voice:audio-start": 965
+   },
+   "said": [],
+   "heard": "What is on this page?"
+  },
+  {
+   "i": 2,
+   "rel": {
+    "clip-start": -1269,
+    "voice:words": -200,
+    "clip-end": 0,
+    "voice:speech-end": 30,
+    "voice:silence-gate": 678,
+    "voice:transcribed": 678,
+    "voice:reply-ready": 720,
+    "voice:speak-called": 720,
+    "nat-start": 966,
+    "voice:audio-start": 966
+   },
+   "said": [],
+   "heard": "Go to the pricing section."
+  },
+  {
+   "i": 3,
+   "rel": {
+    "clip-start": -1425,
+    "voice:words": -301,
+    "clip-end": 0,
+    "voice:speech-end": 6,
+    "voice:silence-gate": 659,
+    "voice:transcribed": 659,
+    "voice:ack-requested": 668,
+    "nat-start": 1030,
+    "voice:ack-audio-start": 1030,
+    "voice:reply-ready": 2197,
+    "voice:speak-called": 2911,
+    "voice:audio-start": 3225
+   },
+   "said": [],
+   "heard": "Click the Compare Fliens button."
+  },
+  {
+   "i": 4,
+   "rel": {
+    "clip-start": -1287,
+    "voice:words": -255,
+    "clip-end": 0,
+    "voice:speech-end": 33,
+    "voice:silence-gate": 677,
+    "voice:transcribed": 677,
+    "voice:reply-ready": 695,
+    "voice:speak-called": 695,
+    "nat-start": 999,
+    "voice:audio-start": 999
+   },
+   "said": [],
+   "heard": "How much does shipping cost?"
+  },
+  {
+   "i": 5,
+   "rel": {
+    "clip-start": -1559,
+    "voice:words": -572,
+    "clip-end": 0,
+    "voice:speech-end": 5,
+    "voice:silence-gate": 664,
+    "voice:transcribed": 664,
+    "voice:reply-ready": 675,
+    "voice:speak-called": 675,
+    "nat-start": 1073,
+    "voice:audio-start": 1073
+   },
+   "said": [],
+   "heard": "Tell me about the return policy."
+  },
+  {
+   "i": 6,
+   "rel": {
+    "clip-start": -1398,
+    "voice:words": -325,
+    "clip-end": 0,
+    "voice:speech-end": 53,
+    "voice:silence-gate": 709,
+    "voice:transcribed": 709,
+    "voice:reply-ready": 729,
+    "voice:speak-called": 729,
+    "nat-start": 957,
+    "voice:audio-start": 957
+   },
+   "said": [],
+   "heard": "Samurai's This Page For Me"
+  }
+ ],
+ "gpuVoice": "Google Chrome Helper (Aperitif GPU) [76107]: 64-bit    Footprint: 2439 MB (16384 bytes per page)",
+ "reader": {
+  "status": "ready",
+  "progress": 1,
+  "reading": false,
+  "missed": false,
+  "read": true
+ },
+ "readerWaitMs": 3,
+ "gpuAll": "Google Chrome Helper (Aperitif GPU) [76107]: 64-bit    Footprint: 2439 MB (16384 bytes per page)",
+ "asked": {
+  "rel": {
+   "clip-start": -2501,
+   "voice:words": -1285,
+   "clip-end": 0,
+   "voice:speech-end": -264,
+   "voice:silence-gate": 392,
+   "voice:transcribed": 392,
+   "voice:reply-ready": 627,
+   "voice:speak-called": 627,
+   "nat-start": 1016,
+   "voice:audio-start": 1016
+  },
+  "said": [],
+  "heard": "How long do I have to send something back?",
+  "model": "You have thirty days to return the item."
+ },
+ "text": " evidence)\n\nI didn't catch that. You can ask me about this page, or tell me what to click or open.\n\nHow long do I have to send something back?\n\nYou have thirty days to return the item.\n\nYou can return an item in thirty days.\n\nWritten by Qwen3.5-0.8B on this device.\n\nRoutines on this page\n3\nAdd\nðŸ§­ Explore pricing & shipping\n4 steps\nExplore pricing & shipping\n4 steps\nExplore Plan shop\n4 steps\nlocalhost\nListening… speak naturally\nWhisper on this device\n•\nAuto-sends on silence\n•\nSay \"stop\" to exit",
+ "gpuEnd": "Google Chrome Helper (Aperitif GPU) [76107]: 64-bit    Footprint: 2548 MB (16384 bytes per page)",
+ "errs": [],
+ "nat": [
+  {
+   "ms": 753,
+   "after": null
+  },
+  {
+   "ms": 1769,
+   "after": 61
+  },
+  {
+   "ms": 1021,
+   "after": 64
+  },
+  {
+   "ms": 1345,
+   "after": 61
+  },
+  {
+   "ms": 1490,
+   "after": 60
+  },
+  {
+   "ms": 2645,
+   "after": 58
+  },
+  {
+   "ms": 990,
+   "after": 3101
+  },
+  {
+   "ms": 1885,
+   "after": 3318
+  },
+  {
+   "ms": 1455,
+   "after": 310
+  },
+  {
+   "ms": 1524,
+   "after": 3104
+  },
+  {
+   "ms": 2207,
+   "after": 3417
+  },
+  {
+   "ms": 989,
+   "after": 3205
+  },
+  {
+   "ms": 3294,
+   "after": 61
+  },
+  {
+   "ms": 2112,
+   "after": 4300
+  }
+ ],
+ "browserVoice": 0,
+ "note": null
+}
