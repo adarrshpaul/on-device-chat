@@ -1,0 +1,539 @@
+{
+ "today": "2026-12-22",
+ "cases": [
+  {
+   "id": "T1",
+   "turns": [
+    "Delhi to Mumbai on 15 January"
+   ],
+   "want": {
+    "frm": "DEL",
+    "to": "BOM",
+    "depart": "2027-01-15"
+   }
+  },
+  {
+   "id": "T2",
+   "turns": [
+    "find me a flight from Bangalore to Goa tomorrow"
+   ],
+   "want": {
+    "frm": "BLR",
+    "depart": "2026-12-23",
+    "toAny": [
+     "GOI",
+     "GOX"
+    ]
+   }
+  },
+  {
+   "id": "T3",
+   "turns": [
+    "I want to fly to Chennai from Hyderabad on the 3rd of February"
+   ],
+   "want": {
+    "frm": "HYD",
+    "to": "MAA",
+    "depart": "2027-02-03"
+   }
+  },
+  {
+   "id": "T4",
+   "turns": [
+    "flights from Kolkata to Pune this Friday"
+   ],
+   "want": {
+    "frm": "CCU",
+    "to": "PNQ",
+    "depart": "2026-12-25"
+   }
+  },
+  {
+   "id": "T5",
+   "turns": [
+    "book a flight Delhi to Bengaluru on Jan 9 for two adults and one child"
+   ],
+   "want": {
+    "frm": "DEL",
+    "to": "BLR",
+    "depart": "2027-01-09",
+    "adults": 2,
+    "children": 1
+   }
+  },
+  {
+   "id": "T6",
+   "turns": [
+    "cheapest non-stop flight from Mumbai to Jaipur on 28 December under 7000"
+   ],
+   "want": {
+    "frm": "BOM",
+    "to": "JAI",
+    "depart": "2026-12-28",
+    "maxPrice": 7000,
+    "stops": 0,
+    "rank": "price"
+   }
+  },
+  {
+   "id": "T7",
+   "turns": [
+    "Delhi to Dubai 20 January business class"
+   ],
+   "want": {
+    "frm": "DEL",
+    "to": "DXB",
+    "depart": "2027-01-20",
+    "cabin": "business"
+   }
+  },
+  {
+   "id": "T8",
+   "turns": [
+    "round trip from Mumbai to Delhi on 10 January returning 14 January"
+   ],
+   "want": {
+    "frm": "BOM",
+    "to": "DEL",
+    "depart": "2027-01-10",
+    "ret": "2027-01-14"
+   }
+  },
+  {
+   "id": "T9",
+   "turns": [
+    "fly from Ahmedabad to Kochi day after tomorrow"
+   ],
+   "want": {
+    "frm": "AMD",
+    "to": "COK",
+    "depart": "2026-12-24"
+   }
+  },
+  {
+   "id": "T10",
+   "turns": [
+    "flight from Lucknow to Delhi on 05/01/2027"
+   ],
+   "want": {
+    "frm": "LKO",
+    "to": "DEL",
+    "depart": "2027-01-05"
+   }
+  },
+  {
+   "id": "T11",
+   "turns": [
+    "fastest flight Bombay to Calcutta on New Year's Day"
+   ],
+   "want": {
+    "frm": "BOM",
+    "to": "CCU",
+    "depart": "2027-01-01",
+    "rank": "duration"
+   }
+  },
+  {
+   "id": "T12",
+   "turns": [
+    "um, can you get me a flight from new delhi to singapore on january 22nd please"
+   ],
+   "want": {
+    "frm": "DEL",
+    "to": "SIN",
+    "depart": "2027-01-22"
+   }
+  },
+  {
+   "id": "T13",
+   "turns": [
+    "flight to Srinagar from Delhi on 12 January after 9 am"
+   ],
+   "want": {
+    "frm": "DEL",
+    "to": "SXR",
+    "depart": "2027-01-12",
+    "after": 540
+   }
+  },
+  {
+   "id": "T14",
+   "turns": [
+    "Pune to Nagpur on the 30th"
+   ],
+   "want": {
+    "frm": "PNQ",
+    "to": "NAG",
+    "depart": "2026-12-30"
+   }
+  },
+  {
+   "id": "T15",
+   "turns": [
+    "Delhi to Mumbai on the 15th"
+   ],
+   "want": {
+    "frm": "DEL",
+    "to": "BOM",
+    "depart": "2027-01-15"
+   }
+  },
+  {
+   "id": "T16",
+   "turns": [
+    "fly DEL to LHR on 2 March 2027"
+   ],
+   "want": {
+    "frm": "DEL",
+    "to": "LHR",
+    "depart": "2027-03-02"
+   }
+  },
+  {
+   "id": "T17",
+   "turns": [
+    "flights from Guwahati to Kolkata in 5 days"
+   ],
+   "want": {
+    "frm": "GAU",
+    "to": "CCU",
+    "depart": "2026-12-27"
+   }
+  },
+  {
+   "id": "T18",
+   "turns": [
+    "I need to go from Hyderabad to Visakhapatnam on Sunday by flight"
+   ],
+   "want": {
+    "frm": "HYD",
+    "to": "VTZ",
+    "depart": "2026-12-27"
+   }
+  },
+  {
+   "id": "T19",
+   "turns": [
+    "Delhi to Patna 6 January, 3 passengers"
+   ],
+   "want": {
+    "frm": "DEL",
+    "to": "PAT",
+    "depart": "2027-01-06",
+    "adults": 3
+   }
+  },
+  {
+   "id": "T20",
+   "turns": [
+    "a flight from Chennai to Bangkok on 18 January for 2 adults, 1 child and 1 infant"
+   ],
+   "want": {
+    "frm": "MAA",
+    "to": "BKK",
+    "depart": "2027-01-18",
+    "adults": 2,
+    "children": 1,
+    "infants": 1
+   }
+  },
+  {
+   "id": "T21",
+   "turns": [
+    "find me a flight to Mumbai"
+   ],
+   "want": {
+    "to": "BOM",
+    "ask": "from"
+   }
+  },
+  {
+   "id": "T22",
+   "turns": [
+    "find me a flight to Mumbai",
+    "Delhi",
+    "15 January"
+   ],
+   "want": {
+    "frm": "DEL",
+    "to": "BOM",
+    "depart": "2027-01-15"
+   }
+  },
+  {
+   "id": "T23",
+   "turns": [
+    "flight from Pune to Delhi",
+    "next Monday"
+   ],
+   "want": {
+    "frm": "PNQ",
+    "to": "DEL",
+    "depart": "2026-12-28"
+   }
+  },
+  {
+   "id": "T24",
+   "turns": [
+    "book me a flight"
+   ],
+   "want": {
+    "ask": "from"
+   }
+  },
+  {
+   "id": "T25",
+   "turns": [
+    "book me a flight",
+    "from Kochi",
+    "to Chennai",
+    "the 4th of January"
+   ],
+   "want": {
+    "frm": "COK",
+    "to": "MAA",
+    "depart": "2027-01-04"
+   }
+  },
+  {
+   "id": "T26",
+   "turns": [
+    "Delhi to Goa flight",
+    "tomorrow, for two people"
+   ],
+   "want": {
+    "frm": "DEL",
+    "depart": "2026-12-23",
+    "adults": 2,
+    "toAny": [
+     "GOI",
+     "GOX"
+    ]
+   }
+  },
+  {
+   "id": "T27",
+   "turns": [
+    "Mumbai to Bangalore on 8 January",
+    "make it 9 January"
+   ],
+   "want": {
+    "frm": "BOM",
+    "to": "BLR",
+    "depart": "2027-01-09"
+   }
+  },
+  {
+   "id": "T28",
+   "turns": [
+    "Mumbai to Bangalore on 8 January",
+    "for two adults"
+   ],
+   "want": {
+    "frm": "BOM",
+    "to": "BLR",
+    "depart": "2027-01-08",
+    "adults": 2
+   }
+  },
+  {
+   "id": "T29",
+   "turns": [
+    "round trip Delhi to Mumbai on 10 January"
+   ],
+   "want": {
+    "frm": "DEL",
+    "to": "BOM",
+    "depart": "2027-01-10",
+    "ask": "return"
+   }
+  },
+  {
+   "id": "T30",
+   "turns": [
+    "flight from Delhi to Mumbai on 31 February"
+   ],
+   "want": {
+    "frm": "DEL",
+    "to": "BOM",
+    "ask": "depart"
+   }
+  },
+  {
+   "id": "T31",
+   "turns": [
+    "flight from Delhi to Delhi tomorrow"
+   ],
+   "want": {
+    "frm": "DEL",
+    "depart": "2026-12-23",
+    "ask": "to"
+   }
+  },
+  {
+   "id": "T32",
+   "turns": [
+    "flight from Delhi to Mumbai on 3 January 2025"
+   ],
+   "want": {
+    "frm": "DEL",
+    "to": "BOM",
+    "ask": "depart"
+   }
+  },
+  {
+   "id": "T33",
+   "turns": [
+    "flight from Delhi to Hogsmeade on 5 January"
+   ],
+   "want": {
+    "frm": "DEL",
+    "depart": "2027-01-05",
+    "ask": "to"
+   }
+  },
+  {
+   "id": "T34",
+   "turns": [
+    "round trip Delhi to Mumbai on 10 January returning 8 January"
+   ],
+   "want": {
+    "frm": "DEL",
+    "to": "BOM",
+    "depart": "2027-01-10",
+    "ask": "return"
+   }
+  },
+  {
+   "id": "T35",
+   "turns": [
+    "flight from Delhi to Mumbai next weekend"
+   ],
+   "want": {
+    "frm": "DEL",
+    "to": "BOM",
+    "ask": "depart"
+   }
+  },
+  {
+   "id": "T36",
+   "turns": [
+    "flight from Delhi to Mumbai on 5 January for 12 adults"
+   ],
+   "want": {
+    "frm": "DEL",
+    "to": "BOM",
+    "depart": "2027-01-05",
+    "ask": "adults"
+   }
+  },
+  {
+   "id": "T37",
+   "turns": [
+    "go to pricing"
+   ],
+   "want": {
+    "none": true
+   }
+  },
+  {
+   "id": "T38",
+   "turns": [
+    "what is on this page"
+   ],
+   "want": {
+    "none": true
+   }
+  },
+  {
+   "id": "T39",
+   "turns": [
+    "compare plans"
+   ],
+   "want": {
+    "none": true
+   }
+  },
+  {
+   "id": "T40",
+   "turns": [
+    "add the red shirt to cart"
+   ],
+   "want": {
+    "none": true
+   }
+  },
+  {
+   "id": "T41",
+   "turns": [
+    "how long is a flight from Delhi to Mumbai"
+   ],
+   "want": {
+    "none": true
+   }
+  },
+  {
+   "id": "T42",
+   "turns": [
+    "translate this page from Hindi to English"
+   ],
+   "want": {
+    "none": true
+   }
+  },
+  {
+   "id": "T43",
+   "turns": [
+    "scroll to the top"
+   ],
+   "want": {
+    "none": true
+   }
+  },
+  {
+   "id": "T44",
+   "turns": [
+    "what is the cheapest flight"
+   ],
+   "want": {
+    "none": true
+   }
+  },
+  {
+   "id": "T45",
+   "turns": [
+    "go from the pricing section to contact"
+   ],
+   "want": {
+    "none": true
+   }
+  },
+  {
+   "id": "T46",
+   "turns": [
+    "who invented the airplane"
+   ],
+   "want": {
+    "none": true
+   }
+  },
+  {
+   "id": "T47",
+   "turns": [
+    "send a message to Paris"
+   ],
+   "want": {
+    "none": true
+   }
+  },
+  {
+   "id": "T48",
+   "turns": [
+    "summarize this page"
+   ],
+   "want": {
+    "none": true
+   }
+  }
+ ]
+}

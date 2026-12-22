@@ -1,0 +1,168 @@
+{
+ "today": "2026-12-22",
+ "cases": [
+  {
+   "id": "L1",
+   "turns": [
+    "Hyderabad to Chennai on 19 January",
+    "Book the cheapest one",
+    "yes"
+   ],
+   "want": {
+    "codes": [
+     "HYD",
+     "MAA"
+    ],
+    "date": "19 Jan",
+    "end": "review"
+   }
+  },
+  {
+   "id": "L2",
+   "turns": [
+    "cheapest non-stop flight from Kolkata to Delhi on 27 January",
+    "Book the first one",
+    "yes"
+   ],
+   "want": {
+    "codes": [
+     "CCU",
+     "DEL"
+    ],
+    "date": "27 Jan",
+    "end": "review",
+    "stops": 0
+   }
+  },
+  {
+   "id": "L3",
+   "turns": [
+    "find me a flight to Pune",
+    "from Bangalore",
+    "21 January",
+    "Book the fastest one",
+    "yes"
+   ],
+   "want": {
+    "codes": [
+     "BLR",
+     "PNQ"
+    ],
+    "date": "21 Jan",
+    "end": "review"
+   }
+  },
+  {
+   "id": "L4",
+   "turns": [
+    "flight from Ahmedabad to Mumbai on 2 February after 6 pm",
+    "Book the cheapest one",
+    "yes"
+   ],
+   "want": {
+    "codes": [
+     "AMD",
+     "BOM"
+    ],
+    "date": "2 Feb",
+    "end": "review",
+    "after": 1080
+   }
+  },
+  {
+   "id": "L5",
+   "turns": [
+    "Delhi to Jaipur on 14 January for two adults",
+    "Book the cheapest one",
+    "yes"
+   ],
+   "want": {
+    "codes": [
+     "DEL",
+     "JAI"
+    ],
+    "date": "14 Jan",
+    "end": "review",
+    "adults": 2
+   }
+  },
+  {
+   "id": "L6",
+   "turns": [
+    "flight from Mumbai to Lucknow on 23 January under 9000",
+    "Book the cheapest one",
+    "no"
+   ],
+   "want": {
+    "codes": [
+     "BOM",
+     "LKO"
+    ],
+    "date": "23 Jan",
+    "end": "results",
+    "maxPrice": 9000
+   }
+  },
+  {
+   "id": "L7",
+   "turns": [
+    "Chennai to Kochi on 30 January",
+    "make it 31 January"
+   ],
+   "want": {
+    "codes": [
+     "MAA",
+     "COK"
+    ],
+    "date": "31 Jan",
+    "end": "results"
+   }
+  },
+  {
+   "id": "L8",
+   "turns": [
+    "Delhi to Dubai on 11 February",
+    "Book the fastest one",
+    "yes"
+   ],
+   "want": {
+    "codes": [
+     "DEL",
+     "DXB"
+    ],
+    "date": "11 Feb",
+    "end": "review"
+   }
+  },
+  {
+   "id": "L9",
+   "turns": [
+    "flight from Delhi to Mumbai on 31 February",
+    "26 February"
+   ],
+   "want": {
+    "codes": [
+     "DEL",
+     "BOM"
+    ],
+    "date": "26 Feb",
+    "end": "results"
+   }
+  },
+  {
+   "id": "L10",
+   "turns": [
+    "round trip from Mumbai to Delhi on 5 February returning 9 February"
+   ],
+   "want": {
+    "codes": [
+     "BOM",
+     "DEL"
+    ],
+    "date": "5 Feb",
+    "end": "results",
+    "ret": "9 Feb"
+   }
+  }
+ ]
+}
