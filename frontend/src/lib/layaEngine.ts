@@ -303,8 +303,7 @@ export class LayaDecisionEngine {
         selectedOption: "Tool: final (Direct Q&A)",
         confidence: 0.95,
         margin: 0.8,
-        latencyMs: 2,
-        engineUsed: "Laya Calibrated Gate (<5ms)",
+        engineUsed: "Laya rule gate (no model)",
         distribution: [
           { label: "Tool: final", score: 0.95, isWinner: true },
           { label: "Tool: search", score: 0.22, isWinner: false },
@@ -369,7 +368,7 @@ export class LayaDecisionEngine {
       selectedOption: `Tool: ${action?.choice || "final"}`,
       confidence: action?.confidence || 0.85,
       latencyMs: res.latencyMs,
-      engineUsed: res.engineUsed === "laya-wasm-q8" ? "Laya WASM Q8" : "Laya Calibrated Gate (<10ms)",
+      engineUsed: res.engineUsed === "laya-wasm-q8" ? "Laya WASM Q8" : "Laya rule gate (no model)",
       distribution: alternatives.slice(0, 5),
     };
 
@@ -496,7 +495,7 @@ export class LayaDecisionEngine {
       margin,
       primitive: "choice",
       latencyMs: res.latencyMs,
-      engineUsed: res.engineUsed === "laya-wasm-q8" ? "Laya WASM Q8" : "Laya Calibrated Gate (<10ms)",
+      engineUsed: res.engineUsed === "laya-wasm-q8" ? "Laya WASM Q8" : "Laya rule gate (no model)",
       distribution: alternatives.slice(0, 5),
       needsClarification,
       measured,
@@ -559,7 +558,7 @@ export class LayaDecisionEngine {
       margin,
       primitive: "choice",
       latencyMs: res.latencyMs,
-      engineUsed: res.engineUsed === "laya-wasm-q8" ? "Laya WASM Q8" : "Laya Calibrated Gate (<10ms)",
+      engineUsed: res.engineUsed === "laya-wasm-q8" ? "Laya WASM Q8" : "Laya rule gate (no model)",
       distribution: alternatives.slice(0, 5),
       needsClarification: margin < 0.15 || (ans?.confidence || 0) < 0.65,
       explanation: `Selected '${winner}' from ${Object.keys(criteria).length} options with calibrated margin +${margin}.`,
@@ -607,7 +606,7 @@ export class LayaDecisionEngine {
       confidence: conf,
       primitive: "noul",
       latencyMs: res.latencyMs,
-      engineUsed: res.engineUsed === "laya-wasm-q8" ? "Laya WASM Q8" : "Laya Calibrated Gate (<10ms)",
+      engineUsed: res.engineUsed === "laya-wasm-q8" ? "Laya WASM Q8" : "Laya rule gate (no model)",
       distribution: [
         { label: "Supported (True)", score: prob, isWinner: value },
         { label: "Contradicted (False)", score: Math.round((1 - prob) * 1000) / 1000, isWinner: !value },

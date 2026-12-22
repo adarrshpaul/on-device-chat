@@ -6,7 +6,7 @@ layer: current
 valid_from: 2026-12-22
 valid_to: null
 author: claude-code
-trust: read from source on claude/natural-voice-flow (widget c10de04bc446). Numbers come from the RESULTS.md files.
+trust: read from source on claude/natural-voice-flow (live widget c10de04bc446). Numbers come from the RESULTS.md files.
 ---
 
 # Architecture of on-device-chat (live widget)
@@ -42,9 +42,12 @@ Rules act. Models only suggest. Each planner step is checked on the page.
 - The loop stops after 3 failures in a row, or after repeated calls with no effect.
 - A message with no action verb cannot cause a click. The agent asks first.
 
-## Problems found in this review (not fixed)
-1. `escalationManager.ts` sets fixed `latencyMs` values (4, 8, 15, 16, 18). `DecisionCard.tsx` line 167 shows them as time. This breaks global rule 7.
-2. `VegaGuideOverlay` is on by default. When the user seems stuck, `vegaEdgeBridge.ts` sends a UI snapshot (route, hovered element, cursor position, recent routes) to `/api/vega/route` on the host site.
-   It goes to the site's own server, not to a third party. It has no consent step.
-3. The harness creates its plans with `autoApprove` true. So the plan approval gate does not run for them.
-4. The "Vega" and "Laya" names suggest models. The default Vega path is a keyword scorer.
+## Problems found in this review
+1. FIXED 2026-12-22 (not deployed). Ten decision cards had fixed `latencyMs` values, and the Gemini Nano card had one. Now a card shows a time only when the code measured it.
+   The "(<5ms)" and "(<10ms)" engine labels and the "0 tokens" text on the card are gone.
+2. FIXED 2026-12-22 (not deployed). The guide sent a UI snapshot (route, hovered element, cursor position, recent routes) to `/api/vega/route` on the host site by default.
+   Now it has no endpoint, sends nothing and does not track the pointer. A site owner can opt in with `vegaEdgeBridge.setEndpoint(url)`. Air-gap mode blocks it.
+   Chromium run, same page: the old widget sent 3 requests, the new widget sent 0.
+3. OPEN. The harness creates its plans with `autoApprove` true. So the plan approval gate does not run for them.
+4. OPEN. The "Vega" and "Laya" names suggest models. The default Vega path is a keyword scorer.
+5. OPEN. `README.md` says "Vega Reflex (<5ms)". No browser benchmark supports this number.

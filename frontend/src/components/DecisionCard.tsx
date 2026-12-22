@@ -164,7 +164,7 @@ export const DecisionCard: React.FC<DecisionCardProps> = ({
                     <span>Selected Action</span>
                     {decision.latencyMs !== undefined && (
                       <span className="text-gray-500 lowercase font-normal">
-                        {decision.latencyMs}ms · 0 tokens
+                        {decision.latencyMs}ms
                       </span>
                     )}
                   </div>

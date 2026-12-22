@@ -7,6 +7,8 @@
  * 3. VegaEdgeBridge zero-token step resolution and micro-tuned F1 policy gates (0.65 / 0.85).
  * 4. Rule §7 Architectural Honesty: Offline fallback produces "local-reflex-fallback" without deceptive claims.
  * 5. Mock edge endpoint round-trip verification.
+ * 6. Privacy: no snapshot is sent unless the site sets an endpoint; air-gap mode blocks it even then.
+ * 7. No source file reports a fixed latency number as if it was measured.
  */
 
 import assert from 'node:assert/strict';
@@ -197,6 +199,59 @@ async function runTests() {
     assert.equal(directive.model, 'local-reflex-fallback', 'Offline fallback must be honestly labeled');
     assert.equal(directive.action, 'SHOW_STEP', 'Local reflex should still provide guidance for dwell');
     assert.equal(directive.target_element, '#btn-add-headphones');
+  });
+
+  // --- Privacy: nothing leaves the page by default ---
+  const stuck = {
+    current_route: '/products', completed_steps: [],
+    dom_focus: { element_id: 'btn-x', selector: '#btn-x', tag_name: 'button', hover_duration_ms: 1500, cursor_position_xy: [3, 4] },
+    user_action_pattern: 'hovering_without_clicking', recent_routes: ['/products'], timestamp: Date.now()
+  };
+  async function countFetches(fn) {
+    const real = globalThis.fetch; const calls = [];
+    globalThis.fetch = async (url, init) => { calls.push({ url: String(url), body: init?.body }); return { ok: true, json: async () => ({ best_action: 'trigger_tooltip_click_chart', confidence: 0.9, model: 'vega-08b-public-intents' }) }; };
+    try { await fn(); } finally { globalThis.fetch = real; }
+    return calls;
+  }
+
+  await testAsync('Privacy: default bridge sends nothing when the user looks stuck', async () => {
+    let d;
+    const bridge = new VegaEdgeBridge();
+    assert.equal(bridge.getEndpoint(), null);
+    const calls = await countFetches(async () => { d = await bridge.evaluateSnapshot(stuck); });
+    assert.equal(calls.length, 0, `sent ${calls.length} request(s)`);
+    assert.equal(d.model, 'local-reflex-fallback');
+  });
+
+  await testAsync('Privacy: sends only after setEndpoint, and stops after setEndpoint(null)', async () => {
+    const bridge = new VegaEdgeBridge();
+    const calls = await countFetches(async () => {
+      bridge.setEndpoint('/api/vega/route'); await bridge.evaluateSnapshot(stuck);
+      bridge.setEndpoint(null); await bridge.evaluateSnapshot(stuck);
+    });
+    assert.deepEqual(calls.map((c) => c.url), ['/api/vega/route']);
+  });
+
+  await testAsync('Privacy: air-gap mode blocks sending even with an endpoint', async () => {
+    const had = 'window' in globalThis; const prev = globalThis.window;
+    globalThis.window = { ...(prev || {}), EO_AIRGAP: true };
+    try {
+      const calls = await countFetches(() => new VegaEdgeBridge('/api/vega/route').evaluateSnapshot(stuck));
+      assert.equal(calls.length, 0);
+    } finally { if (had) globalThis.window = prev; else delete globalThis.window; }
+  });
+
+  await testAsync('Honesty: no fixed latency numbers or speed claims in engine labels', async () => {
+    const fs = await import('node:fs'); const path = await import('node:path'); const { fileURLToPath } = await import('node:url');
+    const src = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src');
+    const bad = [];
+    for (const f of fs.readdirSync(src, { recursive: true })) {
+      if (!/\.tsx?$/.test(f)) continue;
+      fs.readFileSync(path.join(src, f), 'utf8').split('\n').forEach((l, i) => {
+        if (/latencyMs:\s*\d/.test(l) || /engineUsed:.*<\s*\d+\s*ms/.test(l)) bad.push(`${f}:${i + 1} ${l.trim()}`);
+      });
+    }
+    assert.deepEqual(bad, []);
   });
 
   // --- TEST 7: Python Edge Service Standalone Test ---

@@ -2,8 +2,10 @@
  * Vega Edge Decision Bridge
  * 
  * Bridges client telemetry snapshots to the Vega System One Zero-Token Step Classifier:
- * - Submits compact telemetry JSON to the Edge / Container endpoint running
- *   'nandakishorm/vega-08b-public-intents'.
+ * - Local only by default: there is no endpoint, so no snapshot leaves the page.
+ * - A site owner can opt in with `vegaEdgeBridge.setEndpoint(url)`. Then snapshots (route, hovered element, cursor
+ *   position, recent routes) go to that endpoint, which runs 'nandakishorm/vega-08b-public-intents'.
+ *   Air-gap mode blocks this even when an endpoint is set.
  * - Applies micro-tuned F1 safety policy thresholds:
  *     * confidence > 0.65 for contextual tooltip cues
  *     * confidence > 0.85 for interactive macro walkthrough escalation
@@ -12,6 +14,7 @@
  */
 
 import { UIContextSnapshot, telemetryTracker } from "./telemetryTracker";
+import { isAirgap } from "./permissions";
 
 export interface VegaGuideDirective {
   action: "SHOW_STEP" | "START_FLOW" | "WAIT";
@@ -27,7 +30,10 @@ export interface VegaGuideDirective {
 export type DirectiveListener = (directive: VegaGuideDirective) => void;
 
 export class VegaEdgeBridge {
-  private endpointUrl: string = "/api/vega/route";
+  /** null = local only: nothing is sent. */
+  private endpointUrl: string | null = null;
+  /** The guide overlay is mounted and waits for an endpoint. */
+  private overlayWaiting: boolean = false;
   private isConnected: boolean = false;
   private lastDirective: VegaGuideDirective = {
     action: "WAIT",
@@ -44,11 +50,30 @@ export class VegaEdgeBridge {
     }
   }
 
-  public setEndpoint(url: string): void {
-    this.endpointUrl = url;
+  /** Opt in to a remote guide model, or pass null to go back to local only. */
+  public setEndpoint(url: string | null): void {
+    this.endpointUrl = url || null;
+    if (!this.endpointUrl) this.isConnected = false;
+    if (this.overlayWaiting) {
+      if (this.endpointUrl) this.start();
+      else this.stop();
+    }
   }
 
-  public getEndpoint(): string {
+  /**
+   * For the guide overlay. It shows only remote-model hints, so without an endpoint there is nothing to show and
+   * the pointer is not tracked. Tracking starts if the site sets an endpoint later. Returns a cleanup function.
+   */
+  public startForOverlay(): () => void {
+    this.overlayWaiting = true;
+    if (this.endpointUrl) this.start();
+    return () => {
+      this.overlayWaiting = false;
+      this.stop();
+    };
+  }
+
+  public getEndpoint(): string | null {
     return this.endpointUrl;
   }
 
@@ -88,6 +113,7 @@ export class VegaEdgeBridge {
     if (this.unsubscribeTelemetry) {
       this.unsubscribeTelemetry();
       this.unsubscribeTelemetry = null;
+      telemetryTracker.stop();
     }
   }
 
@@ -107,8 +133,17 @@ export class VegaEdgeBridge {
       return idleDirective;
     }
 
-    this.inFlightRequest = true;
     const candidateLabels = this.resolveCandidateLabels(snapshot);
+
+    // Local only (default) or air-gap mode: nothing is sent.
+    if (!this.endpointUrl || isAirgap()) {
+      this.isConnected = false;
+      const localDirective = this.evaluateLocalFallbackPolicy(snapshot, candidateLabels);
+      this.dispatchDirective(localDirective);
+      return localDirective;
+    }
+
+    this.inFlightRequest = true;
 
     try {
       // 1. Attempt edge inference call with 120ms timeout budget

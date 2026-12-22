@@ -508,7 +508,6 @@ export class EscalationManager {
         confidence: 1.0,
         margin: 1.0,
         primitive: "choice",
-        latencyMs: 18,
         engineUsed: "Site Tour Engine (DOM Grounded)",
         distribution: [
           { label: "Autonomous Guided Tour", score: 1.0, isWinner: true },
@@ -852,7 +851,6 @@ export class EscalationManager {
             confidence: 1.0,
             margin: 1.0,
             primitive: "choice",
-            latencyMs: 4,
             engineUsed: "OpenUI DIL Engine (Live DOM)",
             distribution: [
               { label: `Formulate ${targetForm.title}`, score: 1.0, isWinner: true },
@@ -957,7 +955,6 @@ export class EscalationManager {
           confidence: 1.0,
           margin: 1.0,
           primitive: "choice",
-          latencyMs: 8,
           engineUsed: "DOM Motor Action (0 Tokens)",
           distribution: [
             { label: navCheck.sectionName, score: 1.0, isWinner: true },
@@ -1039,8 +1036,7 @@ export class EscalationManager {
           title: "Engram Associative Recall",
           selectedOption: `Reactivate: ${recallResult.matchedNode.title}`,
           confidence: Math.round(recallResult.confidence * 100) / 100,
-          latencyMs: 15,
-          engineUsed: "Engram Memory Fabric (<10ms)",
+          engineUsed: "Engram Memory Fabric",
           distribution: [
             { label: recallResult.matchedNode.title, score: recallResult.confidence, isWinner: true },
             { label: "Generic Site Navigation", score: 0.28, isWinner: false },
@@ -1126,8 +1122,7 @@ export class EscalationManager {
         confidence: 0.98,
         margin: 0.10,
         primitive: "choice",
-        latencyMs: 15,
-        engineUsed: "Laya System 1 Intent Router (<10ms)",
+        engineUsed: "Intent rules (no model)",
         distribution: alternatives.slice(0, 4),
         needsClarification: true, // Enables direct clickable steering pills!
         explanation: "Discovered active interactive capabilities and page anchors. Tap an option to steer the operator immediately.",
@@ -1188,7 +1183,9 @@ export class EscalationManager {
     // Tier 0: Gemini Nano
     if (this.currentTier === ModelTier.TIER_0_GEMINI_NANO && this.nanoEngine) {
       try {
+        const nanoStart = performance.now();
         const nanoRes = await this.nanoEngine.promptRaw(rawPrompt);
+        const nanoMs = Math.round(performance.now() - nanoStart);
         const isAction = isActionIntent(cleanQuery);
         this.lastDecisionTrace = {
           type: "model_decision",
@@ -1196,7 +1193,7 @@ export class EscalationManager {
           selectedOption: isAction ? `Action: ${cleanQuery.slice(0, 30)}` : "Direct Response",
           confidence: 1.0,
           margin: 1.0,
-          latencyMs: 16,
+          latencyMs: nanoMs,
           engineUsed: "Gemini Nano (0 MB On-Device)",
           distribution: [
             { label: cleanQuery.slice(0, 30), score: 1.0, isWinner: true },
@@ -1368,7 +1365,6 @@ export class EscalationManager {
               confidence: 1.0,
               margin: 1.0,
               primitive: "choice",
-              latencyMs: 4,
               engineUsed: "OpenUI DIL Engine (Live DOM)",
               distribution: [
                 { label: `Formulate ${targetForm.title}`, score: 1.0, isWinner: true },
@@ -1554,7 +1550,6 @@ export class EscalationManager {
               confidence: 1.0,
               margin: 1.0,
               primitive: "choice",
-              latencyMs: 4,
               engineUsed: "OpenUI DIL Engine (Live DOM)",
               distribution: [
                 { label: `Formulate ${targetForm.title}`, score: 1.0, isWinner: true },
@@ -1579,7 +1574,6 @@ export class EscalationManager {
           confidence: 1.0,
           margin: 1.0,
           primitive: "choice",
-          latencyMs: 8,
           engineUsed: "Vega Keyword Heuristic Router",
           distribution: [
             { label: "Direct Q&A (Grounded)", score: 1.0, isWinner: true },

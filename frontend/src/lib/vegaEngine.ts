@@ -556,8 +556,7 @@ export class VegaDecisionEngine {
         confidence: 0.96,
         margin: 0.85,
         primitive: "choice",
-        latencyMs: 3,
-        engineUsed: "Vega Physics System 1 (<5ms)",
+        engineUsed: "Vega Keyword Heuristic Router",
         distribution: [
           { label: "Tool: final", score: 0.96, isWinner: true },
           { label: "Tool: search", score: 0.20, isWinner: false },

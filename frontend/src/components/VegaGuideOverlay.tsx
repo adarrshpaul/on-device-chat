@@ -42,11 +42,11 @@ export const VegaGuideOverlay: React.FC<VegaGuideOverlayProps> = ({
       return;
     }
 
-    // Start edge bridge listener
-    vegaEdgeBridge.start();
+    // Tracks the pointer only when the site has set a guide endpoint (none by default)
+    const stopBridge = vegaEdgeBridge.startForOverlay();
 
     const unsubscribe = vegaEdgeBridge.onDirective((directive) => {
-      // No guide model is reachable (e.g. /api/vega/route is absent on static hosting): show nothing
+      // No guide model is reachable (no endpoint set, or it did not answer): show nothing
       // rather than keyword-generated "Next Action" hints presented as a model's guidance.
       if (directive.action === "WAIT" || directive.model === "local-reflex-fallback") {
         setActiveDirective(null);
@@ -68,6 +68,7 @@ export const VegaGuideOverlay: React.FC<VegaGuideOverlayProps> = ({
 
     return () => {
       unsubscribe();
+      stopBridge();
       clearHighlight();
     };
   }, [enabled]);

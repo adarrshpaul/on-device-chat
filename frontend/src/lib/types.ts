@@ -561,6 +561,7 @@ export interface DecisionTrace {
   calibrated?: boolean;
   /** What the code measured or did, in plain words. */
   measured?: MeasuredFact[];
+  /** Measured with performance.now(). Leave it out when nothing was measured; never write a fixed number. */
   latencyMs?: number;
   engineUsed?: string;
   distribution?: DecisionAlternative[];
