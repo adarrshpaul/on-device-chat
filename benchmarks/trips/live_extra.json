@@ -1,0 +1,50 @@
+{
+ "cases": [
+  {
+   "id": "X1",
+   "turns": [
+    "Delhi to Dubai on 11 February",
+    "Book the fastest one",
+    "yes"
+   ],
+   "want": {
+    "codes": [
+     "DEL",
+     "DXB"
+    ],
+    "date": "11 Feb",
+    "end": "review"
+   }
+  },
+  {
+   "id": "X2",
+   "turns": [
+    "flight from Ahmedabad to Delhi on 4 February before 9 am",
+    "Book the first one",
+    "yes"
+   ],
+   "want": {
+    "codes": [
+     "AMD",
+     "DEL"
+    ],
+    "date": "4 Feb",
+    "end": "review"
+   }
+  },
+  {
+   "id": "X3",
+   "turns": [
+    "London to New York on 16 February"
+   ],
+   "want": {
+    "codes": [
+     "LHR",
+     "JFK"
+    ],
+    "date": "16 Feb",
+    "end": "results"
+   }
+  }
+ ]
+}

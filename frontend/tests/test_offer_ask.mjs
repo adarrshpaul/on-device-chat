@@ -1,5 +1,5 @@
 // Questions about a results list (src/lib/webTask/offerAsk.ts). Usage: node --experimental-strip-types tests/test_offer_ask.mjs
-import assert from "node:assert/strict"; import test from "node:test"; import { parseOfferAsk as P, pickOffers, offerLine } from "../src/lib/webTask/offerAsk.ts";
+import assert from "node:assert/strict"; import test from "node:test"; import { parseOfferAsk as P, pickOffers, offerLine, timesIn } from "../src/lib/webTask/offerAsk.ts";
 const f = (title, price, minutes, stops, depart, rating = null) => ({ title, price, priceText: `₹${price}`, minutes, stops, depart, arrive: depart + minutes, rating, text: title.toLowerCase() });
 const R = [f("Akasa Air", 6406, 140, 0, 430), f("Air India", 6838, 130, 0, 1080), f("IndiGo", 6000, 400, 1, 600), f("Air India Late", 7200, 135, 0, 1260)];
 const pick = (t) => pickOffers(P(t), t, R).rows.map((r) => r.title);
@@ -10,6 +10,7 @@ test("compare and places", () => { assert.equal(pick("Compare the first three fl
 test("a fact that no row shows is reported", () => { const p = pickOffers(P("which is the best rated"), "which is the best rated", R); assert.equal(p.missing, "ratings"); assert.equal(p.rows.length, 0); });
 test("other requests stay with the other rules", () => { for (const t of ["go to pricing", "compare plans", "click the compare plans button", "sort by cheapest", "open the first section of the docs please now", "what is on this page", "book a demo", "how much does shipping cost", "what is the first step"]) { const a = P(t); assert.ok(!a || t.startsWith("open the first"), t); } });
 test("line", () => assert.equal(offerLine(R[0]), "Akasa Air, 07:10 to 09:30, 2h 20m, non-stop, ₹6406"));
+test("times beside airport codes", () => { assert.deepEqual(timesIn("18:30\nAMD\n19:50\nBOM"), [1110, 1190]); assert.deepEqual(timesIn("6:05 PM - 9:20 p.m."), [1085, 1280]); assert.deepEqual(timesIn("12:10am 12:40 PM"), [10, 760]); assert.deepEqual(timesIn("7:15\nAMS 21:05 PMI"), [435, 1265]); });
 import fs from "node:fs";
 test("prices with and without group marks", () => {
   // priceOf lives in a DOM module, so take the function text from the source.

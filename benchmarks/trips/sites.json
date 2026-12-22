@@ -1,0 +1,9 @@
+{"cases":[
+{"id":"P1","site":"plain","turns":["New York to Los Angeles on 20 January"],"sent":{"from":"JFK","to":"LAX","date":"2027-01-20","adults":1}},
+{"id":"P2","site":"plain","turns":["fly from Boston to Miami on February 3rd for two adults","book the cheapest one","yes"],"sent":{"from":"BOS","to":"MIA","date":"2027-02-03","adults":2},"review":["$196","insurance"]},
+{"id":"C1","site":"combo","turns":["flight from London to Edinburgh on 14 January"],"sent":{"from":"LHR","to":"EDI","date":"2027-01-14","adults":1}},
+{"id":"C2","site":"combo","turns":["find me a flight to Barcelona","Manchester","22 January for 3 people","book the fastest one","yes"],"sent":{"from":"MAN","to":"BCN","date":"2027-01-22","adults":3},"review":["£561","insurance"]},
+{"id":"T1","site":"tiles","turns":["Delhi to Mumbai on 15 January"],"sent":{"from":"DEL","to":"BOM","date":"2027-01-15","adults":1}},
+{"id":"T2","site":"tiles","turns":["cheapest non-stop flight from Bangalore to Delhi on 9 March for two adults","book the first one","yes"],"sent":{"from":"BLR","to":"DEL","date":"2027-03-09","adults":2},"review":["₹242","insurance"]},
+{"id":"T3","site":"tiles","turns":["Delhi to Jaipur on 15 January"],"notSent":true}
+]}

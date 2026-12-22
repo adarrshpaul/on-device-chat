@@ -36,6 +36,7 @@ import { socialKind, socialReply } from "../lib/speechNormalize.ts";
 import type { MicIssue } from "../lib/micPermission";
 import type { Gemma4Config } from "../main";
 import { answerFromOffers, isAboutOffers, takeOffer } from "../lib/webTask/offers";
+import { checkReview, choseFlight, handleTrip, resumeTrip } from "../lib/trip/tripRun";
 import { openOffer, runWebTask, runGuess, takeGuess, guessFromSentence, pendingContinuation, shouldTake, planWithModel, type Continuation } from "../lib/webTask/planner";
 import { parseStep, type Intent } from "../lib/webTask/intents";
 import { closestLabel, didYouMean } from "../lib/closestLabel";
@@ -427,6 +428,17 @@ export function useChat(config: Gemma4Config) {
     if (plannerCont) setTimeout(() => runPlannerGoal(plannerCont.goal, plannerCont), 300);
     else setTimeout(() => { recordCurrentPage().catch(() => undefined); }, 1200);
 
+    // A trip that opened this page: read the results, or check the review page.
+    const tripId = `trip_${Date.now()}`; let tripShown = false;
+    const showTrip = (text: string) => {
+      const first = !tripShown; tripShown = true;
+      setMessages((prev) => (first ? [...prev, { id: tripId, role: "assistant" as const, content: text }] : prev.map((m) => (m.id === tripId ? { ...m, content: text } : m))));
+    };
+    resumeTrip(() => { window.dispatchEvent(new CustomEvent("eo:open", { detail: {} })); setIsLoading(true); }, showTrip)
+      .then((text) => { if (text) showTrip(text); })
+      .catch(() => { if (tripShown) showTrip("I could not finish reading this page."); })
+      .finally(() => { if (tripShown) setIsLoading(false); });
+
     // Check for pending in-flight task from previous page navigation
     const pendingTask = NavPersistenceManager.getPendingTask();
     if (pendingTask) {
@@ -785,11 +797,35 @@ export function useChat(config: Gemma4Config) {
         const answer = parseSpokenAnswer(content);
         if (answer === "yes" || answer === "no") {
           const id = `asst_${Date.now()}`;
-          setMessages((prev) => [...prev, { id: `user_${Date.now()}`, role: "user" as const, content }, { id, role: "assistant" as const, content: "" }]);
-          const reply = answer === "yes" ? (await openOffer(chosen.offer)).note : "Okay, I won't open it.";
+          setMessages((prev) => [...prev, { id: `user_${Date.now()}`, role: "user" as const, content }, { id, role: "assistant" as const, content: answer === "yes" ? "Opening it…" : "" }]);
+          let reply = "Okay, I won't open it.";
+          if (answer === "yes") {
+            const forTrip = await choseFlight(chosen.offer);
+            const r = await openOffer(chosen.offer);
+            reply = r.note;
+            if (r.ok && forTrip) {
+              setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, content: `${r.note}\n\nChecking this page against your trip…` } : m)));
+              reply = `${r.note}\n\n${await checkReview()}`;
+            }
+          }
           setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, content: reply } : m)));
           return reply;
         }
+      }
+
+      // "Delhi to Mumbai on 15 January": a trip, over one or more messages.
+      if (!resumeSnapshot) {
+        const id = `asst_${Date.now()}`; let shown = false;
+        const show = (text: string) => {
+          if (shown) return setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, content: text } : m)));
+          shown = true;
+          setMessages((prev) => [...prev, { id: `user_${Date.now()}`, role: "user" as const, content }, { id, role: "assistant" as const, content: text }]);
+          setIsLoading(true);
+        };
+        try {
+          const reply = await handleTrip(content, show);
+          if (reply) { show(reply); return reply; }
+        } finally { if (shown) setIsLoading(false); }
       }
 
       // "The cheapest", "compare the first three", "book the fastest": answered from the results list of the page.

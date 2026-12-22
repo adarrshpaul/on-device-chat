@@ -1461,3 +1461,4 @@
 - 2026-12-22: claude-code - Slow first reply corrected in 3d04a2c: about 1.1 s, was up to 2.4 s, on a local copy of the portfolio. Not live.
 - 2026-12-22: claude-code - The agent reads results lists and opens the chosen result after a yes. Tested on ixigo to the fare review page. Amazon and Flipkart not tested because of their rules. See okf/facts/fact_results_lists_and_booking_handover_20261222.md and okf/facts/intention_shopping_and_travel_sites_plan_20261222.md.
 - 2026-12-22: claude-code - PROPOSED one task harness for trips and shopping (7 steps, pass marks). Waits for the user. See okf/facts/intention_shopping_and_travel_sites_plan_20261222.md.
+- 2026-12-22: Trip search, task memory and trip check built (steps 1 to 3). ixigo: 8 of 10 frozen tasks in the first full run, 10 of 10 after fixes. No payment pressed. See fact_trip_search_steps_1_to_3_20261222.md. author: claude-code

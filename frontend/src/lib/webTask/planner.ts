@@ -145,7 +145,7 @@ export function shouldTake(goal: string): boolean {
  * The same two checks the agent harness runs before a tool: the permission mode (plan_only blocks, ask_all asks)
  * and the irreversible-action gate (pay, delete, send … need the user's confirmation in the widget).
  */
-async function gate(action: "click" | "type" | "select" | "submit", el: HTMLElement | null, what: string, value?: string): Promise<{ ok: boolean; note: string }> {
+export async function gate(action: "click" | "type" | "select" | "submit", el: HTMLElement | null, what: string, value?: string): Promise<{ ok: boolean; note: string }> {
   const pre = await SafetyGate.runPreHooks("browse", { action, target: what, ...(value !== undefined ? { text: value } : {}) });
   if (!pre.proceed) return { ok: false, note: `Not done: ${pre.reason || "blocked by the permission mode"}` };
   const res = await SafetyGate.checkAndConfirm({ actionType: action, element: el, targetDescription: what, value });
@@ -168,7 +168,7 @@ function waitForPageChange(before: string, timeoutMs = 4000): Promise<"url-chang
 }
 
 /** Click and report what changed. If the click leaves the page, the caller must have saved the continuation. */
-async function clickAndVerify(picked: HTMLElement, what: string): Promise<StepResult> {
+export async function clickAndVerify(picked: HTMLElement, what: string): Promise<StepResult> {
   // Guard (idea from jev-ultrafast, see dom.ts): remember the target, check it is not covered, then check again after
   // the user's confirmation, because the page can change while the confirm card is open. A changed target is looked
   // for once by its label. If it is gone or ambiguous we do not click.

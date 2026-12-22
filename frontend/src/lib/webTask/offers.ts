@@ -5,12 +5,13 @@
  */
 import { deepQuerySelectorAll, isWidgetElement } from "../domUtils";
 import { CLICKABLE, labelOf, priceOf, visible } from "./dom";
-import { offerLine, parseOfferAsk, pickOffers, RANK_NAME, type OfferFacts } from "./offerAsk";
+import { placeOfCode } from "../trip/places";
+import { offerLine, timesIn, parseOfferAsk, pickOffers, RANK_NAME, type OfferFacts, type OfferAsk, type OfferLimits } from "./offerAsk";
 
 export interface Offer extends OfferFacts { el: HTMLElement; button: HTMLElement | null; /** Scroll position where the row was seen. */ at?: number }
 
 const PRICE = /^(?:from\s+)?(?:[$€£₹¥]|USD|EUR|INR|Rs\.?)\s?\d[\d,.]*(?:\s*\/-)?$|^\d[\d.,]*\s?€$/i;
-const BADGE = /^(cheapest|fastest|best.*|sponsored|ad|new|sale|deal.*|recommended|popular|trending|limited.*|\d+%.*|.*\boff\b.*|sold out|in stock|out of stock)$/i;
+const BADGE = /^((?:\d+(?:st|nd|rd|th) )?(?:cheapest|fastest|earliest|latest|shortest)|best.*|sponsored|ad|new|sale|deal.*|recommended|popular|trending|limited.*|\d+%.*|.*\boff\b.*|sold out|in stock|out of stock)$/i;
 const ACTION = /^(book( now)?|select|view( deal| details| offer)?|buy( now)?|choose|reserve|see (deal|options)|add to (cart|basket|bag)|details)$/i;
 
 const ownText = (e: Element) => [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join("").trim();
@@ -72,7 +73,7 @@ export function readOffers(): Offer[] {
     // The price of the row is the largest price text that is not crossed out.
     const prices = [...el.querySelectorAll<HTMLElement>("*")].filter((e) => PRICE.test((e.textContent || "").trim()) && ownText(e) && shown(e) && !struck(e)).map((e) => ({ t: (e.textContent || "").trim(), size: parseFloat(getComputedStyle(e).fontSize) || 0 }));
     const main = prices.sort((a, b) => b.size - a.size)[0];
-    const times = [...text.matchAll(/\b([01]?\d|2[0-3]):([0-5]\d)\b(?:\s*([ap])\.?m)?/gi)].map((m) => ((Number(m[1]) % (m[3] ? 12 : 24)) + (/p/i.test(m[3] ?? "") ? 12 : 0)) * 60 + Number(m[2]));
+    const times = timesIn(text);
     const dur = text.match(/\b(\d{1,2})\s*h(?:rs?|ours?)?\b\s*(?:(\d{1,2})\s*m)?/i);
     const st = text.match(/\bnon[- ]?stop\b|\bdirect\b|\b(\d)\+?\s*stops?\b/i);
     const words = lines.filter((l) => /\p{L}{2}/u.test(l) && !PRICE.test(l) && !BADGE.test(l) && !ACTION.test(l) && !/^\d+\s*h/i.test(l));
@@ -81,10 +82,11 @@ export function readOffers(): Offer[] {
       .filter((n) => /\p{L}{2}/u.test(n.shown || n.full) && !PRICE.test(n.shown) && (!n.shown || lines.slice(0, 4).some((l) => l.includes(n.shown)))).map((n) => n.full || n.shown)[0];
     const code = times.length >= 2 ? words.find((l) => /^[A-Z0-9]{2}[- ]?\d{2,5}$/.test(l)) : undefined;
     const title = (named && named.length < 140 ? named : words[0] ?? "Result") + (code && !(named ?? "").includes(code) ? ` ${code}` : "");
+    const airports = times.length >= 2 ? [...text.matchAll(/\b[A-Z]{3}\b/g)].map((m) => m[0]).filter((c) => placeOfCode(c)) : [];
     const buttons = [...el.querySelectorAll<HTMLElement>(CLICKABLE)].filter(visible);
     const link = buttons.find((b) => b.matches("a[href]") && (b.getAttribute("title") || b.innerText || "").trim().length > 2);
     return {
-      el, title, text: text.toLowerCase(), price: main ? priceOf(main.t) : null, priceText: main?.t.replace(/^from\s+/i, "") ?? "",
+      el, title, route: airports.length >= 2 && airports[0] !== airports[airports.length - 1] ? [airports[0], airports[airports.length - 1]] : null, text: text.toLowerCase(), price: main ? priceOf(main.t) : null, priceText: main?.t.replace(/^from\s+/i, "") ?? "",
       minutes: dur ? Number(dur[1]) * 60 + Number(dur[2] ?? 0) : null, stops: st ? Number(st[1] ?? 0) : null,
       depart: times.length >= 2 ? times[0] : null, arrive: times.length >= 2 ? times[1] : null, rating: ratingOf(el, text),
       button: buttons.find((b) => ACTION.test(labelOf(b)) && !/^add to|^buy/i.test(labelOf(b))) ?? link ?? buttons.find((b) => ACTION.test(labelOf(b))) ?? null,
@@ -108,24 +110,48 @@ async function readWholeList(onProgress?: (n: number) => void, limitMs = 10000):
   const seen = new Map<string, Offer>();
   const start = offerRows()[0];
   if (!start) return { rows: [], more: false };
-  const box = scrollerOf(start);
+  let box = scrollerOf(start);
   const take = () => { let fresh = 0; for (const o of readOffers()) { const k = offerLine(o); if (!seen.has(k)) { seen.set(k, { ...o, at: box.scrollTop }); fresh++; } } return fresh; };
   take();
   if (seen.size < 3) return { rows: [...seen.values()], more: false };
   const y0 = box.scrollTop, t0 = Date.now();
-  let idle = 0, more = false;
+  let idle = 0, atEnd = 0, more = false;
   while (idle < 4) {
     if (Date.now() - t0 > limitMs) { more = true; break; }
+    // A site can draw its list again while more results arrive: then the old panel is gone.
+    if (!box.isConnected) { const r = offerRows()[0]; if (r) box = scrollerOf(r); }
     const y = box.scrollTop;
     box.scrollBy({ top: Math.min(innerHeight, box.clientHeight) * 0.8, behavior: "instant" });
     await sleep(120);
     if (!take()) { await sleep(250); if (!take()) idle++; else idle = 0; } else idle = 0;
     onProgress?.(seen.size);
-    if (box.scrollTop === y && idle) break;
+    // At the end, results may still be arriving. Three looks without a new row or more room mean the real end.
+    if (Math.abs(box.scrollTop - y) < 2 && idle) { if (++atEnd >= 3) break; idle = Math.min(idle, 3); await sleep(450); } else atEnd = 0;
   }
   box.scrollTo({ top: y0, behavior: "instant" });
   await sleep(200);
   return { rows: [...seen.values()], more };
+}
+
+/** The list that the last reply showed, so that "the first one" means the first one in the reply. */
+let listed: { rows: Offer[]; href: string } | null = null;
+/** Limits of the trip on this page ("after 6 pm"). They apply when a request has none of its own. */
+let standing: OfferLimits | null = null;
+/** The trip on this page. Sites mix in flights to other cities nearby (Abu Dhabi for Dubai); those are left out and counted. */
+let route: [string, string] | null = null;
+const otherCity = (o: Offer) => !!route && !!o.route && (placeOfCode(o.route[0]) !== placeOfCode(route[0]) || placeOfCode(o.route[1]) !== placeOfCode(route[1]));
+export function setStandingLimits(l: OfferLimits | null, trip: [string, string] | null = null) { route = trip; standing = l && Object.values(l).some((x) => x !== null) ? l : null; }
+const hasLimits = (l: OfferLimits) => [l.maxPrice, l.minPrice, l.stops, l.after, l.before, l.minRating].some((x) => x !== null);
+
+/** Waits until the list has stopped growing. False when no list appears. */
+export async function waitForOffers(ms = 25000): Promise<boolean> {
+  let last = 0;
+  for (const t0 = Date.now(); Date.now() - t0 < ms; await sleep(700)) {
+    const n = offerRows().length;
+    if (n >= 3 && n === last) return true;
+    last = n;
+  }
+  return false;
 }
 
 /** The result that waits for a yes. */
@@ -147,22 +173,28 @@ export function isAboutOffers(raw: string): boolean {
   return parseOfferAsk(raw) !== null && offerRows().length >= 3;
 }
 
-export async function answerFromOffers(raw: string, onProgress?: (n: number) => void): Promise<string> {
-  const ask = parseOfferAsk(raw);
+export async function answerFromOffers(raw: string, onProgress?: (n: number) => void, force?: Partial<OfferAsk>): Promise<string> {
+  const parsed = parseOfferAsk(raw);
+  const ask = parsed && { ...parsed, ...force };
   if (!ask) return "I did not understand that request about the list.";
   // "The first three" and "the second one" mean the list as it is on the screen now.
+  const limited = !!standing && !hasLimits(ask);
+  if (limited) Object.assign(ask, standing);
   const asShown = !ask.rank && (ask.place !== null || ask.act === "compare");
-  const { rows, more } = asShown ? { rows: readOffers(), more: false } : await readWholeList(onProgress);
-  const p = pickOffers(ask, raw, rows);
-  const scope = more ? `the first ${rows.length} results (the list goes on)` : `the ${rows.length} results loaded on this page`;
+  const { rows: found, more } = asShown ? { rows: readOffers(), more: false } : await readWholeList(onProgress);
+  const rows = found.filter((o) => !otherCity(o)); const away = found.length - rows.length;
+  const fromReply = ask.place !== null && !ask.rank && listed?.href === location.href ? listed.rows : null;
+  const p = fromReply ? { rows: fromReply.slice(ask.place! - 1, ask.place!), matched: fromReply.length, names: [], missing: null } : pickOffers(ask, raw, rows);
+  const scope = (fromReply ? "the list in my last reply" : more ? `the first ${rows.length} results (the list goes on)` : `the ${rows.length} results loaded on this page`) + (away ? `. I left out ${away} that go to or from another city` : "");
   if (p.missing) return `I can't tell. The results on this page don't show ${p.missing}.`;
-  if (!p.rows.length) return `None of ${scope} match that.`;
+  if (!p.rows.length) return `None of ${scope} match that${limited ? " with your trip limits" : ""}.`;
   const first = p.rows[0];
   if (ask.act === "open") {
     if (!first.button) return `${offerLine(first)}. I found no button to open it.`;
     pending = { offer: first, line: offerLine(first), href: location.href, ts: Date.now() };
     return `${offerLine(first)}. Shall I press "${labelOf(first.button).slice(0, 40)}" for it? You sign in and pay yourself.\n\n*Chosen from ${scope}.*`;
   }
+  if (p.rows.length > 1) listed = { rows: p.rows, href: location.href };
   if (p.rows.length > 1) return `${p.rows.map((r, i) => `${i + 1}. ${offerLine(r)}`).join("\n")}\n\n*${ask.act === "compare" ? "Read" : `${p.matched} match, read`} from ${scope}.*`;
   const lead = ask.rank ? `The ${RANK_NAME[ask.rank]}${p.names.length ? ` ${p.names.join(" ")}` : ""} is ` : "";
   return `${lead}${offerLine(first)}.\n\n*Read from ${scope}.*`;

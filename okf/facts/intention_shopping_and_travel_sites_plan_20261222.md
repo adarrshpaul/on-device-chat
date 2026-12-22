@@ -49,3 +49,17 @@ One loop for both: understand, ask, search, read, compare, open, check, hand ove
 7. Voice: run the same tasks by speech.
 
 Pass marks before a release: 0 wrong purchases or wrong dates, 0 payment presses, 8 of 10 unseen tasks complete.
+
+## Update 2026-12-22: steps 1 to 3 are built, and the goal is wider
+
+The user wants all trip sites (India, US, UK), destination search, lifestyle search and price comparison, all local.
+Results of steps 1 to 3 are in `fact_trip_search_steps_1_to_3_20261222.md`.
+
+- **Price comparison (next):** the Shopify Global Catalog MCP (`https://catalog.shopify.com/api/ucp/mcp`) answered `tools/list` without a key.
+  It groups the same product from many shops. The search words go to Shopify, so this part is not fully local. Tell the user.
+- **Lifestyle search:** the same catalogue, with style, size and budget as limits. Not tested.
+- **Destinations:** Wikivoyage robots.txt allows `/wiki/` pages. The agent can read them and quote the source. Not built.
+- **More flight sites:** the user opens the site and asks there. Sites that refuse agents stay closed.
+- **WebMCP:** use the site's own tools when a page offers them. No production travel site is confirmed.
+- **Techniques to adopt** (from papers, not measured here): a site map per site, a checklist for each task,
+  small page views, and a check of the page after each action.

@@ -12,6 +12,8 @@ export interface OfferFacts {
   depart: number | null;
   arrive: number | null;
   rating: number | null;
+  /** Airports of a flight, first and last, as codes. */
+  route?: [string, string] | null;
   /** All text of the row, lower case, for names such as an airline or a brand. */
   text: string;
 }
@@ -44,19 +46,16 @@ function clock(m: RegExpMatchArray | null): number | null {
   return h <= 24 ? h * 60 + Number(m[2] ?? 0) : null;
 }
 
-/** Null when the text is not about picking or comparing results. */
-export function parseOfferAsk(raw: string): OfferAsk | null {
-  const t = raw.toLowerCase().replace(/[?!]/g, " ").replace(/\s+/g, " ").trim();
-  if (t.length > 160 || /^(?:sort|filter|search|add|remove|delete|show only|only show)\b/.test(t)) return null;
-  const rank: OfferRank | null = /\b(cheapest|lowest|least expensive|best price)\b/.test(t) ? "price"
+export type OfferLimits = Pick<OfferAsk, "maxPrice" | "minPrice" | "stops" | "after" | "before" | "minRating">;
+export function readRank(t: string): OfferRank | null {
+  return /\b(cheapest|lowest|least expensive|best price)\b/.test(t) ? "price"
     : /\b(most expensive|priciest|highest price)\b/.test(t) ? "priciest"
     : /\b(fastest|quickest|shortest)\b/.test(t) ? "duration"
     : /\b(best|highest|top)[ -]rated\b|\bhighest rating\b|\bbest (?:rating|reviews)\b/.test(t) ? "rating"
     : /\bearliest\b/.test(t) ? "earliest" : /\b(latest|last) (?:flight|train|bus|departure|one)\b/.test(t) ? "latest" : null;
-  const compare = /\bcompare\b|\bside by side\b/.test(t);
-  const open = /^(?:please |can you |could you |i want to |i'd like to |go ahead and )*(?:book|buy|open|select|choose|pick|take|reserve|order)\b/.test(t);
-  const place = num(t.match(/\b(first|second|third|fourth|fifth|[1-5](?:st|nd|rd|th))\b(?! (?:two|three|four|five|six|\d))/)?.[1]);
-  const many = num(t.match(/\b(?:first|top|cheapest|fastest|best) (two|three|four|five|six|\d)\b/)?.[1]) ?? num(t.match(/\b(two|three|four|five|six|\d) (?:cheapest|fastest|best)\b/)?.[1]);
+}
+/** Limits in lower-case text: price, stops, time of day, stars. */
+export function readLimits(t: string): OfferLimits {
   const max = t.match(/\b(?:under|below|less than|cheaper than|up to|at most|within)\s*(?:rs\.?|inr|[$€£₹])?\s*(\d[\d,]*(?:\.\d+)?)(?!\s*(?:am|pm|:|hour|h\b|star))/);
   const min = t.match(/\b(?:over|above|more than|at least)\s*(?:rs\.?|inr|[$€£₹])\s*(\d[\d,]*(?:\.\d+)?)/);
   const stops = /\b(?:non[- ]?stop|direct)\b/.test(t) ? 0 : num(t.match(/\b(one|two|1|2)[- ]stop/)?.[1]);
@@ -64,7 +63,20 @@ export function parseOfferAsk(raw: string): OfferAsk | null {
   const after = clock(t.match(new RegExp(`\\b(?:after|leaving after|departing after)\\s+${T}\\b`)));
   const before = clock(t.match(new RegExp(`\\b(?:before|leaving before|departing before)\\s+${T}\\b`)));
   const stars = t.match(/\b(\d(?:\.\d)?)(?:\s*\+)?\s*stars?\b/);
-  const filtered = max || min || stops !== null || after !== null || before !== null || stars;
+  return { maxPrice: max ? money(max[1]) : null, minPrice: min ? money(min[1]) : null, stops, after, before, minRating: stars ? Number(stars[1]) : null };
+}
+
+/** Null when the text is not about picking or comparing results. */
+export function parseOfferAsk(raw: string): OfferAsk | null {
+  const t = raw.toLowerCase().replace(/[?!]/g, " ").replace(/\s+/g, " ").trim();
+  if (t.length > 160 || /^(?:sort|filter|search|add|remove|delete|show only|only show)\b/.test(t)) return null;
+  const rank = readRank(t);
+  const compare = /\bcompare\b|\bside by side\b/.test(t);
+  const open = /^(?:please |can you |could you |i want to |i'd like to |go ahead and )*(?:book|buy|open|select|choose|pick|take|reserve|order)\b/.test(t);
+  const place = num(t.match(/\b(first|second|third|fourth|fifth|[1-5](?:st|nd|rd|th))\b(?! (?:two|three|four|five|six|\d))/)?.[1]);
+  const many = num(t.match(/\b(?:first|top|cheapest|fastest|best) (two|three|four|five|six|\d)\b/)?.[1]) ?? num(t.match(/\b(two|three|four|five|six|\d) (?:cheapest|fastest|best)\b/)?.[1]);
+  const { maxPrice, minPrice, stops, after, before, minRating } = readLimits(t);
+  const filtered = [maxPrice, minPrice, stops, after, before, minRating].some((x) => x !== null);
   const asks = /^(?:what|which|show|find|list|give|tell|are there|is there|any|how much|who)\b/.test(t);
   // "Open the pricing page" and "what is the first step" are not about results.
   if (!(compare || rank || (open && place) || (asks && filtered))) return null;
@@ -73,9 +85,13 @@ export function parseOfferAsk(raw: string): OfferAsk | null {
     act: compare ? "compare" : open ? "open" : "tell",
     rank, place: many ? null : rank && place === 1 ? null : place,
     count: Math.min(6, many ?? (compare || (filtered && !rank) ? 3 : 1)),
-    maxPrice: max ? money(max[1]) : null, minPrice: min ? money(min[1]) : null, stops, after, before,
-    minRating: stars ? Number(stars[1]) : null,
+    maxPrice, minPrice, stops, after, before, minRating,
   };
+}
+
+/** Times of day in minutes. The am or pm must be a whole word: "18:30 AMD" is Ahmedabad, not morning. */
+export function timesIn(text: string): number[] {
+  return [...text.matchAll(/\b([01]?\d|2[0-3]):([0-5]\d)(?!\d)(?:\s*([ap])\.?m\b\.?)?/gi)].map((m) => ((Number(m[1]) % (m[3] ? 12 : 24)) + (/p/i.test(m[3] ?? "") ? 12 : 0)) * 60 + Number(m[2]));
 }
 
 const RANK: Record<OfferRank, (o: OfferFacts) => number | null> = {
@@ -117,6 +133,7 @@ export function pickOffers<T extends OfferFacts>(ask: OfferAsk, raw: string, row
 const hm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 export function offerLine(o: OfferFacts): string {
   const parts = [o.title];
+  if (o.route) parts.push(`${o.route[0]} to ${o.route[1]}`);
   if (o.depart !== null && o.arrive !== null) parts.push(`${hm(o.depart)} to ${hm(o.arrive)}`);
   if (o.minutes !== null) parts.push(`${Math.floor(o.minutes / 60)}h ${o.minutes % 60}m`);
   if (o.stops !== null) parts.push(o.stops === 0 ? "non-stop" : `${o.stops} stop${o.stops > 1 ? "s" : ""}`);
