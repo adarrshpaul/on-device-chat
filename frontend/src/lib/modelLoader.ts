@@ -73,6 +73,32 @@ export function loadOrt(): Promise<any> {
   return ortPromise;
 }
 
+/**
+ * Downloads the files of a model into the browser cache that transformers.js reads, without a session. A large optional model does this
+ * before it takes its turn in oneLoadAtATime(), so its download does not hold back another model (voice mode waited 33 s for it).
+ * Low network priority: a model that the user waits for goes first. It throws when a download fails, `signal` stops it, or no data arrives for `quietMs`.
+ */
+export async function downloadModel(t: any, modelId: string, dtype: string, onProgress: (fraction: number) => void, signal?: AbortSignal, quietMs = 30000): Promise<void> {
+  if (!t.env.useBrowserCache || typeof caches === "undefined") return; // no cache to fill: from_pretrained downloads the files itself
+  const cache = await caches.open(t.env.cacheKey);
+  const url = (f: string) => `${t.env.remoteHost.replace(/\/$/, "")}/${t.env.remotePathTemplate.replace("{model}", modelId).replace("{revision}", "main").replace(/\/$/, "")}/${f}`;
+  const files: string[] = await t.ModelRegistry.get_files(modelId, { dtype, device: "webgpu" });
+  const missing: string[] = []; for (const f of files) if (!(await cache.match(url(f)))) missing.push(f);
+  const size = new Map<string, [number, number]>();
+  const quiet = new AbortController(); let timer: ReturnType<typeof setTimeout> | undefined;
+  const alive = () => { clearTimeout(timer); timer = setTimeout(() => quiet.abort(new Error("the download stopped, check the connection")), quietMs); };
+  const outside = () => quiet.abort(signal?.reason); if (signal?.aborted) outside(); signal?.addEventListener("abort", outside, { once: true });
+  if (missing.length) alive();
+  try { await Promise.all(missing.map(async (f) => {
+    const r = await fetch(url(f), { signal: quiet.signal, priority: "low" } as RequestInit);
+    if (r.status === 404) return; // an optional file
+    if (!r.ok || !r.body) throw new Error(`download of ${f} failed (${r.status})`);
+    size.set(f, [0, +(r.headers.get("content-length") || 0)]);
+    const counted = r.body.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({ transform(chunk, c) { alive(); const s = size.get(f)!; s[0] += chunk.byteLength; let a = 0, b = 0; for (const [x, y] of size.values()) { a += x; b += Math.max(x, y); } onProgress(b ? a / b : 0); c.enqueue(chunk); } }));
+    await cache.put(url(f), new Response(counted, { headers: r.headers }));
+  })); } finally { clearTimeout(timer); quiet.abort(); signal?.removeEventListener("abort", outside); } // one failed file stops the others
+}
+
 let loading: Promise<unknown> = Promise.resolve();
 /**
  * Runs model loads (download, session, warm-up) one after the other. A warm-up of one model during the session set-up of

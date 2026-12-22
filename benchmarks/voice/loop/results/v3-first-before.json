@@ -1,0 +1,75 @@
+{
+ "part": "first",
+ "startMs": 27852,
+ "rows": [
+  {
+   "rel": {
+    "clip-start": -1287,
+    "voice:words": -182,
+    "clip-end": 0,
+    "voice:speech-end": 86,
+    "voice:silence-gate": 748,
+    "voice:transcribed": 748,
+    "voice:reply-ready": 842,
+    "voice:speak-called": 842,
+    "nat-start": 1145,
+    "voice:audio-start": 1145
+   },
+   "said": []
+  }
+ ],
+ "readerAtStart": {
+  "status": "ready",
+  "progress": 1,
+  "reading": false,
+  "missed": false,
+  "read": true
+ },
+ "readerAfterTurn": {
+  "status": "ready",
+  "progress": 1,
+  "reading": false,
+  "missed": false,
+  "read": true
+ },
+ "reader": {
+  "status": "ready",
+  "progress": 1,
+  "reading": false,
+  "missed": false,
+  "read": true
+ },
+ "readerMs": 32803,
+ "asked": {
+  "rel": {
+   "clip-start": -2501,
+   "voice:words": -1360,
+   "clip-end": 0,
+   "voice:speech-end": -168,
+   "voice:silence-gate": 475,
+   "voice:transcribed": 475,
+   "voice:reply-ready": 674,
+   "voice:speak-called": 674,
+   "nat-start": 1054,
+   "voice:audio-start": 1054
+  },
+  "said": [],
+  "model": "You have thirty days to return the item."
+ },
+ "errs": [],
+ "removed": 6,
+ "nat": [
+  {
+   "ms": 1524,
+   "after": null
+  },
+  {
+   "ms": 2112,
+   "after": 4533
+  }
+ ],
+ "browserVoice": 0,
+ "note": [
+  "Natural voice (on-device)"
+ ]
+}

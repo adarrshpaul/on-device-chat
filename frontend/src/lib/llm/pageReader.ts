@@ -5,7 +5,7 @@
  * - Page text is untrusted. The worst a hostile page can do is a wrong sentence, and pageSupport.ts drops sentences that the page does not back.
  * - Only the first MAX_CHARS characters are read. When the text changed since the read, the page is read again before an answer.
  */
-import { loadTransformers, oneLoadAtATime } from "../modelLoader";
+import { downloadModel, loadTransformers, oneLoadAtATime } from "../modelLoader";
 import { grantModel, hasModelConsent, resetDecision } from "../permissions";
 import { MODEL_REGISTRY } from "../modelRegistry";
 import { isWidgetElement } from "../domUtils";
@@ -56,6 +56,7 @@ export function pageMarkdown(): string {
 }
 
 let tk: any = null, lm: any = null, step: Step | null = null, end = new Set<number>(), loading: Promise<void> | null = null;
+let stopDownload: AbortController | null = null;
 let read: { md: string; state: State; post: string } | null = null, wanted = "", chain: Promise<unknown> = Promise.resolve();
 const inTurn = <T>(f: () => Promise<T>): Promise<T> => { const p = chain.then(f, f); chain = p.catch(() => undefined); return p; };
 const ids = (s: string): number[] => tk.encode(s, { add_special_tokens: false });
@@ -64,24 +65,33 @@ export function loadReader(): Promise<void> {
   if (loading) return loading;
   if (!readerOn()) return Promise.reject(new Error("Permission needed to download the page reader"));
   set({ status: "loading", progress: 0, error: undefined });
-  loading = oneLoadAtATime(async () => {
+  const stop = (stopDownload = new AbortController()).signal;
+  const mine: Promise<void> = (async () => {
     const adapter = await (navigator as any).gpu?.requestAdapter().catch(() => null);
     if (!adapter?.features.has("shader-f16")) throw new Error("this browser's graphics support cannot run the model");
-    const t = await loadTransformers(); const files = new Map<string, [number, number]>();
-    const progress_callback = (e: any) => { if (e?.status !== "progress" || !e.file) return; files.set(e.file, [e.loaded || 0, e.total || 0]); let a = 0, b = 0; for (const [x, y] of files.values()) { a += x; b += y; } if (b) set({ progress: Math.min(0.99, a / Math.max(b, MODEL_REGISTRY["qwen35-reader"].sizeMB * 1e6)) }); };
-    tk = await t.AutoTokenizer.from_pretrained(MODEL_ID, { progress_callback });
-    lm = await t.AutoModelForCausalLM.from_pretrained(MODEL_ID, { dtype: "q4f16", device: "webgpu", progress_callback });
-    end = new Set([lm.generation_config?.eos_token_id, tk.eos_token_id].flat().filter((v: unknown) => v != null) as number[]);
-    step = stepOf(t, lm);
-    if (!readerOn()) { await unload(); return; } // turned off during the download
-    set({ status: "ready", progress: 1, missed: false }); watch();
-  }).catch((e: unknown) => { loading = null; set({ status: "error", error: e instanceof Error ? e.message : String(e) }); throw e; });
-  return loading;
+    const t = await loadTransformers();
+    // Outside the queue, so that voice mode can start during the download.
+    await downloadModel(t, MODEL_ID, "q4f16", (f) => set({ progress: Math.min(0.99, f) }), stop);
+    if (stop.aborted) throw new Error("stopped");
+    await oneLoadAtATime(() => start(t, stop));
+  })().catch((e: unknown) => { if (stop.aborted) return; loading = null; set({ status: "error", error: e instanceof Error ? e.message : String(e) }); throw e; });
+  loading = mine;
+  return mine;
 }
-async function unload() { freeState(read?.state ?? null); read = null; step = null; const m = lm; lm = tk = null; loading = null; await m?.dispose?.(); }
+/** Sets up the session from the cached files. `stop`: the user turned the reader off meanwhile. */
+async function start(t: any, stop: AbortSignal): Promise<void> {
+  if (stop.aborted) return;
+  tk = await t.AutoTokenizer.from_pretrained(MODEL_ID);
+  lm = await t.AutoModelForCausalLM.from_pretrained(MODEL_ID, { dtype: "q4f16", device: "webgpu" });
+  end = new Set([lm.generation_config?.eos_token_id, tk.eos_token_id].flat().filter((v: unknown) => v != null) as number[]);
+  step = stepOf(t, lm);
+  if (stop.aborted) { await unload(); return; }
+  set({ status: "ready", progress: 1, missed: false }); watch();
+}
+async function unload() { freeState(read?.state ?? null); read = null; step = null; const m = lm; lm = tk = null; await m?.dispose?.(); }
 export function enableReader(): Promise<void> { grantModel("qwen35-reader", "always", `${MODEL_REGISTRY["qwen35-reader"].name} download`); return loadReader(); }
 /** Turn off and free the GPU memory. The browser keeps the cached files until its data is deleted. */
-export async function disableReader() { resetDecision("model:qwen35-reader"); observer?.disconnect(); observer = null; wanted = ""; if (state.status === "ready") await inTurn(unload); set({ status: "off", progress: 0, reading: false }); }
+export async function disableReader() { resetDecision("model:qwen35-reader"); stopDownload?.abort(); loading = null; observer?.disconnect(); observer = null; wanted = ""; if (state.status === "ready") await inTurn(unload); set({ status: "off", progress: 0, reading: false }); }
 
 /** Reads this text, unless it is already read. A newer request for other text stops an older read. */
 function readPage(md: string): Promise<boolean> {

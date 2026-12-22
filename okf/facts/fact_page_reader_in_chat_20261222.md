@@ -23,12 +23,19 @@ status: built, committed locally, not deployed
 - Voice delay did not change (0.98 s and 0.97 s). GPU memory rose from 1.8 to about 2.5 GB.
 - Numbers: `benchmarks/page_memory/RESULTS_CHAT.md`.
 
+# First download
+
+- `downloadModel()` in `modelLoader.ts` puts the files in the browser cache first. Only the session set-up takes a turn in `oneLoadAtATime()`.
+- Voice mode now starts in 4 to 5 s during the download. Before, it took 28 s. The voice models were cached in this test.
+- The model downloads one time (496 MB in total on a first visit). The next visit asks for no large file.
+- "Turn off" stops the download. A download without data for 30 s stops with an error.
+- One of the test runs did not become ready in 80 s. The cause is not known. The next five runs were good.
+
 # Code
 
 `frontend/src/lib/llm/pageReader.ts`, `pageSupport.ts`, `pageMemory.ts`, the hook in `useChat.ts`, `ReaderOffer` in `SmartMode.tsx`, `ReaderRow` in `ProfilePanel.tsx`.
 
 # Next
 
-1. Do not hold voice mode back during the first download.
-2. Read only the changed part of a page again.
-3. A fresh question set on pages that nobody used before.
+1. Read only the changed part of a page again.
+2. A fresh question set on pages that nobody used before.

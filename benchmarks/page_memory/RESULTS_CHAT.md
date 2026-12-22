@@ -30,5 +30,5 @@ GPU process of Chrome with Whisper, Silero and Kokoro: 1.8 GB. With the reader t
 - The check shows that the words come from one place on the page. It does not show that the answer is right. Example: "after two years, only security fixes" became "security fixes last for two years".
 - Only the first 24,000 characters are read. Text in `aside`, menus, frames and canvas is not read.
 - One change on the page causes a full new read. A page that changes all the time makes each question wait for a read (up to about 6 s on a long page).
-- During the first download, voice mode waits for it: 33 s here, 5 s when the files are cached.
+- Voice mode waited for the first download (27.9 s in a repeat). Fixed on 2026-12-22: 4.8, 4.2 and 5.2 s in three first downloads. The voice models were already cached.
 - Not tested: real people, a real microphone, phones, other computers, the extension on other sites.

@@ -1,0 +1,10 @@
+// downloadModel with a stand-in network and cache (NOT a real model): what is stored, what is not, and when it stops.
+import assert from "node:assert/strict"; import { downloadModel } from "../src/lib/modelLoader.ts";
+const store = new Map(); globalThis.caches = { open: async () => ({ match: async (u) => store.get(u), put: async (u, r) => { store.set(u, await r.arrayBuffer()); } }) };
+const t = { env: { useBrowserCache: true, cacheKey: "c", remoteHost: "https://hub.test/", remotePathTemplate: "{model}/resolve/{revision}/" }, ModelRegistry: { get_files: async () => ["config.json", "big.onnx", "optional.json"] } };
+let asked = [], mode = "ok"; globalThis.fetch = async (u, { signal }) => { asked.push(u); if (u.endsWith("optional.json")) return new Response("", { status: 404 }); if (mode === "bad" && u.endsWith("big.onnx")) return new Response("x", { status: 503 });
+  return new Response(new ReadableStream({ start(c) { signal.addEventListener("abort", () => c.error(signal.reason)); c.enqueue(new Uint8Array(10)); if (mode !== "silent" || !u.endsWith("big.onnx")) c.close(); } }), { headers: { "content-length": "10" } }); };
+const seen = []; await downloadModel(t, "a/b", "q4", (f) => seen.push(f)); assert.deepEqual([...store.keys()].sort(), ["https://hub.test/a/b/resolve/main/big.onnx", "https://hub.test/a/b/resolve/main/config.json"]); assert.equal(seen.at(-1), 1);
+asked = []; await downloadModel(t, "a/b", "q4", () => {}); assert.deepEqual(asked, ["https://hub.test/a/b/resolve/main/optional.json"], "stored files are not fetched again");
+store.clear(); mode = "bad"; await assert.rejects(downloadModel(t, "a/b", "q4", () => {}), /503/); store.clear(); mode = "silent"; await assert.rejects(downloadModel(t, "a/b", "q4", () => {}, undefined, 60), /download stopped/); assert.ok(!store.has("https://hub.test/a/b/resolve/main/big.onnx"), "half a file is not stored");
+store.clear(); const user = new AbortController(); setTimeout(() => user.abort(), 30); await assert.rejects(downloadModel(t, "a/b", "q4", () => {}, user.signal, 5000)); console.log("model download: stores, reuses, stops on failure, silence and user");
