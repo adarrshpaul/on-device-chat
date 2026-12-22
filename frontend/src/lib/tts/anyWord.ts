@@ -86,7 +86,7 @@ const WEAK = new Set("a an the and or but of to for from at in on is are was wer
 /** Phonemes for Kokoro. `missing` holds only words in another script. */
 export function sayAnyG2P(lex: Lexicon, text: string): { phonemes: string; missing: string[] } {
   const plain = text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/\u2019/g, "'");
-  const missing = [...new Set((plain.match(/\p{L}+/gu) ?? []).filter((w) => /[^A-Za-z]/.test(w)))];
+  const missing = [...new Set((plain.match(/[\p{L}\p{M}]+/gu) ?? []).filter((w) => /[^A-Za-z]/.test(w)))];
   const words = writeOut(plain).match(/[A-Za-z][A-Za-z'-]*|[$€£₹]?\d[\d,.]*\d|[$€£₹]?\d|[%&]|[;:,.!?\u2014\u2026]/g) ?? [];
   const out: string[] = [];
   for (let i = 0; i < words.length; i++) {
