@@ -3,20 +3,13 @@
  * Provides OpenAI-compatible chat completions with native function calling.
  * Zero backend. Zero API keys. 100% client-side.
  */
-import type {
-  MLCEngine,
-  ChatCompletionMessageParam,
-  ChatCompletionTool,
-  ChatCompletion,
-} from "@mlc-ai/web-llm";
+import { loadWebLLM } from "./modelLoader";
+// The part of WebLLM's OpenAI-style API that this file uses. WebLLM is not an npm dependency (see modelLoader.ts), so its types are not imported.
+type MLCEngine = any;
+export type ChatCompletionMessageParam = { role: string; content?: any; [key: string]: any };
+export type ChatCompletionTool = { type: "function"; function: { name: string; description?: string; parameters?: any } };
+export type ChatCompletion = { choices: { message: { role?: string; content?: string | null; tool_calls?: any[] }; [key: string]: any }[]; [key: string]: any };
 
-async function getCreateMLCEngine() {
-  if (typeof window !== "undefined" && (window as any).webllm?.CreateMLCEngine) {
-    return (window as any).webllm.CreateMLCEngine;
-  }
-  const mod = await import("@mlc-ai/web-llm");
-  return mod.CreateMLCEngine;
-}
 import { extractAllJsonBlocks } from "./harnessDecisionParser";
 
 // Model ID: Gemma 2 2B Instruct (WebLLM q4f16; the class keeps its historical Gemma4Engine name)
@@ -87,7 +80,7 @@ export class Gemma4Engine {
     this.setStatus("loading");
 
     try {
-      const CreateMLCEngine = await getCreateMLCEngine();
+      const CreateMLCEngine = (await loadWebLLM()).CreateMLCEngine;
       this.engine = await CreateMLCEngine(this._modelId, {
         initProgressCallback: (report: any) => {
           this.onLoadProgress?.({

@@ -40,7 +40,9 @@ export interface EdgeOperatorConfig {
 
 export type Gemma4Config = EdgeOperatorConfig;
 
-const EDGE_OPERATOR_VERSION = "0.5.0";
+/** Set by the build from package.json, so it cannot differ from the published version. */
+declare const __EO_VERSION__: string;
+const EDGE_OPERATOR_VERSION = __EO_VERSION__;
 
 function getStyleHref(): string {
   if (typeof document !== "undefined") {

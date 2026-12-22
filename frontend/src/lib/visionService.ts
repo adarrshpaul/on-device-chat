@@ -9,6 +9,8 @@
  */
 
 import { smartQuerySelector, smartQuerySelectorAll } from "./domUtils";
+import { loadTransformers } from "./modelLoader";
+import { isAirgap } from "./permissions";
 
 export interface VisionAnalysisResult {
   text: string;
@@ -22,6 +24,8 @@ export interface VisionOptions {
 }
 
 export class VisionService {
+  /** Off: the fallback image model (Xenova/moondream2) has no permission card yet, so it must not download by itself. A site owner can set this to true. */
+  static allowModelDownload = false;
   private static vlmPipeline: any = null;
   private static isLoadingVlm = false;
 
@@ -309,10 +313,10 @@ Provide a clear, human-like answer describing what you see on the screen.`;
 
     // Strategy 2: Transformers.js WebGPU Vision-Language Model
     try {
-      if (!this.vlmPipeline && !this.isLoadingVlm) {
+      if (this.allowModelDownload && !isAirgap() && !this.vlmPipeline && !this.isLoadingVlm) {
         this.isLoadingVlm = true;
         try {
-          const { pipeline } = await import("@huggingface/transformers");
+          const { pipeline } = await loadTransformers();
           this.vlmPipeline = await pipeline(
             "image-to-text",
             "Xenova/moondream2",
@@ -351,7 +355,7 @@ Provide a clear, human-like answer describing what you see on the screen.`;
     }
 
     return {
-      text: `Visual image inspected: ${prompt}`,
+      text: "I could not read this image: no image model is available in this browser.",
       engineUsed: "scene-synthesis",
       durationMs: Math.round(performance.now() - startTime),
     };

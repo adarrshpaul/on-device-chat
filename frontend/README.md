@@ -5,178 +5,166 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-agent.paulcreates.online-emerald?style=flat-square)](https://agent.paulcreates.online)
 
-**Local-first, on-device AI web operator and browser agent widget running 100% inside the browser.**
+**A chat, voice and page agent that you add to a website. It runs in the visitor's browser.**
 
-Turn any web application, dashboard, or air-gapped internal interface into an autonomous, voice- or chat-controllable system with **zero API costs**, **zero cloud server dependencies**, and **zero prompt data egress**.
+EdgeOperator and `on-device-chat` are the same product: EdgeOperator is the name, `on-device-chat` is the npm package.
+It answers questions about the page, finds things, fills and clicks, and repeats routines. Fixed rules do the acting.
+AI models are optional and can only suggest.
 
-👉 **[Experience Live Interactive Demo at agent.paulcreates.online →](https://agent.paulcreates.online)**
+This README describes version 0.5.0. The npm badge above shows the version that `npm install` gives you.
 
----
+**[Try the demo](https://agent.paulcreates.online)**
 
-## ⚡ Core Superpowers
+## Quick start
 
-| Capability | What Happens | Benefit |
-|---|---|---|
-| **🎙️ On-Device Voice Dictation** | Wispr Flow style voice typing via local WebGPU Whisper with Web Audio FFT visualizer, context-aware disfluency cleaner, personal dictionary, and direct DOM injection (ProseMirror, Lexical, Slate, Monaco) | Fast, private dictation without sending audio to third-party servers |
-| **🛡️ SafetyGate & Storage Isolation** | Intercepts destructive actions (`DELETE`, checkout, order placement) behind an explicit user confirmation modal; isolates storage per origin | Prevents runaway agent loops and unintended state changes |
-| **🔧 Self-Healing Locators & Real Waits** | 3-pass element grounding (A11y tree ID → resilient CSS selectors → text + role scan) with dynamic polling | Zero flaky automation steps on modern SPAs (React, Vue, Angular) |
-| **⚡ Form Synthesis (`⚡ Build steps`)** | Discovers live DOM inputs, selects, radio groups, and textareas into instant 1-click automations | Zero hardcoded scripts; adapts dynamically to any web form |
-| **⌖ Point-and-Click Picker** | Interactive crosshair tool with hover spotlight captures robust, unique CSS selectors from live DOM | Resilient element targeting without inspecting dev tools |
-| **×N Repeated Clicks** | Coalesces rapid clicks (e.g. "Add to Cart 3×") into a single atomic action with SPA `aria-busy` DOM re-acquisition | Eliminates double-orders and race conditions on SPAs |
-| **📦 Teach 1 → Batch N** | Record 1 demonstration on a row/card; auto-discovers sibling entities for parameterized batch execution with human approval gate | Automates repetitive table, catalog, and grid workflows |
-| **📥 RFC 4180 Table Extraction** | Extracts structured data from any DOM table or list into validated RFC 4180 CSV or JSON with 0 prompt overhead | 1-click export of financial, inventory, and telemetry grids |
-| **🎭 Playwright Test Export** | 1-click export of recorded web automations directly into clean, runnable `@playwright/test` scripts | Instant E2E test scaffolding from natural user actions |
-| **👻 Translucent Ghost Mode** | Frosted-glass backdrop mode with dock switcher (left/right dock or floating pill) | Keeps underlying UI visible while the agent navigates |
-| **🏛️ 4-Tier Escalation** | Chrome Gemini Nano (0 MB) → Vega Reflex (<5ms) → MiniLM WebGPU (~15 MB) → WebLLM | Instant load times without requiring multi-GB model downloads upfront |
-
----
-
-## 🚀 3 Quickstart Options
-
-### 1. 1-Line Standalone Drop-in (`<script>`)
-
-Add this script tag to any web page. It automatically injects the UI and mounts without external dependencies:
+### Script tag
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/on-device-chat@0.4.0/dist/edge-operator.min.js" data-auto-init></script>
+<script src="https://cdn.jsdelivr.net/npm/on-device-chat@0/dist/edge-operator.min.js" data-auto-init></script>
 ```
 
-Or initialize programmatically:
+`@0` follows new 0.x versions. In production, pin the exact version that you tested, for example `@0.3.0`.
+
+To start it yourself, leave out `data-auto-init`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/on-device-chat@0.4.0/dist/edge-operator.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/on-device-chat@0/dist/edge-operator.min.js"></script>
 <script>
-  EdgeOperator.init({
-    mode: 'auto', // 'gemini-nano' | 'compact' | 'auto'
-    defaultOpen: true
-  });
+  EdgeOperator.init({ mode: 'auto', defaultOpen: true });
 </script>
 ```
 
-### 2. Standard Web Component (`<edge-operator>`)
-
-Encapsulated in Shadow DOM with strictly scoped CSS to prevent stylesheet bleeding:
+### Web component
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/on-device-chat@0.4.0/dist/edge-operator.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/on-device-chat@0/dist/edge-operator.min.js"></script>
 <edge-operator default-open="true" tier="auto"></edge-operator>
 ```
 
-### 3. React / Bundler (`npm install on-device-chat`)
+### React
 
 ```bash
 npm install on-device-chat
 ```
 
 ```tsx
-import React from 'react';
 import { ChatWidget, EdgeOperator } from 'on-device-chat';
 import 'on-device-chat/style.css';
 
 export default function App() {
   return (
-    <div>
+    <>
       <ChatWidget config={{ defaultOpen: false, mode: 'auto' }} />
-      <button onClick={() => EdgeOperator.open({ panel: 'workflows' })}>
-        Open Automations Studio
-      </button>
-    </div>
+      <button onClick={() => EdgeOperator.open({ panel: 'workflows' })}>Open automations</button>
+    </>
   );
 }
 ```
 
----
+React 18 or later is the only peer dependency.
 
-## 🏛️ 4-Tier Progressive Escalation Hierarchy
+## What it does
 
-EdgeOperator cascades dynamically across local in-browser models rather than forcing gigabyte-scale downloads upfront:
+| Feature | What happens |
+|---|---|
+| **Page answers** | Answers from the text of the page and shows the line it used. If it finds nothing, it says so. |
+| **Page tasks** | Search, filter, navigate, type, click and add to cart by request. |
+| **Voice** | Hands-free conversation or dictation, with speech recognition on the device or by the browser. |
+| **Safety gate** | Asks before actions such as delete, checkout or placing an order. |
+| **Teach once, repeat** | Record one row or card, then repeat it on similar items after you approve. |
+| **Form steps and element picker** | Turns the fields on the page into editable steps. |
+| **Table export** | Saves a table or list as CSV or JSON. |
+| **Playwright export** | Turns a recorded routine into a `@playwright/test` script. |
 
+## Models
+
+Rules work with no download. Each model below needs WebGPU or a recent browser, and the widget asks the visitor before it downloads one.
+
+| Model | Used for | Download |
+|---|---|---|
+| Chrome Gemini Nano | Free wording, if Chrome has it | managed by Chrome |
+| MiniLM | Search by meaning | 23 MB |
+| SmolLM2-135M | Small chat model | 182 MB |
+| Whisper base and Silero | Speech recognition | 293 MB |
+| KittenTTS 2 nano / Kokoro-82M | Natural voices | 27 MB / 335 MB |
+| Qwen3.5-0.8B | Page questions that the rules cannot answer | 489 MB |
+| Liquid LFM3-1.7B | Optional decision helper | 1,088 MB |
+| Gemma 2 2B (WebLLM) | Larger chat model | 1,493 MB |
+
+"Reflex", "Vega" and "Laya" in the interface and the API are names of small scorers in this package, not of language models.
+
+### Model licences
+
+The on-device decision model, [Liquid LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B) (ONNX export [onnx-community/LFM3-1.7B-ONNX](https://huggingface.co/onnx-community/LFM3-1.7B-ONNX), q4f16, about 1.09 GB), is downloaded from Hugging Face at runtime, only after the user clicks **Enable**. It is not bundled in this package. It is under the **LFM Open License v1.0**: commercial use is licensed only for organisations below US$10M annual revenue. Check that this fits your use before enabling it in a product.
+
+## Where data goes
+
+By default the widget sends no chat text, page text or form input to a server. These are the requests it can make:
+
+- **Libraries and models:** from jsDelivr and Hugging Face, when a feature needs them. Those hosts see a normal file request.
+- **Chrome speech recognition:** if the user picks it, Chrome sends the audio to Google. "On this device" uses Whisper and does not.
+- **Gemini API:** if you give a `geminiConfig.apiKey`, chat goes to Google. This is also true for `mode: 'auto'`.
+- **Guide hints:** off, unless the site owner calls `vegaEdgeBridge.setEndpoint(url)`. Then activity on the page goes to that address.
+- **Price comparison (Chrome extension only):** sends the search words, country and limits to Shopify, after it asks.
+
+### Hosting the AI libraries yourself
+
+The AI libraries are not npm dependencies. They load from jsDelivr at a fixed version when a model is about to start.
+For a strict content policy, or to put them in your own bundle, install them and pass an import function:
+
+```ts
+import { configureModelLoader } from 'on-device-chat';
+
+configureModelLoader({
+  transformers: () => import('@huggingface/transformers'),
+  webllm: () => import('@mlc-ai/web-llm'),
+  ort: '/assets/ort.all.bundle.min.mjs',
+});
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│ Tier 0: Chrome Gemini Nano (0 MB download, Chrome Built-in AI) │
-└───────────────────────────────┬─────────────────────────────────┘
-                                │ (On fallback or unsupported browser)
-                                ▼
-┌─────────────────────────────────────────────────────────────────┐
-│ Tier 1: Vega Engine (<5ms) + MiniLM Router (~15 MB WebGPU)      │
-└───────────────────────────────┬─────────────────────────────────┘
-                                │ (On complex multi-step reasoning)
-                                ▼
-┌─────────────────────────────────────────────────────────────────┐
-│ Tier 2: SmolLM2-135M (~80 MB Q4 ONNX, In-Browser LLM)           │
-└───────────────────────────────┬─────────────────────────────────┘
-                                │ (On deep task decomposition)
-                                ▼
-┌─────────────────────────────────────────────────────────────────┐
-│ Tier 3: Gemma 4 / WebLLM (~600–800 MB, WebGPU Execution)        │
-└─────────────────────────────────────────────────────────────────┘
-```
 
----
+Model files still come from Hugging Face.
 
-## 🔒 Privacy & Architecture Honesty
-
-* **Local Inference**: All neural weights (Chrome Gemini Nano, MiniLM WebGPU, ONNX) execute client-side on the user's hardware.
-* **Zero Data Egress Guarantee**: Prompts, form inputs, session credentials, and DOM trees never leave the browser.
-* **Optional Cloud Fallback**: If you explicitly configure `mode: 'gemini-api'`, requests use Google AI Studio endpoints. When `mode: 'auto'` or `mode: 'gemini-nano'`, execution is 100% on-device.
-
----
-
-## ⚙️ Programmatic API
-
-```typescript
-import EdgeOperator from 'on-device-chat';
-
-// Version
-console.log(EdgeOperator.version); // "0.4.0"
-
-// Open widget or deep-link directly into specific workstation tabs
-EdgeOperator.open({ panel: 'workflows' });
-EdgeOperator.open({ panel: 'chat' });
-EdgeOperator.open({ panel: 'navigator' });
-EdgeOperator.open({ panel: 'evals' });
-
-// Close widget
-EdgeOperator.close();
-
-// Destroy instance and unmount
-EdgeOperator.destroy();
-```
-
----
-
-## 🧠 Graph memory and profiles (GrafeoDB)
+## Graph memory and profiles (GrafeoDB)
 
 Profiles, the site map and saved routines stay in the browser (IndexedDB of the site that embeds the widget).
 The graph engine is [GrafeoDB](https://github.com/GrafeoDB/grafeo) lite 0.6.2 (Apache-2.0, WebAssembly,
 4.1 MB, about 1.4 MB gzip). It is **not** in the widget bundle: it loads from a `grafeo/` folder on first use.
 
-- Script tag / CDN: ship `dist/grafeo/` next to `on-device-chat.min.js`. The widget finds it from its own
+- Script tag / CDN: ship `dist/grafeo/` next to `edge-operator.min.js`. The widget finds it from its own
   script URL and copies the script's `?v=` cache buster onto the engine URLs.
 - npm / ESM: set the folder before the widget starts, e.g.
   `window.EO_GRAFEO_BASE = "/assets/grafeo/";` and serve `node_modules/on-device-chat/dist/grafeo/` there.
 - A strict Content-Security-Policy needs `script-src 'wasm-unsafe-eval'`. If the engine cannot load, the
   Profiles panel shows "Graph memory unavailable" with the reason; nothing falls back silently.
 
-## 🧪 Verification & Testing
+## API
 
-EdgeOperator includes 17 automated test suites with real browser validation:
+```ts
+import { EdgeOperator } from 'on-device-chat';
 
-```bash
-npm test
+EdgeOperator.version;                       // the installed version
+EdgeOperator.open({ panel: 'workflows' }); // or 'chat', 'navigator', 'evals'
+EdgeOperator.close();
+EdgeOperator.destroy();
 ```
 
-* `test:voice`: On-device Whisper WebGPU transcription, personal dictionary, and DOM text injection.
-* `test:safety`: SafetyGate approval modal, destructive action interception, and storage isolation.
-* `test:task114`: Dynamic real waits, self-healing locators, Playwright script export, and table extraction.
-* `test:industrial`: Industrial OT WBM recognition & parameter extraction.
-* `test:workflows`: Dynamic in-memory workflow synthesis and repeat click coalescing.
-* `test:consistency`: Scoped CSS isolation under hostile host stylesheets.
-* `test:giskard`: Giskard LLM security and prompt injection benchmark.
-* `test:sota`: Mind2Web, WebArena, and WebVoyager benchmarks.
+## Limits
 
----
+- Models make mistakes. Answers from Qwen are checked against the page text, but a checked answer can still be wrong.
+- Most tests use pages that were made for them, and computer voices. Phones, signed-in sites and frames are not well tested.
+- On a website, the widget works on that website only. Other sites need the Chrome extension in this repository.
+- Test plans and results, with the failures, are in [`benchmarks/`](https://github.com/adarrshpaul/on-device-chat/tree/main/benchmarks).
 
-## 📄 License
+## Development
 
-[Apache License 2.0](LICENSE) © 2026 Adarrsh Paul.
+```bash
+cd frontend
+npm ci
+npm run lint
+npm run build   # some tests read dist/
+npm test        # Node 22.7 or later; the UI tests need Google Chrome
+```
+
+## License
+
+[Apache License 2.0](LICENSE) © 2026 Adarrsh Paul. Licences of bundled code: [THIRD_PARTY_NOTICES.md](https://github.com/adarrshpaul/on-device-chat/blob/main/frontend/THIRD_PARTY_NOTICES.md).

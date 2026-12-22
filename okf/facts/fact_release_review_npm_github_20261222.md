@@ -4,7 +4,7 @@ title: Review of the npm package, the GitHub repo and the demo site
 author: claude-code
 layer: current
 valid_from: 2026-12-22
-status: findings only, nothing fixed yet
+status: 1, 3, 4, 5, 6, 7 and 8 fixed on claude/natural-voice-flow, not pushed; 2 and 9 open
 ---
 
 # Findings, most important first
@@ -24,3 +24,21 @@ status: findings only, nothing fixed yet
 
 TASK-120 is still "submitted" on the board, and `benchmarks/product_path/RESULTS.md` does not exist.
 A related A/B run is in `benchmarks/harness_ab/` (0.3.0: 29 of 45, 0.4.0: 32 of 46). It used a remote model. No run compares 0.5.0.
+
+# What was fixed on 2026-12-22
+
+- Script tags use `on-device-chat@0`. The address works now (0.3.0) and after the next release.
+- CI and publish build before the tests, and CI uses Node 24. Lint has 0 errors. Not proven on GitHub: CI runs only on `main` and on pull requests.
+- The version comes from `package.json` at build time. LICENSE has the full text in both folders.
+- No runtime dependencies. The AI libraries load from jsDelivr when a model starts. `configureModelLoader()` accepts an import function, for apps that must not use a CDN.
+  This changes how npm users get these libraries. Before, their bundler included them.
+- Clean install with React: 959 MB before, 17 MB now. Package: 8.3 MB unpacked, 2.5 MB download. The names `on-device-chat.min.js` and `gemma4-agent.min.js` are no longer in the package.
+- `tests/test_package.mjs` stops a release with a bad README link, a wrong version, a new dependency or a second bundle.
+- Checked in Chrome from the packed file: Vite app, webpack app and script tag. No page errors.
+
+# Also found and fixed
+
+- `VisionService.analyzeImage()` could download Xenova/moondream2 with no permission. It is now off by default.
+  When no model can read the image, it said "Visual image inspected". It now says that it could not read the image.
+- `test_cross_application_ui_consistency.mjs` wrote three screenshots into the Antigravity `brain` folder on each run. It now uses the temporary folder.
+- README said that `mode: 'auto'` is always on the device. With a Gemini API key, `auto` uses the Google cloud. The README now says so.

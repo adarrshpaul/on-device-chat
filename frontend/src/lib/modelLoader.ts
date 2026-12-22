@@ -1,29 +1,30 @@
 /**
- * Runtime loaders for the optional heavy ML libraries.
+ * Runtime loaders for the optional heavy ML libraries (transformers.js, WebLLM, onnxruntime-web).
  *
- * Why this exists: the standalone (<script>) bundle is a classic IIFE with no bundler or import map
- * on the host page, so a bare `import("@huggingface/transformers")` throws
- * "Failed to resolve module specifier". In standalone builds we therefore import a pinned ESM URL.
- * In bundler builds (npm) the normal package import is used.
+ * They are not npm dependencies: transformers.js alone brings a 288 MB server engine that a browser widget never uses.
+ * Both builds import a pinned ESM URL, and only when a model is about to load. An app that must not use a CDN passes
+ * its own URL or an import function to configureModelLoader().
  *
  * If the import fails, the error propagates to the caller and is shown to the user — there is no
  * silent substitute.
  */
-declare const __STANDALONE__: boolean | undefined;
-
 const DEFAULT_TRANSFORMERS_URL = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/+esm";
 const DEFAULT_WEBLLM_URL = "https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.85/+esm";
 const DEFAULT_ORT_URL = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.21.0/dist/ort.all.bundle.min.mjs";
 
-const urls = { transformers: DEFAULT_TRANSFORMERS_URL, webllm: DEFAULT_WEBLLM_URL, ort: DEFAULT_ORT_URL };
+/** A URL of an ES module, or a function that imports it, e.g. `() => import("@huggingface/transformers")`. */
+export type LibrarySource = string | (() => Promise<unknown>);
+const urls: { transformers: LibrarySource; webllm: LibrarySource; ort: LibrarySource } = { transformers: DEFAULT_TRANSFORMERS_URL, webllm: DEFAULT_WEBLLM_URL, ort: DEFAULT_ORT_URL };
 
-export function configureModelLoader(opts: { transformersUrl?: string; webllmUrl?: string; ortUrl?: string }) {
-  if (opts.transformersUrl) urls.transformers = opts.transformersUrl;
-  if (opts.webllmUrl) urls.webllm = opts.webllmUrl;
-  if (opts.ortUrl) urls.ort = opts.ortUrl;
+/** Call this before the widget loads a model. */
+export function configureModelLoader(opts: { transformers?: LibrarySource; webllm?: LibrarySource; ort?: LibrarySource; transformersUrl?: string; webllmUrl?: string; ortUrl?: string }) {
+  urls.transformers = opts.transformers ?? opts.transformersUrl ?? urls.transformers;
+  urls.webllm = opts.webllm ?? opts.webllmUrl ?? urls.webllm;
+  urls.ort = opts.ort ?? opts.ortUrl ?? urls.ort;
 }
 
-const isStandalone = () => typeof __STANDALONE__ !== "undefined" && __STANDALONE__ === true;
+const load = (from: LibrarySource): Promise<any> => (typeof from === "string" ? import(/* webpackIgnore: true */ /* @vite-ignore */ from) : from());
+const nameOf = (from: LibrarySource): string => (typeof from === "string" ? from : "the function given to configureModelLoader");
 
 let transformersPromise: Promise<any> | null = null;
 
@@ -31,11 +32,9 @@ export function loadTransformers(): Promise<any> {
   const w = typeof window !== "undefined" ? (window as any) : null;
   if (w?.transformers?.pipeline) return Promise.resolve(w.transformers);
   if (!transformersPromise) {
-    transformersPromise = (
-      isStandalone() ? import(/* @vite-ignore */ urls.transformers as any) : import("@huggingface/transformers")
-    ).catch((e: unknown) => {
+    transformersPromise = load(urls.transformers).catch((e: unknown) => {
       transformersPromise = null; // allow retry
-      throw new Error(`Could not load transformers.js (${isStandalone() ? urls.transformers : "@huggingface/transformers"}): ${e instanceof Error ? e.message : String(e)}`);
+      throw new Error(`Could not load transformers.js (${nameOf(urls.transformers)}): ${e instanceof Error ? e.message : String(e)}`);
     });
   }
   return transformersPromise;
@@ -47,9 +46,9 @@ export function loadWebLLM(): Promise<any> {
   const w = typeof window !== "undefined" ? (window as any) : null;
   if (w?.webllm?.CreateMLCEngine) return Promise.resolve(w.webllm);
   if (!webllmPromise) {
-    webllmPromise = (isStandalone() ? import(/* @vite-ignore */ urls.webllm as any) : import("@mlc-ai/web-llm")).catch((e: unknown) => {
+    webllmPromise = load(urls.webllm).catch((e: unknown) => {
       webllmPromise = null;
-      throw new Error(`Could not load WebLLM (${isStandalone() ? urls.webllm : "@mlc-ai/web-llm"}): ${e instanceof Error ? e.message : String(e)}`);
+      throw new Error(`Could not load WebLLM (${nameOf(urls.webllm)}): ${e instanceof Error ? e.message : String(e)}`);
     });
   }
   return webllmPromise;
@@ -61,8 +60,7 @@ export function loadOrt(): Promise<any> {
   const w = typeof window !== "undefined" ? (window as any) : null;
   if (w?.ort?.InferenceSession) return Promise.resolve(w.ort);
   if (!ortPromise) {
-    const ortUrl = urls.ort as any;
-    ortPromise = import(/* @vite-ignore */ ortUrl)
+    ortPromise = load(urls.ort)
       .then((m) => m.default || m)
       .catch((e: unknown) => {
         ortPromise = null;

@@ -71,6 +71,8 @@ export { SelfHealingLocatorEngine } from './lib/selfHealingLocators';
 export type { SelfHealingLocator, ResolvedLocatorResult, LocatorStrategy } from './lib/selfHealingLocators';
 export { DataExtractor } from './lib/dataExtractor';
 export type { ExtractedTableResult, ExtractionOptions } from './lib/dataExtractor';
+export { configureModelLoader } from './lib/modelLoader';
+export type { LibrarySource } from './lib/modelLoader';
 export * from './lib/types';
 
 

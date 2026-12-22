@@ -127,7 +127,7 @@ export class CoreferenceResolver {
       const text = turn.content || "";
 
       // 1. Look for explicit action confirmations (e.g. "Added Ultra ANC Headphones to cart", "Clicked Add Headphones")
-      const actionMatch = text.match(/(?:added|clicked|selected|inspected|navigated to)\s+([A-Z0-9][A-Za-z0-9\s\-]+?)(?:\s+to\s+cart|\s+button|\.|\n|$)/i);
+      const actionMatch = text.match(/(?:added|clicked|selected|inspected|navigated to)\s+([A-Z0-9][A-Za-z0-9\s-]+?)(?:\s+to\s+cart|\s+button|\.|\n|$)/i);
       if (actionMatch && actionMatch[1]) {
         const candidate = actionMatch[1].trim();
         if (candidate.length > 2 && !/^(the|a|an|button|card|item|page)$/i.test(candidate)) {
@@ -136,7 +136,7 @@ export class CoreferenceResolver {
       }
 
       // 2. Look for bolded entity mentions (e.g. "**Ultra ANC Headphones**")
-      const boldMatch = text.match(/\*\*([A-Za-z0-9\s\-]+?)\*\*/);
+      const boldMatch = text.match(/\*\*([A-Za-z0-9\s-]+?)\*\*/);
       if (boldMatch && boldMatch[1]) {
         const candidate = boldMatch[1].trim();
         if (candidate.length > 2 && !/^(step|step \d+|status|done|error|failed|human|note)$/i.test(candidate)) {
@@ -146,7 +146,7 @@ export class CoreferenceResolver {
 
       // 3. Look for product or target mentions in user requests (e.g. "Add headphones to cart")
       if (turn.role === "user") {
-        const userMatch = text.match(/(?:add|buy|check|find|show|view)\s+([A-Za-z0-9\s\-]+?)(?:\s+to\s+cart|\s+please|\.|\n|$)/i);
+        const userMatch = text.match(/(?:add|buy|check|find|show|view)\s+([A-Za-z0-9\s-]+?)(?:\s+to\s+cart|\s+please|\.|\n|$)/i);
         if (userMatch && userMatch[1]) {
           const candidate = userMatch[1].trim();
           if (candidate.length > 2 && !/^(it|that|this|something|anything|item)$/i.test(candidate)) {

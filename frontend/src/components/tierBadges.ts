@@ -1,11 +1,12 @@
-import { Zap, Sparkles, ScanSearch, Brain, Gem, type LucideIcon } from "lucide-react";
+import type { ComponentType } from "react";
+import { Zap, Sparkles, ScanSearch, Brain, Gem } from "lucide-react";
 import { ModelTier } from "../lib/escalationManager";
 
 // Compact, never-truncating display identity for each tier (header pill + tier menu).
 // Class strings are kept literal so Tailwind CSS can find them at compile time.
 export interface TierBadge {
   label: string;
-  icon: LucideIcon;
+  icon: ComponentType<{ className?: string; size?: number | string }>;
   iconClass: string;
   pillClass: string;
   pillOpenClass: string;

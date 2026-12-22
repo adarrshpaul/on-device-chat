@@ -26,7 +26,7 @@ export function stripFillers(text: string): string {
 /** Removes only a leading filler ("um, ", "Ah, ", "okay so "). Keeps case, inner text and the end. For goals that go to the planner. */
 export function stripLeadingFiller(text: string): string {
   const lead = new RegExp(LEADING_FILLER.source, "i");
-  let t = text.trim().replace(new RegExp(`^[${PUNCT}]+`), "");
+  const t = text.trim().replace(new RegExp(`^[${PUNCT}]+`), "");
   const next = t.replace(lead, "");
   // Keep the original if the filler was the whole message.
   return next.trim() ? next.trim() : text.trim();

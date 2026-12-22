@@ -8,6 +8,7 @@
  * 4. Maximum z-index (2147483647) defense against sticky navbars and modals.
  */
 
+import os from "node:os";
 import { chromium } from "playwright";
 import fs from "fs";
 import path from "path";
@@ -143,7 +144,7 @@ async function runCrossAppConsistencyTests() {
     }
     console.log("  ✅ PASS: Clean Inter/system-ui typography enforced, Comic Sans blocked!");
 
-    const artifact1 = "/Users/adarrsh/.gemini/antigravity/brain/9028f61e-1ef0-48c8-a5b2-94daaec76136/adversarial_immunity_test.png";
+    const artifact1 = path.join(os.tmpdir(), "adversarial_immunity_test.png");
     await page1.screenshot({ path: artifact1 });
     console.log("  📸 Saved Screenshot:", artifact1);
     await page1.close();
@@ -188,7 +189,7 @@ async function runCrossAppConsistencyTests() {
     }
     console.log("  ✅ PASS: Amazon input field is 100% dark obsidian glass (0 white box override)!");
 
-    const artifact2 = "/Users/adarrsh/.gemini/antigravity/brain/9028f61e-1ef0-48c8-a5b2-94daaec76136/amazon_consistent_dark_ui.png";
+    const artifact2 = path.join(os.tmpdir(), "amazon_consistent_dark_ui.png");
     await page2.screenshot({ path: artifact2 });
     console.log("  📸 Saved Screenshot:", artifact2);
     await page2.close();
@@ -235,7 +236,7 @@ async function runCrossAppConsistencyTests() {
     console.log("  ✅ PASS: Auto-docked to left with 0px canvas overlap!");
     console.log("  ✅ PASS: Native margin-left: 435px preserved!");
 
-    const artifact3 = "/Users/adarrsh/.gemini/antigravity/brain/9028f61e-1ef0-48c8-a5b2-94daaec76136/basketball_consistent_docked_ui.png";
+    const artifact3 = path.join(os.tmpdir(), "basketball_consistent_docked_ui.png");
     await page3.screenshot({ path: artifact3 });
     console.log("  📸 Saved Screenshot:", artifact3);
     await page3.close();

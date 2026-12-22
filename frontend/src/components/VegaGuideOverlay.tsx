@@ -125,7 +125,7 @@ export const VegaGuideOverlay: React.FC<VegaGuideOverlayProps> = ({
       // Determine tooltip placement based on screen clearance
       let arrow: "top" | "bottom" | "left" | "right" = "top";
       let top = rect.bottom + 12;
-      let left = Math.max(16, rect.left + rect.width / 2 - 140);
+      const left = Math.max(16, rect.left + rect.width / 2 - 140);
 
       // If too close to bottom, show above
       if (top + 120 > window.innerHeight && rect.top > 120) {

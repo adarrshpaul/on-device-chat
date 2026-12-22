@@ -41,7 +41,7 @@ export class OnScreenPerception {
   ];
 
   private static readonly SPATIAL_COMMAND_PATTERNS = [
-    /\b(?:click|tap|select|press)\s+(?:the\s+)?(first|second|third|top|bottom|last|left|right)\s+([a-z0-9\s\-]+)/i,
+    /\b(?:click|tap|select|press)\s+(?:the\s+)?(first|second|third|top|bottom|last|left|right)\s+([a-z0-9\s-]+)/i,
     /\b(?:the\s+)?(first|second|third|top|bottom|last)\s+(?:one|button|item|card|link)\b/i,
   ];
 
