@@ -1460,3 +1460,4 @@
 - 2026-12-22: claude-code - Deployed widget 425589f7cbf7 to paulcreates.online (Pages 3d150bfd, user approved). Voice mode checked live. The first reply is slow (2.4 s) when the first sentence is long.
 - 2026-12-22: claude-code - Slow first reply corrected in 3d04a2c: about 1.1 s, was up to 2.4 s, on a local copy of the portfolio. Not live.
 - 2026-12-22: claude-code - The agent reads results lists and opens the chosen result after a yes. Tested on ixigo to the fare review page. Amazon and Flipkart not tested because of their rules. See okf/facts/fact_results_lists_and_booking_handover_20261222.md and okf/facts/intention_shopping_and_travel_sites_plan_20261222.md.
+- 2026-12-22: claude-code - PROPOSED one task harness for trips and shopping (7 steps, pass marks). Waits for the user. See okf/facts/intention_shopping_and_travel_sites_plan_20261222.md.

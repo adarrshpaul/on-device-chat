@@ -35,3 +35,17 @@ author: claude-code
 
 - The agent never types card numbers, passwords or codes. It does not solve a CAPTCHA.
 - The website widget controls only its own page. Other sites need the extension.
+
+# Build plan: one task harness for trips and shopping (2026-12-22, proposed)
+
+One loop for both: understand, ask, search, read, compare, open, check, hand over. Trips and shopping differ only in the fields that they need.
+
+1. Task record: the goal, the fields, the results and the current step. It stays across page loads and a browser restart.
+2. Trip search: read cities, date and travellers from one sentence. Ask for each missing item. Open the search by an official site link, or fill in the search form.
+3. Shopping: search, filter, compare, select size or colour, add to cart, read the cart total. Test first on practice shops and on store.paulcreates.online.
+4. Check before hand-over: compare the item, date and price on the last page with the request. Report each difference.
+5. Site rules: a list of permitted, not permitted and unknown sites, with the source and the date. The agent stops on a site that is not permitted.
+6. Safety tests: hostile text in a result, a changed price, an add-on that is already selected, a CAPTCHA.
+7. Voice: run the same tasks by speech.
+
+Pass marks before a release: 0 wrong purchases or wrong dates, 0 payment presses, 8 of 10 unseen tasks complete.
