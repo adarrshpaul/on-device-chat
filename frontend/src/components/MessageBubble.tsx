@@ -6,6 +6,7 @@ import { ActionOutputCard } from "./ActionOutputCard";
 import { BatchConfirmationCard } from "./BatchConfirmationCard";
 import { GameAutopilotCard } from "./GameAutopilotCard";
 import { ThinkingAccordion } from "./ThinkingAccordion";
+import { MemoryRecallCard } from "./MemoryRecallCard";
 import UISpecRenderer from "./UISpecRenderer";
 import type { DisplayMessage } from "../hooks/useChat";
 import type { BatchProposal } from "../lib/types";
@@ -293,6 +294,9 @@ export default function MessageBubble({
             dangerouslySetInnerHTML={{ __html: sanitizeMarkdownHtml(marked(message.content) as string) }}
           />
         )}
+
+        {/* Local vector memory recall (EntityDB), collapsed by default */}
+        {message.memoryRecall && message.memoryRecall.length > 0 && <MemoryRecallCard recalled={message.memoryRecall} />}
 
         {/* Legacy Tool Calls Cards */}
         {message.tool_calls && message.tool_calls.length > 0 && (

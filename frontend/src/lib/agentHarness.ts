@@ -1115,7 +1115,12 @@ export class AgentHarness {
     modelPredictor: (messages: Array<{ role: string; content: string }>) => Promise<string>,
     activeTier: ModelTier = ModelTier.TIER_0_GEMINI_NANO,
     conversationHistory: Array<{ role: string; content: string }> = [],
-    resumeSnapshot?: InFlightTaskState
+    resumeSnapshot?: InFlightTaskState,
+    /**
+     * Earlier turns recalled by local vector memory, already wrapped as untrusted data (VectorMemory.formatForPrompt).
+     * Added as one system message. `conversationHistory` cannot carry it: only user/assistant turns are kept from there.
+     */
+    recalledContext?: string
   ): Promise<HarnessExecutionResult> {
     this.currentUserGoal = userGoal;
     // DeepSeek Rule: Sanitize historical dialogue across user turns
@@ -1282,6 +1287,10 @@ export class AgentHarness {
           content: contextBlock,
         });
       }
+    }
+
+    if (recalledContext && recalledContext.trim()) {
+      messages.push({ role: "system", content: recalledContext });
     }
 
     const startStep = resumeSnapshot ? Math.min(resumeSnapshot.stepIndex, this.maxSteps - 1) : 0;

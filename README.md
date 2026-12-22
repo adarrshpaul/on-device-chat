@@ -122,6 +122,27 @@ EdgeOperator cascades dynamically across local in-browser models rather than for
 
 ---
 
+## 🧠 Local vector memory (opt-in)
+
+The widget can remember finished chat turns on this device and show the earlier turns that are close in meaning to a new question. It is **off by default**.
+
+* **Where it lives:** [EntityDB](https://github.com/babycommando/entity-db) (IndexedDB) in the visitor's browser, on the site's own origin. Nothing is sent anywhere.
+* **How it turns on:** *Session History* tab → *Local vector memory* → *On*. It uses the MiniLM embedder (~15 MB) that the widget already uses, and it only works after the visitor granted on-device model permission (if they dismissed that banner, the panel says memory is idle and there is no other switch yet). It never starts a model download on its own and stays off in air-gap mode.
+* **What it does:** each answer can carry a collapsed "Recalled N earlier turns" note with the matched turns and their similarity. Questions are matched with earlier *questions* (similarity ≥ 0.45 on MiniLM). The matched turns are also put into the prompt as untrusted background data (wrapped like page content), but only models that read the full prompt see it: Gemini Nano (Tier 0) and Gemma 4 (Tier 3). Tiers 1, 1.5 and 2 answer from the page text only and ignore it; they still show the note.
+* **Limits:** recall scans every stored turn (EntityDB has no index), so the store is capped at 1000 turns per site, oldest removed first. A match can be unrelated or out of date: in a small measurement, "cancel my subscription" and "upgrade my subscription" scored 0.64, higher than some real paraphrases, so the score cannot tell different intents apart. A visitor can clear everything with *Clear memory*.
+* **Build detail:** EntityDB would download its own model when imported, so the build swaps `@xenova/transformers` for an inert shim and EntityDB is used as a vector store only. See `THIRD_PARTY_NOTICES.md`.
+
+```typescript
+import { vectorMemory } from 'on-device-chat';
+
+vectorMemory.setEnabled(true);                       // same switch as the UI
+const status = await vectorMemory.status();          // { enabled, active, reason, count }
+const turns = await vectorMemory.recall('refund policy'); // [] unless active
+await vectorMemory.clear();                          // delete this widget's records
+```
+
+---
+
 ## ⚙️ Programmatic API
 
 ```typescript
@@ -161,6 +182,7 @@ npm test
 * `test:consistency`: Scoped CSS isolation under hostile host stylesheets.
 * `test:giskard`: Giskard LLM security and prompt injection benchmark.
 * `test:sota`: Mind2Web, WebArena, and WebVoyager benchmarks.
+* `test:memory` / `e2e:memory`: local vector memory (fake store unit tests, and the real EntityDB in headless Chromium with every external request blocked).
 
 ---
 

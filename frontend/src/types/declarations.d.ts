@@ -1,4 +1,5 @@
 declare module "prompt-api-polyfill";
+declare module "@babycommando/entity-db";
 declare module "built-in-ai-task-apis-polyfills";
 declare module "built-in-ai-task-apis-polyfills/summarizer";
 declare module "built-in-ai-task-apis-polyfills/writer";
