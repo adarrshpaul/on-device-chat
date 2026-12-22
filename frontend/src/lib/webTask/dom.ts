@@ -217,9 +217,10 @@ export function findSearchInput(): HTMLInputElement | null {
 }
 
 export function priceOf(text: string): number | null {
-  const m = text.match(/(?:[$€£₹¥]|USD|EUR|INR|Rs\.?)\s?(\d{1,3}(?:[,.\s]\d{3})*(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)/i) || text.match(/(\d+(?:[.,]\d{1,2})?)\s?(?:€|USD|EUR)/i);
+  const m = text.match(/(?:[$€£₹¥]|USD|EUR|INR|Rs\.?)\s?(\d{1,3}(?:[,.\s]\d{2,3})*[,.\s]\d{3}(?!\d)(?:[.,]\d{1,2}(?!\d))?|\d+(?:[.,]\d{1,2}(?!\d))?)/i) || text.match(/(\d+(?:[.,]\d{1,2})?)\s?(?:€|USD|EUR)/i);
   if (!m) return null;
-  const n = Number(m[1].replace(/[\s,](?=\d{3}\b)/g, "").replace(",", "."));
+  // Group marks: 1,033 and 1 033 and 1.033, and the Indian 1,06,406. A mark before one or two last digits is the decimal point.
+  const n = Number(m[1].replace(/[\s,.](?=(?:\d{2}[\s,.])*\d{3}(?!\d))/g, "").replace(",", "."));
   return Number.isFinite(n) ? n : null;
 }
 

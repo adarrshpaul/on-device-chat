@@ -35,7 +35,8 @@ import { parseSpokenAnswer, spokenReply, toSpoken } from "../lib/spokenAnswer";
 import { socialKind, socialReply } from "../lib/speechNormalize.ts";
 import type { MicIssue } from "../lib/micPermission";
 import type { Gemma4Config } from "../main";
-import { runWebTask, runGuess, takeGuess, guessFromSentence, pendingContinuation, shouldTake, planWithModel, type Continuation } from "../lib/webTask/planner";
+import { answerFromOffers, isAboutOffers, takeOffer } from "../lib/webTask/offers";
+import { openOffer, runWebTask, runGuess, takeGuess, guessFromSentence, pendingContinuation, shouldTake, planWithModel, type Continuation } from "../lib/webTask/planner";
 import { parseStep, type Intent } from "../lib/webTask/intents";
 import { closestLabel, didYouMean } from "../lib/closestLabel";
 import { hookBrowsing, recordCurrentPage } from "../lib/webTask/recorder";
@@ -776,6 +777,34 @@ export function useChat(config: Gemma4Config) {
           setMessages((prev) => [...prev, { id: `user_${Date.now()}`, role: "user" as const, content }, { id: `asst_${Date.now()}`, role: "assistant" as const, content: reply }]);
           return reply;
         }
+      }
+
+      // The agent named one result and asked if it may open it. Only a clear yes presses the button.
+      const chosen = resumeSnapshot ? null : takeOffer();
+      if (chosen) {
+        const answer = parseSpokenAnswer(content);
+        if (answer === "yes" || answer === "no") {
+          const id = `asst_${Date.now()}`;
+          setMessages((prev) => [...prev, { id: `user_${Date.now()}`, role: "user" as const, content }, { id, role: "assistant" as const, content: "" }]);
+          const reply = answer === "yes" ? (await openOffer(chosen.offer)).note : "Okay, I won't open it.";
+          setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, content: reply } : m)));
+          return reply;
+        }
+      }
+
+      // "The cheapest", "compare the first three", "book the fastest": answered from the results list of the page.
+      if (!resumeSnapshot && isAboutOffers(content)) {
+        const id = `asst_${Date.now()}`;
+        setMessages((prev) => [...prev, { id: `user_${Date.now()}`, role: "user" as const, content }, { id, role: "assistant" as const, content: "Reading the list on this page…" }]);
+        setIsLoading(true);
+        let reply = "I could not read the list on this page.";
+        try {
+          reply = await answerFromOffers(content, (n) => setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, content: `Reading the list on this page… ${n} so far.` } : m))));
+        } finally {
+          setIsLoading(false);
+          setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, content: reply } : m)));
+        }
+        return reply;
       }
 
       // The agent asked "Did you mean X?" (misheard words). Yes, or the name of an option, runs it. Any other message is a new request.

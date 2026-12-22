@@ -22,6 +22,7 @@ import { liquidPick, LIQUID_NAME } from "../smart/liquidHelper";
 import { recallPage } from "../memory/semanticRecall";
 import { PLAN_SCHEMA, buildPickPrompt, buildPlanPrompt, looksActionable, pickSchema, validatePick, validatePlan } from "../smart/modelIntents";
 import { recordCurrentPage, markNavigation, exploreSite, memoryActivated } from "./recorder";
+import { freshOffer, type Offer } from "./offers";
 import { spokenDoneLine, spokenPlanLine } from "../spokenAnswer";
 
 export const DECIDER = "Rule planner on the live page (no model)";
@@ -285,6 +286,25 @@ function labelForControl(el: HTMLInputElement | HTMLSelectElement): string {
   return `${fs} ${own} ${(el as HTMLInputElement).value || ""}`.replace(/\s+/g, " ").trim();
 }
 
+/** Many sites write a checkbox name beside the box without a <label>: the first line of the smallest parent with text and one box. */
+function textBeside(box: HTMLInputElement): string {
+  for (let e = box.parentElement, up = 0; e && up < 4; e = e.parentElement, up++) {
+    if (e.querySelectorAll("input").length > 1) return "";
+    const t = (e.innerText || "").trim();
+    if (t) return t.split("\n")[0].trim();
+  }
+  return "";
+}
+
+/** Presses the button of a result after the user said yes. The safety gate still runs. */
+export async function openOffer(o: Offer): Promise<StepResult> {
+  const now = await freshOffer(o);
+  if (!now?.button) return { ok: false, note: "That result changed while I waited. Ask me again, so I read the new price." };
+  now.el.scrollIntoView({ block: "center" });
+  await sleep(300);
+  return clickAndVerify(now.button, `${labelOf(now.button)}: ${o.title}`);
+}
+
 async function doFilter(text: string): Promise<StepResult> {
   const want = new Set(tokens(text));
   const lower = text.toLowerCase();
@@ -295,8 +315,11 @@ async function doFilter(text: string): Promise<StepResult> {
   const o = await observe(async () => {
     // 1) checkboxes / radios whose own label is a word of the request (e.g. a brand)
     for (const box of deepQuerySelectorAll<HTMLInputElement>("input[type=checkbox], input[type=radio]").filter((b) => !isSecretField(b))) {
-      const own = (box.labels?.[0]?.textContent || box.getAttribute("aria-label") || box.value || "").trim();
+      const own = (box.labels?.[0]?.textContent || box.getAttribute("aria-label") || textBeside(box) || box.value || "").trim();
       const lt = tokens(own); if (!lt.length || lt.length > 4) continue;
+      // "1 Stop" must not match "non-stop", and a name shown twice on the page is one filter: a second click would clear it.
+      const digits = own.match(/\d+/g) ?? [];
+      if (digits.some((d) => !new RegExp(`\\b${d}\\b`).test(lower)) || done.includes(`${own} ✓`)) continue;
       if (lt.every((t) => want.has(t)) && !box.checked) { clickEl(box); done.push(`${own} ✓`); changedAny = true; }
     }
     // 2) price limit -> select option or number field

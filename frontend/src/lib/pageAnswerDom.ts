@@ -45,11 +45,20 @@ export function pageUnits(): AnswerUnit[] {
     const dd = dt.nextElementSibling;
     if (dd?.tagName === "DD" && shown(dt)) units.push({ text: `${norm(dt.textContent)}: ${norm(dd.textContent)}`, heading: headingBefore(dt), el: dt });
   }
+  // A name and its amount side by side, without a table: "Total Amount" and "₹6,006".
+  let pairs = 0;
+  const names = new Set<string>();
+  for (const el of document.querySelectorAll("div, li, p")) {
+    if (el.children.length !== 2 || pairs >= MAX_ROWS) continue;
+    const [name, value] = [norm(el.children[0].textContent), norm(el.children[1].textContent)];
+    if (name.length < 3 || name.length > 40 || !/\p{L}{3}/u.test(name) || !/^[-+−]?\s?(?:[$€£₹¥]|USD|EUR|INR|Rs\.?)\s?\d[\d,. ]*$/i.test(value) || !shown(el)) continue;
+    units.push({ text: `${name}: ${value}`, heading: headingBefore(el), el, label: name }); pairs++; names.add(name);
+  }
   for (const c of getPageDigest().chunks) {
     let el: Element | undefined;
     try { el = document.querySelector(c.selector) || undefined; } catch { /* no element for this text */ }
     if (el?.closest("td, th, dt, dd, button, nav")) continue;
-    for (const s of splitSentences(norm(c.text))) units.push({ text: s, heading: norm(c.heading), el });
+    for (const s of splitSentences(norm(c.text))) if (!names.has(s)) units.push({ text: s, heading: norm(c.heading), el });
   }
   return units;
 }

@@ -30,3 +30,7 @@ sources: [benchmarks/voice/loop/RESULTS2.md, benchmarks/model_candidates/QWEN_VS
 - Widget 425589f7cbf7 is live on paulcreates.online as Pages 3d150bfd. The widget before it was 5c4c4b039e66.
 - Live check: the card shows 628 MB, voice mode listens after 36 s (from the click, with some files cached), Kokoro speaks, no page error.
 - The release gate extension tests did not run for this deploy.
+
+# Update: the slow first reply (2026-12-22)
+
+Commit 3d04a2c cuts a long sentence at a natural break. On a local copy of the portfolio page, the first sound came after about 1.1 seconds (up to 2.4 seconds before). This is not live. No person has rated the sound of the cut.
