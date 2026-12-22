@@ -98,7 +98,7 @@ export function topLevelRect(el: Element): ViewportRect {
   return { left, top, width: r.width, height: r.height, right: left + r.width, bottom: top + r.height };
 }
 
-const WIDGET_SELECTOR = "[data-eo-widget], [data-g4-widget], .eo-widget-container, .g4-widget-container, #edge-operator-root, #gemma4-widget-root, #chat-widget, #eo-agent-spotlight, #g4-agent-spotlight, edge-operator, on-device-chat";
+const WIDGET_SELECTOR = "[data-eo-widget], [data-g4-widget], .eo-widget-container, .g4-widget-container, #edge-operator-root, #gemma4-widget-root, #chat-widget, #eo-agent-spotlight, #g4-agent-spotlight, #g4-agent-human-cursor, edge-operator, on-device-chat";
 
 export function isWidgetElement(el: Element | null): boolean {
   // closest() stops at shadow boundaries and the widget renders inside its own shadow root,

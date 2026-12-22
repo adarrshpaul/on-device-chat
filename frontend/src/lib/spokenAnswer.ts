@@ -41,6 +41,30 @@ export function toSpoken(text: string, max = 140): string {
   return cut.slice(0, cut.lastIndexOf(" ") > 40 ? cut.lastIndexOf(" ") : max).trim() + ".";
 }
 
+/**
+ * A whole chat reply for the ear: whole sentences up to `max` characters. Leaves out what only helps the eye:
+ * the source line, emoji, markdown, links, selectors and code.
+ */
+export function spokenReply(text: string, max = 240): string {
+  const t = text
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/\n+_From "[^\n]*_\s*$/, "")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/https?:\/\/\S+/g, "")
+    .replace(/\(`[^`]*`\)/g, "")
+    .replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, "")
+    .replace(/[`*_>]+|^#+\s*/gm, "")
+    .split(/\n+/)
+    .map((l) => l.replace(/^[\s✓✗✔✘•·–—-]+/u, "").replace(/\s+/g, " ").replace(/\s+([.,!?])/g, "$1").trim())
+    .filter(Boolean)
+    .map((l) => (/[.!?…:]$/.test(l) ? l : `${l}.`))
+    .join(" ");
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max);
+  const end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
+  return end > 30 ? cut.slice(0, end + 1) : cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:]$/, "") + ".";
+}
+
 /** `descriptions` are the planner's own step descriptions, in order. */
 export function spokenPlanLine(descriptions: string[]): string {
   const d = descriptions.map((x) => toSpoken(x, 80).replace(/[.!?]+$/, "")).filter(Boolean);

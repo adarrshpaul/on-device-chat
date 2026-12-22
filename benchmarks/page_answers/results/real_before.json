@@ -1,0 +1,289 @@
+{
+ "sum": {
+  "new ask": [
+   0,
+   20
+  ],
+  "new none": [
+   3,
+   5
+  ],
+  "new nav": [
+   0,
+   1
+  ]
+ },
+ "rows": [
+  {
+   "p": "bridge",
+   "q": "How long is the Howrah Bridge?",
+   "k": "ask",
+   "want": [
+    "705"
+   ],
+   "ok": false,
+   "reply": "📍 Navigated with human gaze to mwA8I (#mwA8I). Section is spotlighted on your screen.",
+   "errs": []
+  },
+  {
+   "p": "bridge",
+   "q": "When was the bridge opened?",
+   "k": "ask",
+   "want": [
+    "1943"
+   ],
+   "ok": false,
+   "reply": "From Howrah Bridge - Wikipedia: Howrah Bridge — Opened (keyword score 7.8) External links — Sunfeast Open (keyword score 6.0) External links — Netaji Subhas Open University (keyword score 5.2) Retrieved via keyword (BM25) ranking.",
+   "errs": []
+  },
+  {
+   "p": "bridge",
+   "q": "How many lanes does it have?",
+   "k": "ask",
+   "want": [
+    "6"
+   ],
+   "ok": false,
+   "reply": "📍 Navigated with human gaze to how many lanes does it have? (a[title='Kalyanpur, Howrah Assembly constituency (page does not exist)']). Section is spotlighted on your screen.",
+   "errs": []
+  },
+  {
+   "p": "bridge",
+   "q": "Who designed the bridge?",
+   "k": "ask",
+   "want": [
+    "rendel"
+   ],
+   "ok": false,
+   "reply": "From Howrah Bridge - Wikipedia: Howrah Bridge — Design (keyword score 8.3) Plans for a new bridge — The committee eventually decided on a floating bridge. It extended tenders to 23 firms for its design and construction. Prize money of £ 3,000 ( ₹ 45,000, at th",
+   "errs": []
+  },
+  {
+   "p": "bridge",
+   "q": "Which river does it cross?",
+   "k": "ask",
+   "want": [
+    "hooghly"
+   ],
+   "ok": false,
+   "reply": "From Howrah Bridge - Wikipedia: Howrah Bridge — Crosses (keyword score 6.7) External links — Rivers (keyword score 5.7) External links — Hooghly River (keyword score 5.2) Retrieved via keyword (BM25) ranking.",
+   "errs": []
+  },
+  {
+   "p": "bridge",
+   "q": "What is the wifi password?",
+   "k": "none",
+   "ok": true,
+   "reply": "I searched the current website, but found no mention of \"wifi\", \"password\". This site is Howrah Bridge - Wikipedia. Topics and sections on this page include: \"Contents\", \"Howrah Bridge\", \"History\". Feel free to ask about any topic, feature, or section on this ",
+   "errs": []
+  },
+  {
+   "p": "passport",
+   "q": "How much does it cost to renew online?",
+   "k": "ask",
+   "want": [
+    "102"
+   ],
+   "ok": false,
+   "reply": "📍 Navigated with human gaze to Renew (#guide-contents). Section is spotlighted on your screen.",
+   "errs": []
+  },
+  {
+   "p": "passport",
+   "q": "How much is the paper application?",
+   "k": "ask",
+   "want": [
+    "115.50"
+   ],
+   "ok": false,
+   "reply": "From Renew or replace your adult passport: Renew - GOV.UK: Renew using a paper application form — Renew using a paper application form (keyword score 4.6) Renew using a paper application form — You can get a paper application form by either: (keyword score 4.6",
+   "errs": []
+  },
+  {
+   "p": "passport",
+   "q": "Can I pay by cheque?",
+   "k": "ask",
+   "want": [
+    "cheque"
+   ],
+   "ok": false,
+   "reply": "✓ I stop before payment. I never type card numbers, passwords or codes, and I never press Pay or Place order. Check the order and pay yourself. Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model).",
+   "errs": []
+  },
+  {
+   "p": "passport",
+   "q": "How many photos do I need?",
+   "k": "ask",
+   "want": [
+    "2 new"
+   ],
+   "ok": false,
+   "reply": "From Renew or replace your adult passport: Renew - GOV.UK: Renew using a paper application form — You’ll need 2 new and identical printed photos of yourself. (keyword score 4.3) Renew online — a digital photo (keyword score 4.2) Renew online — You’ll need: (ke",
+   "errs": []
+  },
+  {
+   "p": "passport",
+   "q": "Can I still use a burgundy passport?",
+   "k": "ask",
+   "want": [
+    "still use it"
+   ],
+   "ok": false,
+   "reply": "From Renew or replace your adult passport: Renew - GOV.UK: Renew — If your passport is burgundy or has ‘European Union’ on the cover, you can still use it as long as it’s valid for travel. (keyword score 8.5) Renew online — Use this service to renew your passp",
+   "errs": []
+  },
+  {
+   "p": "passport",
+   "q": "Do I get a discount for students?",
+   "k": "none",
+   "ok": false,
+   "reply": "From Renew or replace your adult passport: Renew - GOV.UK: Government activity — Get involved (keyword score 3.5) Related content — Get a passport urgently (keyword score 3.2) Related content — Get a passport for your child (keyword score 3.2) Retrieved via ke",
+   "errs": []
+  },
+  {
+   "p": "node",
+   "q": "When was Node 24 released?",
+   "k": "ask",
+   "want": [
+    "may 06, 2025"
+   ],
+   "ok": false,
+   "reply": "From Node.js — Node.js Releases: Node.js Releases — Node.js Releases (keyword score 6.8) Looking for the latest release of a version branch? — Apr 24, 2024 (keyword score 4.0) Looking for the latest release of a version branch? — Mar 24, 2026 (keyword score 4.",
+   "errs": []
+  },
+  {
+   "p": "node",
+   "q": "What is the codename of version 22?",
+   "k": "ask",
+   "want": [
+    "jod"
+   ],
+   "ok": false,
+   "reply": "From Node.js — Node.js Releases: Looking for the latest release of a version branch? — Codename (keyword score 5.6) Looking for the latest release of a version branch? — Oct 22, 2019 (keyword score 4.4) Looking for the latest release of a version branch? — Feb",
+   "errs": []
+  },
+  {
+   "p": "node",
+   "q": "What does LTS mean?",
+   "k": "ask",
+   "want": [
+    "long-term support"
+   ],
+   "ok": false,
+   "reply": "From Node.js — Node.js Releases: Looking for the latest release of a version branch? — LTS Details (keyword score 4.0) Node.js Releases — Commercial support for versions past the Maintenance LTS phase is available through our OpenJS Ecosystem Sustainability Pr",
+   "errs": []
+  },
+  {
+   "p": "node",
+   "q": "Which releases should production applications use?",
+   "k": "ask",
+   "want": [
+    "active lts"
+   ],
+   "ok": false,
+   "reply": "From Node.js — Node.js Releases: Node.js Releases — Major Node.js versions enter Current release status for six months, which gives library authors time to add support for them. Historically (up to Node.js 26), odd-numbered releases (9, 11, etc.) become unsupp",
+   "errs": []
+  },
+  {
+   "p": "node",
+   "q": "Who founded the company?",
+   "k": "none",
+   "ok": true,
+   "reply": "I searched the current website, but found no mention of \"found\", \"company\". This site is Node.js — Node.js Releases (Node.js® is a free, open-source, cross-platform JavaScript runtime environment that lets developers create servers, web apps, command line tool",
+   "errs": []
+  },
+  {
+   "p": "sqlite",
+   "q": "Does SQLite compete with client/server databases?",
+   "k": "ask",
+   "want": [
+    "does not compete"
+   ],
+   "ok": false,
+   "reply": "From Appropriate Uses For SQLite: SQLite does not compete with client/server databases. SQLite competes with fopen() . (keyword score 11.3) 2. Situations Where A Client/Server RDBMS May Work Better — An SQLite database is limited in size to 281 terabytes (2 48",
+   "errs": []
+  },
+  {
+   "p": "sqlite",
+   "q": "How many hits a day can a website get with SQLite?",
+   "k": "ask",
+   "want": [
+    "100k"
+   ],
+   "ok": false,
+   "reply": "From Appropriate Uses For SQLite: 1. Situations Where SQLite Works Well — SQLite works great as the database engine for most low to medium traffic websites (which is to say, most websites). The amount of web traffic that SQLite can handle depends on how heavil",
+   "errs": []
+  },
+  {
+   "p": "sqlite",
+   "q": "Is SQLite good for embedded devices?",
+   "k": "ask",
+   "want": [
+    "devices"
+   ],
+   "ok": false,
+   "reply": "From Appropriate Uses For SQLite: 1. Situations Where SQLite Works Well — Embedded devices and the internet of things (keyword score 9.8) 1. Situations Where SQLite Works Well — Because an SQLite database requires no administration, it works well in devices th",
+   "errs": []
+  },
+  {
+   "p": "sqlite",
+   "q": "How much does the enterprise plan cost?",
+   "k": "none",
+   "ok": false,
+   "reply": "From Appropriate Uses For SQLite: 1. Situations Where SQLite Works Well — Cache for enterprise data (keyword score 3.5) 1. Situations Where SQLite Works Well — Stand-in for an enterprise database during demos or testing (keyword score 3.3) 1. Situations Where ",
+   "errs": []
+  },
+  {
+   "p": "portfolio",
+   "q": "Where does Adarrsh work?",
+   "k": "ask",
+   "want": [
+    "siemens"
+   ],
+   "ok": false,
+   "reply": "From Adarrsh Paul · Industrial tools and on-device AI: Adarrsh Paul (keyword score 4.8) More work — More work (keyword score 2.7) Work Blog Experience Résumé Email (keyword score 1.9) Retrieved via keyword (BM25) ranking.",
+   "errs": []
+  },
+  {
+   "p": "portfolio",
+   "q": "What is OpenPLC Web Studio?",
+   "k": "ask",
+   "want": [
+    "plc editor"
+   ],
+   "ok": false,
+   "reply": "📍 Navigated with human gaze to OpenPLC Web Studio (article.pcard 'OpenPLC Web StudioLivePLC edit'). Section is spotlighted on your screen.",
+   "errs": []
+  },
+  {
+   "p": "portfolio",
+   "q": "How do I install on-device-chat?",
+   "k": "ask",
+   "want": [
+    "npm install"
+   ],
+   "ok": false,
+   "reply": "📍 Navigated with human gaze to how do i install on-device-chat? (a[href='/blog/lfm3-kv-cache-low-bit']). Section is spotlighted on your screen.",
+   "errs": []
+  },
+  {
+   "p": "portfolio",
+   "q": "What are your hourly rates?",
+   "k": "none",
+   "ok": true,
+   "reply": "I searched the current website, but found no mention of \"hourly\", \"rat\". This site is Adarrsh Paul · Industrial tools and on-device AI (Adarrsh Paul builds industrial tools that run in a browser and AI that runs on your device: OpenPLC Web Studio, AASX Voyager",
+   "errs": []
+  },
+  {
+   "p": "portfolio",
+   "q": "Go to experience",
+   "k": "nav",
+   "want": [
+    "experience"
+   ],
+   "ok": false,
+   "reply": "📍 Navigated with human gaze to Experience (#experience). Section is spotlighted on your screen.",
+   "errs": []
+  }
+ ]
+}

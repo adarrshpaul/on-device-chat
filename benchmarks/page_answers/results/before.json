@@ -1,0 +1,416 @@
+{
+ "sum": {
+  "seen overview": [
+   1,
+   2
+  ],
+  "seen nav": [
+   0,
+   1
+  ],
+  "seen act": [
+   1,
+   1
+  ],
+  "seen ask": [
+   0,
+   2
+  ],
+  "new ask": [
+   0,
+   22
+  ],
+  "new none": [
+   2,
+   3
+  ],
+  "new nav": [
+   0,
+   3
+  ],
+  "new overview": [
+   1,
+   1
+  ]
+ },
+ "rows": [
+  {
+   "p": "shop",
+   "q": "What is on this page",
+   "k": "overview",
+   "want": [
+    "pricing",
+    "shipping"
+   ],
+   "ok": false,
+   "reply": "📍 Navigated with human gaze to what is on this page (button 'Compare plans'). Section is spotlighted on your screen.",
+   "errs": []
+  },
+  {
+   "p": "shop",
+   "q": "Go to the pricing section",
+   "k": "nav",
+   "want": [
+    "pricing"
+   ],
+   "ok": false,
+   "reply": "📍 Navigated with human gaze to Pricing (#pricing). Section is spotlighted on your screen.",
+   "errs": []
+  },
+  {
+   "p": "shop",
+   "q": "Click the compare plans button",
+   "k": "act",
+   "want": [
+    "compare plans"
+   ],
+   "ok": true,
+   "reply": "✓ Clicked \"Compare plans\"; the page changed. Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model).",
+   "errs": []
+  },
+  {
+   "p": "shop",
+   "q": "How much does shipping cost",
+   "k": "ask",
+   "want": [
+    "four dollars"
+   ],
+   "ok": false,
+   "reply": "📍 Navigated with human gaze to Shipping (#shipping). Section is spotlighted on your screen.",
+   "errs": []
+  },
+  {
+   "p": "shop",
+   "q": "Tell me about the return policy",
+   "k": "ask",
+   "want": [
+    "thirty days"
+   ],
+   "ok": false,
+   "reply": "📍 Navigated with human gaze to Return policy (#returns). Section is spotlighted on your screen.",
+   "errs": []
+  },
+  {
+   "p": "shop",
+   "q": "Summarize this page for me",
+   "k": "overview",
+   "want": [
+    "pricing",
+    "shipping"
+   ],
+   "ok": true,
+   "reply": "Looking at Plan shop: • Main sections: Pricing, Shipping, Return policy • Visible actions: \"Compare plans\" You can tap any of these, ask me to click one, or ask for details.",
+   "errs": []
+  },
+  {
+   "p": "clinic",
+   "q": "What time do you close on Saturday?",
+   "k": "ask",
+   "want": [
+    "1 pm"
+   ],
+   "ok": false,
+   "reply": "From Lakeside Dental Clinic: Opening hours — We are open Monday to Friday from 9 am to 6 pm. On Saturday we close at 1 pm. We are closed on Sunday. (keyword score 3.0) Retrieved via keyword (BM25) ranking.",
+   "errs": []
+  },
+  {
+   "p": "clinic",
+   "q": "Are you open on Sunday",
+   "k": "ask",
+   "want": [
+    "closed on sunday"
+   ],
+   "ok": false,
+   "reply": "From Lakeside Dental Clinic: Opening hours — We are open Monday to Friday from 9 am to 6 pm. On Saturday we close at 1 pm. We are closed on Sunday. (keyword score 3.1) Opening hours — Opening hours (keyword score 2.9) Retrieved via keyword (BM25) ranking.",
+   "errs": []
+  },
+  {
+   "p": "clinic",
+   "q": "How much is a root canal?",
+   "k": "ask",
+   "want": [
+    "6,500"
+   ],
+   "ok": false,
+   "reply": "From Lakeside Dental Clinic: Fees — Root canal (keyword score 5.2) Our team — Dr. Meera Joshi leads the clinic. She specialises in root canal treatment. Dr. Arun Nair looks after children. (keyword score 2.2) Retrieved via keyword (BM25) ranking.",
+   "errs": []
+  },
+  {
+   "p": "clinic",
+   "q": "what does a cleaning cost",
+   "k": "ask",
+   "want": [
+    "1,200"
+   ],
+   "ok": false,
+   "reply": "From Lakeside Dental Clinic: Fees — Cleaning (keyword score 3.6) Retrieved via keyword (BM25) ranking.",
+   "errs": []
+  },
+  {
+   "p": "clinic",
+   "q": "Who leads the clinic?",
+   "k": "ask",
+   "want": [
+    "meera joshi"
+   ],
+   "ok": false,
+   "reply": "From Lakeside Dental Clinic: Our team — Dr. Meera Joshi leads the clinic. She specialises in root canal treatment. Dr. Arun Nair looks after children. (keyword score 2.1) Lakeside Dental Clinic — Lakeside Dental Clinic (keyword score 1.9) Retrieved via keyword",
+   "errs": []
+  },
+  {
+   "p": "clinic",
+   "q": "Which doctor treats kids?",
+   "k": "ask",
+   "want": [
+    "arun nair"
+   ],
+   "ok": false,
+   "reply": "From Lakeside Dental Clinic: Lakeside Dental Clinic — We are a family dental practice in Pune. We have treated patients since 1998. (keyword score 1.8) Retrieved via keyword (BM25) ranking.",
+   "errs": []
+  },
+  {
+   "p": "clinic",
+   "q": "Can I pay by card?",
+   "k": "ask",
+   "want": [
+    "accept cards"
+   ],
+   "ok": false,
+   "reply": "✓ I stop before payment. I never type card numbers, passwords or codes, and I never press Pay or Place order. Check the order and pay yourself. Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model).",
+   "errs": []
+  },
+  {
+   "p": "clinic",
+   "q": "Where is the clinic?",
+   "k": "ask",
+   "want": [
+    "lake road"
+   ],
+   "ok": false,
+   "reply": "🧠 Associative Recall [keyword match score 0.33]: Best match for the cue is node Lakeside Dental Clinic (Landmark Section) from partial cue \"the clinic?\". Settled on destination selector body main h1. 📍 Location Focused: Scrolled and highlighted body main h1.",
+   "errs": []
+  },
+  {
+   "p": "clinic",
+   "q": "Is there parking",
+   "k": "ask",
+   "want": [
+    "free parking"
+   ],
+   "ok": false,
+   "reply": "From Lakeside Dental Clinic: Visit us — The clinic is at 14 Lake Road, next to the post office. Free parking is behind the building. (keyword score 1.6) Retrieved via keyword (BM25) ranking.",
+   "errs": []
+  },
+  {
+   "p": "clinic",
+   "q": "Do you offer teeth whitening?",
+   "k": "none",
+   "ok": true,
+   "reply": "I searched the current website, but found no mention of \"offer\", \"teeth\", \"whiten\". This site is Lakeside Dental Clinic. Topics and sections on this page include: \"Lakeside Dental Clinic\", \"Opening hours\", \"Our team\". Feel free to ask about any topic, feature,",
+   "errs": []
+  },
+  {
+   "p": "clinic",
+   "q": "Take me to the fees",
+   "k": "nav",
+   "want": [
+    "fees"
+   ],
+   "ok": false,
+   "reply": "📍 Navigated with human gaze to Fees (#fees). Section is spotlighted on your screen.",
+   "errs": []
+  },
+  {
+   "p": "clinic",
+   "q": "What is this page about?",
+   "k": "overview",
+   "want": [
+    "dental"
+   ],
+   "ok": true,
+   "reply": "Lakeside Dental Clinic: We are a family dental practice in Pune. We have treated patients since 1998. • On this page: Opening hours, Our team, Fees, Visit us • In the menu: Hours, Our team, Fees, Visit us Ask me to take you somewhere, for example \"go to Hours\"",
+   "errs": []
+  },
+  {
+   "p": "docs",
+   "q": "How do I install it?",
+   "k": "ask",
+   "want": [
+    "npm install"
+   ],
+   "ok": false,
+   "reply": "From Pipewright CLI docs: Installation — Run npm install -g pipewright. It needs Node 20 or later. (keyword score 1.7) Retrieved via keyword (BM25) ranking.",
+   "errs": []
+  },
+  {
+   "p": "docs",
+   "q": "What version of Node does it need?",
+   "k": "ask",
+   "want": [
+    "node 20"
+   ],
+   "ok": false,
+   "reply": "From Pipewright CLI docs: Installation — Run npm install -g pipewright. It needs Node 20 or later. (keyword score 3.4) Retrieved via keyword (BM25) ranking.",
+   "errs": []
+  },
+  {
+   "p": "docs",
+   "q": "How many rows can a job copy?",
+   "k": "ask",
+   "want": [
+    "2 million"
+   ],
+   "ok": false,
+   "reply": "From Pipewright CLI docs: Limits — A single job can copy up to 2 million rows. Jobs stop after 30 minutes. (keyword score 4.2) Pipewright documentation — Pipewright is a command line tool that copies tables between databases. (keyword score 1.3) Retries — A fa",
+   "errs": []
+  },
+  {
+   "p": "docs",
+   "q": "How many times is a failed job retried?",
+   "k": "ask",
+   "want": [
+    "three times"
+   ],
+   "ok": false,
+   "reply": "From Pipewright CLI docs: Retries — A failed job is retried three times. The wait doubles after each attempt. (keyword score 6.4) Limits — A single job can copy up to 2 million rows. Jobs stop after 30 minutes. (keyword score 1.7) Retrieved via keyword (BM25) ",
+   "errs": []
+  },
+  {
+   "p": "docs",
+   "q": "Is it free",
+   "k": "ask",
+   "want": [
+    "free under"
+   ],
+   "ok": false,
+   "reply": "From Pipewright CLI docs: Licence — Pipewright is free under the MIT licence. (keyword score 2.4) Retrieved via keyword (BM25) ranking.",
+   "errs": []
+  },
+  {
+   "p": "docs",
+   "q": "How long does support take to reply?",
+   "k": "ask",
+   "want": [
+    "two working days"
+   ],
+   "ok": false,
+   "reply": "📍 Navigated with human gaze to Support (#support). Section is spotlighted on your screen.",
+   "errs": []
+  },
+  {
+   "p": "docs",
+   "q": "What is Pipewright?",
+   "k": "ask",
+   "want": [
+    "command line tool"
+   ],
+   "ok": false,
+   "reply": "From Pipewright CLI docs: Pipewright documentation — Pipewright documentation (keyword score 1.2) Retrieved via keyword (BM25) ranking.",
+   "errs": []
+  },
+  {
+   "p": "docs",
+   "q": "Does it run on Windows?",
+   "k": "none",
+   "ok": false,
+   "reply": "From Pipewright CLI docs: Installation — Run npm install -g pipewright. It needs Node 20 or later. (keyword score 1.7) Retrieved via keyword (BM25) ranking.",
+   "errs": []
+  },
+  {
+   "p": "docs",
+   "q": "Scroll to the limits",
+   "k": "nav",
+   "want": [
+    "limits"
+   ],
+   "ok": false,
+   "reply": "📍 Navigated with human gaze to limits (#limits). Section is spotlighted on your screen.",
+   "errs": []
+  },
+  {
+   "p": "event",
+   "q": "When is the event?",
+   "k": "ask",
+   "want": [
+    "14 march"
+   ],
+   "ok": false,
+   "reply": "From Harbour Music Night: Good to know — Dogs are not allowed. Bring a warm jacket because it gets windy. Refunds end one week before the event. (keyword score 1.4) Retrieved via keyword (BM25) ranking.",
+   "errs": []
+  },
+  {
+   "p": "event",
+   "q": "How much are student tickets?",
+   "k": "ask",
+   "want": [
+    "12 euros"
+   ],
+   "ok": false,
+   "reply": "📍 Navigated with human gaze to Tickets (#tickets). Section is spotlighted on your screen.",
+   "errs": []
+  },
+  {
+   "p": "event",
+   "q": "Can I bring my dog?",
+   "k": "ask",
+   "want": [
+    "not allowed"
+   ],
+   "ok": false,
+   "reply": "From Harbour Music Night: Good to know — Dogs are not allowed. Bring a warm jacket because it gets windy. Refunds end one week before the event. (keyword score 2.9) Retrieved via keyword (BM25) ranking.",
+   "errs": []
+  },
+  {
+   "p": "event",
+   "q": "When does the Nila Rao Quartet play?",
+   "k": "ask",
+   "want": [
+    "8:15"
+   ],
+   "ok": false,
+   "reply": "From Harbour Music Night: Line-up — 8:15 pm: Nila Rao Quartet (keyword score 6.4) Retrieved via keyword (BM25) ranking.",
+   "errs": []
+  },
+  {
+   "p": "event",
+   "q": "When does the last tram leave?",
+   "k": "ask",
+   "want": [
+    "11:40"
+   ],
+   "ok": false,
+   "reply": "From Harbour Music Night: Getting there — Take tram line 5 to Harbour Gate. The last tram leaves at 11:40 pm. (keyword score 4.0) Retrieved via keyword (BM25) ranking.",
+   "errs": []
+  },
+  {
+   "p": "event",
+   "q": "Who is the sponsor?",
+   "k": "none",
+   "ok": true,
+   "reply": "I searched the current website, but found no mention of \"sponsor\". This site is Harbour Music Night. Topics and sections on this page include: \"Harbour Music Night\", \"Line-up\", \"Tickets\". Feel free to ask about any topic, feature, or section on this page!",
+   "errs": []
+  },
+  {
+   "p": "event",
+   "q": "Tell me about tickets",
+   "k": "ask",
+   "want": [
+    "25 euros"
+   ],
+   "ok": false,
+   "reply": "📍 Navigated with human gaze to Tickets (#tickets). Section is spotlighted on your screen.",
+   "errs": []
+  },
+  {
+   "p": "event",
+   "q": "Show me the line-up",
+   "k": "nav",
+   "want": [
+    "line-up"
+   ],
+   "ok": false,
+   "reply": "📍 Navigated with human gaze to Line-up (#lineup). Section is spotlighted on your screen.",
+   "errs": []
+  }
+ ]
+}

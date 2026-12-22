@@ -1,0 +1,296 @@
+{
+ "sum": {
+  "new ask": [
+   16,
+   22
+  ],
+  "new none": [
+   5,
+   5
+  ]
+ },
+ "rows": [
+  {
+   "p": "uluru",
+   "q": "What type of rock is it?",
+   "k": "ask",
+   "want": [
+    "arkose"
+   ],
+   "ok": true,
+   "reply": "Rock type: Arkose From \"Uluru\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "uluru",
+   "q": "Where is Uluru?",
+   "k": "ask",
+   "want": [
+    "northern territory"
+   ],
+   "ok": false,
+   "reply": "Black-flanked rock-wallaby near Uluru ( Petrogale lateralis ) From \"Flora and fauna\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "uluru",
+   "q": "Who named it Ayers Rock?",
+   "k": "ask",
+   "want": [
+    "william gosse"
+   ],
+   "ok": false,
+   "reply": "\"Place Names Register Extract: Uluru / Ayers Rock\". From \"Citations\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "uluru",
+   "q": "When was it renamed?",
+   "k": "ask",
+   "want": [
+    "1993"
+   ],
+   "ok": true,
+   "reply": "On 15 December 1993, it was renamed \"Ayers Rock / Uluru\" and became the first official dual-named feature in the Northern Territory. From \"Name\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "uluru",
+   "q": "How far is it from Alice Springs?",
+   "k": "ask",
+   "want": [
+    "335"
+   ],
+   "ok": true,
+   "reply": "It crops out near the centre of Australia in the southern part of the Northern Territory, 335 km (208 mi) south-west of Alice Springs. From \"Uluru\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "uluru",
+   "q": "Is there a gift shop discount?",
+   "k": "none",
+   "ok": true,
+   "reply": "I couldn't find that on this page. This page covers: Contents, Name, Description, History.",
+   "errs": []
+  },
+  {
+   "p": "driving",
+   "q": "What age can I start driving a car?",
+   "k": "ask",
+   "want": [
+    "17"
+   ],
+   "ok": true,
+   "reply": "You can usually start driving a car when you’re 17. From \"Overview\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "driving",
+   "q": "Can I drive on motorways?",
+   "k": "ask",
+   "want": [
+    "only drive on motorways"
+   ],
+   "ok": true,
+   "reply": "You can only drive on motorways if all of the following apply: From \"Rules for learning to drive\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "driving",
+   "q": "What is the speed limit in Northern Ireland?",
+   "k": "ask",
+   "want": [
+    "45"
+   ],
+   "ok": true,
+   "reply": "In Northern Ireland the speed limit is 45 miles per hour when you’re learning to drive a car. From \"Speed limits\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "driving",
+   "q": "Do I need a provisional licence?",
+   "k": "ask",
+   "want": [
+    "provisional"
+   ],
+   "ok": true,
+   "reply": "You need a provisional driving licence to book your theory test. From \"Step 4: Book and manage your theory test\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "driving",
+   "q": "Can I drive at night?",
+   "k": "ask",
+   "want": [
+    "day and night"
+   ],
+   "ok": true,
+   "reply": "You can drive at any time, day and night. From \"Rules for learning to drive\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "driving",
+   "q": "How much is car insurance?",
+   "k": "none",
+   "ok": true,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Step 6: When you pass\", is: You must have an insurance policy that allows you to drive without supervision.",
+   "errs": []
+  },
+  {
+   "p": "vatreg",
+   "q": "What is the standard VAT rate?",
+   "k": "ask",
+   "want": [
+    "20%"
+   ],
+   "ok": true,
+   "reply": "The standard VAT rate is 20% From \"VAT rates\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "vatreg",
+   "q": "What is the reduced rate?",
+   "k": "ask",
+   "want": [
+    "5%"
+   ],
+   "ok": true,
+   "reply": "Reduced rate: 5%, Some goods and services, for example, children’s car seats and home energy From \"VAT rates for goods and services\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "vatreg",
+   "q": "Are postage stamps exempt?",
+   "k": "ask",
+   "want": [
+    "postage stamps"
+   ],
+   "ok": true,
+   "reply": "Some things are exempt from VAT, such as postage stamps, financial and property transactions. From \"VAT rates for goods and services\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "vatreg",
+   "q": "When did the rate increase?",
+   "k": "ask",
+   "want": [
+    "2011"
+   ],
+   "ok": true,
+   "reply": "The standard rate of VAT increased to 20% on 4 January 2011 (from 17.5%). From \"VAT rates for goods and services\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "vatreg",
+   "q": "Who is the finance minister?",
+   "k": "none",
+   "ok": true,
+   "reply": "I couldn't find that on this page. This page covers: Navigation menu, VAT rates for goods and services, Related content, Explore the topic.",
+   "errs": []
+  },
+  {
+   "p": "python",
+   "q": "When does Python 3.13 reach end of life?",
+   "k": "ask",
+   "want": [
+    "2029-10"
+   ],
+   "ok": true,
+   "reply": "3.13, End of life: 2029-10 From \"Supported versions¶\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "python",
+   "q": "Who is the release manager for 3.12?",
+   "k": "ask",
+   "want": [
+    "thomas wouters"
+   ],
+   "ok": true,
+   "reply": "3.12, Release manager: Thomas Wouters From \"Supported versions¶\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "python",
+   "q": "What is the status of 3.11?",
+   "k": "ask",
+   "want": [
+    "security"
+   ],
+   "ok": true,
+   "reply": "3.11, Status: security From \"Supported versions¶\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "python",
+   "q": "Which branch accepts new features?",
+   "k": "ask",
+   "want": [
+    "main branch"
+   ],
+   "ok": true,
+   "reply": "The main branch is currently the future Python 3.16, and is the only branch that accepts new features. From \"Status of Python versions¶\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "python",
+   "q": "Does Python have a mobile app?",
+   "k": "none",
+   "ok": true,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Status of Python versions¶\", is: Status of Python versions¶",
+   "errs": []
+  },
+  {
+   "p": "nps",
+   "q": "How much is a standard entrance pass?",
+   "k": "ask",
+   "want": [
+    "20.00"
+   ],
+   "ok": false,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Standard Entrance Pass\", is: Standard Entrance Pass",
+   "errs": []
+  },
+  {
+   "p": "nps",
+   "q": "Can I pay with cash?",
+   "k": "ask",
+   "want": [
+    "not accept cash"
+   ],
+   "ok": false,
+   "reply": "✓ I stop before payment. I never type card numbers, passwords or codes, and I never press Pay or Place order. Check the order and pay yourself. Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model).",
+   "errs": []
+  },
+  {
+   "p": "nps",
+   "q": "Do I need a vehicle reservation?",
+   "k": "ask",
+   "want": [
+    "not needed"
+   ],
+   "ok": false,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Vehicle Reservations Not Required to Enter Yellowstone\", is: Vehicle Reservations Not Required to Enter Yellowstone",
+   "errs": []
+  },
+  {
+   "p": "nps",
+   "q": "How much extra do non-US residents pay?",
+   "k": "ask",
+   "want": [
+    "100"
+   ],
+   "ok": false,
+   "reply": "Non-Resident Annual Pass, Price: $250.00 From \"America the Beautiful—the National Parks and Federal Recreational Lands Pass\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "nps",
+   "q": "Are there vegan restaurants?",
+   "k": "none",
+   "ok": true,
+   "reply": "I couldn't find that on this page. This page covers: Vehicle Reservations Not Required to Enter Yellowstone, Heads Up: Two Parks, Two Fees, Key Information, Get an entrance pass.",
+   "errs": []
+  }
+ ]
+}

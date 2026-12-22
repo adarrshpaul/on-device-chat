@@ -29,7 +29,9 @@ import { SafetyGate, type SafetyClassification } from "../lib/safetyGate";
 import { CoreferenceResolver } from "../lib/coreferenceResolver";
 import { OnScreenPerception } from "../lib/onScreenPerception";
 import { voiceConversationManager, type VoiceLoopState, type ListenMode } from "../lib/voiceConversation";
-import { parseSpokenAnswer, toSpoken } from "../lib/spokenAnswer";
+import { isPageQuestion } from "../lib/pageAnswer";
+import { answerOnPage } from "../lib/pageAnswerDom";
+import { parseSpokenAnswer, spokenReply, toSpoken } from "../lib/spokenAnswer";
 import { socialKind, socialReply } from "../lib/speechNormalize.ts";
 import type { MicIssue } from "../lib/micPermission";
 import type { Gemma4Config } from "../main";
@@ -911,12 +913,14 @@ export function useChat(config: Gemma4Config) {
 
       // Web tasks (search, filter, add to cart, open pages, create/type/run) run on the live DOM with
       // per-step verification and graph memory; everything else goes to the model pipeline below.
-      if (!resumeSnapshot && shouldTake(content)) {
+      // A question ("Can I pay by card?") is not a task for the rule planner. If the page answers it, Smart mode is skipped too.
+      const answerable = !resumeSnapshot && answerOnPage(content) !== null;
+      if (!resumeSnapshot && !isPageQuestion(content) && shouldTake(content)) {
         return await runPlannerGoal(content);
       }
       // Smart mode: Chrome's on-device AI turns free wording into the same typed steps (guarded). If it is off,
       // not sure, or its output fails the guards, the older pipeline below handles the message as before.
-      if (!resumeSnapshot) {
+      if (!resumeSnapshot && !answerable) {
         setIsLoading(true);
         const modelSteps = await planWithModel(content);
         if (modelSteps) return await runPlannerGoal(content, undefined, modelSteps);
@@ -1270,7 +1274,7 @@ export function useChat(config: Gemma4Config) {
       onUserSpoke: async (query) => {
         setVoiceTranscript("");
         const reply = await sendMessage(query);
-        return reply || undefined;
+        return reply ? spokenReply(reply) : undefined;
       },
     });
 

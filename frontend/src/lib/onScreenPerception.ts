@@ -35,6 +35,7 @@ export interface ScreenPerceptionSummary {
 export class OnScreenPerception {
   private static readonly SCREEN_QUERY_PATTERNS = [
     /\b(what'?s on (?:my |the )?screen|what do you see|what is visible|what am i looking at|describe (?:the |this )?(?:page|screen|view)|summarize (?:the |this )?(?:page|screen)|what can i do here)\b/i,
+    /\bwhat(?:'?s| is) (?:on|in) (?:this|the) (?:page|site|website)\b|\b(?:summ[ae]r[iy][sz]e|sum up) (?:this|the|it)\b/i,
     /\b(what is this (?:site|website|page|place)|what'?s this (?:site|website|page)|what (?:site|website) is this|what does this (?:site|website|page) do|what can i do (?:on|with) this (?:site|website|page)|help me get around|how do i use this (?:site|website))\b/i,
     /\b(what products are (?:on this page|here|visible)|what items are visible)\b/i,
   ];
@@ -44,7 +45,7 @@ export class OnScreenPerception {
     /\b(?:the\s+)?(first|second|third|top|bottom|last)\s+(?:one|button|item|card|link)\b/i,
   ];
 
-  private static readonly SITE_QUERY = /\b(this (?:site|website)|what can i do here|what is this page|what'?s this page|what does this page do|get around|how do i use)\b/i;
+  private static readonly SITE_QUERY = /\b(this (?:site|website)|what can i do here|what is this page|what'?s this page|what does this page do|get around|how do i use|what(?:'?s| is) (?:on|in) (?:this|the) (?:page|site|website))\b/i;
 
   /** "What is this site / what can I do here": an overview of the whole page. Other screen questions: the viewport. */
   static answerScreenQuery(query: string): ScreenPerceptionSummary {

@@ -1,0 +1,296 @@
+{
+ "sum": {
+  "new ask": [
+   0,
+   22
+  ],
+  "new none": [
+   3,
+   5
+  ]
+ },
+ "rows": [
+  {
+   "p": "uluru",
+   "q": "What type of rock is it?",
+   "k": "ask",
+   "want": [
+    "arkose"
+   ],
+   "ok": false,
+   "reply": "📍 Navigated with human gaze to what type of rock is it? (a[title='List of rock types']). Section is spotlighted on your screen.",
+   "errs": []
+  },
+  {
+   "p": "uluru",
+   "q": "Where is Uluru?",
+   "k": "ask",
+   "want": [
+    "northern territory"
+   ],
+   "ok": false,
+   "reply": "📍 Navigated with human gaze to Uluru (#firstHeading). Section is spotlighted on your screen.",
+   "errs": []
+  },
+  {
+   "p": "uluru",
+   "q": "Who named it Ayers Rock?",
+   "k": "ask",
+   "want": [
+    "william gosse"
+   ],
+   "ok": false,
+   "reply": "📍 Navigated with human gaze to Name (#mwSw). Section is spotlighted on your screen.",
+   "errs": []
+  },
+  {
+   "p": "uluru",
+   "q": "When was it renamed?",
+   "k": "ask",
+   "want": [
+    "1993"
+   ],
+   "ok": false,
+   "reply": "📍 Navigated with human gaze to mwBLo (#mwBLo). Section is spotlighted on your screen.",
+   "errs": []
+  },
+  {
+   "p": "uluru",
+   "q": "How far is it from Alice Springs?",
+   "k": "ask",
+   "want": [
+    "335"
+   ],
+   "ok": false,
+   "reply": "From Uluru - Wikipedia: Uluru — Uluru ( / ˌ uː l ə ˈ r uː / ; Pitjantjatjara : Uluṟu [ ˈʊlʊɻʊ ] ), also known as Ayers Rock ( / ˈ ɛər z / AIRS ) and officially gazetted as Uluru / Ayers Rock , [ 1 ] is a large sandstone monolith . It crops out near the centre ",
+   "errs": []
+  },
+  {
+   "p": "uluru",
+   "q": "Is there a gift shop discount?",
+   "k": "none",
+   "ok": true,
+   "reply": "I searched the current website, but found no mention of \"gift\", \"shop\", \"discount\". This site is Uluru - Wikipedia. Topics and sections on this page include: \"Contents\", \"Uluru\", \"Name\". Feel free to ask about any topic, feature, or section on this page!",
+   "errs": []
+  },
+  {
+   "p": "driving",
+   "q": "What age can I start driving a car?",
+   "k": "ask",
+   "want": [
+    "17"
+   ],
+   "ok": false,
+   "reply": "📍 Navigated with human gaze to what age can i start driving a car? (a[href='/vehicles-can-drive?step-by-step-nav=e01e924b-9c7c-4c71-8241-66a575c2f61f']). Section is spotlighted on your screen.",
+   "errs": []
+  },
+  {
+   "p": "driving",
+   "q": "Can I drive on motorways?",
+   "k": "ask",
+   "want": [
+    "only drive on motorways"
+   ],
+   "ok": false,
+   "reply": "📍 Navigated with human gaze to can i drive on motorways? (a[href='/vehicles-can-drive']). Section is spotlighted on your screen.",
+   "errs": []
+  },
+  {
+   "p": "driving",
+   "q": "What is the speed limit in Northern Ireland?",
+   "k": "ask",
+   "want": [
+    "45"
+   ],
+   "ok": false,
+   "reply": "From Driving lessons and learning to drive: Overview - GOV.UK: Speed limits — In Northern Ireland the speed limit is 45 miles per hour when you’re learning to drive a car. (keyword score 9.9) Speed limits — Speed limits (keyword score 8.5) Speed limits — In En",
+   "errs": []
+  },
+  {
+   "p": "driving",
+   "q": "Do I need a provisional licence?",
+   "k": "ask",
+   "want": [
+    "provisional"
+   ],
+   "ok": false,
+   "reply": "From Driving lessons and learning to drive: Overview - GOV.UK: Step 3: Driving lessons and practice — You need a provisional driving licence to take lessons or practise. (keyword score 7.1) Step 4: Book and manage your theory test — You need a provisional driv",
+   "errs": []
+  },
+  {
+   "p": "driving",
+   "q": "Can I drive at night?",
+   "k": "ask",
+   "want": [
+    "day and night"
+   ],
+   "ok": false,
+   "reply": "📍 Navigated with human gaze to can i drive at night? (a[href='/vehicles-can-drive?step-by-step-nav=e01e924b-9c7c-4c71-8241-66a575c2f61f']). Section is spotlighted on your screen.",
+   "errs": []
+  },
+  {
+   "p": "driving",
+   "q": "How much is car insurance?",
+   "k": "none",
+   "ok": false,
+   "reply": "From Driving lessons and learning to drive: Overview - GOV.UK: Step 6: When you pass — You must have an insurance policy that allows you to drive without supervision. (keyword score 3.7) Rules for learning to drive — the car is fitted with dual controls (keywo",
+   "errs": []
+  },
+  {
+   "p": "vatreg",
+   "q": "What is the standard VAT rate?",
+   "k": "ask",
+   "want": [
+    "20%"
+   ],
+   "ok": false,
+   "reply": "From VAT rates - GOV.UK: VAT rates — The standard VAT rate is 20% (keyword score 6.2) VAT rates for goods and services — Standard rate (keyword score 6.1) VAT rates for goods and services — The standard rate of VAT increased to 20% on 4 January 2011 (from 17.5",
+   "errs": []
+  },
+  {
+   "p": "vatreg",
+   "q": "What is the reduced rate?",
+   "k": "ask",
+   "want": [
+    "5%"
+   ],
+   "ok": false,
+   "reply": "From VAT rates - GOV.UK: VAT rates for goods and services — Reduced rate (keyword score 6.2) VAT rates for goods and services — What the rate applies to (keyword score 2.2) VAT rates for goods and services — Standard rate (keyword score 2.2) Retrieved via keyw",
+   "errs": []
+  },
+  {
+   "p": "vatreg",
+   "q": "Are postage stamps exempt?",
+   "k": "ask",
+   "want": [
+    "postage stamps"
+   ],
+   "ok": false,
+   "reply": "From VAT rates - GOV.UK: VAT rates for goods and services — Some things are exempt from VAT , such as postage stamps, financial and property transactions. (keyword score 7.4) Retrieved via keyword (BM25) ranking.",
+   "errs": []
+  },
+  {
+   "p": "vatreg",
+   "q": "When did the rate increase?",
+   "k": "ask",
+   "want": [
+    "2011"
+   ],
+   "ok": false,
+   "reply": "From VAT rates - GOV.UK: VAT rates for goods and services — What the rate applies to (keyword score 2.2) VAT rates for goods and services — Standard rate (keyword score 2.2) VAT rates for goods and services — Reduced rate (keyword score 2.2) Retrieved via keyw",
+   "errs": []
+  },
+  {
+   "p": "vatreg",
+   "q": "Who is the finance minister?",
+   "k": "none",
+   "ok": true,
+   "reply": "I searched the current website, but found no mention of \"finance\", \"minister\". This site is VAT rates - GOV.UK (Current VAT rates - standard 20% and rates for reduced rate and zero-rated items). Topics and sections on this page include: \"Navigation menu\", \"VAT",
+   "errs": []
+  },
+  {
+   "p": "python",
+   "q": "When does Python 3.13 reach end of life?",
+   "k": "ask",
+   "want": [
+    "2029-10"
+   ],
+   "ok": false,
+   "reply": "From Status of Python versions: Full chart¶ — end-of-life end-of-life Python 3.7 end-of-life end-of-life Python 3.8 end-of-life end-of-life Python 3.9 end-of-life end-of-life Python 3.10 security security Python 3.11 security security Python 3.12 security secu",
+   "errs": []
+  },
+  {
+   "p": "python",
+   "q": "Who is the release manager for 3.12?",
+   "k": "ask",
+   "want": [
+    "thomas wouters"
+   ],
+   "ok": false,
+   "reply": "From Status of Python versions: Supported versions¶ — Release manager (keyword score 8.4) Supported versions¶ — 3.12 (keyword score 5.9) Status key¶ — Python releases go through five phases, as described in PEP 602 . Release managers can adjust specific dates ",
+   "errs": []
+  },
+  {
+   "p": "python",
+   "q": "What is the status of 3.11?",
+   "k": "ask",
+   "want": [
+    "security"
+   ],
+   "ok": false,
+   "reply": "From Status of Python versions: Supported versions¶ — 3.11 (keyword score 6.5) Unsupported versions¶ — 3.3 (keyword score 2.9) Full chart¶ — end-of-life end-of-life Python 3.7 end-of-life end-of-life Python 3.8 end-of-life end-of-life Python 3.9 end-of-life en",
+   "errs": []
+  },
+  {
+   "p": "python",
+   "q": "Which branch accepts new features?",
+   "k": "ask",
+   "want": [
+    "main branch"
+   ],
+   "ok": false,
+   "reply": "From Status of Python versions: Status of Python versions¶ — The main branch is currently the future Python 3.16, and is the only branch that accepts new features. The latest release for each Python version can be found on the download page . (keyword score 8.",
+   "errs": []
+  },
+  {
+   "p": "python",
+   "q": "Does Python have a mobile app?",
+   "k": "none",
+   "ok": false,
+   "reply": "From Status of Python versions: Status of Python versions¶ — Status of Python versions¶ (keyword score 3.4) Python Developer's Guide (keyword score 3.2) Full chart¶ — end-of-life end-of-life Python 3.7 end-of-life end-of-life Python 3.8 end-of-life end-of-life",
+   "errs": []
+  },
+  {
+   "p": "nps",
+   "q": "How much is a standard entrance pass?",
+   "k": "ask",
+   "want": [
+    "20.00"
+   ],
+   "ok": false,
+   "reply": "📍 Navigated with human gaze to how much is a standard entrance pass? (button.FeesPassesPassesItemTruncateButton 'Show less about Standard Entra'). Section is spotlighted on your screen.",
+   "errs": []
+  },
+  {
+   "p": "nps",
+   "q": "Can I pay with cash?",
+   "k": "ask",
+   "want": [
+    "not accept cash"
+   ],
+   "ok": false,
+   "reply": "✓ I stop before payment. I never type card numbers, passwords or codes, and I never press Pay or Place order. Check the order and pay yourself. Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model).",
+   "errs": []
+  },
+  {
+   "p": "nps",
+   "q": "Do I need a vehicle reservation?",
+   "k": "ask",
+   "want": [
+    "not needed"
+   ],
+   "ok": false,
+   "reply": "From Fees & Passes - Yellowstone National Park (U.S. National Park Service): Vehicle Reservations Not Required to Enter Yellowstone — Vehicle Reservations Not Required to Enter Yellowstone (keyword score 8.5) Vehicle Reservations Not Required to Enter Yellowst",
+   "errs": []
+  },
+  {
+   "p": "nps",
+   "q": "How much extra do non-US residents pay?",
+   "k": "ask",
+   "want": [
+    "100"
+   ],
+   "ok": false,
+   "reply": "✓ I stop before payment. I never type card numbers, passwords or codes, and I never press Pay or Place order. Check the order and pay yourself. Done: 1/1 steps verified on the page. Decided by: Rule planner on the live page (no model).",
+   "errs": []
+  },
+  {
+   "p": "nps",
+   "q": "Are there vegan restaurants?",
+   "k": "none",
+   "ok": true,
+   "reply": "I searched the current website, but found no mention of \"vegan\", \"restaurant\". This site is Fees & Passes - Yellowstone National Park (U.S. National Park Service) (Fees & Passes). Topics and sections on this page include: \"Fees & Passes\", \"Vehicle Reservations",
+   "errs": []
+  }
+ ]
+}

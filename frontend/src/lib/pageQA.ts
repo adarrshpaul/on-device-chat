@@ -56,6 +56,16 @@ export async function rankPassages(query: string, engine?: CompactEngine, k = 3)
   return { method: lexical.length ? "keyword+semantic" : "semantic", passages: fused };
 }
 
+/** For a question that no sentence of the page answers: say so first, then show the closest text only when there is some. */
+export function notOnPageReply(res: PageAnswer): string {
+  const best = res.passages[0];
+  const heads = Array.from(new Set((getPageDigest().outline || []).filter((o) => o.level > 1).map((o) => o.text))).slice(0, 4);
+  const tail = best
+    ? `\n\nThe closest text I have${best.heading ? `, under "${best.heading}",` : ""} is: ${clip(best.text, 200)}`
+    : heads.length ? `\n\nThis page covers: ${heads.join(", ")}.` : "";
+  return `I couldn't find that on this page.${tail}`;
+}
+
 const clip = (s: string, n: number) => (s.length > n ? s.slice(0, n).trimEnd() + "…" : s);
 
 export async function answerFromPage(query: string, engine?: CompactEngine): Promise<PageAnswer> {

@@ -1,0 +1,289 @@
+{
+ "sum": {
+  "new ask": [
+   18,
+   20
+  ],
+  "new none": [
+   5,
+   5
+  ],
+  "new nav": [
+   1,
+   1
+  ]
+ },
+ "rows": [
+  {
+   "p": "bridge",
+   "q": "How long is the Howrah Bridge?",
+   "k": "ask",
+   "want": [
+    "705"
+   ],
+   "ok": true,
+   "reply": "Total length: 705 m (2,313.0 ft) From \"Howrah Bridge\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "bridge",
+   "q": "When was the bridge opened?",
+   "k": "ask",
+   "want": [
+    "1943"
+   ],
+   "ok": false,
+   "reply": "The bridge was complete in 1874, at a total cost of ₹ 2.2 million, and opened to traffic on 17 October of that year. From \"Pontoon bridge\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "bridge",
+   "q": "How many lanes does it have?",
+   "k": "ask",
+   "want": [
+    "6"
+   ],
+   "ok": true,
+   "reply": "No. of lanes: 6 From \"Howrah Bridge\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "bridge",
+   "q": "Who designed the bridge?",
+   "k": "ask",
+   "want": [
+    "rendel"
+   ],
+   "ok": true,
+   "reply": "The bridge was designed by one Mr. Walton of M/s Rendel, Palmer & Tritton. From \"Construction\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "bridge",
+   "q": "Which river does it cross?",
+   "k": "ask",
+   "want": [
+    "hooghly"
+   ],
+   "ok": true,
+   "reply": "Crosses: Hooghly River From \"Howrah Bridge\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "bridge",
+   "q": "What is the wifi password?",
+   "k": "none",
+   "ok": true,
+   "reply": "I couldn't find that on this page. This page covers: Contents, History, 1862 proposal by Turnbull, Pontoon bridge.",
+   "errs": []
+  },
+  {
+   "p": "passport",
+   "q": "How much does it cost to renew online?",
+   "k": "ask",
+   "want": [
+    "102"
+   ],
+   "ok": true,
+   "reply": "It costs £102. From \"Renew online\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "passport",
+   "q": "How much is the paper application?",
+   "k": "ask",
+   "want": [
+    "115.50"
+   ],
+   "ok": true,
+   "reply": "It costs £115.50. From \"Renew using a paper application form\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "passport",
+   "q": "Can I pay by cheque?",
+   "k": "ask",
+   "want": [
+    "cheque"
+   ],
+   "ok": true,
+   "reply": "cheque - made payable to ‘HM Passport Office’ From \"Renew using a paper application form\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "passport",
+   "q": "How many photos do I need?",
+   "k": "ask",
+   "want": [
+    "2 new"
+   ],
+   "ok": true,
+   "reply": "You’ll need 2 new and identical printed photos of yourself. From \"Renew using a paper application form\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "passport",
+   "q": "Can I still use a burgundy passport?",
+   "k": "ask",
+   "want": [
+    "still use it"
+   ],
+   "ok": true,
+   "reply": "If your passport is burgundy or has ‘European Union’ on the cover, you can still use it as long as it’s valid for travel. From \"Renew\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "passport",
+   "q": "Do I get a discount for students?",
+   "k": "none",
+   "ok": true,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"Government activity\", is: Get involved",
+   "errs": []
+  },
+  {
+   "p": "node",
+   "q": "When was Node 24 released?",
+   "k": "ask",
+   "want": [
+    "may 06, 2025"
+   ],
+   "ok": true,
+   "reply": "v24, First released: May 06, 2025 From \"Looking for the latest release of a version branch?\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "node",
+   "q": "What is the codename of version 22?",
+   "k": "ask",
+   "want": [
+    "jod"
+   ],
+   "ok": true,
+   "reply": "v22, Codename: Jod From \"Looking for the latest release of a version branch?\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "node",
+   "q": "What does LTS mean?",
+   "k": "ask",
+   "want": [
+    "long-term support"
+   ],
+   "ok": true,
+   "reply": "LTS release status is \"long-term support\", which typically guarantees that critical bugs will be fixed for a total of 30 months. From \"Node.js Releases\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "node",
+   "q": "Which releases should production applications use?",
+   "k": "ask",
+   "want": [
+    "active lts"
+   ],
+   "ok": true,
+   "reply": "Production applications should only use Active LTS or Maintenance LTS releases. From \"Node.js Releases\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "node",
+   "q": "Who founded the company?",
+   "k": "none",
+   "ok": true,
+   "reply": "I couldn't find that on this page. This page covers: Release Schedule, Looking for the latest release of a version branch?, Recommended and community installation methods.",
+   "errs": []
+  },
+  {
+   "p": "sqlite",
+   "q": "Does SQLite compete with client/server databases?",
+   "k": "ask",
+   "want": [
+    "does not compete"
+   ],
+   "ok": true,
+   "reply": "SQLite does not compete with client/server databases.",
+   "errs": []
+  },
+  {
+   "p": "sqlite",
+   "q": "How many hits a day can a website get with SQLite?",
+   "k": "ask",
+   "want": [
+    "100k"
+   ],
+   "ok": true,
+   "reply": "Generally speaking, any site that gets fewer than 100K hits/day should work fine with SQLite. From \"1. Situations Where SQLite Works Well\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "sqlite",
+   "q": "Is SQLite good for embedded devices?",
+   "k": "ask",
+   "want": [
+    "devices"
+   ],
+   "ok": true,
+   "reply": "Embedded devices and the internet of things From \"1. Situations Where SQLite Works Well\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "sqlite",
+   "q": "How much does the enterprise plan cost?",
+   "k": "none",
+   "ok": true,
+   "reply": "I couldn't find that on this page. The closest text I have, under \"1. Situations Where SQLite Works Well\", is: Cache for enterprise data",
+   "errs": []
+  },
+  {
+   "p": "portfolio",
+   "q": "Where does Adarrsh work?",
+   "k": "ask",
+   "want": [
+    "siemens"
+   ],
+   "ok": false,
+   "reply": "I couldn't find that on this page. The closest text I have is: Adarrsh Paul",
+   "errs": []
+  },
+  {
+   "p": "portfolio",
+   "q": "What is OpenPLC Web Studio?",
+   "k": "ask",
+   "want": [
+    "plc editor"
+   ],
+   "ok": true,
+   "reply": "PLC editor for ladder, structured text and function blocks (IEC 61131-3). A Rust/WASM runtime runs your program in the tab. Open the studio Slides Prototype. From \"OpenPLC Web Studio\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "portfolio",
+   "q": "How do I install on-device-chat?",
+   "k": "ask",
+   "want": [
+    "npm install"
+   ],
+   "ok": true,
+   "reply": "$ npm install on-device-chat From \"EdgeOperator\" on this page.",
+   "errs": []
+  },
+  {
+   "p": "portfolio",
+   "q": "What are your hourly rates?",
+   "k": "none",
+   "ok": true,
+   "reply": "I couldn't find that on this page. This page covers: OpenPLC Web Studio, AASX Voyager Web, EdgeOperator, on-device-chat.",
+   "errs": []
+  },
+  {
+   "p": "portfolio",
+   "q": "Go to experience",
+   "k": "nav",
+   "want": [
+    "experience"
+   ],
+   "ok": true,
+   "reply": "Here is Experience.",
+   "errs": []
+  }
+ ]
+}

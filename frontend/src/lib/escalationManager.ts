@@ -23,6 +23,8 @@ import { smartQuerySelector, getCleanElementSelector, spotlightElement, smoothSc
 import { ActionDispatcher } from "./actionDispatcher";
 import { CoreferenceResolver } from "./coreferenceResolver";
 import { OnScreenPerception } from "./onScreenPerception";
+import { isPageQuestion } from "./pageAnswer";
+import { answerOnPage } from "./pageAnswerDom";
 export { ModelTier };
 export type { TierInfo };
 
@@ -865,6 +867,28 @@ export class EscalationManager {
       }
     }
 
+    // 2.58 A question about the page gets the page's own words, not a jump to a section that shares a word with it.
+    // Gemini Nano and Gemma answer questions themselves, so there only the jump is switched off.
+    const pageQuestion = isPageQuestion(cleanQuery);
+    const modelAnswers = this.currentTier === ModelTier.TIER_0_GEMINI_NANO || this.currentTier === ModelTier.TIER_3_GEMMA4_E2B;
+    if (!hasObservation && pageQuestion && !modelAnswers) {
+      const hit = answerOnPage(cleanQuery);
+      if (hit) {
+        if (hit.el instanceof HTMLElement) spotlightElement(hit.el, hit.heading || "Answer");
+        this.lastDecisionTrace = {
+          type: "system1_gate",
+          title: "Answer from this page",
+          selectedOption: hit.heading ? `Text under "${hit.heading}"` : "Text on this page",
+          confidence: Math.min(1, Number(hit.score.toFixed(2))),
+          primitive: "choice",
+          engineUsed: "Page text (no model)",
+          distribution: [{ label: hit.heading || "Page text", score: Math.min(1, Number(hit.score.toFixed(2))), isWinner: true }],
+          explanation: "The answer is a quote from this page. The score is the share of your question's words that the quote or its heading covers.",
+        };
+        return JSON.stringify({ final: `${hit.text}${hit.heading && hit.heading !== hit.text ? `\n\n_From "${hit.heading}" on this page._` : ""}` });
+      }
+    }
+
     // 2.6 Universal Section Landmark Navigation (<15ms, 0 tokens)
     const isSectionNavIntent = (q: string): { isNav: boolean; sectionId: string; sectionName: string; directElement?: HTMLElement } => {
       // Clean leading emojis and symbols (📍, 💼, ⚡, 📬, 🛒, 💳, 📖, etc.)
@@ -886,8 +910,9 @@ export class EscalationManager {
         const idEl = smartQuerySelector(`#${targetQuery}`) ||
                      (matchPrefix ? smartQuerySelector(`[id*='${targetQuery}' i]:not([data-g4-widget] *)`) : null) ||
                      smartQuerySelector(`section[id*='${targetQuery}' i], article[id*='${targetQuery}' i]`);
-        if (idEl) {
-          const hText = idEl.querySelector("h1, h2, h3, h4")?.textContent?.trim() || idEl.getAttribute("aria-label") || idEl.id;
+        const hText = !idEl ? "" : (/^H[1-6]$/.test(idEl.tagName) ? idEl : idEl.querySelector("h1, h2, h3, h4"))?.textContent?.trim() || idEl.getAttribute("aria-label") || idEl.id;
+        // The lookup is fuzzy. Without a request to go somewhere, an element with no name is not a section.
+        if (idEl && (hText || matchPrefix)) {
           return { isNav: true, sectionId: idEl.id || targetQuery, sectionName: hText || targetQuery, directElement: idEl };
         }
 
@@ -896,7 +921,7 @@ export class EscalationManager {
           .filter(a => !isWidgetElement(a)) as HTMLElement[];
         for (const l of links) {
           const txt = (l.textContent || l.getAttribute("aria-label") || "").toLowerCase().trim();
-          if (txt === targetQuery || (matchPrefix && (txt.includes(targetQuery) || targetQuery.includes(txt)))) {
+          if (txt === targetQuery || (matchPrefix && txt && (txt.includes(targetQuery) || targetQuery.includes(txt)))) {
             const href = (l as HTMLAnchorElement).getAttribute("href") || "";
             if (href.startsWith("#") && href.length > 1) {
               const anchorEl = document.querySelector(href) as HTMLElement | null;
@@ -913,7 +938,7 @@ export class EscalationManager {
           .filter(h => !isWidgetElement(h)) as HTMLElement[];
         for (const h of headings) {
           const txt = (h.textContent || "").toLowerCase().trim();
-          if (txt.includes(targetQuery) || targetQuery.includes(txt)) {
+          if (txt && (txt.includes(targetQuery) || targetQuery.includes(txt))) {
             const container = (h.closest("section, article, div[id], main > div") as HTMLElement) || h;
             return {
               isNav: true,
@@ -941,7 +966,7 @@ export class EscalationManager {
       return { isNav: false, sectionId: "", sectionName: "" };
     };
 
-    const navCheck = isSectionNavIntent(cleanQuery);
+    const navCheck = pageQuestion ? { isNav: false, sectionId: "", sectionName: "" } as ReturnType<typeof isSectionNavIntent> : isSectionNavIntent(cleanQuery);
     if (!hasObservation && navCheck.isNav && (navCheck.sectionId || navCheck.directElement)) {
       const el = navCheck.directElement || smartQuerySelector(`#${navCheck.sectionId}`) || smartQuerySelector(`[id*='${navCheck.sectionId}']`);
       if (el) {
@@ -964,7 +989,7 @@ export class EscalationManager {
         };
 
         return JSON.stringify({
-          final: `📍 Navigated with human gaze to **${navCheck.sectionName}** (\`${cleanSel}\`). Section is spotlighted on your screen.`,
+          final: `Here is **${navCheck.sectionName}**.`,
           tool: "scroll",
           args: { selector: cleanSel },
         });
@@ -1301,7 +1326,7 @@ export class EscalationManager {
           lastObservation.includes("Successfully clicked") ||
           lastObservation.includes("Triggered download") ||
           lastObservation.includes("Successfully typed") ||
-          lastObservation.includes("Navigated with human gaze") ||
+          lastObservation.startsWith("Here is **") ||
           lastObservation.includes("Successfully set the application theme");
 
         if (hasCompletedPrimaryAction) {
@@ -1450,7 +1475,7 @@ export class EscalationManager {
 
     // Tier 1.5: Vega Physics System 1 (Primary) + Laya (Secondary Fallback)
     if (this.currentTier === ModelTier.TIER_1_5_LAYA_DECISION) {
-      const { answerFromPage } = await import("./pageQA");
+      const { answerFromPage, notOnPageReply } = await import("./pageQA");
 
       if (hasObservation) {
         // Multi-Step continuity: If previous step was a search observation and user wanted an action/navigation,
@@ -1482,7 +1507,7 @@ export class EscalationManager {
           lastObservation.includes("Successfully clicked") ||
           lastObservation.includes("Triggered download") ||
           lastObservation.includes("Successfully typed") ||
-          lastObservation.includes("Navigated with human gaze") ||
+          lastObservation.startsWith("Here is **") ||
           lastObservation.includes("Successfully set the application theme");
 
         if (hasCompletedPrimaryAction) {
@@ -1567,6 +1592,7 @@ export class EscalationManager {
       // 1. Direct Q&A Fast Path: Questions and knowledge inquiries route directly to grounded answerFromPage
       if (isQuestionOrInfoIntent(cleanQuery)) {
         const res = await answerFromPage(cleanQuery, this.compactEngine);
+        if (pageQuestion) res.text = notOnPageReply(res);
         this.lastDecisionTrace = {
           type: "system1_gate",
           title: "Direct Grounded Q&A",
@@ -1662,10 +1688,11 @@ export class EscalationManager {
         return JSON.stringify({ final: res.text });
       }
 
-      return JSON.stringify({
-        tool: vegaDecision.selectedTool,
-        args: vegaDecision.selectedTool === "search" ? { query: cleanQuery } : { selector: "body", action: "inspect" },
-      });
+      if (vegaDecision.selectedTool !== "search") {
+        // Nothing in the request names a target. A dump of <body> helps nobody, least of all when it is spoken.
+        return JSON.stringify({ final: `I didn't catch that. You can ask me about this page, or tell me what to click or open.` });
+      }
+      return JSON.stringify({ tool: "search", args: { query: cleanQuery } });
     }
 
 
