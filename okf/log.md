@@ -1469,3 +1469,4 @@
 - 2026-12-22: Deployed widget 8cf2dd2f9368 to paulcreates.online (Pages 5aec9cfa, user approved). It has the opt-in page reader. Source commits are not pushed. author: claude-code
 - 2026-12-22: Reviewed npm, GitHub and the demo site. README script tags return 404, the demo site has an old build with the guide endpoint, CI needs Node 22 or later, LICENSE is not complete. Nothing fixed yet. See fact_release_review_npm_github_20261222.md. author: claude-code
 - 2026-12-22: Fixed the package for release: README links, CI order and Node version, LICENSE, version, lint, no runtime dependencies (clean install 959 MB to 17 MB). Not pushed, not published. Demo site and TASK-120 are open. See fact_release_review_npm_github_20261222.md. author: claude-code
+- 2026-12-22 (claude-code): package homepage is now https://paulcreates.online/on-device-chat/. That page is not live yet: deploy the portfolio before the npm release.
