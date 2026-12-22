@@ -23,4 +23,10 @@ sources: [benchmarks/voice/loop/RESULTS2.md, benchmarks/model_candidates/QWEN_VS
 - The delay with Kokoro is 1018 ms. The target is 800 ms.
 - No test used a real person, a real microphone or loudspeakers.
 - `test_natural_voice_kokoro.mjs` was edited for the new word rule. It was not run again.
-- Not pushed. Not deployed.
+- On the portfolio page the first reply starts after 2.4 s (local 2374 ms, live 2447 ms, one run each). The first sentence there is long, and Kokoro makes the whole sentence before it plays.
+- Not pushed.
+
+## Deployed (2026-12-22, the user said "Deploy it")
+- Widget 425589f7cbf7 is live on paulcreates.online as Pages 3d150bfd. The widget before it was 5c4c4b039e66.
+- Live check: the card shows 628 MB, voice mode listens after 36 s (from the click, with some files cached), Kokoro speaks, no page error.
+- The release gate extension tests did not run for this deploy.
