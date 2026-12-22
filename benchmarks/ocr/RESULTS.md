@@ -12,7 +12,7 @@ Machine: this Mac, headless Chromium from Playwright, WASM only, one thread, no 
 | R4: cold start <= 5 s and first download <= 10 MB | PASS: ready in 0.19 s, 4.46 MB sent (7.04 MB stored) | cold start PASS 0.30 s. Download **FAIL by 0.06 MB**: 10.06 MB sent (20.9 MB stored) |
 | R5: longest frame gap <= 100 ms | PASS 16.8 ms | PASS 16.8 ms |
 
-Notes on R4 for PaddleOCR: the 10.06 MB uses decimal MB (9.6 MiB, so it passes if the rule meant MiB). Most of it is the ONNX Runtime wasm file (3.7 MB sent, 14.3 MB stored). The two models and the dictionary are 6.3 MB. If the widget already loads the same ONNX Runtime wasm file, the extra download is about 6.3 MB. We did not check that the files match.
+Notes on R4 for PaddleOCR: the 10.06 MB uses decimal MB (9.6 MiB, so it passes if the rule meant MiB). Most of it is the ONNX Runtime wasm file (3.7 MB sent, 14.3 MB stored). The two models and the dictionary are 6.3 MB. Round 2 (below) found that the widget loads a different ONNX Runtime version, so do not assume that any of this is shared.
 
 ## Where each reader is weak (from `rows`)
 - Word recall on real pages by kind (Tesseract / PaddleOCR): headings 0.96 / 0.91 (heading 1) and 1.00 / 1.00 (heading 2); paragraphs 0.965 / 0.972; navigation strips 0.55 / 0.90.
@@ -35,3 +35,22 @@ Notes on R4 for PaddleOCR: the 10.06 MB uses decimal MB (9.6 MiB, so it passes i
 - Speed on a phone or on a slow CPU. Numbers come from one fast Mac.
 - Anything about the licence of the model files for use inside the widget. PaddleOCR's models are Apache-2.0 according to the Hugging Face card, and the packages are MIT or Apache-2.0 according to npm. A person must still read each licence file before shipping.
 - No change was made to the widget. No integration code exists.
+
+## Round 2 (2026-12-22): rotation only
+Plan: `PLAN2.md`, frozen with the rotation cases in `FROZEN2.sha256` before the run. Raw output: `results-tess-rot.json`, `results-paddle-rot.json`. Rerun: `node run.mjs tess cases/cases-T.json rot` (and `paddle`).
+
+**Only set T ran.** The user did not approve the downloads for set P (photos) and set L (languages), so those two sets and the PaddleOCR small tier were not run. Rules P1, L1 and L2 have no result.
+
+One synthetic line, "Press the green button to start the pump", word recall:
+
+| Angle | 0 | 2 | 4 | 8 | 15 (not in mean) | -4 | -10 | T1 mean (needed 0.80) |
+|---|---|---|---|---|---|---|---|---|
+| Tesseract.js | 1.00 | 1.00 | 1.00 | 1.00 | 0.88 | 1.00 | 0.88 | **0.98, pass** |
+| PaddleOCR tiny | 0.88 | 1.00 | 0.38 | 0.00 | 0.00 | 0.25 | 0.00 | **0.42, fail** |
+
+- PaddleOCR returned no text at 8, 15 and -10 degrees. Its README says that every model tier degrades sharply past a few degrees of skew, and tells the user to deskew first (`ppu-ocv` `DeskewService`). We did not add or test a deskew step. It changes the setup after we saw the result, and it may need OpenCV.
+- Both readers: warm median 25 ms (Tesseract) and 17 ms (PaddleOCR, fast because it often found nothing), longest frame gap 16.8 ms.
+- This is one sentence, one font and one size. It shows a failure mode. It does not give a general accuracy number.
+
+## ONNX Runtime in the widget
+The widget loads onnxruntime-web 1.21.0 from jsDelivr (`frontend/src/lib/modelLoader.ts`, branch `claude/natural-voice-flow`). ppu-paddle-ocr 6.12.0 lists `^1.23.2` as a peer. So a PaddleOCR reader would likely need a second runtime, or a runtime upgrade that needs its own tests. The round-1 test used 1.31.0-dev. We did not test 1.21.0.

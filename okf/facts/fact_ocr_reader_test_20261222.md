@@ -9,7 +9,7 @@ author: claude-code
 trust: measured on one Mac in headless Chromium, one run per reader, 32 images. Files in benchmarks/ocr.
 ---
 
-# Two permissive image-text readers tested. Neither is ready to ship. PaddleOCR tiny is the better start.
+# Two permissive image-text readers tested. Neither is ready to ship. Round 2 makes Tesseract.js the better start.
 
 ## Method
 - The plan, the pass rules and the images were frozen before the first run (`benchmarks/ocr/PLAN.md`, `FROZEN.sha256`).
@@ -22,12 +22,18 @@ trust: measured on one Mac in headless Chromium, one run per reader, 32 images. 
 - PaddleOCR returned no text for a line rotated by 4 degrees. Tesseract read it.
 - Both kept the main thread free: the longest frame gap was 16.8 ms.
 
+## Round 2: rotation (7 synthetic images)
+- Mean word recall over small angles: Tesseract.js 0.98, PaddleOCR tiny 0.42. The frozen rule needs 0.80.
+- PaddleOCR returned no text at 8, 15 and -10 degrees. Its README says to deskew first. We did not test a deskew step.
+- The widget loads onnxruntime-web 1.21.0. ppu-paddle-ocr needs 1.23.2 or later. So the download is probably not shared.
+- Photos and languages did not run. The user did not approve the downloads.
+
 ## Meaning
 - The speed is not the problem. Each image took well under 0.3 s.
 - Size, rotated text and photos are the open questions. The test did not cover photos, scans, handwriting or non-Latin text.
 - Neither reader gives positions that the chat can click. They give text only.
 
 ## Next, if the user wants it
-- Check if the widget already loads the same ONNX Runtime wasm file. If it does, the extra download is about 6.3 MB.
-- Test photos and 2 to 3 languages. Then build an opt-in prototype, clearly labelled, behind a switch that is off by default.
+- Test photos and languages. The plan is in `benchmarks/ocr/PLAN2.md`. It needs downloads that the user has not approved.
+- Then build an opt-in prototype, clearly labelled, behind a switch that is off by default.
 - Rename or fix the `ocr` browse action, which does not read pixels today (see `fact_ocria_nano_evaluation_20261222`).
