@@ -1092,7 +1092,7 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
               {quickWorkflows.length > 0 && showWorkflowBar && (
                 <div
                   ref={workflowsBarRef}
-                  className="px-3 pt-2.5 pb-2 bg-[#090d18] border-t border-white/10 shrink-0 select-none space-y-1.5"
+                  className="eo-short-hide px-3 pt-2.5 pb-2 bg-[#090d18] border-t border-white/10 shrink-0 select-none space-y-1.5"
                 >
                   {/* Clean Header Bar */}
                   <div className="flex items-center justify-between px-0.5">

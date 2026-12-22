@@ -267,7 +267,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       )}
 
       {!isContextDismissed && contextLabel && !voiceActive && (
-        <div className="flex items-center mb-2 px-0.5">
+        <div className="eo-short-hide flex items-center mb-2 px-0.5">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[12px] text-gray-300">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
             <span className="truncate max-w-[180px] font-semibold">{contextLabel}</span>

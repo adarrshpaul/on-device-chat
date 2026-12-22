@@ -26,7 +26,7 @@ export const SmartChip: React.FC = () => {
       data-state={s.state}
       title={`${s.engine}. ${s.detail}`}
       aria-label={`Mode: ${label}. ${s.detail}`}
-      className="shrink-0 h-7 px-2.5 rounded-full border border-white/15 bg-white/5 flex items-center gap-1.5 text-[11.5px] font-semibold text-gray-100 whitespace-nowrap"
+      className="shrink-0 h-7 px-2.5 rounded-full border border-white/15 bg-white/5 flex max-[389px]:hidden items-center gap-1.5 text-[11.5px] font-semibold text-gray-100 whitespace-nowrap"
     >
       <Icon size={12} className={s.state === "ready" ? "text-emerald-300" : "text-gray-300"} />
       <span>{label}</span>
@@ -76,6 +76,9 @@ export const SmartBanner: React.FC = () => {
   return null;
 };
 
+/** A phone visitor should not meet a download of hundreds of MB first. The settings still offer the models. */
+const isPhone = () => window.matchMedia("(max-width: 640px), (max-height: 500px) and (pointer: coarse)").matches;
+
 /** Offered once a page question got no answer. The button is the consent for the download. */
 export const ReaderOffer: React.FC = () => {
   const [gpu, setGpu] = useState<boolean | null>(null);
@@ -85,7 +88,7 @@ export const ReaderOffer: React.FC = () => {
   const m = MODEL_REGISTRY["qwen35-reader"];
   if (st.status === "loading") return <p data-testid="reader-status" role="status" className="text-[12px] text-gray-300 px-1">Downloading {m.name}: {Math.round(st.progress * 100)}%. Fast rules work meanwhile.</p>;
   if (st.status === "error") return <p data-testid="reader-status" role="status" className="text-[12px] text-amber-200 px-1">{m.name} could not start: {st.error}. Fast rules still work.</p>;
-  if (!gpu || !st.missed || hidden || readerOn()) return null;
+  if (!gpu || !st.missed || hidden || readerOn() || isPhone()) return null;
   return (
     <div data-testid="reader-offer" className="p-3 rounded-xl bg-[var(--eo-bg-raised,#121a2b)] border border-white/10 text-gray-200 space-y-2">
       <p className="text-[12.5px] leading-snug">
@@ -108,7 +111,7 @@ export const LiquidOffer: React.FC = () => {
   const [gpu, setGpu] = useState<boolean | null>(null);
   const [, force] = useState(0);
   useEffect(() => { webgpuAvailable().then(setGpu); return onPermissionsChange(() => force((n) => n + 1)); }, []);
-  if (!gpu || liquidOn() || liquidDismissed()) return null;
+  if (!gpu || liquidOn() || liquidDismissed() || isPhone()) return null;
   const m = MODEL_REGISTRY["liquid-lfm3"];
   return (
     <div data-testid="liquid-offer" className="p-3 rounded-xl bg-[var(--eo-bg-raised,#121a2b)] border border-white/10 text-gray-200 space-y-2">

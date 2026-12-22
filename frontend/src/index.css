@@ -891,3 +891,10 @@
     max-height: 42dvh !important;
   }
 }
+
+/* A phone on its side has room for the answer or for the extras, not for both. */
+@media (max-height: 480px) {
+  .g4-window-card .eo-short-hide {
+    display: none !important;
+  }
+}
