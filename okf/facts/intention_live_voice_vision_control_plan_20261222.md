@@ -18,7 +18,7 @@ Rules act. Models suggest. The planner checks each step on the page. A model out
 ## What we have
 
 - Planner with checks on the page, safety gate, graph memory, page answers (35 of 42 real-page questions after tuning).
-- Misheard words: 81 of 103 unseen commands end correctly (13 of 103 before). No wrong button. Commit 7659d0c.
+- Misheard words: 81 of 103 unseen commands end right (13 of 103 before). No wrong button. Commit 7659d0c.
 - Voice loop: 1222 ms median delay. 866 ms of it is a fixed wait. Whisper tiny. Volume level as speech detection.
 - Extension: trusted click, hover, text and key input through `chrome.debugger` (CDP), network-idle wait, tab open, switch, close and list.
 - The website widget cannot use CDP. A page script controls only its own page. Only the extension can control other sites.
@@ -35,13 +35,13 @@ Rules act. Models suggest. The planner checks each step on the page. A model out
 | End of turn | Smart Turn v3 q4, 8 MB | accepts 220 of 300 finished and 170 of 300 unfinished turns | do not use |
 | Audio to audio | LFM2.5-Audio-1.5B q4, about 1.7 GB | first audio frame about 0.7 s, 41 ms per 80 ms frame (real time). Several replies invent facts ("Two dollars" for a ten dollar plan) | do not let it answer |
 | Listen | the same model | 60 of 80 clean, 22 of 80 noisy | do not use |
-| Read pixels | Florence-2-base-ft, about 340 MB | finds 12 of 13 buttons at a right click position, about 1.1 s per screen | use for position |
+| Read pixels | Florence-2-base-ft, about 340 MB | finds 12 of 13 buttons with a click point inside the button, about 1.1 s per screen | use for position |
 | Read pixels | the same model, small crops | 0.607 word recall. Tesseract 0.959 and PaddleOCR 0.893 on the same 12 crops | use Tesseract for text |
-| Answer | LFM3-1.7B, clean Markdown | 29 of 42 correct, 1 wrong, 12 "not found", 10 of 10 no-answer cases, 1.9 s to the first word | second opinion |
-| Answer | LFM3-1.7B, plain page text | 26 of 42 correct, 10 of 10 no-answer cases, 2.9 s to the first word | do not use |
+| Answer | LFM3-1.7B, clean Markdown | 29 of 42 right, 1 wrong, 12 "not found", 10 of 10 no-answer cases, 1.9 s to the first word | second opinion |
+| Answer | LFM3-1.7B, plain page text | 26 of 42 right, 10 of 10 no-answer cases, 2.9 s to the first word | do not use |
 
 - The Markdown result has 20% fewer tokens (median 1366 against 1717). The difference of 3 answers is small. It can be chance.
-- LFM3 corrects 3 of the 4 wrong answers of the page rules. The best possible mix of both is 39 of 42 on this seen set.
+- LFM3 gives the right answer for 3 of the 4 wrong answers of the page rules. The best possible mix of both is 39 of 42 on this seen set.
 - The audio test used 14 spoken questions. Nobody judged the sound quality.
 - Haru (higurashi-ai/Haru, Apache-2.0) does not run in a browser. The browser part is a client of a local server on port 8998.
   The 4B model is 10.5 GB. This Mac has 16 GB of memory. We did not run Haru.
@@ -54,9 +54,9 @@ Rules act. Models suggest. The planner checks each step on the page. A model out
    UNTESTED: LFM2.5-Audio in text-to-speech mode, which would read our checked answer with a live voice. UNTESTED: Phonon (31M).
    Phonon needs a Transformers.js version that is not in 4.3.2 or 4.4.0-next.1. Pass: the user rates the voice 4 of 5 or more.
 3. **Better answers.** Add the clean Markdown reader. LFM3 checks the page rules when the match is weak. Rules answer first, because LFM3 needs 1.9 s.
-   Pass: more correct and fewer wrong answers than the rules alone on a new unseen set.
+   Pass: more right and fewer wrong answers than the rules alone on a new unseen set.
 4. **Vision.** Florence-2 gives positions and Tesseract gives text, only where the DOM has no text (canvas, image, scan).
-   Pass: the same tasks with vision on and off. More correct actions, no more wrong actions. If not, remove it.
+   Pass: the same tasks with vision on and off. More right actions, no more wrong actions. If not, remove it.
 5. **Browser control (extension only).** Add to the CDP code: drag and drop, file upload, screenshots for step 4, the accessibility tree,
    cross-origin frames. Then use the tab tools in one task over two sites. Chrome shows a debugging bar during use.
 6. **Tasks that survive.** Save each step so that a task continues after a crash or a restart. A closed laptop cannot run an on-device task.
