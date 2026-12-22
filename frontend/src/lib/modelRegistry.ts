@@ -7,7 +7,7 @@
 
 import { ModelTier } from "./types.ts";
 
-export type ModelId = "liquid-lfm3" | "minilm" | "minilm-memory" | "smollm2" | "gemma2-webllm" | "whisper-tiny" | "kitten-tts" | "kokoro-tts";
+export type ModelId = "liquid-lfm3" | "minilm" | "minilm-memory" | "smollm2" | "gemma2-webllm" | "whisper-base" | "kitten-tts" | "kokoro-tts";
 
 export interface ModelEntry {
   id: ModelId;
@@ -94,13 +94,13 @@ export const MODEL_REGISTRY: Record<ModelId, ModelEntry> = {
     // Model and kokoro-js: Apache-2.0. The word list is the CMU dictionary in misaki phonemes. eSpeak NG (GPL-3.0) is NOT used.
     license: "Apache-2.0",
   },
-  "whisper-tiny": {
-    id: "whisper-tiny",
-    name: "Whisper tiny",
+  "whisper-base": {
+    id: "whisper-base",
+    name: "Whisper base",
     purpose: "Turns your voice into text without sending audio anywhere",
-    sizeMB: 152, // encoder_model.onnx 32.9 MB + decoder_model_merged.onnx 118.6 MB (dtype fp32, set in voiceEngine)
+    sizeMB: 293, // encoder_model.onnx 82.5 MB + decoder_model_merged.onnx 208.5 MB (fp32) + silero-vad model.onnx 2.2 MB (HF API, 2026-12-22)
     runsOn: "This browser (WebGPU)",
-    source: "Hugging Face · onnx-community/whisper-tiny",
+    source: "Hugging Face · onnx-community/whisper-base and onnx-community/silero-vad",
     license: "MIT",
   },
 };

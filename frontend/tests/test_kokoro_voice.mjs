@@ -73,7 +73,7 @@ check("3b package.json has no phonemizer or espeak dependency", !Object.keys(dep
 
 // 4 registry (read as text: modelRegistry.ts imports types.ts, which has an enum that Node cannot strip)
 const reg = readFileSync(join(here, "../src/lib/modelRegistry.ts"), "utf8");
-const blk = reg.slice(reg.indexOf('"kokoro-tts": {'), reg.indexOf('"whisper-tiny": {'));
+const blk = reg.slice(reg.indexOf('"kokoro-tts": {'), reg.indexOf('"whisper-base": {'));
 const size = Number(blk.match(/sizeMB:\s*(\d+)/)?.[1]);
 check("4a registry entry names the model, size, source and licence", /Kokoro-82M/.test(blk) && size >= 330 && size <= 345 && /Hugging Face/.test(blk) && /license: "Apache-2\.0"/.test(blk), blk.slice(0, 400));
 check("4b registry entry says the download is large and the voice runs in the browser", /large download/i.test(blk) && /This browser/.test(blk), blk.slice(0, 400));

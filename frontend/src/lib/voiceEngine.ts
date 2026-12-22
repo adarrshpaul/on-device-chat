@@ -7,7 +7,7 @@
  *    - PRIVACY NOTICE (§7): In Google Chrome and Chromium browsers, the Web Speech API
  *      transmits speech audio to Google cloud servers for transcription. It is NOT fully
  *      on-device private.
- * 2. Tier 2 (100% Offline On-Device): Whisper WebGPU (transformers.js / onnx-community/whisper-tiny)
+ * 2. Tier 2 (100% Offline On-Device): Whisper WebGPU (transformers.js / onnx-community/whisper-base)
  *    - Runs fully client-side inside the browser tab via WebGPU / WASM.
  *    - Zero external network requests; speech audio NEVER leaves the local machine.
  *    - Captures PCM audio via Web Audio ScriptProcessor/Analyser and resamples to 16kHz Float32Array.
@@ -304,7 +304,7 @@ export class VoiceEngine {
   }
 
   /**
-   * Download (or read from cache) the Whisper model. Needs the user's consent for "whisper-tiny"
+   * Download (or read from cache) the Whisper model. Needs the user's consent for "whisper-base"
    * (permissions.ts); without it this throws and nothing is fetched. dtype is fixed to fp32 so the size shown in the
    * permission prompt (modelRegistry: 152 MB) matches the files requested.
    */

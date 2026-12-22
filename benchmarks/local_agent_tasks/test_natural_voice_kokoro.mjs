@@ -47,9 +47,9 @@ const r = await page.evaluate(async () => {
   await nv.speakNatural("I found three laptops on this page. The cheapest one has a fourteen inch screen. Do you want me to open it?");
   out.buffers = played.map((p) => ({ dur: +p.dur.toFixed(2), leadMs: Math.round(p.leadMs), trailMs: Math.round(p.trailMs), nan: p.nan, peak: +p.peak.toFixed(2) }));
   out.pausesMs = played.slice(1).map((p, i) => Math.round((p.when - (played[i].when + played[i].dur)) * 1000 + played[i].trailMs + p.leadMs));
-  // A word the word list cannot spell: no sound, MissingWordsError.
+  // A word in another script: no sound, MissingWordsError.
   const before = played.length;
-  try { await nv.speakNatural("The Xyzzyqwerty is here."); out.missing = "no throw"; } catch (e) { out.missing = { name: e.name, words: e.words }; }
+  try { await nv.speakNatural("The नमस्ते is here."); out.missing = "no throw"; } catch (e) { out.missing = { name: e.name, words: e.words }; }
   out.playedAfterMissing = played.length - before;
   // The guard: Kokoro fp16 gives NaN on WebGPU. The engine must throw and not play silence.
   try {
@@ -84,7 +84,7 @@ ok(r.ttfaMedian < 500, `B5 first audio after the call, median of 3 warm runs, un
 ok(r.buffers.length === 3 && r.buffers.every((b) => b.nan === 0 && b.peak > 0.2), "B6 a three-sentence reply plays three buffers, no NaN, real level", JSON.stringify(r.buffers));
 ok(r.buffers.every((b) => b.leadMs <= 60 && b.trailMs <= 100), "B7 each buffer starts within 60 ms and ends within 100 ms of the voice (untrimmed: about 330 and 450 ms)", JSON.stringify(r.buffers));
 ok(r.pausesMs.length === 2 && r.pausesMs.every((p) => p >= 60 && p <= 260), "B8 the audible pause between sentences is 60 to 260 ms (untrimmed: about 800 ms)", JSON.stringify(r.pausesMs));
-ok(r.missing?.name === "MissingWordsError" && r.missing.words?.includes("Xyzzyqwerty") && r.playedAfterMissing === 0, "B9 a word the list cannot spell throws MissingWordsError before any sound", JSON.stringify([r.missing, r.playedAfterMissing]));
+ok(r.missing?.name === "MissingWordsError" && r.missing.words?.includes("नमस्ते") && r.playedAfterMissing === 0, "B9 a word in another script throws MissingWordsError before any sound", JSON.stringify([r.missing, r.playedAfterMissing]));
 if (String(r.fp16).startsWith("SKIP")) console.log("  SKIP B10 (fp16 files not in this profile)", r.fp16);
 else ok(/no usable audio/.test(String(r.fp16)), "B10 Kokoro fp16 (NaN output on WebGPU) makes the engine throw, not play silence", String(r.fp16));
 ok(r.kindBoth === "kokoro" && r.kindAfterKokoroOff === "kitten" && r.kokoroOn === false, "B11 both on: high quality speaks; high quality off: standard is next", JSON.stringify([r.kindBoth, r.kindAfterKokoroOff, r.kokoroOn]));

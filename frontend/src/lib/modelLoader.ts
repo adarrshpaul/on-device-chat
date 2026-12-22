@@ -72,3 +72,14 @@ export function loadOrt(): Promise<any> {
   }
   return ortPromise;
 }
+
+let loading: Promise<unknown> = Promise.resolve();
+/**
+ * Runs model loads (download, session, warm-up) one after the other. A warm-up of one model during the session set-up of
+ * another crashed the shared ONNX Runtime ("memory access out of bounds") in 2 of 7 starts of voice mode, and the load never ended.
+ */
+export function oneLoadAtATime<T>(load: () => Promise<T>): Promise<T> {
+  const next = loading.then(load, load);
+  loading = next.catch(() => undefined);
+  return next;
+}

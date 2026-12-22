@@ -1,0 +1,59 @@
+{
+ "part": "click",
+ "startMs": 5109,
+ "rows": [
+  {
+   "speaking": true,
+   "stopped": false
+  },
+  {
+   "speaking": true,
+   "stopped": false
+  },
+  {
+   "speaking": true,
+   "stopped": false
+  },
+  {
+   "speaking": true,
+   "stopped": false
+  },
+  {
+   "speaking": true,
+   "stopped": false
+  },
+  {
+   "speaking": true,
+   "stopped": false
+  }
+ ],
+ "errs": [],
+ "nat": [
+  {
+   "ms": 2207,
+   "after": null
+  },
+  {
+   "ms": 2207,
+   "after": 3908
+  },
+  {
+   "ms": 2207,
+   "after": 3875
+  },
+  {
+   "ms": 2207,
+   "after": 3922
+  },
+  {
+   "ms": 2207,
+   "after": 3901
+  },
+  {
+   "ms": 2207,
+   "after": 3876
+  }
+ ],
+ "browserVoice": 0,
+ "note": null
+}

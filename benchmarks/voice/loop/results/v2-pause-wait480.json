@@ -1,0 +1,197 @@
+{
+ "part": "pause",
+ "startMs": 6719,
+ "rows": [
+  {
+   "v": "Aman",
+   "i": 1,
+   "gates": 2,
+   "one": false,
+   "heard": [
+    "What is on this?",
+    "page."
+   ],
+   "recall": 0.8
+  },
+  {
+   "v": "Aman",
+   "i": 2,
+   "gates": 1,
+   "one": true,
+   "heard": [
+    "Go to the pricing section."
+   ],
+   "recall": 1
+  },
+  {
+   "v": "Aman",
+   "i": 3,
+   "gates": 1,
+   "one": true,
+   "heard": [
+    "Click the compare"
+   ],
+   "recall": 0.6
+  },
+  {
+   "v": "Aman",
+   "i": 4,
+   "gates": 2,
+   "one": false,
+   "heard": [
+    "How much does ship",
+    "been caused."
+   ],
+   "recall": 0.6
+  },
+  {
+   "v": "Aman",
+   "i": 5,
+   "gates": 2,
+   "one": false,
+   "heard": [
+    "Tell me about the grid.",
+    "and policy."
+   ],
+   "recall": 0.6666666666666666
+  },
+  {
+   "v": "Aman",
+   "i": 6,
+   "gates": 2,
+   "one": false,
+   "heard": [
+    "summarize this",
+    "Please for me."
+   ],
+   "recall": 0.4
+  },
+  {
+   "v": "Daniel",
+   "i": 1,
+   "gates": 2,
+   "one": false,
+   "heard": [
+    "What is on this?",
+    "page."
+   ],
+   "recall": 0.8
+  },
+  {
+   "v": "Daniel",
+   "i": 2,
+   "gates": 1,
+   "one": true,
+   "heard": [
+    "Go to the pricing site."
+   ],
+   "recall": 0.8
+  },
+  {
+   "v": "Daniel",
+   "i": 3,
+   "gates": 1,
+   "one": true,
+   "heard": [
+    "Click the compare"
+   ],
+   "recall": 0.6
+  },
+  {
+   "v": "Daniel",
+   "i": 4,
+   "gates": 2,
+   "one": false,
+   "heard": [
+    "How much does shit",
+    "cost."
+   ],
+   "recall": 0.6
+  },
+  {
+   "v": "Daniel",
+   "i": 5,
+   "gates": 1,
+   "one": true,
+   "heard": [
+    "Tell me about the return policy."
+   ],
+   "recall": 1
+  },
+  {
+   "v": "Daniel",
+   "i": 6,
+   "gates": 2,
+   "one": false,
+   "heard": [
+    "Summarize this.",
+    "Page for me."
+   ],
+   "recall": 0.4
+  },
+  {
+   "v": "Samantha",
+   "i": 1,
+   "gates": 2,
+   "one": false,
+   "heard": [
+    "What is on this?",
+    "page."
+   ],
+   "recall": 0.8
+  },
+  {
+   "v": "Samantha",
+   "i": 2,
+   "gates": 1,
+   "one": true,
+   "heard": [
+    "Go to the pricing section."
+   ],
+   "recall": 1
+  },
+  {
+   "v": "Samantha",
+   "i": 3,
+   "gates": 1,
+   "one": true,
+   "heard": [
+    "Click the Compare."
+   ],
+   "recall": 0.6
+  },
+  {
+   "v": "Samantha",
+   "i": 4,
+   "gates": 2,
+   "one": false,
+   "heard": [
+    "How much does it?",
+    "in cost."
+   ],
+   "recall": 0.6
+  },
+  {
+   "v": "Samantha",
+   "i": 5,
+   "gates": 1,
+   "one": true,
+   "heard": [
+    "Tell me about the return policy."
+   ],
+   "recall": 1
+  },
+  {
+   "v": "Samantha",
+   "i": 6,
+   "gates": 2,
+   "one": false,
+   "heard": [
+    "Summarize this.",
+    "Page for me."
+   ],
+   "recall": 0.4
+  }
+ ],
+ "errs": []
+}

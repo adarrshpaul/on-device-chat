@@ -4,11 +4,11 @@
  * Port of the generate path of kokoro-js 1.2.1 (Apache-2.0, hexgrad/kokoro). kokoro-js pins transformers.js 3.x, so it
  * would load a second ONNX Runtime. This port uses the transformers.js the widget already loads.
  *
- * TEXT FRONT END = THE KITTEN WORD LIST ONLY. kokoro-js spells words with eSpeak NG, which is GPL-3.0-or-later, so this
+ * TEXT FRONT END = THE KITTEN WORD LIST, plus our own spelling rules for words it does not have (anyWord.ts). kokoro-js spells words with eSpeak NG, which is GPL-3.0-or-later, so this
  * file never loads it. It uses the CMU dictionary in misaki phonemes from the KittenTTS repo (kittenText.ts), the same
- * simplified front end as the standard natural voice. A word it cannot spell comes back in `missing` and the caller uses
- * another voice. The sound with this front end is not the sound of the eSpeak front end: the user rates it separately
- * (benchmarks/voice/listen, voice "kokoro32k"). Function words keep full stress ("to" is "too"), see kittenText.ts.
+ * word list as the standard natural voice. A word in another script comes back in `missing` and the caller uses
+ * another voice. A name that is not in the list is a guess from its spelling. The sound with this front end is not the sound of the eSpeak front end: the user rates it separately
+ * (benchmarks/voice/listen, voice "kokoro32k"). Small words ("to", "of") are weak inside a sentence.
  *
  * Every output goes through cleanSynthAudio (audioUtil.ts): NaN or silent audio throws, the silence at both ends is cut.
  * benchmarks/voice/RESULTS.md and okf/facts/fact_natural_voice_candidates_20261216.md hold the measurements.
@@ -17,7 +17,8 @@ import { loadTransformers } from "../modelLoader.ts";
 import { hasModelConsent } from "../permissions.ts";
 import { cachedFetch, cleanSynthAudio } from "./audioUtil.ts";
 import { KITTEN_CACHE } from "./kittenEngine.ts";
-import { kittenG2P, type Lexicon } from "./kittenText.ts";
+import { sayAnyG2P, writeOut } from "./anyWord.ts";
+import type { Lexicon } from "./kittenText.ts";
 
 export const KOKORO_MODEL_ID = "onnx-community/Kokoro-82M-v1.0-ONNX";
 /** Cache API store for the voice file. The model files go to transformers.js's own store, "transformers-cache". */
@@ -80,7 +81,12 @@ export class KokoroEngine {
   /** Spells the text with the word list. Sync, so the caller can check `missing` before it speaks. */
   g2p(text: string): { phonemes: string; missing: string[] } {
     if (!this.lexicon) throw new Error("Kokoro is not loaded");
-    return kittenG2P(this.lexicon, text);
+    return sayAnyG2P(this.lexicon, text);
+  }
+
+  /** Runs before the text is split into sentences: "Dr. Rao" must stay in one sentence. */
+  prepare(text: string): string {
+    return writeOut(text);
   }
 
   protected async toPhonemes(text: string): Promise<{ phonemes: string; missing: string[] }> {

@@ -1,0 +1,125 @@
+{
+ "part": "barge",
+ "startMs": 6351,
+ "rows": [
+  {
+   "i": 1,
+   "speaking": true,
+   "cancelAfterMs": 202,
+   "heard": "What is on this page?",
+   "recall": 1
+  },
+  {
+   "i": 2,
+   "speaking": true,
+   "cancelAfterMs": 260,
+   "heard": "Go to the pricing section.",
+   "recall": 1
+  },
+  {
+   "i": 3,
+   "speaking": true,
+   "cancelAfterMs": 243,
+   "heard": "Click the Compare Plans button.",
+   "recall": 1
+  },
+  {
+   "i": 4,
+   "speaking": true,
+   "cancelAfterMs": 206,
+   "heard": "How much does shipping cost?",
+   "recall": 1
+  },
+  {
+   "i": 5,
+   "speaking": true,
+   "cancelAfterMs": 220,
+   "heard": "Tell me about the return policy.",
+   "recall": 1
+  },
+  {
+   "i": 6,
+   "speaking": true,
+   "cancelAfterMs": 298,
+   "heard": "summarize this page for me",
+   "recall": 1
+  }
+ ],
+ "errs": [],
+ "nat": [
+  {
+   "ms": 2207,
+   "after": null
+  },
+  {
+   "ms": 753,
+   "after": null
+  },
+  {
+   "ms": 2776,
+   "after": 59
+  },
+  {
+   "ms": 2933,
+   "after": 59
+  },
+  {
+   "ms": 2645,
+   "after": 62
+  },
+  {
+   "ms": 2207,
+   "after": 3932
+  },
+  {
+   "ms": 990,
+   "after": null
+  },
+  {
+   "ms": 2207,
+   "after": 6865
+  },
+  {
+   "ms": 1915,
+   "after": null
+  },
+  {
+   "ms": 2128,
+   "after": 468
+  },
+  {
+   "ms": 2207,
+   "after": 4022
+  },
+  {
+   "ms": 1524,
+   "after": null
+  },
+  {
+   "ms": 2207,
+   "after": 6275
+  },
+  {
+   "ms": 2207,
+   "after": null
+  },
+  {
+   "ms": 2207,
+   "after": 5349
+  },
+  {
+   "ms": 4270,
+   "after": null
+  },
+  {
+   "ms": 2083,
+   "after": 57
+  },
+  {
+   "ms": 3610,
+   "after": 63
+  }
+ ],
+ "browserVoice": 0,
+ "note": null
+}

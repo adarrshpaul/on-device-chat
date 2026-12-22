@@ -4,7 +4,8 @@ import { TierInfo } from "../lib/escalationManager";
 import { VoiceEngine } from "../lib/voiceEngine";
 import type { ListenMode } from "../lib/voiceConversation";
 import { VoiceLoopState } from "../lib/voiceConversation";
-import { ask, grantModel, hasModelConsent, resetDecision } from "../lib/permissions";
+import { loadNaturalVoice, voiceModeWantsNaturalVoice } from "../lib/tts/naturalVoice";
+import { ask, getStored, grantModel, hasModelConsent, resetDecision } from "../lib/permissions";
 import { MODEL_REGISTRY, formatSize } from "../lib/modelRegistry";
 import { blockedSteps, siteSettingsAddress, type MicIssue } from "../lib/micPermission";
 
@@ -111,15 +112,19 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     return () => clearInterval(id);
   }, [phase]);
 
-  const whisper = MODEL_REGISTRY["whisper-tiny"];
+  const whisper = MODEL_REGISTRY["whisper-base"];
+  const voice = MODEL_REGISTRY["kokoro-tts"];
 
   /**
    * Asks how to listen ("voice:mode", rememberable) and, for "On this device", grants and loads Whisper.
    * Returns null when the user cancels or the model cannot load. Shared by dictation and the hands-free loop.
    */
-  const chooseListenMode = async (): Promise<ListenMode | null> => {
+  const chooseListenMode = async (speaks = false): Promise<ListenMode | null> => {
     const engine = voiceEngineRef.current;
     if (!engine) return null;
+    // Hands-free also speaks: it brings the natural voice, unless the user turned that off.
+    const bringVoice = speaks && (await voiceModeWantsNaturalVoice());
+    const missingMB = (hasModelConsent("whisper-base") ? 0 : whisper.sizeMB) + (bringVoice && !hasModelConsent("kokoro-tts") ? voice.sizeMB : 0);
     setVoiceError(null);
     const request = () =>
       ask({
@@ -131,8 +136,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
           {
             id: "on-device",
             label: "On this device",
-            badge: formatSize(whisper.sizeMB),
-            description: `Private: audio never leaves your browser. One-time download of ${whisper.name}.`,
+            badge: missingMB ? formatSize(missingMB) : "Downloaded",
+            description: `Private: audio never leaves your browser. One-time download of ${whisper.name}${bringVoice ? ` and the natural voice ${voice.name}` : ""}.`,
             disabled: !hasWebGPU,
             disabledReason: "Needs WebGPU, which this browser doesn't have.",
           },
@@ -149,6 +154,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
         rememberable: true,
       });
 
+    // A remembered "On this device" does not cover a model that came later. Ask again, so its size is shown before a download.
+    if (getStored("voice:mode")?.choice === "on-device" && missingMB) resetDecision("voice:mode");
     let res = await request();
     if (res.decision === "deny") return null;
     if (res.choice === "on-device" && !hasWebGPU) {
@@ -159,9 +166,12 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     }
 
     const useOnDevice = res.choice === "on-device";
-    if (useOnDevice && !hasModelConsent("whisper-tiny")) {
+    if (useOnDevice && !hasModelConsent("whisper-base")) {
       // Picking "On this device" in the prompt, with its size shown, is the download consent.
-      grantModel("whisper-tiny", res.decision === "always" ? "always" : "once", `${whisper.name} download (voice)`);
+      grantModel("whisper-base", res.decision === "always" ? "always" : "once", `${whisper.name} download (voice)`);
+    }
+    if (useOnDevice && bringVoice && !hasModelConsent("kokoro-tts")) {
+      grantModel("kokoro-tts", res.decision === "always" ? "always" : "once", `${voice.name} download (voice)`);
     }
     setOnDevice(useOnDevice);
     engine.setUseWhisperWebGPU(useOnDevice);
@@ -170,7 +180,20 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       setPhase("downloading");
       setDownloadPct(0);
       try {
-        await engine.preloadWhisper((f) => setDownloadPct(Math.round(f * 100)));
+        const done = { whisper: 0, voice: 0 };
+        const show = (part: keyof typeof done, f: number) => {
+          done[part] = f;
+          const total = whisper.sizeMB + (bringVoice ? voice.sizeMB : 0);
+          setDownloadPct(Math.round((100 * (done.whisper * whisper.sizeMB + (bringVoice ? done.voice * voice.sizeMB : 0))) / total));
+        };
+        // Wait for both, so the first reply already has the natural voice. Listening works without it.
+        const spoken = bringVoice
+          ? loadNaturalVoice((f) => show("voice", f)).catch((e) =>
+              setVoiceError(`The natural voice did not load (${e instanceof Error ? e.message : String(e)}). Your browser's voice speaks.`),
+            )
+          : null;
+        await engine.preloadWhisper((f) => show("whisper", f));
+        await spoken;
       } catch (e) {
         setPhase("idle");
         setVoiceError(`Couldn't load the voice model: ${e instanceof Error ? e.message : String(e)}`);
@@ -191,7 +214,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   /** Hands-free loop: the same listening choice as dictation, so on-device Whisper is offered before any audio leaves. */
   const startVoiceLoop = async (): Promise<void> => {
     if (!onStartVoiceLoop) return;
-    const mode = await chooseListenMode();
+    const mode = await chooseListenMode(true);
     if (mode) await onStartVoiceLoop(mode);
   };
 

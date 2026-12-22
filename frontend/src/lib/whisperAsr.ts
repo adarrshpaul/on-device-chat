@@ -1,14 +1,14 @@
 /**
- * One shared Whisper tiny pipeline (onnx-community/whisper-tiny, WebGPU, fp32) for dictation (voiceEngine.ts) and the
+ * One shared Whisper base pipeline (onnx-community/whisper-base, WebGPU, fp32) for dictation (voiceEngine.ts) and the
  * hands-free voice loop (voiceConversation.ts). Audio never leaves the browser.
  *
- * Needs the user's consent for "whisper-tiny" (permissions.ts); without it load() throws and nothing is fetched.
- * dtype is fixed to fp32 so the size shown in the permission prompt (modelRegistry: 152 MB) matches the files requested.
+ * Needs the user's consent for "whisper-base" (permissions.ts); without it load() throws and nothing is fetched.
+ * dtype is fixed to fp32 so the size shown in the permission prompt (modelRegistry) matches the files requested.
  */
-import { loadTransformers } from "./modelLoader.ts";
+import { loadTransformers, oneLoadAtATime } from "./modelLoader.ts";
 import { hasModelConsent } from "./permissions.ts";
 
-export const WHISPER_MODEL_ID = "onnx-community/whisper-tiny";
+export const WHISPER_MODEL_ID = "onnx-community/whisper-base";
 
 let pipe: any = null;
 let loading: Promise<any> | null = null;
@@ -21,30 +21,33 @@ export function whisperReady(): boolean {
 export function loadWhisper(onProgress?: (fraction: number) => void, modelId: string = WHISPER_MODEL_ID): Promise<any> {
   if (pipe) return Promise.resolve(pipe);
   if (loading) return loading;
-  if (!hasModelConsent("whisper-tiny")) {
+  if (!hasModelConsent("whisper-base")) {
     return Promise.reject(new Error("Permission needed to download the on-device voice model"));
   }
-  loading = (async () => {
+  loading = oneLoadAtATime(async () => {
     const transformers = await loadTransformers();
     const files = new Map<string, { loaded: number; total: number }>();
-    pipe = await transformers.pipeline("automatic-speech-recognition", modelId, {
+    const loaded = await transformers.pipeline("automatic-speech-recognition", modelId, {
       device: "webgpu",
       dtype: "fp32",
       progress_callback: (e: any) => {
         if (e?.status !== "progress" || !e.file) return;
         files.set(e.file, { loaded: e.loaded || 0, total: e.total || 0 });
-        let loaded = 0;
+        let got = 0;
         let total = 0;
         for (const f of files.values()) {
-          loaded += f.loaded;
+          got += f.loaded;
           total += f.total;
         }
-        if (total > 0) onProgress?.(Math.min(0.99, loaded / total));
+        if (total > 0) onProgress?.(Math.min(0.99, got / total));
       },
     });
+    // The first run compiles the GPU shaders. Do it now, not during the first sentence.
+    await loaded(new Float32Array(16000));
     onProgress?.(1);
+    pipe = loaded;
     return pipe;
-  })().catch((err) => {
+  }).catch((err) => {
     loading = null;
     throw err;
   });
@@ -65,9 +68,13 @@ export function resampleTo16kHz(audio: Float32Array, fromRate: number): Float32A
   return out;
 }
 
-/** Transcribe mono PCM recorded at `sampleRate`. Loads the model first if needed. */
+let last: Promise<unknown> = Promise.resolve();
+
+/** Transcribe mono PCM recorded at `sampleRate`. Loads the model first if needed. One run at a time: later calls wait. */
 export async function transcribe(audio: Float32Array, sampleRate: number): Promise<string> {
   const p = await loadWhisper();
-  const out = await p(resampleTo16kHz(audio, sampleRate));
+  const run = last.then(() => p(resampleTo16kHz(audio, sampleRate)));
+  last = run.catch(() => undefined);
+  const out: any = await run;
   return (out && out.text ? String(out.text) : "").trim();
 }

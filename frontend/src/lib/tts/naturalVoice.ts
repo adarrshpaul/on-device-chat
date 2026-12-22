@@ -4,8 +4,9 @@
  *   - high quality: Kokoro-82M (English), about 335 MB, consent scope "model:kokoro-tts". It is used when both are on.
  *   Both use the same simplified word list as their text front end (kittenText.ts). Neither loads eSpeak NG (GPL).
  *
- * - Default is OFF. Nothing is downloaded until the user turns a voice on in the Profile panel (the standard consent
- *   card with name, size, source and licence).
+ * - Voice mode with "On this device" turns the high quality voice on: that choice shows the size of both downloads
+ *   (ChatInput.tsx). "Turn off" in the Profile panel is remembered, and voice mode then leaves it off.
+ *   Outside voice mode nothing is downloaded until the user turns a voice on in the Profile panel.
  * - window.speechSynthesis stays the default voice and the fallback. The caller falls back when this module throws:
  *   no WebGPU, no consent, load or synth error, or a reply that contains a word the front end cannot say
  *   (MissingWordsError). The caller shows why; no word is dropped silently.
@@ -15,6 +16,7 @@
  *   (see kittenEngine.ts), so pronunciation is not the official KittenML pipeline's.
  */
 import { MODEL_REGISTRY, formatSize, type ModelId } from "../modelRegistry.ts";
+import { oneLoadAtATime } from "../modelLoader.ts";
 import { ask, grantModel, hasModelConsent, isAirgap, resetDecision } from "../permissions.ts";
 import { splitSentences } from "./audioUtil.ts";
 import { KITTEN_CACHE, KittenEngine } from "./kittenEngine.ts";
@@ -26,6 +28,8 @@ const CONSENT: Record<NaturalVoiceKind, ModelId> = { kitten: "kitten-tts", kokor
 /** What speakNatural needs from an engine. */
 interface SpeechEngine {
   g2p(text: string): { missing: string[] };
+  /** Text changes that must happen before the split into sentences. */
+  prepare?(text: string): string;
   synth(text: string, speed?: number): Promise<{ audio: Float32Array; sampleRate: number }>;
 }
 
@@ -90,8 +94,28 @@ export function onNaturalVoiceState(l: (s: NaturalVoiceState) => void): () => vo
   return () => listeners.delete(l);
 }
 
+const OFF_KEY = "eo_natural_voice_off";
+/** True when voice mode should bring the high quality voice: the device can run it and the user did not turn it off. */
+export async function voiceModeWantsNaturalVoice(): Promise<boolean> {
+  if (isAirgap()) return false;
+  try {
+    if (localStorage.getItem(OFF_KEY)) return false;
+  } catch {
+    /* storage blocked: no stored "off" */
+  }
+  return naturalVoiceSupported();
+}
+function rememberOff(off: boolean) {
+  try {
+    if (off) localStorage.setItem(OFF_KEY, "1");
+    else localStorage.removeItem(OFF_KEY);
+  } catch {
+    /* storage blocked */
+  }
+}
+
 /** Downloads (or reads from the cache) and warms up the active voice. Needs consent and WebGPU. */
-export function loadNaturalVoice(): Promise<void> {
+export function loadNaturalVoice(onProgress?: (fraction: number) => void): Promise<void> {
   const kind = activeNaturalVoice();
   if (!kind) return Promise.reject(new Error("Natural voice is off"));
   if (loadPromise && loadedKind === kind) return loadPromise;
@@ -103,14 +127,23 @@ export function loadNaturalVoice(): Promise<void> {
   const p: Promise<void> = (async () => {
     if (!(await naturalVoiceSupported())) throw new Error("this browser has no usable WebGPU adapter");
     setState({ status: "loading" });
-    const e: SpeechEngine & { load(): Promise<void> } =
+    const e: SpeechEngine & { load(onProgress?: (e: unknown) => void): Promise<void> } =
       kind === "kokoro" ? new KokoroEngine({ device: "webgpu", dtype: "fp32" }) : new KittenEngine({ device: "webgpu", weights: "int8" });
-    await e.load();
-    // Silent warm-up calls compile the GPU shaders, so the user's first reply is not the slow first call.
-    // A one-word call alone was not enough: the next sentence-length call still took 0.8-1.0 s in fresh Chrome profiles
-    // (benchmarks/voice/results/kitten-webgpu-int8.chrome.novel-*.json). The second call has a typical reply length.
-    await e.synth("Ready.");
-    await e.synth("I added the wireless keyboard to your cart.");
+    const files = new Map<string, [number, number]>();
+    await oneLoadAtATime(async () => {
+      await e.load((ev) => {
+        const f = ev as { status?: string; file?: string; loaded?: number; total?: number };
+        if (f.status !== "progress" || !f.file || !f.total) return;
+        files.set(f.file, [f.loaded ?? 0, f.total]);
+        const all = [...files.values()];
+        onProgress?.(all.reduce((a, v) => a + v[0], 0) / all.reduce((a, v) => a + v[1], 0));
+      });
+      // Silent warm-up calls compile the GPU shaders, so the user's first reply is not the slow first call.
+      // A one-word call alone was not enough: the next sentence-length call still took 0.8-1.0 s in fresh Chrome profiles
+      // (benchmarks/voice/results/kitten-webgpu-int8.chrome.novel-*.json). The second call has a typical reply length.
+      await e.synth("Ready.");
+      await e.synth("I added the wireless keyboard to your cart.");
+    });
     if (loadedKind !== kind) return; // turned off or switched while loading: do not install this engine
     engine = e;
     errorKind = null;
@@ -160,6 +193,7 @@ export async function askNaturalVoiceConsent(kind: NaturalVoiceKind = "kitten"):
 /** Turn on one voice: consent card, then download and warm-up. Resolves false when the user said no. */
 export async function enableNaturalVoice(kind: NaturalVoiceKind = "kitten"): Promise<boolean> {
   if (!(await askNaturalVoiceConsent(kind))) return false;
+  if (kind === "kokoro") rememberOff(false);
   await loadNaturalVoice();
   return true;
 }
@@ -178,6 +212,7 @@ async function purgeKittenFiles(keepWordList: boolean): Promise<void> {
 export async function disableNaturalVoice(kind?: NaturalVoiceKind): Promise<void> {
   const kinds: NaturalVoiceKind[] = kind ? [kind] : ["kitten", "kokoro"];
   for (const k of kinds) resetDecision(`model:${CONSENT[k]}`);
+  if (kinds.includes("kokoro")) rememberOff(true);
   stopNaturalSpeech();
   if (!kind || errorKind === kind) {
     errorKind = null;
@@ -232,7 +267,7 @@ export async function speakNatural(text: string, rate = 1, onFirstAudio?: () => 
   await loadNaturalVoice();
   const e = engine;
   if (!e) throw new Error("Natural voice is not loaded");
-  const sentences = splitSentences(text);
+  const sentences = splitSentences(e.prepare?.(text) ?? text);
   const missing = [...new Set(sentences.flatMap((s) => e.g2p(s).missing))];
   if (missing.length) throw new MissingWordsError(missing);
 

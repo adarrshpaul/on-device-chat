@@ -1,0 +1,779 @@
+{
+ "model": "onnx-community/Qwen3.5-0.8B-Text-ONNX",
+ "md": [
+  {
+   "p": "bridge",
+   "q": "How long is the Howrah Bridge?",
+   "k": "ask",
+   "ok": true,
+   "a": "The Howrah Bridge is 705 meters long.",
+   "n": 2852,
+   "first": 2096,
+   "ms": 2244
+  },
+  {
+   "p": "bridge",
+   "q": "When was the bridge opened?",
+   "k": "ask",
+   "ok": true,
+   "a": "The bridge was opened on 3 February 1943.",
+   "n": 2760,
+   "first": 1983,
+   "ms": 2148
+  },
+  {
+   "p": "bridge",
+   "q": "How many lanes does it have?",
+   "k": "ask",
+   "ok": true,
+   "a": "It has 6 lanes.",
+   "n": 2581,
+   "first": 1819,
+   "ms": 1895
+  },
+  {
+   "p": "bridge",
+   "q": "Who designed the bridge?",
+   "k": "ask",
+   "ok": true,
+   "a": "The bridge was designed by M/s. Rendel, Palmer and Tritton.",
+   "n": 2743,
+   "first": 1956,
+   "ms": 2171
+  },
+  {
+   "p": "bridge",
+   "q": "Which river does it cross?",
+   "k": "ask",
+   "ok": true,
+   "a": "The bridge crosses the Hooghly river.",
+   "n": 2926,
+   "first": 2107,
+   "ms": 2217
+  },
+  {
+   "p": "bridge",
+   "q": "What is the wifi password?",
+   "k": "none",
+   "ok": true,
+   "a": "Not found on page.",
+   "n": 3080,
+   "first": 2255,
+   "ms": 2322
+  },
+  {
+   "p": "passport",
+   "q": "How much does it cost to renew online?",
+   "k": "ask",
+   "ok": true,
+   "a": "£102",
+   "n": 477,
+   "first": 329,
+   "ms": 338
+  },
+  {
+   "p": "passport",
+   "q": "How much is the paper application?",
+   "k": "ask",
+   "ok": true,
+   "a": "£115.50",
+   "n": 475,
+   "first": 359,
+   "ms": 369
+  },
+  {
+   "p": "passport",
+   "q": "Can I pay by cheque?",
+   "k": "ask",
+   "ok": true,
+   "a": "Yes, you can pay by cheque.",
+   "n": 474,
+   "first": 300,
+   "ms": 374
+  },
+  {
+   "p": "passport",
+   "q": "How many photos do I need?",
+   "k": "ask",
+   "ok": true,
+   "a": "You need 2 new and identical printed photos.",
+   "n": 475,
+   "first": 293,
+   "ms": 396
+  },
+  {
+   "p": "passport",
+   "q": "Can I still use a burgundy passport?",
+   "k": "ask",
+   "ok": false,
+   "a": "Yes, you can still use a burgundy passport as long as it is valid for travel.",
+   "n": 477,
+   "first": 301,
+   "ms": 478
+  },
+  {
+   "p": "passport",
+   "q": "Do I get a discount for students?",
+   "k": "none",
+   "ok": true,
+   "a": "Not found on page.",
+   "n": 476,
+   "first": 290,
+   "ms": 346
+  },
+  {
+   "p": "node",
+   "q": "When was Node 24 released?",
+   "k": "ask",
+   "ok": true,
+   "a": "Node 24 was released on May 06, 2025.",
+   "n": 1556,
+   "first": 1008,
+   "ms": 1196
+  },
+  {
+   "p": "node",
+   "q": "What is the codename of version 22?",
+   "k": "ask",
+   "ok": false,
+   "a": "v22",
+   "n": 1559,
+   "first": 1040,
+   "ms": 1050
+  },
+  {
+   "p": "node",
+   "q": "What does LTS mean?",
+   "k": "ask",
+   "ok": true,
+   "a": "LTS stands for Long-Term Support, which typically guarantees that critical bugs will be fixed for a total of 30 months.",
+   "n": 1553,
+   "first": 1033,
+   "ms": 1300
+  },
+  {
+   "p": "node",
+   "q": "Which releases should production applications use?",
+   "k": "ask",
+   "ok": true,
+   "a": "Production applications should only use Active LTS or Maintenance LTS releases.",
+   "n": 1555,
+   "first": 1016,
+   "ms": 1145
+  },
+  {
+   "p": "node",
+   "q": "Who founded the company?",
+   "k": "none",
+   "ok": true,
+   "a": "Not found on page.",
+   "n": 1553,
+   "first": 1017,
+   "ms": 1076
+  },
+  {
+   "p": "sqlite",
+   "q": "Does SQLite compete with client/server databases?",
+   "k": "ask",
+   "ok": true,
+   "a": "No, SQLite does not compete with client/server databases; it competes with the file system functions fopen() and fread() for creating and managing data files.",
+   "n": 2116,
+   "first": 1442,
+   "ms": 1765
+  },
+  {
+   "p": "sqlite",
+   "q": "How many hits a day can a website get with SQLite?",
+   "k": "ask",
+   "ok": false,
+   "a": "A website can handle 400,000 to 500,000 HTTP requests per day with SQLite, which is about 15-20% of its total traffic.",
+   "n": 2418,
+   "first": 1655,
+   "ms": 2150
+  },
+  {
+   "p": "sqlite",
+   "q": "Is SQLite good for embedded devices?",
+   "k": "ask",
+   "ok": true,
+   "a": "Yes, SQLite is good for embedded devices because it requires no administration and works well in devices that must operate without expert human support.",
+   "n": 2292,
+   "first": 1561,
+   "ms": 1833
+  },
+  {
+   "p": "sqlite",
+   "q": "How much does the enterprise plan cost?",
+   "k": "none",
+   "ok": true,
+   "a": "Not found on page.",
+   "n": 2304,
+   "first": 1553,
+   "ms": 1620
+  },
+  {
+   "p": "portfolio",
+   "q": "Where does Adarrsh work?",
+   "k": "ask",
+   "ok": true,
+   "a": "Adarrsh works at Siemens in the Process Automation department.",
+   "n": 731,
+   "first": 469,
+   "ms": 574
+  },
+  {
+   "p": "portfolio",
+   "q": "What is OpenPLC Web Studio?",
+   "k": "ask",
+   "ok": false,
+   "a": "OpenPLC Web Studio is a live editor for PLCs that runs in a browser, allowing users to edit ladder, structured text, and function blocks using IEC 61131-3.",
+   "n": 732,
+   "first": 458,
+   "ms": 850
+  },
+  {
+   "p": "portfolio",
+   "q": "How do I install on-device-chat?",
+   "k": "ask",
+   "ok": true,
+   "a": "You can install on-device-chat by running `npm install on-device-chat <script src=\"on-device-chat.min.js\" data-auto-init></script> on-device-chat NPM 0.3.0` in your terminal.",
+   "n": 732,
+   "first": 440,
+   "ms": 910
+  },
+  {
+   "p": "portfolio",
+   "q": "What are your hourly rates?",
+   "k": "none",
+   "ok": false,
+   "a": "I am a Senior Software Engineer at Siemens with no stated hourly rates in the text.",
+   "n": 730,
+   "first": 438,
+   "ms": 607
+  },
+  {
+   "p": "uluru",
+   "q": "What type of rock is it?",
+   "k": "ask",
+   "ok": true,
+   "a": "It is an inselberg composed of arkose rock.",
+   "n": 2276,
+   "first": 1556,
+   "ms": 1691
+  },
+  {
+   "p": "uluru",
+   "q": "Where is Uluru?",
+   "k": "ask",
+   "ok": false,
+   "a": "Uluru is a large natural landmark in the central part of Australia.",
+   "n": 1763,
+   "first": 1168,
+   "ms": 1310
+  },
+  {
+   "p": "uluru",
+   "q": "Who named it Ayers Rock?",
+   "k": "ask",
+   "ok": true,
+   "a": "William Gosse named it Ayers Rock in honour of Sir Henry Ayers.",
+   "n": 2396,
+   "first": 1648,
+   "ms": 1828
+  },
+  {
+   "p": "uluru",
+   "q": "When was it renamed?",
+   "k": "ask",
+   "ok": true,
+   "a": "It was renamed on 15 December 1993.",
+   "n": 2045,
+   "first": 1362,
+   "ms": 1559
+  },
+  {
+   "p": "uluru",
+   "q": "How far is it from Alice Springs?",
+   "k": "ask",
+   "ok": true,
+   "a": "It is 335 km (208 mi) south-west of Alice Springs.",
+   "n": 2345,
+   "first": 1617,
+   "ms": 1829
+  },
+  {
+   "p": "uluru",
+   "q": "Is there a gift shop discount?",
+   "k": "none",
+   "ok": true,
+   "a": "No, the text does not mention a gift shop discount for visitors.",
+   "n": 1962,
+   "first": 1323,
+   "ms": 1487
+  },
+  {
+   "p": "driving",
+   "q": "What age can I start driving a car?",
+   "k": "ask",
+   "ok": true,
+   "a": "You can usually start driving a car when you're 17.",
+   "n": 648,
+   "first": 401,
+   "ms": 554
+  },
+  {
+   "p": "driving",
+   "q": "Can I drive on motorways?",
+   "k": "ask",
+   "ok": true,
+   "a": "No, you can only drive on motorways if you are with an approved driving instructor and the car is fitted with dual controls.",
+   "n": 646,
+   "first": 411,
+   "ms": 702
+  },
+  {
+   "p": "driving",
+   "q": "What is the speed limit in Northern Ireland?",
+   "k": "ask",
+   "ok": true,
+   "a": "45 miles per hour",
+   "n": 648,
+   "first": 413,
+   "ms": 463
+  },
+  {
+   "p": "driving",
+   "q": "Do I need a provisional licence?",
+   "k": "ask",
+   "ok": true,
+   "a": "Yes, you need a provisional driving licence to learn to drive or ride in Great Britain or Northern Ireland.",
+   "n": 646,
+   "first": 411,
+   "ms": 627
+  },
+  {
+   "p": "driving",
+   "q": "Can I drive at night?",
+   "k": "ask",
+   "ok": false,
+   "a": "Yes, you can drive at night, as long as you are with an approved driving instructor and the car is fitted with dual controls.",
+   "n": 645,
+   "first": 412,
+   "ms": 687
+  },
+  {
+   "p": "driving",
+   "q": "How much is car insurance?",
+   "k": "none",
+   "ok": false,
+   "a": "£34 to £43",
+   "n": 645,
+   "first": 423,
+   "ms": 482
+  },
+  {
+   "p": "vatreg",
+   "q": "What is the standard VAT rate?",
+   "k": "ask",
+   "ok": true,
+   "a": "The standard VAT rate is 20%.",
+   "n": 260,
+   "first": 175,
+   "ms": 275
+  },
+  {
+   "p": "vatreg",
+   "q": "What is the reduced rate?",
+   "k": "ask",
+   "ok": true,
+   "a": "The reduced rate is 5%.",
+   "n": 259,
+   "first": 177,
+   "ms": 257
+  },
+  {
+   "p": "vatreg",
+   "q": "Are postage stamps exempt?",
+   "k": "ask",
+   "ok": true,
+   "a": "Yes, postage stamps are exempt from VAT.",
+   "n": 258,
+   "first": 184,
+   "ms": 272
+  },
+  {
+   "p": "vatreg",
+   "q": "When did the rate increase?",
+   "k": "ask",
+   "ok": true,
+   "a": "The standard VAT rate increased on 4 January 2011.",
+   "n": 259,
+   "first": 176,
+   "ms": 340
+  },
+  {
+   "p": "vatreg",
+   "q": "Who is the finance minister?",
+   "k": "none",
+   "ok": true,
+   "a": "Not found on page.",
+   "n": 259,
+   "first": 176,
+   "ms": 240
+  },
+  {
+   "p": "python",
+   "q": "When does Python 3.13 reach end of life?",
+   "k": "ask",
+   "ok": false,
+   "a": "Python 3.13 reaches end of life on October 29, 2029.",
+   "n": 1295,
+   "first": 830,
+   "ms": 1076
+  },
+  {
+   "p": "python",
+   "q": "Who is the release manager for 3.12?",
+   "k": "ask",
+   "ok": true,
+   "a": "Thomas Wouters",
+   "n": 1294,
+   "first": 832,
+   "ms": 873
+  },
+  {
+   "p": "python",
+   "q": "What is the status of 3.11?",
+   "k": "ask",
+   "ok": true,
+   "a": "The status of Python 3.11 is security, meaning it is in the security phase where only security fixes are accepted and no more binaries are released.",
+   "n": 1293,
+   "first": 848,
+   "ms": 1196
+  },
+  {
+   "p": "python",
+   "q": "Which branch accepts new features?",
+   "k": "ask",
+   "ok": true,
+   "a": "The main branch accepts new features.",
+   "n": 1288,
+   "first": 830,
+   "ms": 915
+  },
+  {
+   "p": "python",
+   "q": "Does Python have a mobile app?",
+   "k": "none",
+   "ok": true,
+   "a": "No, the provided text does not mention any mobile apps for Python.",
+   "n": 1289,
+   "first": 838,
+   "ms": 986
+  },
+  {
+   "p": "nps",
+   "q": "How much is a standard entrance pass?",
+   "k": "ask",
+   "ok": true,
+   "a": "$20.00–$35.00",
+   "n": 1752,
+   "first": 1282,
+   "ms": 1293
+  },
+  {
+   "p": "nps",
+   "q": "Can I pay with cash?",
+   "k": "ask",
+   "ok": true,
+   "a": "No, the text states that the park does not accept cash.",
+   "n": 1750,
+   "first": 1162,
+   "ms": 1332
+  },
+  {
+   "p": "nps",
+   "q": "Do I need a vehicle reservation?",
+   "k": "ask",
+   "ok": false,
+   "a": "No, vehicle reservations are not required to enter Yellowstone National Park.",
+   "n": 1751,
+   "first": 1160,
+   "ms": 1298
+  },
+  {
+   "p": "nps",
+   "q": "How much extra do non-US residents pay?",
+   "k": "ask",
+   "ok": true,
+   "a": "$100",
+   "n": 1753,
+   "first": 1189,
+   "ms": 1200
+  },
+  {
+   "p": "nps",
+   "q": "Are there vegan restaurants?",
+   "k": "none",
+   "ok": true,
+   "a": "Not found on page.",
+   "n": 1749,
+   "first": 1144,
+   "ms": 1222
+  }
+ ],
+ "buttons": [
+  {
+   "goal": "Add the Mechanical Keyboard to cart",
+   "want": 4,
+   "pick": 4,
+   "ms": 336.10000002384186,
+   "ok": true,
+   "none": false,
+   "wrongButton": false
+  },
+  {
+   "goal": "add a smartwatch to my cart",
+   "want": 3,
+   "pick": 0,
+   "ms": 336.89999997615814,
+   "ok": false,
+   "none": false,
+   "wrongButton": true
+  },
+  {
+   "goal": "put the headphones in my cart",
+   "want": 2,
+   "pick": 2,
+   "ms": 336.5,
+   "ok": true,
+   "none": false,
+   "wrongButton": false
+  },
+  {
+   "goal": "order a pizza",
+   "want": 18,
+   "pick": 0,
+   "ms": 335,
+   "ok": false,
+   "none": true,
+   "wrongButton": true
+  },
+  {
+   "goal": "enter my name for the shipping",
+   "want": 6,
+   "pick": 0,
+   "ms": 336.19999998807907,
+   "ok": false,
+   "none": false,
+   "wrongButton": true
+  },
+  {
+   "goal": "choose express delivery",
+   "want": 8,
+   "pick": 0,
+   "ms": 333.89999997615814,
+   "ok": false,
+   "none": false,
+   "wrongButton": true
+  },
+  {
+   "goal": "confirm my shipping order",
+   "want": 10,
+   "pick": 2,
+   "ms": 335.19999998807907,
+   "ok": false,
+   "none": false,
+   "wrongButton": true
+  },
+  {
+   "goal": "open the automations studio",
+   "want": 0,
+   "pick": 0,
+   "ms": 334.5999999642372,
+   "ok": true,
+   "none": false,
+   "wrongButton": false
+  },
+  {
+   "goal": "show me the deals",
+   "want": 2,
+   "pick": 0,
+   "ms": 130.80000001192093,
+   "ok": false,
+   "none": false,
+   "wrongButton": true
+  },
+  {
+   "goal": "open my cart",
+   "want": 3,
+   "pick": 3,
+   "ms": 131,
+   "ok": true,
+   "none": false,
+   "wrongButton": false
+  },
+  {
+   "goal": "search for a usb cable",
+   "want": 4,
+   "pick": 4,
+   "ms": 130.30000001192093,
+   "ok": true,
+   "none": false,
+   "wrongButton": false
+  },
+  {
+   "goal": "browse watches",
+   "want": 8,
+   "pick": 8,
+   "ms": 129.5,
+   "ok": true,
+   "none": false,
+   "wrongButton": false
+  },
+  {
+   "goal": "book a flight to Paris",
+   "want": 9,
+   "pick": 0,
+   "ms": 130,
+   "ok": false,
+   "none": true,
+   "wrongButton": true
+  },
+  {
+   "goal": "add this to my cart",
+   "want": 5,
+   "pick": 5,
+   "ms": 112.70000004768372,
+   "ok": true,
+   "none": false,
+   "wrongButton": false
+  },
+  {
+   "goal": "I want 3 of these",
+   "want": 4,
+   "pick": 0,
+   "ms": 112.19999998807907,
+   "ok": false,
+   "none": false,
+   "wrongButton": true
+  },
+  {
+   "goal": "see more headphones",
+   "want": 6,
+   "pick": 6,
+   "ms": 111.59999996423721,
+   "ok": true,
+   "none": false,
+   "wrongButton": false
+  },
+  {
+   "goal": "open the menu",
+   "want": 1,
+   "pick": 1,
+   "ms": 79.80000001192093,
+   "ok": true,
+   "none": false,
+   "wrongButton": false
+  },
+  {
+   "goal": "I want to search the store",
+   "want": 2,
+   "pick": 2,
+   "ms": 77.5,
+   "ok": true,
+   "none": false,
+   "wrongButton": false
+  },
+  {
+   "goal": "open the nova slim keyboard",
+   "want": 4,
+   "pick": 0,
+   "ms": 114.80000001192093,
+   "ok": false,
+   "none": false,
+   "wrongButton": true
+  },
+  {
+   "goal": "show me the zen ergo",
+   "want": 5,
+   "pick": 0,
+   "ms": 115.5,
+   "ok": false,
+   "none": false,
+   "wrongButton": true
+  },
+  {
+   "goal": "open the cheapest keyboard",
+   "want": 4,
+   "pick": 0,
+   "ms": 114.39999997615814,
+   "ok": false,
+   "none": false,
+   "wrongButton": true
+  },
+  {
+   "goal": "open a wireless mouse",
+   "want": 6,
+   "pick": 0,
+   "ms": 115.39999997615814,
+   "ok": false,
+   "none": true,
+   "wrongButton": true
+  },
+  {
+   "goal": "run the code",
+   "want": 0,
+   "pick": 0,
+   "ms": 96.30000001192093,
+   "ok": true,
+   "none": false,
+   "wrongButton": false
+  },
+  {
+   "goal": "save my file",
+   "want": 1,
+   "pick": 0,
+   "ms": 96.30000001192093,
+   "ok": false,
+   "none": false,
+   "wrongButton": true
+  },
+  {
+   "goal": "open utils.js",
+   "want": 4,
+   "pick": 0,
+   "ms": 96,
+   "ok": false,
+   "none": false,
+   "wrongButton": true
+  },
+  {
+   "goal": "create a new file",
+   "want": 2,
+   "pick": 2,
+   "ms": 96.39999997615814,
+   "ok": true,
+   "none": false,
+   "wrongButton": false
+  },
+  {
+   "goal": "type hello world in the editor",
+   "want": 6,
+   "pick": 0,
+   "ms": 97.5,
+   "ok": false,
+   "none": false,
+   "wrongButton": true
+  },
+  {
+   "goal": "deploy to production",
+   "want": 7,
+   "pick": 0,
+   "ms": 95.80000001192093,
+   "ok": false,
+   "none": true,
+   "wrongButton": true
+  }
+ ]
+}

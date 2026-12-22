@@ -27,6 +27,10 @@
 
 import { transcribe } from "./whisperAsr.ts";
 import { classifyMicError, watchMicPermission, type MicIssue } from "./micPermission.ts";
+import { loadSpeechDetector, SpeechDetector } from "./speechDetector.ts";
+import { captureMic, type MicCapture } from "./micCapture.ts";
+import { TurnGate } from "./turnGate.ts";
+import { resampleTo16kHz } from "./whisperAsr.ts";
 import { MissingWordsError, getNaturalVoiceState, naturalVoiceOn, speakNatural, stopNaturalSpeech } from "./tts/naturalVoice.ts";
 
 /** Stage marks for the latency of one turn. Read them with voiceTimeline(). They hold no text. */
@@ -53,7 +57,7 @@ export type SpeechEngine = "natural" | "browser";
 export type VoiceLoopState = "idle" | "listening" | "thinking" | "speaking" | "error";
 export type ListenMode = "whisper" | "browser";
 
-/** Mic level (0..1, see setupMicrophoneAnalysis) above which a frame counts as speech for the Whisper end-of-speech gate. */
+/** Fallback only, when the speech detector does not load. Mic level (0..1) above which a frame counts as speech. */
 const SPEECH_LEVEL = 0.12;
 /** Silence after speech that ends a Whisper segment (the same pause as the browser path's auto-send). */
 const END_SILENCE_MS = 850;
@@ -61,6 +65,8 @@ const END_SILENCE_MS = 850;
 const MIN_SPEECH_MS = 300;
 /** Audio kept from before the level crossed SPEECH_LEVEL, so the first syllable is not cut. */
 const PRE_ROLL_MS = 300;
+/** Audio kept while nobody speaks, so the first words are not cut: the detector needs up to 160 ms to be sure. */
+const RING_MS = 600;
 /** Whisper's usual output for silence or noise. Such a transcript is dropped, not sent. */
 const BLANK_TRANSCRIPTS = /^(\[.*\]|\(.*\)|you\.?|thank you\.?|thanks for watching!?|\.+)$/i;
 
@@ -104,11 +110,31 @@ export class VoiceConversationManager {
 
   private listenMode: ListenMode = "browser";
   // Whisper listening: PCM from the mic while listening, and the end-of-speech gate.
-  private recorder: ScriptProcessorNode | null = null;
+  private recorder: MicCapture | null = null;
   private pcm: Float32Array[] = [];
   private speechStartAt = 0;
   private lastVoiceAt = 0;
   private transcribing = false;
+  /** Speech detection for Whisper mode. Null in browser mode, and when the detector did not load (then the mic level decides). */
+  private detector: SpeechDetector | null = null;
+  private detectorNote: string | null = null;
+  private readonly gate = new TurnGate({
+    transcribe: () => transcribe(this.copyPcm(), this.audioContext?.sampleRate || 48000).then((t) => (BLANK_TRANSCRIPTS.test(t) ? "" : t)),
+    onWords: (text) => {
+      mark("voice:words");
+      this.config.onInterimTranscript?.(text);
+    },
+    onTurn: (text, endedAt) => {
+      try {
+        performance.mark("voice:speech-end", { startTime: endedAt });
+        performance.mark("voice:silence-gate");
+      } catch {}
+      this.pcm = [];
+      void this.sendTranscript(text);
+    },
+    onDrop: () => this.config.onInterimTranscript?.(""),
+    onError: (e) => this.setState("error", `On-device transcription failed: ${e instanceof Error ? e.message : String(e)}`),
+  });
   /** Why the microphone did not start, with what the user can do (micPermission.ts). Null when the mic works. */
   private micIssue: MicIssue | null = null;
   private unwatchMic: (() => void) | null = null;
@@ -266,7 +292,7 @@ export class VoiceConversationManager {
   // Speech Recognition & Silence Auto-Send
   // ---------------------------------------------------------------------------
 
-  private startListening() {
+  private startListening(interrupted = false) {
     if (!this.isLoopActive) return;
     this.clearSilenceTimer();
     this.currentTranscript = "";
@@ -274,7 +300,13 @@ export class VoiceConversationManager {
 
     if (this.listenMode === "whisper") {
       // The mic analysis loop (setupMicrophoneAnalysis) records PCM and ends the segment on silence (whisperGate).
-      this.pcm = [];
+      // With the speech detector, the last moment of audio stays: the user may have started to speak already.
+      if (this.detector) {
+        if (!interrupted) this.gate.reset();
+      } else {
+        this.pcm = [];
+        if (this.detectorNote) this.config.onSpeechNote?.(this.detectorNote);
+      }
       this.speechStartAt = 0;
       this.lastVoiceAt = 0;
       if (!this.recorder) this.failMic();
@@ -401,6 +433,13 @@ export class VoiceConversationManager {
     }
   }
 
+  private copyPcm(): Float32Array {
+    const keep = this.pcm;
+    const out = this.takePcm();
+    this.pcm = keep;
+    return out;
+  }
+
   private takePcm(): Float32Array {
     const out = new Float32Array(this.pcm.reduce((a, c) => a + c.length, 0));
     let o = 0;
@@ -432,6 +471,10 @@ export class VoiceConversationManager {
       this.startListening();
       return;
     }
+    await this.sendTranscript(clean);
+  }
+
+  private async sendTranscript(clean: string) {
     this.config.onInterimTranscript?.(clean);
     if (/^(stop|cancel|exit|goodbye|bye)[.!]?$/i.test(clean)) {
       this.stopLoop();
@@ -728,16 +771,32 @@ export class VoiceConversationManager {
 
       if (this.listenMode === "whisper") {
         // ScriptProcessor is deprecated but works in every browser this widget supports; voiceEngine.ts uses it too.
-        const preRollFrames = Math.ceil(((PRE_ROLL_MS / 1000) * this.audioContext.sampleRate) / 4096);
-        this.recorder = this.audioContext.createScriptProcessor(4096, 1, 1);
-        this.recorder.onaudioprocess = (e) => {
-          if (this.state !== "listening" || this.transcribing) return;
-          this.pcm.push(new Float32Array(e.inputBuffer.getChannelData(0)));
-          // Before speech starts, keep only the pre-roll.
-          if (!this.speechStartAt && this.pcm.length > preRollFrames) this.pcm.splice(0, this.pcm.length - preRollFrames);
+        await this.setupDetector();
+        if (!this.audioContext) return; // stopped while the detector loaded
+        const rate = this.audioContext.sampleRate;
+        const keep = (ms: number) => {
+          const chunks = Math.ceil(((ms / 1000) * rate) / (this.recorder?.chunkSize ?? 1024));
+          if (this.pcm.length > chunks) this.pcm.splice(0, this.pcm.length - chunks);
         };
-        source.connect(this.recorder);
-        this.recorder.connect(this.audioContext.destination);
+        const recorder = await captureMic(this.audioContext, source, (chunk, at) => {
+          if (this.detector) {
+            // Also while the agent speaks, so an interruption keeps its first words.
+            if (this.state !== "listening" && this.state !== "speaking") return;
+            this.pcm.push(chunk);
+            if (!this.gate.speaking) keep(RING_MS);
+            this.detector.push(resampleTo16kHz(chunk, rate), at);
+            return;
+          }
+          if (this.state !== "listening" || this.transcribing) return;
+          this.pcm.push(chunk);
+          // Before speech starts, keep only the pre-roll.
+          if (!this.speechStartAt) keep(PRE_ROLL_MS);
+        });
+        if (!this.audioContext) {
+          recorder.stop(); // stopped while the recorder started
+          return;
+        }
+        this.recorder = recorder;
       }
 
       const bufferLength = this.analyser.frequencyBinCount;
@@ -760,12 +819,12 @@ export class VoiceConversationManager {
 
         // Barge-In Interruption Check:
         // If agent is speaking and user begins speaking loudly (>0.18 energy), interrupt TTS
-        if (this.state === "speaking" && normalized > 0.18) {
+        if (!this.detector && this.state === "speaking" && normalized > 0.18) {
           this.cancelSpeaking();
           this.startListening();
         }
 
-        this.whisperGate(normalized);
+        if (!this.detector) this.whisperGate(normalized);
 
         this.animFrameId = requestAnimationFrame(checkAudioLevel);
       };
@@ -777,14 +836,40 @@ export class VoiceConversationManager {
     }
   }
 
-  private cleanupAudioAnalysis(): void {
-    if (this.recorder) {
-      try {
-        this.recorder.disconnect();
-      } catch {}
-      this.recorder.onaudioprocess = null;
-      this.recorder = null;
+  /** Loads the speech detector. Without it the loop still works by mic level, and the user is told. */
+  private async setupDetector(): Promise<void> {
+    this.detector = null;
+    this.detectorNote = null;
+    const failed = (e: unknown) => {
+      console.warn("[VoiceConversation] Speech detector:", e);
+      this.detector = null;
+      this.detectorNote = "The speech detector did not load. I listen by loudness, so noise can disturb me.";
+    };
+    try {
+      const model = await loadSpeechDetector();
+      this.gate.reset();
+      this.detector = new SpeechDetector(
+        model,
+        (p, at) => {
+          if (!this.isLoopActive) return;
+          if (this.state === "speaking") {
+            if (!this.gate.interrupts(p, at)) return;
+            this.cancelSpeaking();
+            this.startListening(true);
+          } else if (this.state === "listening") this.gate.frame(p, at);
+        },
+        failed,
+      );
+    } catch (e) {
+      failed(e);
     }
+  }
+
+  private cleanupAudioAnalysis(): void {
+    this.detector = null;
+    this.gate.reset();
+    this.recorder?.stop();
+    this.recorder = null;
     this.pcm = [];
     this.transcribing = false;
     if (this.animFrameId) {

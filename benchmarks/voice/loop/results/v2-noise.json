@@ -1,0 +1,40 @@
+{
+ "part": "noise",
+ "startMs": 3204,
+ "rows": [
+  {
+   "noiseDb": null,
+   "gateMs": 713,
+   "heard": "Go to the pricing section."
+  },
+  {
+   "noiseDb": -50,
+   "gateMs": 699,
+   "heard": "Go to the pricing section."
+  },
+  {
+   "noiseDb": -40,
+   "gateMs": 736,
+   "heard": "Go to the pricing section."
+  },
+  {
+   "noiseDb": -35,
+   "gateMs": 625,
+   "heard": "Go to the pricing section."
+  },
+  {
+   "noiseDb": -30,
+   "gateMs": 638,
+   "heard": "Go to the pricing section."
+  },
+  {
+   "noiseDb": -25,
+   "gateMs": 531,
+   "heard": "Go into the pricing section."
+  }
+ ],
+ "errs": [],
+ "nat": [],
+ "browserVoice": 6,
+ "note": null
+}

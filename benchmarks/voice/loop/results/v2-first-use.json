@@ -1,0 +1,89 @@
+{
+ "part": "smoke",
+ "startMs": 19350,
+ "rows": [
+  {
+   "rel": {
+    "clip-start": -1195,
+    "voice:words": -148,
+    "clip-end": 0,
+    "voice:speech-end": 67,
+    "voice:silence-gate": 719,
+    "voice:transcribed": 719,
+    "voice:reply-ready": 741,
+    "voice:speak-called": 741,
+    "nat-start": 938,
+    "voice:audio-start": 938
+   },
+   "said": []
+  }
+ ],
+ "text": "EdgeOperator\nFast\nWhat is on this page?\nInstant Actions & Workflows\n\nPlan shop\n\n• On this page: Pricing, Shipping, Return policy\n\nAsk me to take you somewhere, for example \"go to Pricing\". Ask \"what's on my screen?\" for what is visible now.\n\nRoutines on this page\n3\nAdd\nðŸ§­ Explore pricing & shipping\n4 steps\nExplore pricing & shipping\n4 steps\nExplore Plan shop\n4 steps\nlocalhost\nSpeaking response…\nWhisper on this device\n•\nAuto-sends on silence\n•\nSay \"stop\" to exit\n•\nNatural voice (on-device)",
+ "bubbles": [
+  "What is on this page?"
+ ],
+ "ev": [
+  {
+   "n": "clip-start",
+   "at": 19513.19999998808
+  },
+  {
+   "n": "voice:words",
+   "at": 20559.69999998808
+  },
+  {
+   "n": "clip-end",
+   "at": 20708.03333332141
+  },
+  {
+   "n": "voice:words",
+   "at": 21065.5
+  },
+  {
+   "n": "voice:words",
+   "at": 21299.30000001192
+  },
+  {
+   "n": "voice:speech-end",
+   "at": 20775.109098651377
+  },
+  {
+   "n": "voice:silence-gate",
+   "at": 21427.100000023842
+  },
+  {
+   "n": "voice:transcribed",
+   "at": 21427.400000035763
+  },
+  {
+   "n": "voice:reply-ready",
+   "at": 21448.80000001192
+  },
+  {
+   "n": "voice:speak-called",
+   "at": 21448.900000035763
+  },
+  {
+   "n": "nat-start",
+   "at": 21646.30000001192,
+   "end": 22399.21666667859,
+   "after": null
+  },
+  {
+   "n": "voice:audio-start",
+   "at": 21646.30000001192
+  }
+ ],
+ "errs": [],
+ "card": "How should I listen?\n\nChoose how your voice becomes text. You can change this later under Permissions in the ••• menu.\n\nOn this device\n335 MB\nPrivate: audio never leaves your browser. One-time download of Whisper base and the natural voice Kokoro-82M, high quality voice (English).\nBrowser speech\nNo download\nUses your browser's speech service. Audio is sent to Google to be transcribed.\nRemember my choice\nCancel\nStart\nEdgeOperator\nFast\nW",
+ "nat": [
+  {
+   "ms": 753,
+   "after": null
+  }
+ ],
+ "browserVoice": 0,
+ "note": [
+  "Natural voice (on-device)"
+ ]
+}

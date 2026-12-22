@@ -260,7 +260,7 @@ const LiquidRow: React.FC<{ btn: string }> = ({ btn }) => {
 };
 
 /**
- * On/off for an opt-in natural voice, only on devices with WebGPU. Default off.
+ * On/off for a natural voice, only on devices with WebGPU. Hands-free voice mode turns the high quality one on.
  * "kitten" = standard (KittenTTS 2 nano, small). "kokoro" = high quality (Kokoro-82M, a large download). When both are on,
  * the high quality voice speaks, and the row of the other one says it waits.
  */
