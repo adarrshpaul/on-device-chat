@@ -1,0 +1,124 @@
+{
+ "reader": "paddle",
+ "when": "2026-12-22T07:44:29.964Z",
+ "engine": "headless Chromium (Playwright), WASM only, no cross-origin isolation",
+ "initMs": 326.7000000476837,
+ "warmupMs": 56.5,
+ "sets": {
+  "T": {
+   "images": 7,
+   "wordRecall": 0.35714285714285715,
+   "words": 56,
+   "meanCER": 0.4857142857142857,
+   "medianMs": 16.599999994039536
+  }
+ },
+ "medianMsAll": 16.599999994039536,
+ "frames": {
+  "n": 17,
+  "max": 16.700000000000045,
+  "p95": 16.700000000000045
+ },
+ "downloadBytes": 10059818,
+ "downloadBytesStored": 20915771,
+ "files": {
+  "/": 1090,
+  "/node_modules/tesseract.js/dist/tesseract.esm.min.js": 10718,
+  "/dist/paddle.worker.js": 73823,
+  "/models/PP-OCRv6_tiny_det.onnx": 1780590,
+  "/models/PP-OCRv6_tiny_rec.onnx": 4462639,
+  "/models/ppocrv6_tiny_dict.txt": 17244,
+  "/dist/ort/ort-wasm-simd-threaded.mjs": 9131,
+  "/dist/ort/ort-wasm-simd-threaded.wasm": 3704583
+ },
+ "filesStored": {
+  "/": 2596,
+  "/node_modules/tesseract.js/dist/tesseract.esm.min.js": 63220,
+  "/dist/paddle.worker.js": 290350,
+  "/models/PP-OCRv6_tiny_det.onnx": 1780590,
+  "/models/PP-OCRv6_tiny_rec.onnx": 4462639,
+  "/models/ppocrv6_tiny_dict.txt": 27157,
+  "/dist/ort/ort-wasm-simd-threaded.mjs": 24381,
+  "/dist/ort/ort-wasm-simd-threaded.wasm": 14264838
+ },
+ "errors": [],
+ "rows": [
+  {
+   "id": "T-angle0",
+   "set": "T",
+   "kind": "synthetic",
+   "ms": 57.60000002384186,
+   "out": "Press the green button to start the pu mp",
+   "ans": "Press the green button to start the pump",
+   "ms2": 0,
+   "recall": 0.875,
+   "cer": 0.025
+  },
+  {
+   "id": "T-angle2",
+   "set": "T",
+   "kind": "synthetic",
+   "ms": 44,
+   "out": "Press the green button to start the pump",
+   "ans": "Press the green button to start the pump",
+   "ms2": 0,
+   "recall": 1,
+   "cer": 0
+  },
+  {
+   "id": "T-angle4",
+   "set": "T",
+   "kind": "synthetic",
+   "ms": 42.19999998807907,
+   "out": "Pres the ren buton o sa the pump",
+   "ans": "Press the green button to start the pump",
+   "ms2": 0,
+   "recall": 0.375,
+   "cer": 0.2
+  },
+  {
+   "id": "T-angle8",
+   "set": "T",
+   "kind": "synthetic",
+   "ms": 35.60000002384186,
+   "out": "",
+   "ans": "Press the green button to start the pump",
+   "ms2": 0,
+   "recall": 0,
+   "cer": 1
+  },
+  {
+   "id": "T-angle15",
+   "set": "T",
+   "kind": "synthetic",
+   "ms": 33.09999996423721,
+   "out": "",
+   "ans": "Press the green button to start the pump",
+   "ms2": 0.10000002384185791,
+   "recall": 0,
+   "cer": 1
+  },
+  {
+   "id": "T-angle-4",
+   "set": "T",
+   "kind": "synthetic",
+   "ms": 38.5,
+   "out": "Press he gren utonto strt the pmp",
+   "ans": "Press the green button to start the pump",
+   "ms2": 0,
+   "recall": 0.25,
+   "cer": 0.175
+  },
+  {
+   "id": "T-angle-10",
+   "set": "T",
+   "kind": "synthetic",
+   "ms": 34.30000001192093,
+   "out": "",
+   "ans": "Press the green button to start the pump",
+   "ms2": 0,
+   "recall": 0,
+   "cer": 1
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+  "note": "Synthetic rotated line. Answer is the string drawn.",
+  "cases": [
+    {
+      "id": "T-angle0",
+      "set": "T",
+      "kind": "synthetic",
+      "angle": 0,
+      "source": "canvas",
+      "text": "Press the green button to start the pump",
+      "sha256": "132d00fffe3c0ddfb1e5441ed59e860ff977721ef6e958116463db6996614e08"
+    },
+    {
+      "id": "T-angle2",
+      "set": "T",
+      "kind": "synthetic",
+      "angle": 2,
+      "source": "canvas",
+      "text": "Press the green button to start the pump",
+      "sha256": "10bc7e79bfd981cc8736636f0672474d7582990246e5b3120e009c9384d780f1"
+    },
+    {
+      "id": "T-angle4",
+      "set": "T",
+      "kind": "synthetic",
+      "angle": 4,
+      "source": "canvas",
+      "text": "Press the green button to start the pump",
+      "sha256": "4b35da5a9ac84d5c8b8d4cea0df8129b50ae0b494cac81e0b170bad3c784da3b"
+    },
+    {
+      "id": "T-angle8",
+      "set": "T",
+      "kind": "synthetic",
+      "angle": 8,
+      "source": "canvas",
+      "text": "Press the green button to start the pump",
+      "sha256": "d473ebd91377ecd2d244263064fe38194290ef1934521cfe8eba00b1557e6796"
+    },
+    {
+      "id": "T-angle15",
+      "set": "T",
+      "kind": "synthetic",
+      "angle": 15,
+      "source": "canvas",
+      "text": "Press the green button to start the pump",
+      "sha256": "1ab45601a0969ce6c3e0cb171d2ba20fbb9b4961a3061976a329f437c4430631"
+    },
+    {
+      "id": "T-angle-4",
+      "set": "T",
+      "kind": "synthetic",
+      "angle": -4,
+      "source": "canvas",
+      "text": "Press the green button to start the pump",
+      "sha256": "bedad5099352a9587d08384c74a11cb775e6c8067f598e4824af5cf9fe540ec0"
+    },
+    {
+      "id": "T-angle-10",
+      "set": "T",
+      "kind": "synthetic",
+      "angle": -10,
+      "source": "canvas",
+      "text": "Press the green button to start the pump",
+      "sha256": "0267adbf7ea6604ed3c03cf97129956f208bb571243a23e5c35336498085661d"
+    }
+  ]
+}
