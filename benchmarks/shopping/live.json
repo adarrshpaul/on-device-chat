@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "id": "S1",
+   "turns": [
+    "compare prices for Bose QuietComfort Ultra headphones in the US"
+   ],
+   "cur": "$"
+  },
+  {
+   "id": "S2",
+   "turns": [
+    "compare prices for Sony WH-1000XM5 in India"
+   ],
+   "cur": "₹",
+   "min": 8000
+  },
+  {
+   "id": "S3",
+   "turns": [
+    "where can I buy Adidas Samba OG under £100"
+   ],
+   "cur": "£",
+   "max": 100
+  },
+  {
+   "id": "S4",
+   "turns": [
+    "shop for a cotton saree under 2500 rupees"
+   ],
+   "cur": "₹",
+   "max": 2500
+  },
+  {
+   "id": "S5",
+   "turns": [
+    "compare prices for LEGO 10497 in the US"
+   ],
+   "cur": "$",
+   "min": 60
+  },
+  {
+   "id": "S6",
+   "turns": [
+    "compare prices for Kindle Paperwhite in the UK"
+   ],
+   "cur": "£",
+   "min": 50
+  },
+  {
+   "id": "S7",
+   "turns": [
+    "best rated yoga mat online under $40"
+   ],
+   "cur": "$",
+   "max": 40
+  },
+  {
+   "id": "S8",
+   "turns": [
+    "compare prices for zzqxv 99817 blorptron in the UK"
+   ],
+   "none": true
+  }
+ ],
+ "note": "want: every listed price is in cur, inside min..max; min is a sanity floor for a genuine new item; none = must say nothing matched"
+}

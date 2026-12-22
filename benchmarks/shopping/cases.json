@@ -1,0 +1,961 @@
+{
+ "cases": [
+  {
+   "id": "A1",
+   "home": "IN",
+   "turns": [
+    "compare prices for Sony WH-1000XM5"
+   ],
+   "want": {
+    "kind": "search",
+    "q": [
+     "sony",
+     "wh-1000xm5"
+    ],
+    "no": [
+     "compare",
+     "prices"
+    ],
+    "country": "IN"
+   }
+  },
+  {
+   "id": "A2",
+   "home": "IN",
+   "turns": [
+    "compare the price of Nintendo Switch 2 in the UK"
+   ],
+   "want": {
+    "kind": "search",
+    "q": [
+     "nintendo",
+     "switch",
+     "2"
+    ],
+    "no": [
+     "uk",
+     "price"
+    ],
+    "country": "GB"
+   }
+  },
+  {
+   "id": "A3",
+   "home": "IN",
+   "turns": [
+    "where can I buy Adidas Samba OG size 9 under £90"
+   ],
+   "want": {
+    "kind": "search",
+    "q": [
+     "adidas",
+     "samba",
+     "og"
+    ],
+    "no": [
+     "90",
+     "size"
+    ],
+    "country": "GB",
+    "max": 90,
+    "size": "9"
+   }
+  },
+  {
+   "id": "A4",
+   "home": "IN",
+   "turns": [
+    "find the best price online for a Kindle Paperwhite in the US"
+   ],
+   "want": {
+    "kind": "search",
+    "q": [
+     "kindle",
+     "paperwhite"
+    ],
+    "no": [
+     "online",
+     "best"
+    ],
+    "country": "US"
+   }
+  },
+  {
+   "id": "A5",
+   "home": "IN",
+   "turns": [
+    "shop for a white linen shirt for men under 3000 rupees"
+   ],
+   "want": {
+    "kind": "search",
+    "q": [
+     "linen",
+     "shirt"
+    ],
+    "no": [
+     "3000",
+     "rupees"
+    ],
+    "country": "IN",
+    "max": 3000,
+    "color": "white",
+    "gender": "male"
+   }
+  },
+  {
+   "id": "A6",
+   "home": "IN",
+   "turns": [
+    "cheapest place to buy AirPods Pro 2"
+   ],
+   "want": {
+    "kind": "search",
+    "q": [
+     "airpods",
+     "pro",
+     "2"
+    ],
+    "no": [
+     "cheapest",
+     "place"
+    ],
+    "country": "IN",
+    "rank": "price"
+   }
+  },
+  {
+   "id": "A7",
+   "home": "IN",
+   "turns": [
+    "compare prices for LEGO 10497 between $80 and $120"
+   ],
+   "want": {
+    "kind": "search",
+    "q": [
+     "lego",
+     "10497"
+    ],
+    "no": [
+     "80",
+     "120"
+    ],
+    "country": "US",
+    "min": 80,
+    "max": 120
+   }
+  },
+  {
+   "id": "A8",
+   "home": "IN",
+   "turns": [
+    "search shops for a second hand iPhone 13"
+   ],
+   "want": {
+    "kind": "search",
+    "q": [
+     "iphone",
+     "13"
+    ],
+    "no": [
+     "second",
+     "hand",
+     "shops"
+    ],
+    "country": "IN",
+    "cond": "secondhand"
+   }
+  },
+  {
+   "id": "A9",
+   "home": "IN",
+   "turns": [
+    "compare prices for running shoes size UK 8 for women"
+   ],
+   "want": {
+    "kind": "search",
+    "q": [
+     "running",
+     "shoes"
+    ],
+    "no": [
+     "women"
+    ],
+    "size": "UK 8",
+    "gender": "female",
+    "country": "IN"
+   }
+  },
+  {
+   "id": "A10",
+   "home": "IN",
+   "turns": [
+    "compare prices"
+   ],
+   "want": {
+    "kind": "ask"
+   }
+  },
+  {
+   "id": "A11",
+   "home": "IN",
+   "turns": [
+    "compare prices for me",
+    "Bose QuietComfort Ultra"
+   ],
+   "want": {
+    "kind": "search",
+    "q": [
+     "bose",
+     "quietcomfort",
+     "ultra"
+    ],
+    "country": "IN"
+   }
+  },
+  {
+   "id": "A12",
+   "home": "IN",
+   "turns": [
+    "where can I buy a black leather jacket",
+    "under 8000",
+    "size L"
+   ],
+   "want": {
+    "kind": "search",
+    "q": [
+     "leather",
+     "jacket"
+    ],
+    "no": [
+     "8000"
+    ],
+    "max": 8000,
+    "size": "L",
+    "color": "black",
+    "country": "IN"
+   }
+  },
+  {
+   "id": "A13",
+   "home": "IN",
+   "turns": [
+    "compare prices for Dyson V15",
+    "what about in the UK"
+   ],
+   "want": {
+    "kind": "search",
+    "q": [
+     "dyson",
+     "v15"
+    ],
+    "no": [
+     "uk",
+     "about"
+    ],
+    "country": "GB"
+   }
+  },
+  {
+   "id": "A14",
+   "home": "IN",
+   "turns": [
+    "compare prices for Dyson V15",
+    "never mind"
+   ],
+   "want": {
+    "kind": "cancel"
+   }
+  },
+  {
+   "id": "A15",
+   "home": "US",
+   "turns": [
+    "compare prices for Levi's 501 jeans waist 32"
+   ],
+   "want": {
+    "kind": "search",
+    "q": [
+     "levi's",
+     "501",
+     "jeans"
+    ],
+    "size": "32",
+    "country": "US"
+   }
+  },
+  {
+   "id": "A16",
+   "home": "IN",
+   "turns": [
+    "find me an outfit for a beach wedding under 5000 rupees online"
+   ],
+   "want": {
+    "kind": "search",
+    "q": [
+     "beach",
+     "wedding",
+     "outfit"
+    ],
+    "no": [
+     "5000",
+     "online"
+    ],
+    "max": 5000,
+    "country": "IN"
+   }
+  },
+  {
+   "id": "A17",
+   "home": "IN",
+   "turns": [
+    "compare prices for a cotton saree over ₹1000 and under ₹2500"
+   ],
+   "want": {
+    "kind": "search",
+    "q": [
+     "cotton",
+     "saree"
+    ],
+    "min": 1000,
+    "max": 2500,
+    "country": "IN"
+   }
+  },
+  {
+   "id": "A18",
+   "home": "IN",
+   "turns": [
+    "what does a Stanley Quencher cost across shops in America"
+   ],
+   "want": {
+    "kind": "search",
+    "q": [
+     "stanley",
+     "quencher"
+    ],
+    "no": [
+     "america",
+     "shops",
+     "cost"
+    ],
+    "country": "US"
+   }
+  },
+  {
+   "id": "A19",
+   "home": "GB",
+   "turns": [
+    "compare prices for Nike Air Max 90"
+   ],
+   "want": {
+    "kind": "search",
+    "q": [
+     "nike",
+     "air",
+     "max",
+     "90"
+    ],
+    "country": "GB",
+    "max": null
+   }
+  },
+  {
+   "id": "A20",
+   "home": "IN",
+   "turns": [
+    "compare prices for a 27 inch 4K monitor under 25k"
+   ],
+   "want": {
+    "kind": "search",
+    "q": [
+     "27",
+     "inch",
+     "4k",
+     "monitor"
+    ],
+    "max": 25000,
+    "country": "IN"
+   }
+  },
+  {
+   "id": "A21",
+   "home": "IN",
+   "turns": [
+    "COMPARE PRICES FOR ps5 slim PLEASE"
+   ],
+   "want": {
+    "kind": "search",
+    "q": [
+     "ps5",
+     "slim"
+    ],
+    "no": [
+     "please"
+    ],
+    "country": "IN"
+   }
+  },
+  {
+   "id": "A22",
+   "home": "IN",
+   "turns": [
+    "best rated yoga mat online under $40"
+   ],
+   "want": {
+    "kind": "search",
+    "q": [
+     "yoga",
+     "mat"
+    ],
+    "no": [
+     "rated"
+    ],
+    "rank": "rating",
+    "max": 40,
+    "country": "US"
+   }
+  },
+  {
+   "id": "A23",
+   "home": "IN",
+   "turns": [
+    "compare prices for a new, not used, Canon EOS R50"
+   ],
+   "want": {
+    "kind": "search",
+    "q": [
+     "canon",
+     "eos",
+     "r50"
+    ],
+    "no": [
+     "used",
+     "not"
+    ],
+    "cond": "new",
+    "country": "IN"
+   }
+  },
+  {
+   "id": "A24",
+   "home": null,
+   "turns": [
+    "compare prices for Sony WH-1000XM5"
+   ],
+   "want": {
+    "kind": "ask",
+    "q": [
+     "sony"
+    ],
+    "ask": "country"
+   }
+  },
+  {
+   "id": "A25",
+   "home": null,
+   "turns": [
+    "compare prices for Sony WH-1000XM5",
+    "India"
+   ],
+   "want": {
+    "kind": "search",
+    "q": [
+     "sony",
+     "wh-1000xm5"
+    ],
+    "country": "IN"
+   }
+  },
+  {
+   "id": "N1",
+   "home": "IN",
+   "turns": [
+    "compare the first three"
+   ],
+   "want": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "N2",
+   "home": "IN",
+   "turns": [
+    "go to the shop page"
+   ],
+   "want": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "N3",
+   "home": "IN",
+   "turns": [
+    "how much does shipping cost?"
+   ],
+   "want": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "N4",
+   "home": "IN",
+   "turns": [
+    "add the blue mug to the cart"
+   ],
+   "want": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "N5",
+   "home": "IN",
+   "turns": [
+    "Delhi to Mumbai on 15 January"
+   ],
+   "want": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "N6",
+   "home": "IN",
+   "turns": [
+    "compare plans"
+   ],
+   "want": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "N7",
+   "home": "IN",
+   "turns": [
+    "what is the price?"
+   ],
+   "want": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "N8",
+   "home": "IN",
+   "turns": [
+    "buy the cheapest one"
+   ],
+   "want": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "N9",
+   "home": "IN",
+   "turns": [
+    "where can I buy tickets on this page"
+   ],
+   "want": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "N10",
+   "home": "IN",
+   "turns": [
+    "find the cheapest headphones on this page"
+   ],
+   "want": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "N11",
+   "home": "IN",
+   "turns": [
+    "open the online store"
+   ],
+   "want": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "N12",
+   "home": "IN",
+   "turns": [
+    "compare the pro and basic plan prices"
+   ],
+   "want": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "N13",
+   "home": "IN",
+   "turns": [
+    "search for running shoes"
+   ],
+   "want": {
+    "kind": "none"
+   }
+  }
+ ],
+ "offers": [
+  {
+   "id": "O1",
+   "q": "Sony WH-1000XM5",
+   "country": "IN",
+   "rows": [
+    {
+     "title": "Sony WH-1000XM5 Headphones",
+     "price": 18990,
+     "currency": "INR",
+     "shop": "OpenBox",
+     "domain": "openbox.in",
+     "condition": "new",
+     "rating": null,
+     "reviews": 0
+    },
+    {
+     "title": "WH-1000XM5 Wireless Headphones",
+     "price": 900,
+     "currency": "INR",
+     "shop": "sony-india-dev",
+     "domain": "sony-india-dev.in",
+     "condition": "new",
+     "rating": null,
+     "reviews": 0
+    },
+    {
+     "title": "Sony WH-1000XM5 Black",
+     "price": 21990,
+     "currency": "INR",
+     "shop": "Flash",
+     "domain": "flash.in",
+     "condition": "new",
+     "rating": null,
+     "reviews": 0
+    },
+    {
+     "title": "Sony WH-1000XM5 Silver",
+     "price": 24990,
+     "currency": "INR",
+     "shop": "Aud",
+     "domain": "aud.in",
+     "condition": "new",
+     "rating": null,
+     "reviews": 0
+    },
+    {
+     "title": "WH-1000XM5 SALE",
+     "price": 1799,
+     "currency": "INR",
+     "shop": "GK",
+     "domain": "gk.in",
+     "condition": "new",
+     "rating": null,
+     "reviews": 0
+    }
+   ],
+   "best": "OpenBox",
+   "suspicious": [
+    "sony-india-dev",
+    "GK"
+   ]
+  },
+  {
+   "id": "O2",
+   "q": "Sony WH-1000XM5",
+   "country": "GB",
+   "rows": [
+    {
+     "title": "Sony WH-1000XM5",
+     "price": 199,
+     "currency": "GBP",
+     "shop": "A",
+     "domain": "a.in",
+     "condition": "new",
+     "rating": null,
+     "reviews": 0
+    },
+    {
+     "title": "Sony WH-1000XM5",
+     "price": 448,
+     "currency": "BND",
+     "shop": "B",
+     "domain": "b.in",
+     "condition": "new",
+     "rating": null,
+     "reviews": 0
+    },
+    {
+     "title": "Sony WH-1000XM5",
+     "price": 80,
+     "currency": "GBP",
+     "shop": "C",
+     "domain": "c.in",
+     "condition": "secondhand",
+     "rating": null,
+     "reviews": 0
+    },
+    {
+     "title": "Sony WH-1000XM5",
+     "price": 188,
+     "currency": "GBP",
+     "shop": "D",
+     "domain": "d.in",
+     "condition": "new",
+     "rating": null,
+     "reviews": 0
+    }
+   ],
+   "best": "D",
+   "excluded": [
+    "B",
+    "C"
+   ]
+  },
+  {
+   "id": "O3",
+   "q": "Sony WH-1000XM5",
+   "country": "US",
+   "rows": [
+    {
+     "title": "Sony WH-1000XM4",
+     "price": 150,
+     "currency": "USD",
+     "shop": "A",
+     "domain": "a.in",
+     "condition": "new",
+     "rating": null,
+     "reviews": 0
+    },
+    {
+     "title": "Case for Sony WH-1000XM5",
+     "price": 12,
+     "currency": "USD",
+     "shop": "B",
+     "domain": "b.in",
+     "condition": "new",
+     "rating": null,
+     "reviews": 0
+    },
+    {
+     "title": "Sony WH-1000XM5",
+     "price": 250,
+     "currency": "USD",
+     "shop": "C",
+     "domain": "c.in",
+     "condition": "new",
+     "rating": null,
+     "reviews": 0
+    },
+    {
+     "title": "Ear pads replacement for WH-1000XM5",
+     "price": 15,
+     "currency": "USD",
+     "shop": "D",
+     "domain": "d.in",
+     "condition": "new",
+     "rating": null,
+     "reviews": 0
+    },
+    {
+     "title": "Sony WH-1000XM5 Black",
+     "price": 260,
+     "currency": "USD",
+     "shop": "E",
+     "domain": "e.in",
+     "condition": "new",
+     "rating": null,
+     "reviews": 0
+    }
+   ],
+   "best": "C",
+   "excluded": [
+    "A",
+    "B",
+    "D"
+   ]
+  },
+  {
+   "id": "O4",
+   "q": "cotton saree",
+   "country": "IN",
+   "rows": [
+    {
+     "title": "Handloom Cotton Saree",
+     "price": 1200,
+     "currency": "INR",
+     "shop": "A",
+     "domain": "a.in",
+     "condition": "new",
+     "rating": null,
+     "reviews": 0
+    },
+    {
+     "title": "Printed Cotton Saree",
+     "price": 799,
+     "currency": "INR",
+     "shop": "B",
+     "domain": "b.in",
+     "condition": "new",
+     "rating": null,
+     "reviews": 0
+    },
+    {
+     "title": "Silk Saree",
+     "price": 5000,
+     "currency": "INR",
+     "shop": "C",
+     "domain": "c.in",
+     "condition": "new",
+     "rating": null,
+     "reviews": 0
+    },
+    {
+     "title": "Cotton Saree with Blouse",
+     "price": 950,
+     "currency": "INR",
+     "shop": "D",
+     "domain": "d.in",
+     "condition": "new",
+     "rating": null,
+     "reviews": 0
+    }
+   ],
+   "best": "B",
+   "suspicious": []
+  },
+  {
+   "id": "O5",
+   "q": "iPhone 15",
+   "country": "US",
+   "rows": [
+    {
+     "title": "iPhone 15 Pro Max Case",
+     "price": 19,
+     "currency": "USD",
+     "shop": "A",
+     "domain": "a.in",
+     "condition": "new",
+     "rating": null,
+     "reviews": 0
+    },
+    {
+     "title": "Apple iPhone 15 128GB",
+     "price": 699,
+     "currency": "USD",
+     "shop": "B",
+     "domain": "b.in",
+     "condition": "new",
+     "rating": null,
+     "reviews": 0
+    },
+    {
+     "title": "Apple iPhone 14",
+     "price": 550,
+     "currency": "USD",
+     "shop": "C",
+     "domain": "c.in",
+     "condition": "new",
+     "rating": null,
+     "reviews": 0
+    },
+    {
+     "title": "iPhone 15 Screen Protector",
+     "price": 9,
+     "currency": "USD",
+     "shop": "D",
+     "domain": "d.in",
+     "condition": "new",
+     "rating": null,
+     "reviews": 0
+    },
+    {
+     "title": "Apple iPhone 15 Pro 256GB",
+     "price": 899,
+     "currency": "USD",
+     "shop": "E",
+     "domain": "e.in",
+     "condition": "new",
+     "rating": null,
+     "reviews": 0
+    }
+   ],
+   "best": "B",
+   "excluded": [
+    "A",
+    "C",
+    "D",
+    "E"
+   ]
+  },
+  {
+   "id": "O6",
+   "q": "iPhone 15 case",
+   "country": "US",
+   "rows": [
+    {
+     "title": "Clear Case for iPhone 15",
+     "price": 19,
+     "currency": "USD",
+     "shop": "A",
+     "domain": "a.in",
+     "condition": "new",
+     "rating": null,
+     "reviews": 0
+    },
+    {
+     "title": "iPhone 15 Leather Case",
+     "price": 39,
+     "currency": "USD",
+     "shop": "B",
+     "domain": "b.in",
+     "condition": "new",
+     "rating": null,
+     "reviews": 0
+    },
+    {
+     "title": "Apple iPhone 15",
+     "price": 699,
+     "currency": "USD",
+     "shop": "C",
+     "domain": "c.in",
+     "condition": "new",
+     "rating": null,
+     "reviews": 0
+    }
+   ],
+   "best": "A",
+   "excluded": [
+    "C"
+   ]
+  },
+  {
+   "id": "O7",
+   "q": "Dyson V15",
+   "country": "GB",
+   "rows": [
+    {
+     "title": "Dyson V12",
+     "price": 300,
+     "currency": "GBP",
+     "shop": "A",
+     "domain": "a.in",
+     "condition": "new",
+     "rating": null,
+     "reviews": 0
+    },
+    {
+     "title": "Filter for Dyson V15",
+     "price": 12,
+     "currency": "GBP",
+     "shop": "B",
+     "domain": "b.in",
+     "condition": "new",
+     "rating": null,
+     "reviews": 0
+    }
+   ],
+   "best": null
+  }
+ ]
+}
