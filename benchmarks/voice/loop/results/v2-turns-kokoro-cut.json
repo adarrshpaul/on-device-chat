@@ -1,0 +1,557 @@
+{
+ "part": "turns",
+ "startMs": 4998,
+ "rows": [
+  {
+   "v": "Aman",
+   "i": 1,
+   "rel": {
+    "clip-start": -1097,
+    "voice:words": -13,
+    "clip-end": 0,
+    "voice:speech-end": 47,
+    "voice:silence-gate": 709,
+    "voice:transcribed": 710,
+    "voice:reply-ready": 731,
+    "voice:speak-called": 731,
+    "nat-start": 934,
+    "voice:audio-start": 934
+   },
+   "said": [],
+   "wordsShown": true,
+   "heard": "What is on this page?",
+   "recall": 1
+  },
+  {
+   "v": "Aman",
+   "i": 2,
+   "rel": {
+    "clip-start": -1269,
+    "voice:words": -236,
+    "clip-end": 0,
+    "voice:speech-end": 25,
+    "voice:silence-gate": 671,
+    "voice:transcribed": 671,
+    "voice:reply-ready": 699,
+    "voice:speak-called": 699,
+    "nat-start": 936,
+    "voice:audio-start": 936
+   },
+   "said": [],
+   "wordsShown": true,
+   "heard": "Go to the pricing section.",
+   "recall": 1
+  },
+  {
+   "v": "Aman",
+   "i": 3,
+   "rel": {
+    "clip-start": -1425,
+    "voice:words": -404,
+    "clip-end": 0,
+    "voice:speech-end": 7,
+    "voice:silence-gate": 652,
+    "voice:transcribed": 652,
+    "voice:ack-requested": 657,
+    "nat-start": 995,
+    "voice:ack-audio-start": 995,
+    "voice:reply-ready": 2182,
+    "voice:speak-called": 2881,
+    "voice:audio-start": 3182
+   },
+   "said": [],
+   "wordsShown": true,
+   "heard": "Click the Compare Fliens button.",
+   "recall": 0.8
+  },
+  {
+   "v": "Aman",
+   "i": 4,
+   "rel": {
+    "clip-start": -1287,
+    "voice:words": -283,
+    "clip-end": 0,
+    "voice:speech-end": 39,
+    "voice:silence-gate": 685,
+    "voice:transcribed": 685,
+    "voice:reply-ready": 700,
+    "voice:speak-called": 700,
+    "nat-start": 1000,
+    "voice:audio-start": 1000
+   },
+   "said": [],
+   "wordsShown": true,
+   "heard": "How much does shipping cost?",
+   "recall": 1
+  },
+  {
+   "v": "Aman",
+   "i": 5,
+   "rel": {
+    "clip-start": -1559,
+    "voice:words": -589,
+    "clip-end": 0,
+    "voice:speech-end": 6,
+    "voice:silence-gate": 669,
+    "voice:transcribed": 669,
+    "voice:reply-ready": 681,
+    "voice:speak-called": 681,
+    "nat-start": 1066,
+    "voice:audio-start": 1066
+   },
+   "said": [],
+   "wordsShown": true,
+   "heard": "Tell me about the return policy.",
+   "recall": 1
+  },
+  {
+   "v": "Aman",
+   "i": 6,
+   "rel": {
+    "clip-start": -1398,
+    "voice:words": -353,
+    "clip-end": 0,
+    "voice:speech-end": 46,
+    "voice:silence-gate": 699,
+    "voice:transcribed": 699,
+    "voice:reply-ready": 709,
+    "voice:speak-called": 709,
+    "nat-start": 927,
+    "voice:audio-start": 927
+   },
+   "said": [],
+   "wordsShown": true,
+   "heard": "Samurai's This Space For Me",
+   "recall": 0.6
+  },
+  {
+   "v": "Daniel",
+   "i": 1,
+   "rel": {
+    "clip-start": -1195,
+    "voice:words": -210,
+    "clip-end": 0,
+    "voice:speech-end": 53,
+    "voice:silence-gate": 702,
+    "voice:transcribed": 702,
+    "voice:reply-ready": 706,
+    "voice:speak-called": 706,
+    "nat-start": 904,
+    "voice:audio-start": 904
+   },
+   "said": [],
+   "wordsShown": true,
+   "heard": "What is on this page?",
+   "recall": 1
+  },
+  {
+   "v": "Daniel",
+   "i": 2,
+   "rel": {
+    "clip-start": -1550,
+    "voice:words": -497,
+    "clip-end": 0,
+    "voice:speech-end": 47,
+    "voice:silence-gate": 703,
+    "voice:transcribed": 703,
+    "voice:reply-ready": 713,
+    "voice:speak-called": 713,
+    "nat-start": 934,
+    "voice:audio-start": 934
+   },
+   "said": [],
+   "wordsShown": true,
+   "heard": "Go to the pricing section.",
+   "recall": 1
+  },
+  {
+   "v": "Daniel",
+   "i": 3,
+   "rel": {
+    "clip-start": -1729,
+    "voice:words": -720,
+    "clip-end": 0,
+    "voice:speech-end": 37,
+    "voice:silence-gate": 694,
+    "voice:transcribed": 694,
+    "voice:ack-requested": 695,
+    "nat-start": 1042,
+    "voice:ack-audio-start": 1042,
+    "voice:reply-ready": 1418,
+    "voice:speak-called": 2957,
+    "voice:audio-start": 3344
+   },
+   "said": [],
+   "wordsShown": true,
+   "heard": "Click the Compare Plans button.",
+   "recall": 1
+  },
+  {
+   "v": "Daniel",
+   "i": 4,
+   "rel": {
+    "clip-start": -1508,
+    "voice:words": -536,
+    "clip-end": 0,
+    "voice:speech-end": 9,
+    "voice:silence-gate": 662,
+    "voice:transcribed": 662,
+    "voice:reply-ready": 670,
+    "voice:speak-called": 670,
+    "nat-start": 966,
+    "voice:audio-start": 966
+   },
+   "said": [],
+   "wordsShown": true,
+   "heard": "How much does shipping cost?",
+   "recall": 1
+  },
+  {
+   "v": "Daniel",
+   "i": 5,
+   "rel": {
+    "clip-start": -1863,
+    "voice:words": -882,
+    "clip-end": 0,
+    "voice:speech-end": 14,
+    "voice:silence-gate": 669,
+    "voice:transcribed": 669,
+    "voice:reply-ready": 679,
+    "voice:speak-called": 679,
+    "nat-start": 1062,
+    "voice:audio-start": 1062
+   },
+   "said": [],
+   "wordsShown": true,
+   "heard": "Tell me about the return policy.",
+   "recall": 1
+  },
+  {
+   "v": "Daniel",
+   "i": 6,
+   "rel": {
+    "clip-start": -1730,
+    "voice:words": -607,
+    "clip-end": 0,
+    "voice:speech-end": 58,
+    "voice:silence-gate": 715,
+    "voice:transcribed": 715,
+    "voice:reply-ready": 727,
+    "voice:speak-called": 727,
+    "nat-start": 1152,
+    "voice:audio-start": 1152
+   },
+   "said": [],
+   "wordsShown": true,
+   "heard": "summarize this page for me.",
+   "recall": 1
+  },
+  {
+   "v": "Samantha",
+   "i": 1,
+   "rel": {
+    "clip-start": -1138,
+    "voice:words": -130,
+    "clip-end": 0,
+    "voice:speech-end": 44,
+    "voice:silence-gate": 699,
+    "voice:transcribed": 699,
+    "voice:reply-ready": 707,
+    "voice:speak-called": 707,
+    "nat-start": 905,
+    "voice:audio-start": 905
+   },
+   "said": [],
+   "wordsShown": true,
+   "heard": "What is on this page?",
+   "recall": 1
+  },
+  {
+   "v": "Samantha",
+   "i": 2,
+   "rel": {
+    "clip-start": -1445,
+    "voice:words": -414,
+    "clip-end": 0,
+    "voice:speech-end": 50,
+    "voice:silence-gate": 697,
+    "voice:transcribed": 697,
+    "voice:reply-ready": 719,
+    "voice:speak-called": 719,
+    "nat-start": 944,
+    "voice:audio-start": 944
+   },
+   "said": [],
+   "wordsShown": true,
+   "heard": "Go to the pricing section.",
+   "recall": 1
+  },
+  {
+   "v": "Samantha",
+   "i": 3,
+   "rel": {
+    "clip-start": -1619,
+    "voice:words": -598,
+    "clip-end": 0,
+    "voice:speech-end": 63,
+    "voice:silence-gate": 705,
+    "voice:transcribed": 705,
+    "voice:ack-requested": 705,
+    "nat-start": 1060,
+    "voice:ack-audio-start": 1060,
+    "voice:reply-ready": 1423,
+    "voice:speak-called": 2974,
+    "voice:audio-start": 3158
+   },
+   "said": [],
+   "wordsShown": true,
+   "heard": "Click the Compare Plans button.",
+   "recall": 1
+  },
+  {
+   "v": "Samantha",
+   "i": 4,
+   "rel": {
+    "clip-start": -1513,
+    "voice:words": -334,
+    "clip-end": 0,
+    "voice:speech-end": 15,
+    "voice:silence-gate": 673,
+    "voice:transcribed": 673,
+    "voice:reply-ready": 684,
+    "voice:speak-called": 684,
+    "nat-start": 978,
+    "voice:audio-start": 978
+   },
+   "said": [],
+   "wordsShown": true,
+   "heard": "How much does shipping cost?",
+   "recall": 1
+  },
+  {
+   "v": "Samantha",
+   "i": 5,
+   "rel": {
+    "clip-start": -1855,
+    "voice:words": -829,
+    "clip-end": 0,
+    "voice:speech-end": 7,
+    "voice:silence-gate": 686,
+    "voice:transcribed": 686,
+    "voice:reply-ready": 696,
+    "voice:speak-called": 696,
+    "nat-start": 1079,
+    "voice:audio-start": 1079
+   },
+   "said": [],
+   "wordsShown": true,
+   "heard": "Tell me about the return policy.",
+   "recall": 1
+  },
+  {
+   "v": "Samantha",
+   "i": 6,
+   "rel": {
+    "clip-start": -1553,
+    "voice:words": -486,
+    "clip-end": 0,
+    "voice:speech-end": 50,
+    "voice:silence-gate": 697,
+    "voice:transcribed": 697,
+    "voice:reply-ready": 705,
+    "voice:speak-called": 705,
+    "nat-start": 1140,
+    "voice:audio-start": 1140
+   },
+   "said": [],
+   "wordsShown": true,
+   "heard": "Summarize this page for me.",
+   "recall": 1
+  }
+ ],
+ "errs": [],
+ "nat": [
+  {
+   "ms": 753,
+   "after": null
+  },
+  {
+   "ms": 1769,
+   "after": 60
+  },
+  {
+   "ms": 1021,
+   "after": 58
+  },
+  {
+   "ms": 1345,
+   "after": 61
+  },
+  {
+   "ms": 1490,
+   "after": 59
+  },
+  {
+   "ms": 2645,
+   "after": 59
+  },
+  {
+   "ms": 990,
+   "after": 3074
+  },
+  {
+   "ms": 1885,
+   "after": 3244
+  },
+  {
+   "ms": 1455,
+   "after": 302
+  },
+  {
+   "ms": 1524,
+   "after": 3087
+  },
+  {
+   "ms": 2207,
+   "after": 3574
+  },
+  {
+   "ms": 989,
+   "after": 3127
+  },
+  {
+   "ms": 3294,
+   "after": 61
+  },
+  {
+   "ms": 753,
+   "after": 3060
+  },
+  {
+   "ms": 1769,
+   "after": 57
+  },
+  {
+   "ms": 1021,
+   "after": 61
+  },
+  {
+   "ms": 1345,
+   "after": 63
+  },
+  {
+   "ms": 1490,
+   "after": 60
+  },
+  {
+   "ms": 2645,
+   "after": 56
+  },
+  {
+   "ms": 990,
+   "after": 3342
+  },
+  {
+   "ms": 1915,
+   "after": 3678
+  },
+  {
+   "ms": 2128,
+   "after": 387
+  },
+  {
+   "ms": 1524,
+   "after": 3352
+  },
+  {
+   "ms": 2207,
+   "after": 3789
+  },
+  {
+   "ms": 2713,
+   "after": 3737
+  },
+  {
+   "ms": 1417,
+   "after": 59
+  },
+  {
+   "ms": 2083,
+   "after": 61
+  },
+  {
+   "ms": 3610,
+   "after": 57
+  },
+  {
+   "ms": 753,
+   "after": 2840
+  },
+  {
+   "ms": 1769,
+   "after": 58
+  },
+  {
+   "ms": 1021,
+   "after": 60
+  },
+  {
+   "ms": 1345,
+   "after": 63
+  },
+  {
+   "ms": 1490,
+   "after": 60
+  },
+  {
+   "ms": 2645,
+   "after": 58
+  },
+  {
+   "ms": 990,
+   "after": 3305
+  },
+  {
+   "ms": 1915,
+   "after": 3599
+  },
+  {
+   "ms": 634,
+   "after": 183
+  },
+  {
+   "ms": 1193,
+   "after": 57
+  },
+  {
+   "ms": 1545,
+   "after": -1
+  },
+  {
+   "ms": 1524,
+   "after": 3294
+  },
+  {
+   "ms": 2207,
+   "after": 3904
+  },
+  {
+   "ms": 2713,
+   "after": 3579
+  },
+  {
+   "ms": 1417,
+   "after": 60
+  },
+  {
+   "ms": 2083,
+   "after": 57
+  },
+  {
+   "ms": 3610,
+   "after": 62
+  }
+ ],
+ "browserVoice": 0,
+ "note": null
+}

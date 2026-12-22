@@ -19,6 +19,7 @@ import { MODEL_REGISTRY, formatSize, type ModelId } from "../modelRegistry.ts";
 import { oneLoadAtATime } from "../modelLoader.ts";
 import { ask, grantModel, hasModelConsent, isAirgap, resetDecision } from "../permissions.ts";
 import { splitSentences } from "./audioUtil.ts";
+import { speechPieces, type SpeechPiece } from "./speechPieces.ts";
 import { KITTEN_CACHE, KittenEngine } from "./kittenEngine.ts";
 import { KOKORO_MODEL_ID, KOKORO_VOICE_CACHE, KokoroEngine } from "./kokoroEngine.ts";
 
@@ -30,6 +31,8 @@ interface SpeechEngine {
   g2p(text: string): { missing: string[] };
   /** Text changes that must happen before the split into sentences. */
   prepare?(text: string): string;
+  /** The engine is slow on long sentences: cut them (speechPieces.ts). */
+  cutLong?: boolean;
   synth(text: string, speed?: number): Promise<{ audio: Float32Array; sampleRate: number }>;
 }
 
@@ -267,8 +270,9 @@ export async function speakNatural(text: string, rate = 1, onFirstAudio?: () => 
   await loadNaturalVoice();
   const e = engine;
   if (!e) throw new Error("Natural voice is not loaded");
-  const sentences = splitSentences(e.prepare?.(text) ?? text);
-  const missing = [...new Set(sentences.flatMap((s) => e.g2p(s).missing))];
+  const ready = e.prepare?.(text) ?? text;
+  const pieces: SpeechPiece[] = e.cutLong ? speechPieces(ready) : splitSentences(ready).map((s) => ({ text: s, pause: true }));
+  const missing = [...new Set(pieces.flatMap((s) => e.g2p(s.text).missing))];
   if (missing.length) throw new MissingWordsError(missing);
 
   stopNaturalSpeech();
@@ -278,8 +282,8 @@ export async function speakNatural(text: string, rate = 1, onFirstAudio?: () => 
   const gap = engineGapS;
   let at = ctx.currentTime;
   let last: AudioBufferSourceNode | null = null;
-  for (const s of sentences) {
-    const r = await e.synth(s, rate);
+  for (const s of pieces) {
+    const r = await e.synth(s.text, rate);
     if (myGen !== generation) return; // stopped while synthesizing
     const buf = ctx.createBuffer(1, r.audio.length, r.sampleRate);
     buf.copyToChannel(r.audio as Float32Array<ArrayBuffer>, 0);
@@ -289,7 +293,7 @@ export async function speakNatural(text: string, rate = 1, onFirstAudio?: () => 
     at = Math.max(at, ctx.currentTime);
     src.start(at);
     if (!last) onFirstAudio?.();
-    at += buf.duration + gap;
+    at += buf.duration + (s.pause ? gap : 0);
     playing.push(src);
     last = src;
   }

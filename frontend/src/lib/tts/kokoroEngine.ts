@@ -56,6 +56,7 @@ export class KokoroEngine {
   protected tf: any = null;
   protected voiceData: Float32Array | null = null;
   protected lexicon: Lexicon | null = null;
+  readonly cutLong = true;
   constructor(readonly opts: KokoroOptions) {}
 
   async load(progress_callback?: (e: unknown) => void): Promise<void> {

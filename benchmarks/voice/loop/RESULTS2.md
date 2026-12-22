@@ -24,3 +24,14 @@ Real Chrome, Apple M-series, 18 synthetic voice clips (Indian, British, US), rul
 - The recorder now runs on the audio thread (AudioWorklet). Recall went from 0.922 to 0.956, one run each.
 - Not tested: a real person, a real microphone, the agent's own voice from loudspeakers, other computers.
   Also not tested: turning a voice on in the Profile panel while the loop runs (the load can meet a transcription).
+
+## Long first sentence cut at a natural break (`speechPieces.ts`, same day)
+| | Before | After |
+|---|---|---|
+| Portfolio page, "What is on this page?" (3 voices) | 2406, 2377, 2372 ms | 1119, 1066, 1101 ms |
+| Portfolio page, "Summarize this page" (2 voices) | 1194, 1232 ms | 1032, 1057 ms |
+| Test page, 18 commands, median and slowest | 1018, 1368 ms | 987, 1152 ms |
+
+- Kokoro time measured: 37 letters 374 ms, 91 letters 782 ms, 155 letters 1636 ms.
+- No unplanned pause on the portfolio page. On the test page 3 of 27 pauses are still 183 to 387 ms. They were not studied.
+- Interruptions still work 6 of 6. Nobody has rated how the cut sounds.
