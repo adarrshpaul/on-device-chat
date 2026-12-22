@@ -1,0 +1,1939 @@
+{
+ "id": "onnx-community/LFM3-1.7B-ONNX",
+ "reads": [
+  {
+   "page": "bridge",
+   "chars": 43215,
+   "n": 6133,
+   "ms": 13088
+  },
+  {
+   "page": "passport",
+   "chars": 1751,
+   "n": 454,
+   "ms": 723
+  },
+  {
+   "page": "node",
+   "chars": 4587,
+   "n": 1354,
+   "ms": 2218
+  },
+  {
+   "page": "sqlite",
+   "chars": 15066,
+   "n": 3098,
+   "ms": 5792
+  },
+  {
+   "page": "portfolio",
+   "chars": 2428,
+   "n": 734,
+   "ms": 1159
+  },
+  {
+   "page": "uluru",
+   "chars": 47604,
+   "n": 5681,
+   "ms": 12458
+  },
+  {
+   "page": "driving",
+   "chars": 2686,
+   "n": 616,
+   "ms": 1048
+  },
+  {
+   "page": "vatreg",
+   "chars": 726,
+   "n": 239,
+   "ms": 389
+  },
+  {
+   "page": "python",
+   "chars": 3054,
+   "n": 1050,
+   "ms": 2152
+  },
+  {
+   "page": "nps",
+   "chars": 7740,
+   "n": 1693,
+   "ms": 3328
+  }
+ ],
+ "rows": [
+  {
+   "p": "bridge",
+   "q": "How long is the Howrah Bridge?",
+   "k": "ask",
+   "cold": {
+    "ids": 19,
+    "passes": 19,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "The Howrah Bridge is 705 meters (2,313.0 ft) long.",
+    "first": 4750,
+    "ms": 5090,
+    "n": 2589,
+    "ok": true
+   },
+   "warm": {
+    "ids": 19,
+    "passes": 19,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "The Howrah Bridge is 705 meters (2,313.0 ft) long.",
+    "first": 135,
+    "ms": 692,
+    "ok": true
+   },
+   "draft": {
+    "ids": 19,
+    "passes": 22,
+    "drafted": 8,
+    "accepted": 0,
+    "a": "The Howrah Bridge is 705 meters (2,313.0 ft) long.",
+    "first": 119,
+    "ms": 1152,
+    "ok": true
+   }
+  },
+  {
+   "p": "bridge",
+   "q": "When was the bridge opened?",
+   "k": "ask",
+   "cold": {
+    "ids": 14,
+    "passes": 14,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "The Howrah Bridge opened on 3 February 1943.",
+    "first": 4610,
+    "ms": 4856,
+    "n": 2591,
+    "ok": true
+   },
+   "warm": {
+    "ids": 12,
+    "passes": 12,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "The bridge opened on 3 February 1943.",
+    "first": 112,
+    "ms": 429,
+    "ok": true
+   },
+   "draft": {
+    "ids": 12,
+    "passes": 11,
+    "drafted": 6,
+    "accepted": 2,
+    "a": "The bridge opened on 3 February 1943.",
+    "first": 113,
+    "ms": 527,
+    "ok": true
+   }
+  },
+  {
+   "p": "bridge",
+   "q": "How many lanes does it have?",
+   "k": "ask",
+   "cold": {
+    "ids": 7,
+    "passes": 7,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "It has 6 lanes.",
+    "first": 4214,
+    "ms": 4329,
+    "n": 2425,
+    "ok": true
+   },
+   "warm": {
+    "ids": 7,
+    "passes": 7,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "It has 6 lanes.",
+    "first": 114,
+    "ms": 285,
+    "ok": true
+   },
+   "draft": {
+    "ids": 7,
+    "passes": 7,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "It has 6 lanes.",
+    "first": 115,
+    "ms": 294,
+    "ok": true
+   }
+  },
+  {
+   "p": "bridge",
+   "q": "Who designed the bridge?",
+   "k": "ask",
+   "cold": {
+    "ids": 22,
+    "passes": 22,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "The bridge was designed by Mr. Walton of M/s Rendel, Palmer & Tritton.",
+    "first": 4551,
+    "ms": 4954,
+    "n": 2550,
+    "ok": true
+   },
+   "warm": {
+    "ids": 22,
+    "passes": 22,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "The bridge was designed by Mr. Walton of M/s Rendel, Palmer & Tritton.",
+    "first": 101,
+    "ms": 721,
+    "ok": true
+   },
+   "draft": {
+    "ids": 22,
+    "passes": 13,
+    "drafted": 18,
+    "accepted": 10,
+    "a": "The bridge was designed by Mr. Walton of M/s Rendel, Palmer & Tritton.",
+    "first": 107,
+    "ms": 735,
+    "ok": true
+   }
+  },
+  {
+   "p": "bridge",
+   "q": "Which river does it cross?",
+   "k": "ask",
+   "cold": {
+    "ids": 31,
+    "passes": 31,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "The Howrah Bridge crosses the Hooghly River (also referred to as the Hooghly or River Hooghly).\n\nNot found on page.",
+    "first": 4848,
+    "ms": 5444,
+    "n": 2720,
+    "ok": true
+   },
+   "warm": {
+    "ids": 12,
+    "passes": 12,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "The Howrah Bridge crosses the Hooghly River.",
+    "first": 112,
+    "ms": 430,
+    "ok": true
+   },
+   "draft": {
+    "ids": 12,
+    "passes": 14,
+    "drafted": 6,
+    "accepted": 0,
+    "a": "The Howrah Bridge crosses the Hooghly River.",
+    "first": 115,
+    "ms": 614,
+    "ok": true
+   }
+  },
+  {
+   "p": "bridge",
+   "q": "What is the wifi password?",
+   "k": "none",
+   "cold": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 4996,
+    "ms": 5095,
+    "n": 2807,
+    "ok": true
+   },
+   "warm": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 128,
+    "ms": 286,
+    "ok": true
+   },
+   "draft": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 129,
+    "ms": 289,
+    "ok": true
+   }
+  },
+  {
+   "p": "passport",
+   "q": "How much does it cost to renew online?",
+   "k": "ask",
+   "cold": {
+    "ids": 60,
+    "passes": 60,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.\n\nThe text states: \"Use this service to renew your passport online. It costs £102.\" So the cost to renew online is £102. However, the question asks \"How much does it cost to renew online?\" and the answer is in the text: £102.",
+    "first": 986,
+    "ms": 1855,
+    "n": 454,
+    "ok": true
+   },
+   "warm": {
+    "ids": 60,
+    "passes": 60,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.\n\nThe text states: \"Use this service to renew your passport online. It costs £102.\" So the cost to renew online is £102. However, the question asks \"How much does it cost to renew online?\" and the answer is in the text: £102.",
+    "first": 69,
+    "ms": 947,
+    "ok": true
+   },
+   "draft": {
+    "ids": 60,
+    "passes": 53,
+    "drafted": 12,
+    "accepted": 8,
+    "a": "Not found on page.\n\nThe text states: \"Use this service to renew your passport online. It costs £102.\" So the cost to renew online is £102. However, the question asks \"How much does it cost to renew online?\" and the answer is in the text: £102.",
+    "first": 73,
+    "ms": 1138,
+    "ok": true
+   }
+  },
+  {
+   "p": "passport",
+   "q": "How much is the paper application?",
+   "k": "ask",
+   "cold": {
+    "ids": 60,
+    "passes": 60,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.\n\nThe text mentions: \"It costs £115.50. You can pay by either: debit or credit card - fill in the form in the application pack - cheque - made payable to ‘HM Passport Office’\". It does not explicitly state the cost for the",
+    "first": 863,
+    "ms": 1755,
+    "n": 454,
+    "ok": true
+   },
+   "warm": {
+    "ids": 60,
+    "passes": 60,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.\n\nThe text mentions: \"It costs £115.50. You can pay by either: debit or credit card - fill in the form in the application pack - cheque - made payable to ‘HM Passport Office’\". It does not explicitly state the cost for the",
+    "first": 70,
+    "ms": 1077,
+    "ok": true
+   },
+   "draft": {
+    "ids": 60,
+    "passes": 39,
+    "drafted": 33,
+    "accepted": 23,
+    "a": "Not found on page.\n\nThe text mentions: \"It costs £115.50. You can pay by either: debit or credit card - fill in the form in the application pack - cheque - made payable to ‘HM Passport Office’\". It does not explicitly state the cost for the",
+    "first": 80,
+    "ms": 1158,
+    "ok": true
+   }
+  },
+  {
+   "p": "passport",
+   "q": "Can I pay by cheque?",
+   "k": "ask",
+   "cold": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 907,
+    "ms": 980,
+    "n": 454,
+    "ok": false
+   },
+   "warm": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 71,
+    "ms": 151,
+    "ok": false
+   },
+   "draft": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 72,
+    "ms": 150,
+    "ok": false
+   }
+  },
+  {
+   "p": "passport",
+   "q": "How many photos do I need?",
+   "k": "ask",
+   "cold": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 813,
+    "ms": 884,
+    "n": 454,
+    "ok": false
+   },
+   "warm": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 62,
+    "ms": 132,
+    "ok": false
+   },
+   "draft": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 60,
+    "ms": 129,
+    "ok": false
+   }
+  },
+  {
+   "p": "passport",
+   "q": "Can I still use a burgundy passport?",
+   "k": "ask",
+   "cold": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 873,
+    "ms": 943,
+    "n": 454,
+    "ok": false
+   },
+   "warm": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 62,
+    "ms": 130,
+    "ok": false
+   },
+   "draft": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 61,
+    "ms": 130,
+    "ok": false
+   }
+  },
+  {
+   "p": "passport",
+   "q": "Do I get a discount for students?",
+   "k": "none",
+   "cold": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 773,
+    "ms": 844,
+    "n": 454,
+    "ok": true
+   },
+   "warm": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 58,
+    "ms": 125,
+    "ok": true
+   },
+   "draft": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 58,
+    "ms": 125,
+    "ok": true
+   }
+  },
+  {
+   "p": "node",
+   "q": "When was Node 24 released?",
+   "k": "ask",
+   "cold": {
+    "ids": 12,
+    "passes": 12,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.</think>Not found on page.",
+    "first": 2427,
+    "ms": 2603,
+    "n": 1354,
+    "ok": false
+   },
+   "warm": {
+    "ids": 12,
+    "passes": 12,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.</think>Not found on page.",
+    "first": 77,
+    "ms": 255,
+    "ok": false
+   },
+   "draft": {
+    "ids": 12,
+    "passes": 12,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.</think>Not found on page.",
+    "first": 67,
+    "ms": 263,
+    "ok": false
+   }
+  },
+  {
+   "p": "node",
+   "q": "What is the codename of version 22?",
+   "k": "ask",
+   "cold": {
+    "ids": 60,
+    "passes": 60,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "v22's codename is Jod.\n\n<webpage>\n## Release Schedule\nFull details regarding the Node.js release schedule are available on GitHub.\n## Looking for the latest release of a version branch?\n| Node.js | Codename | First released | Last updated | Status |  |\n| v",
+    "first": 2421,
+    "ms": 3460,
+    "n": 1354,
+    "ok": true
+   },
+   "warm": {
+    "ids": 60,
+    "passes": 60,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "v22's codename is Jod.\n\n<webpage>\n## Release Schedule\nFull details regarding the Node.js release schedule are available on GitHub.\n## Looking for the latest release of a version branch?\n| Node.js | Codename | First released | Last updated | Status |  |\n| v",
+    "first": 68,
+    "ms": 1124,
+    "ok": true
+   },
+   "draft": {
+    "ids": 60,
+    "passes": 22,
+    "drafted": 39,
+    "accepted": 39,
+    "a": "v22's codename is Jod.\n\n<webpage>\n## Release Schedule\nFull details regarding the Node.js release schedule are available on GitHub.\n## Looking for the latest release of a version branch?\n| Node.js | Codename | First released | Last updated | Status |  |\n| v",
+    "first": 93,
+    "ms": 892,
+    "ok": true
+   }
+  },
+  {
+   "p": "node",
+   "q": "What does LTS mean?",
+   "k": "ask",
+   "cold": {
+    "ids": 28,
+    "passes": 28,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "LTS release status is \"long-term support\", which typically guarantees that critical bugs will be fixed for a total of 30 months.",
+    "first": 2464,
+    "ms": 2913,
+    "n": 1354,
+    "ok": true
+   },
+   "warm": {
+    "ids": 28,
+    "passes": 28,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "LTS release status is \"long-term support\", which typically guarantees that critical bugs will be fixed for a total of 30 months.",
+    "first": 87,
+    "ms": 636,
+    "ok": true
+   },
+   "draft": {
+    "ids": 28,
+    "passes": 8,
+    "drafted": 24,
+    "accepted": 20,
+    "a": "LTS release status is \"long-term support\", which typically guarantees that critical bugs will be fixed for a total of 30 months.",
+    "first": 92,
+    "ms": 456,
+    "ok": true
+   }
+  },
+  {
+   "p": "node",
+   "q": "Which releases should production applications use?",
+   "k": "ask",
+   "cold": {
+    "ids": 15,
+    "passes": 15,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Production applications should only use Active LTS or Maintenance LTS releases.",
+    "first": 2509,
+    "ms": 2731,
+    "n": 1354,
+    "ok": true
+   },
+   "warm": {
+    "ids": 15,
+    "passes": 15,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Production applications should only use Active LTS or Maintenance LTS releases.",
+    "first": 71,
+    "ms": 319,
+    "ok": true
+   },
+   "draft": {
+    "ids": 15,
+    "passes": 9,
+    "drafted": 12,
+    "accepted": 7,
+    "a": "Production applications should only use Active LTS or Maintenance LTS releases.",
+    "first": 81,
+    "ms": 404,
+    "ok": true
+   }
+  },
+  {
+   "p": "node",
+   "q": "Who founded the company?",
+   "k": "none",
+   "cold": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 2442,
+    "ms": 2521,
+    "n": 1354,
+    "ok": true
+   },
+   "warm": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 62,
+    "ms": 143,
+    "ok": true
+   },
+   "draft": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 63,
+    "ms": 143,
+    "ok": true
+   }
+  },
+  {
+   "p": "sqlite",
+   "q": "Does SQLite compete with client/server databases?",
+   "k": "ask",
+   "cold": {
+    "ids": 37,
+    "passes": 37,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "SQLite does not compete with client/server SQL database engines; it is designed for local, single-file storage and emphasizes economy, efficiency, and simplicity rather than scalability or centralization.",
+    "first": 3895,
+    "ms": 4623,
+    "n": 2157,
+    "ok": true
+   },
+   "warm": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 85,
+    "ms": 185,
+    "ok": false
+   },
+   "draft": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 87,
+    "ms": 189,
+    "ok": false
+   }
+  },
+  {
+   "p": "sqlite",
+   "q": "How many hits a day can a website get with SQLite?",
+   "k": "ask",
+   "cold": {
+    "ids": 38,
+    "passes": 38,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "SQLite can handle websites that get fewer than 100K hits per day, and it has been demonstrated to work with about 400K to 500K HTTP requests per day.",
+    "first": 4538,
+    "ms": 5317,
+    "n": 2458,
+    "ok": true
+   },
+   "warm": {
+    "ids": 38,
+    "passes": 38,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "SQLite can handle websites that get fewer than 100K hits per day, and it has been demonstrated to work with about 400K to 500K HTTP requests per day.",
+    "first": 119,
+    "ms": 1096,
+    "ok": true
+   },
+   "draft": {
+    "ids": 38,
+    "passes": 29,
+    "drafted": 18,
+    "accepted": 11,
+    "a": "SQLite can handle websites that get fewer than 100K hits per day, and it has been demonstrated to work with about 400K to 500K HTTP requests per day.",
+    "first": 134,
+    "ms": 1249,
+    "ok": true
+   }
+  },
+  {
+   "p": "sqlite",
+   "q": "Is SQLite good for embedded devices?",
+   "k": "ask",
+   "cold": {
+    "ids": 30,
+    "passes": 30,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Yes, SQLite is well-suited for embedded devices and the Internet of Things because it requires no administration and works without expert human support.",
+    "first": 4363,
+    "ms": 4965,
+    "n": 2329,
+    "ok": true
+   },
+   "warm": {
+    "ids": 30,
+    "passes": 30,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Yes, SQLite is well-suited for embedded devices and the Internet of Things because it requires no administration and works without expert human support.",
+    "first": 108,
+    "ms": 863,
+    "ok": true
+   },
+   "draft": {
+    "ids": 30,
+    "passes": 30,
+    "drafted": 6,
+    "accepted": 1,
+    "a": "Yes, SQLite is well-suited for embedded devices and the Internet of Things because it requires no administration and works without expert human support.",
+    "first": 116,
+    "ms": 1005,
+    "ok": true
+   }
+  },
+  {
+   "p": "sqlite",
+   "q": "How much does the enterprise plan cost?",
+   "k": "none",
+   "cold": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 4509,
+    "ms": 4604,
+    "n": 2344,
+    "ok": true
+   },
+   "warm": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 107,
+    "ms": 235,
+    "ok": true
+   },
+   "draft": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 111,
+    "ms": 242,
+    "ok": true
+   }
+  },
+  {
+   "p": "portfolio",
+   "q": "Where does Adarrsh work?",
+   "k": "ask",
+   "cold": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 1320,
+    "ms": 1395,
+    "n": 734,
+    "ok": false
+   },
+   "warm": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 72,
+    "ms": 148,
+    "ok": false
+   },
+   "draft": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 66,
+    "ms": 142,
+    "ok": false
+   }
+  },
+  {
+   "p": "portfolio",
+   "q": "What is OpenPLC Web Studio?",
+   "k": "ask",
+   "cold": {
+    "ids": 44,
+    "passes": 44,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "OpenPLC Web Studio is a LIVE OpenPLC editor for ladder, structured text, and function blocks (IEC 61131-3) that runs your program in a Rust/WASM tab.",
+    "first": 1532,
+    "ms": 2204,
+    "n": 734,
+    "ok": true
+   },
+   "warm": {
+    "ids": 44,
+    "passes": 44,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "OpenPLC Web Studio is a LIVE OpenPLC editor for ladder, structured text, and function blocks (IEC 61131-3) that runs your program in a Rust/WASM tab.",
+    "first": 65,
+    "ms": 771,
+    "ok": true
+   },
+   "draft": {
+    "ids": 44,
+    "passes": 39,
+    "drafted": 22,
+    "accepted": 9,
+    "a": "OpenPLC Web Studio is a LIVE OpenPLC editor for ladder, structured text, and function blocks (IEC 61131-3) that runs your program in a Rust/WASM tab.",
+    "first": 79,
+    "ms": 1130,
+    "ok": true
+   }
+  },
+  {
+   "p": "portfolio",
+   "q": "How do I install on-device-chat?",
+   "k": "ask",
+   "cold": {
+    "ids": 48,
+    "passes": 48,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "To install on-device-chat, run `npm install on-device-chat` and add the script tag `<script src=\"on-device-chat.min.js\" data-auto-init></script>` to any website.",
+    "first": 1433,
+    "ms": 2163,
+    "n": 734,
+    "ok": true
+   },
+   "warm": {
+    "ids": 48,
+    "passes": 48,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "To install on-device-chat, run `npm install on-device-chat` and add the script tag `<script src=\"on-device-chat.min.js\" data-auto-init></script>` to any website.",
+    "first": 78,
+    "ms": 956,
+    "ok": true
+   },
+   "draft": {
+    "ids": 48,
+    "passes": 34,
+    "drafted": 30,
+    "accepted": 16,
+    "a": "To install on-device-chat, run `npm install on-device-chat` and add the script tag `<script src=\"on-device-chat.min.js\" data-auto-init></script>` to any website.",
+    "first": 94,
+    "ms": 1154,
+    "ok": true
+   }
+  },
+  {
+   "p": "portfolio",
+   "q": "What are your hourly rates?",
+   "k": "none",
+   "cold": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 1500,
+    "ms": 1574,
+    "n": 734,
+    "ok": true
+   },
+   "warm": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 76,
+    "ms": 164,
+    "ok": true
+   },
+   "draft": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 77,
+    "ms": 165,
+    "ok": true
+   }
+  },
+  {
+   "p": "uluru",
+   "q": "What type of rock is it?",
+   "k": "ask",
+   "cold": {
+    "ids": 25,
+    "passes": 25,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Uluru is dominantly composed of coarse-grained arkose (a type of sandstone) and some conglomerate.",
+    "first": 5060,
+    "ms": 5551,
+    "n": 2172,
+    "ok": true
+   },
+   "warm": {
+    "ids": 30,
+    "passes": 30,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Uluru is a large sandstone monolith composed dominantly of coarse-grained arkose (a type of sandstone) and some conglomerate.",
+    "first": 124,
+    "ms": 1028,
+    "ok": true
+   },
+   "draft": {
+    "ids": 30,
+    "passes": 20,
+    "drafted": 18,
+    "accepted": 11,
+    "a": "Uluru is a large sandstone monolith composed dominantly of coarse-grained arkose (a type of sandstone) and some conglomerate.",
+    "first": 145,
+    "ms": 1163,
+    "ok": true
+   }
+  },
+  {
+   "p": "uluru",
+   "q": "Where is Uluru?",
+   "k": "ask",
+   "cold": {
+    "ids": 39,
+    "passes": 39,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Uluru is located in Australia, specifically in the Uluṟu–Kata Tjuṯă National Park, which spans South Australia, Western Australia, and the Northern Territory.",
+    "first": 3142,
+    "ms": 3845,
+    "n": 1660,
+    "ok": true
+   },
+   "warm": {
+    "ids": 28,
+    "passes": 28,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Uluru is located in the Northern Territory, Australia, near the centre of the country, 335 km south-west of Alice Springs.",
+    "first": 118,
+    "ms": 1152,
+    "ok": true
+   },
+   "draft": {
+    "ids": 28,
+    "passes": 31,
+    "drafted": 10,
+    "accepted": 1,
+    "a": "Uluru is located in the Northern Territory, Australia, near the centre of the country, 335 km south-west of Alice Springs.",
+    "first": 153,
+    "ms": 1570,
+    "ok": true
+   }
+  },
+  {
+   "p": "uluru",
+   "q": "Who named it Ayers Rock?",
+   "k": "ask",
+   "cold": {
+    "ids": 40,
+    "passes": 40,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "On 19 July 1873, the surveyor William Gosse sighted the landmark and named it Ayers Rock in honour of Sir Henry Ayers, the Chief Secretary of South Australia.",
+    "first": 4292,
+    "ms": 5138,
+    "n": 2157,
+    "ok": true
+   },
+   "warm": {
+    "ids": 41,
+    "passes": 41,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "On 19 July 1873, the surveyor William Gosse sighted the landmark and named it Ayers Rock in honour of Sir Henry Ayers, the then Chief Secretary of South Australia.",
+    "first": 146,
+    "ms": 1759,
+    "ok": true
+   },
+   "draft": {
+    "ids": 41,
+    "passes": 21,
+    "drafted": 39,
+    "accepted": 23,
+    "a": "On 19 July 1873, the surveyor William Gosse sighted the landmark and named it Ayers Rock in honour of Sir Henry Ayers, the then Chief Secretary of South Australia.",
+    "first": 174,
+    "ms": 1424,
+    "ok": true
+   }
+  },
+  {
+   "p": "uluru",
+   "q": "When was it renamed?",
+   "k": "ask",
+   "cold": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 3629,
+    "ms": 3723,
+    "n": 1873,
+    "ok": false
+   },
+   "warm": {
+    "ids": 60,
+    "passes": 60,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "On 15 December 1993, it was renamed \"Ayers Rock / Uluru\" and became the first official dual-named feature in the Northern Territory. The order of the dual names was officially reversed to \"Uluru / Ayers Rock\" on 6 November 2002.",
+    "first": 143,
+    "ms": 2836,
+    "ok": true
+   },
+   "draft": {
+    "ids": 60,
+    "passes": 13,
+    "drafted": 50,
+    "accepted": 48,
+    "a": "On 15 December 1993, it was renamed \"Ayers Rock / Uluru\" and became the first official dual-named feature in the Northern Territory. The order of the dual names was officially reversed to \"Uluru / Ayers Rock\" on 6 November 2002.",
+    "first": 137,
+    "ms": 1036,
+    "ok": true
+   }
+  },
+  {
+   "p": "uluru",
+   "q": "How far is it from Alice Springs?",
+   "k": "ask",
+   "cold": {
+    "ids": 16,
+    "passes": 16,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "It is 335 km (208 mi) south-west of Alice Springs.",
+    "first": 4511,
+    "ms": 4800,
+    "n": 2205,
+    "ok": true
+   },
+   "warm": {
+    "ids": 16,
+    "passes": 16,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "It is 335 km (208 mi) south-west of Alice Springs.",
+    "first": 125,
+    "ms": 615,
+    "ok": true
+   },
+   "draft": {
+    "ids": 16,
+    "passes": 10,
+    "drafted": 12,
+    "accepted": 7,
+    "a": "It is 335 km (208 mi) south-west of Alice Springs.",
+    "first": 155,
+    "ms": 739,
+    "ok": true
+   }
+  },
+  {
+   "p": "uluru",
+   "q": "Is there a gift shop discount?",
+   "k": "none",
+   "cold": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 4565,
+    "ms": 4687,
+    "n": 1865,
+    "ok": true
+   },
+   "warm": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 121,
+    "ms": 274,
+    "ok": true
+   },
+   "draft": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 128,
+    "ms": 306,
+    "ok": true
+   }
+  },
+  {
+   "p": "driving",
+   "q": "What age can I start driving a car?",
+   "k": "ask",
+   "cold": {
+    "ids": 14,
+    "passes": 14,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "You can usually start driving a car when you’re 17.",
+    "first": 1314,
+    "ms": 1532,
+    "n": 616,
+    "ok": true
+   },
+   "warm": {
+    "ids": 14,
+    "passes": 14,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "You can usually start driving a car when you’re 17.",
+    "first": 69,
+    "ms": 273,
+    "ok": true
+   },
+   "draft": {
+    "ids": 27,
+    "passes": 22,
+    "drafted": 15,
+    "accepted": 7,
+    "a": "You can usually start driving a car when you’re 17, though rules differ for those with disabilities or long-term health conditions.",
+    "first": 66,
+    "ms": 623,
+    "ok": true
+   }
+  },
+  {
+   "p": "driving",
+   "q": "Can I drive on motorways?",
+   "k": "ask",
+   "cold": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 1385,
+    "ms": 1481,
+    "n": 616,
+    "ok": false
+   },
+   "warm": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 69,
+    "ms": 147,
+    "ok": false
+   },
+   "draft": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 70,
+    "ms": 151,
+    "ok": false
+   }
+  },
+  {
+   "p": "driving",
+   "q": "What is the speed limit in Northern Ireland?",
+   "k": "ask",
+   "cold": {
+    "ids": 22,
+    "passes": 22,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "In Northern Ireland the speed limit is 45 miles per hour when you’re learning to drive a car.",
+    "first": 1656,
+    "ms": 2025,
+    "n": 616,
+    "ok": true
+   },
+   "warm": {
+    "ids": 22,
+    "passes": 22,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "In Northern Ireland the speed limit is 45 miles per hour when you’re learning to drive a car.",
+    "first": 82,
+    "ms": 456,
+    "ok": true
+   },
+   "draft": {
+    "ids": 22,
+    "passes": 9,
+    "drafted": 26,
+    "accepted": 14,
+    "a": "In Northern Ireland the speed limit is 45 miles per hour when you’re learning to drive a car.",
+    "first": 78,
+    "ms": 481,
+    "ok": true
+   }
+  },
+  {
+   "p": "driving",
+   "q": "Do I need a provisional licence?",
+   "k": "ask",
+   "cold": {
+    "ids": 19,
+    "passes": 19,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Yes, you must have a provisional driving licence when you’re learning to drive or riding.",
+    "first": 1608,
+    "ms": 1919,
+    "n": 616,
+    "ok": true
+   },
+   "warm": {
+    "ids": 19,
+    "passes": 19,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Yes, you must have a provisional driving licence when you’re learning to drive or riding.",
+    "first": 71,
+    "ms": 395,
+    "ok": true
+   },
+   "draft": {
+    "ids": 19,
+    "passes": 16,
+    "drafted": 12,
+    "accepted": 6,
+    "a": "Yes, you must have a provisional driving licence when you’re learning to drive or riding.",
+    "first": 78,
+    "ms": 594,
+    "ok": true
+   }
+  },
+  {
+   "p": "driving",
+   "q": "Can I drive at night?",
+   "k": "ask",
+   "cold": {
+    "ids": 14,
+    "passes": 14,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Yes, you can drive at any time, day and night.",
+    "first": 1439,
+    "ms": 1648,
+    "n": 616,
+    "ok": true
+   },
+   "warm": {
+    "ids": 14,
+    "passes": 14,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Yes, you can drive at any time, day and night.",
+    "first": 68,
+    "ms": 280,
+    "ok": true
+   },
+   "draft": {
+    "ids": 14,
+    "passes": 11,
+    "drafted": 12,
+    "accepted": 4,
+    "a": "Yes, you can drive at any time, day and night.",
+    "first": 72,
+    "ms": 370,
+    "ok": true
+   }
+  },
+  {
+   "p": "driving",
+   "q": "How much is car insurance?",
+   "k": "none",
+   "cold": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 1361,
+    "ms": 1444,
+    "n": 616,
+    "ok": true
+   },
+   "warm": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 65,
+    "ms": 143,
+    "ok": true
+   },
+   "draft": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 70,
+    "ms": 155,
+    "ok": true
+   }
+  },
+  {
+   "p": "vatreg",
+   "q": "What is the standard VAT rate?",
+   "k": "ask",
+   "cold": {
+    "ids": 60,
+    "passes": 60,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "The standard VAT rate is 20%.\n<webpage>\n# VAT rates\nThe standard VAT rate is 20%\n...\n## VAT rates for goods and services\n|  | % of VAT | What the rate applies to |\n| Standard rate | 20% | Most",
+    "first": 719,
+    "ms": 1803,
+    "n": 239,
+    "ok": true
+   },
+   "warm": {
+    "ids": 60,
+    "passes": 60,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "The standard VAT rate is 20%.\n<webpage>\n# VAT rates\nThe standard VAT rate is 20%\n...\n## VAT rates for goods and services\n|  | % of VAT | What the rate applies to |\n| Standard rate | 20% | Most",
+    "first": 73,
+    "ms": 1049,
+    "ok": true
+   },
+   "draft": {
+    "ids": 60,
+    "passes": 24,
+    "drafted": 49,
+    "accepted": 38,
+    "a": "The standard VAT rate is 20%.\n<webpage>\n# VAT rates\nThe standard VAT rate is 20%\n...\n## VAT rates for goods and services\n|  | % of VAT | What the rate applies to |\n| Standard rate | 20% | Most",
+    "first": 83,
+    "ms": 1032,
+    "ok": true
+   }
+  },
+  {
+   "p": "vatreg",
+   "q": "What is the reduced rate?",
+   "k": "ask",
+   "cold": {
+    "ids": 14,
+    "passes": 14,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.</think>The reduced rate is 5%.",
+    "first": 563,
+    "ms": 794,
+    "n": 239,
+    "ok": true
+   },
+   "warm": {
+    "ids": 14,
+    "passes": 14,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.</think>The reduced rate is 5%.",
+    "first": 78,
+    "ms": 299,
+    "ok": true
+   },
+   "draft": {
+    "ids": 14,
+    "passes": 14,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.</think>The reduced rate is 5%.",
+    "first": 78,
+    "ms": 300,
+    "ok": true
+   }
+  },
+  {
+   "p": "vatreg",
+   "q": "Are postage stamps exempt?",
+   "k": "ask",
+   "cold": {
+    "ids": 12,
+    "passes": 12,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.</think>Not found on page.",
+    "first": 490,
+    "ms": 671,
+    "n": 239,
+    "ok": false
+   },
+   "warm": {
+    "ids": 12,
+    "passes": 12,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.</think>Not found on page.",
+    "first": 78,
+    "ms": 258,
+    "ok": false
+   },
+   "draft": {
+    "ids": 12,
+    "passes": 12,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.</think>Not found on page.",
+    "first": 73,
+    "ms": 242,
+    "ok": false
+   }
+  },
+  {
+   "p": "vatreg",
+   "q": "When did the rate increase?",
+   "k": "ask",
+   "cold": {
+    "ids": 26,
+    "passes": 26,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "The standard rate of VAT increased to 20% on 4 January 2011 (from 17.5%).",
+    "first": 524,
+    "ms": 949,
+    "n": 239,
+    "ok": true
+   },
+   "warm": {
+    "ids": 26,
+    "passes": 26,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "The standard rate of VAT increased to 20% on 4 January 2011 (from 17.5%).",
+    "first": 71,
+    "ms": 464,
+    "ok": true
+   },
+   "draft": {
+    "ids": 26,
+    "passes": 9,
+    "drafted": 24,
+    "accepted": 18,
+    "a": "The standard rate of VAT increased to 20% on 4 January 2011 (from 17.5%).",
+    "first": 73,
+    "ms": 447,
+    "ok": true
+   }
+  },
+  {
+   "p": "vatreg",
+   "q": "Who is the finance minister?",
+   "k": "none",
+   "cold": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 568,
+    "ms": 655,
+    "n": 239,
+    "ok": true
+   },
+   "warm": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 74,
+    "ms": 155,
+    "ok": true
+   },
+   "draft": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 74,
+    "ms": 155,
+    "ok": true
+   }
+  },
+  {
+   "p": "python",
+   "q": "When does Python 3.13 reach end of life?",
+   "k": "ask",
+   "cold": {
+    "ids": 12,
+    "passes": 12,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.</think>Not found on page.",
+    "first": 2318,
+    "ms": 2491,
+    "n": 1050,
+    "ok": false
+   },
+   "warm": {
+    "ids": 12,
+    "passes": 12,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.</think>Not found on page.",
+    "first": 69,
+    "ms": 257,
+    "ok": false
+   },
+   "draft": {
+    "ids": 12,
+    "passes": 12,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.</think>Not found on page.",
+    "first": 67,
+    "ms": 239,
+    "ok": false
+   }
+  },
+  {
+   "p": "python",
+   "q": "Who is the release manager for 3.12?",
+   "k": "ask",
+   "cold": {
+    "ids": 60,
+    "passes": 60,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Main release manager for Python 3.12 is Thomas Wouters. (From the table row: 3.12 | PEP 693 | security | 2023-10-02 | 2028-10 | Thomas Wouters)</think>Thomas Wouters is the release",
+    "first": 2195,
+    "ms": 3226,
+    "n": 1050,
+    "ok": true
+   },
+   "warm": {
+    "ids": 60,
+    "passes": 60,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Main release manager for Python 3.12 is Thomas Wouters. (From the table row: 3.12 | PEP 693 | security | 2023-10-02 | 2028-10 | Thomas Wouters)</think>Thomas Wouters is the release",
+    "first": 68,
+    "ms": 1196,
+    "ok": true
+   },
+   "draft": {
+    "ids": 60,
+    "passes": 40,
+    "drafted": 32,
+    "accepted": 23,
+    "a": "Main release manager for Python 3.12 is Thomas Wouters. (From the table row: 3.12 | PEP 693 | security | 2023-10-02 | 2028-10 | Thomas Wouters)</think>Thomas Wouters is the release",
+    "first": 103,
+    "ms": 1561,
+    "ok": true
+   }
+  },
+  {
+   "p": "python",
+   "q": "What is the status of 3.11?",
+   "k": "ask",
+   "cold": {
+    "ids": 60,
+    "passes": 60,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "feature: Before the first beta, the next full release can accept new features, bug fixes, and security fixes. (From the table row for 3.11: PEP 664, security, first release 2022-10-24, end of life 2027-10,",
+    "first": 2230,
+    "ms": 3255,
+    "n": 1050,
+    "ok": true
+   },
+   "warm": {
+    "ids": 60,
+    "passes": 60,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "feature: Before the first beta, the next full release can accept new features, bug fixes, and security fixes. (From the table row for 3.11: PEP 664, security, first release 2022-10-24, end of life 2027-10,",
+    "first": 93,
+    "ms": 1472,
+    "ok": true
+   },
+   "draft": {
+    "ids": 60,
+    "passes": 53,
+    "drafted": 31,
+    "accepted": 12,
+    "a": "feature: Before the first beta, the next full release can accept new features, bug fixes, and security fixes. (From the table row for 3.11: PEP 664, security, first release 2022-10-24, end of life 2027-10,",
+    "first": 113,
+    "ms": 1712,
+    "ok": true
+   }
+  },
+  {
+   "p": "python",
+   "q": "Which branch accepts new features?",
+   "k": "ask",
+   "cold": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "main accepts new features.",
+    "first": 2681,
+    "ms": 2757,
+    "n": 1050,
+    "ok": false
+   },
+   "warm": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "main accepts new features.",
+    "first": 88,
+    "ms": 190,
+    "ok": false
+   },
+   "draft": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 4,
+    "accepted": 0,
+    "a": "main accepts new features.",
+    "first": 91,
+    "ms": 267,
+    "ok": false
+   }
+  },
+  {
+   "p": "python",
+   "q": "Does Python have a mobile app?",
+   "k": "none",
+   "cold": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 2199,
+    "ms": 2278,
+    "n": 1050,
+    "ok": true
+   },
+   "warm": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 62,
+    "ms": 140,
+    "ok": true
+   },
+   "draft": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 64,
+    "ms": 143,
+    "ok": true
+   }
+  },
+  {
+   "p": "nps",
+   "q": "How much is a standard entrance pass?",
+   "k": "ask",
+   "cold": {
+    "ids": 23,
+    "passes": 23,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Standard Entrance Pass fee is $20.00–$35.00.  \nNot found on page.",
+    "first": 3865,
+    "ms": 4269,
+    "n": 1693,
+    "ok": true
+   },
+   "warm": {
+    "ids": 23,
+    "passes": 23,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Standard Entrance Pass fee is $20.00–$35.00.  \nNot found on page.",
+    "first": 83,
+    "ms": 480,
+    "ok": true
+   },
+   "draft": {
+    "ids": 23,
+    "passes": 20,
+    "drafted": 14,
+    "accepted": 5,
+    "a": "Standard Entrance Pass fee is $20.00–$35.00.  \nNot found on page.",
+    "first": 81,
+    "ms": 654,
+    "ok": true
+   }
+  },
+  {
+   "p": "nps",
+   "q": "Can I pay with cash?",
+   "k": "ask",
+   "cold": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 3818,
+    "ms": 3905,
+    "n": 1693,
+    "ok": false
+   },
+   "warm": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 81,
+    "ms": 182,
+    "ok": false
+   },
+   "draft": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 89,
+    "ms": 194,
+    "ok": false
+   }
+  },
+  {
+   "p": "nps",
+   "q": "Do I need a vehicle reservation?",
+   "k": "ask",
+   "cold": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 3433,
+    "ms": 3529,
+    "n": 1693,
+    "ok": false
+   },
+   "warm": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 76,
+    "ms": 168,
+    "ok": false
+   },
+   "draft": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 75,
+    "ms": 167,
+    "ok": false
+   }
+  },
+  {
+   "p": "nps",
+   "q": "How much extra do non-US residents pay?",
+   "k": "ask",
+   "cold": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 3288,
+    "ms": 3377,
+    "n": 1693,
+    "ok": false
+   },
+   "warm": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 76,
+    "ms": 163,
+    "ok": false
+   },
+   "draft": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 77,
+    "ms": 169,
+    "ok": false
+   }
+  },
+  {
+   "p": "nps",
+   "q": "Are there vegan restaurants?",
+   "k": "none",
+   "cold": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 3329,
+    "ms": 3440,
+    "n": 1693,
+    "ok": true
+   },
+   "warm": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 70,
+    "ms": 166,
+    "ok": true
+   },
+   "draft": {
+    "ids": 6,
+    "passes": 6,
+    "drafted": 0,
+    "accepted": 0,
+    "a": "Not found on page.",
+    "first": 71,
+    "ms": 162,
+    "ok": true
+   }
+  }
+ ]
+}
