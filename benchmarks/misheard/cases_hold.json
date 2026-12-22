@@ -1,0 +1,1181 @@
+[
+{
+"p": "library",
+"split": "hold",
+"kind": "button",
+"want": "Renew loan",
+"say": "Click the Renew loan button",
+"heard": "Click the Renew Learn button.",
+"count": 3
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "button",
+"want": "Renew loan",
+"say": "Click the Renew loan button",
+"heard": "Click the venue, Lombaten.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "button",
+"want": "Renew loan",
+"say": "Click the Renew loan button",
+"heard": "Click the ring you've owned button.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "button",
+"want": "Renew loan",
+"say": "Click the Renew loan button",
+"heard": "Click the Renew Learn.ing",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "button",
+"want": "Renew loan",
+"say": "Click the Renew loan button",
+"heard": "Click the review loan button.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "button",
+"want": "Reserve a book",
+"say": "Click the Reserve a book button",
+"heard": "Click the Result table button.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "button",
+"want": "Reserve a book",
+"say": "Click the Reserve a book button",
+"heard": "click the reserve a boot button",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "button",
+"want": "Reserve a book",
+"say": "Click the Reserve a book button",
+"heard": "Click the Reserver Book button.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "button",
+"want": "Reserve a book",
+"say": "Click the Reserve a book button",
+"heard": "Click the Reserve above button.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "button",
+"want": "Reserve a book",
+"say": "Click the Reserve a book button",
+"heard": "Click the reserve of a book button.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "button",
+"want": "Reserve a book",
+"say": "Click the Reserve a book button",
+"heard": "Click the reserve of good luck, man.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "button",
+"want": "Reserve a book",
+"say": "Click the Reserve a book button",
+"heard": "Click the Reserve of Bookbudgeon.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "button",
+"want": "Reserve a book",
+"say": "Click the Reserve a book button",
+"heard": "Click the reserved up with the button.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "button",
+"want": "Reserve a book",
+"say": "Click the Reserve a book button",
+"heard": "Click the Reserve Book button.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "button",
+"want": "Reserve a book",
+"say": "Click the Reserve a book button",
+"heard": "Click the reserve of the book button.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "button",
+"want": "Find a branch",
+"say": "Click the Find a branch button",
+"heard": "click the finder branch button.",
+"count": 8
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "button",
+"want": "Find a branch",
+"say": "Click the Find a branch button",
+"heard": "with the finder branch button.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "button",
+"want": "Print card",
+"say": "Click the Print card button",
+"heard": "Click the print part button.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "button",
+"want": "Print card",
+"say": "Click the Print card button",
+"heard": "Click the green card button.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "section",
+"want": "New arrivals",
+"say": "Go to New arrivals",
+"heard": "Go to Mewa Ribles.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "section",
+"want": "New arrivals",
+"say": "Go to New arrivals",
+"heard": "== Go to newer rivals ==",
+"count": 2
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "section",
+"want": "New arrivals",
+"say": "Go to New arrivals",
+"heard": "Go to new arrival.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "section",
+"want": "New arrivals",
+"say": "Go to New arrivals",
+"heard": "Go to me with rivals.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "section",
+"want": "Reading groups",
+"say": "Go to Reading groups",
+"heard": "Go to reading group",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "section",
+"want": "Reading groups",
+"say": "Go to Reading groups",
+"heard": "both breathing groups.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "section",
+"want": "Reading groups",
+"say": "Go to Reading groups",
+"heard": "Go to Redding Groups.",
+"count": 2
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "section",
+"want": "Reading groups",
+"say": "Go to Reading groups",
+"heard": "build the redding groups.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "section",
+"want": "Reading groups",
+"say": "Go to Reading groups",
+"heard": "to read and group.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "section",
+"want": "Reading groups",
+"say": "Go to Reading groups",
+"heard": "to read in groups.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "section",
+"want": "Study rooms",
+"say": "Go to Study rooms",
+"heard": "Go to Study Runes.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "section",
+"want": "Study rooms",
+"say": "Go to Study rooms",
+"heard": "Go to Stavirons.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "section",
+"want": "Study rooms",
+"say": "Go to Study rooms",
+"heard": "The goal for the star heroines.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "section",
+"want": "Study rooms",
+"say": "Go to Study rooms",
+"heard": "go to Scotty World.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "section",
+"want": "Study rooms",
+"say": "Go to Study rooms",
+"heard": "Go to study room.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "section",
+"want": "Late fees",
+"say": "Go to Late fees",
+"heard": "go to left piece.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "section",
+"want": "Late fees",
+"say": "Go to Late fees",
+"heard": "go to late days.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "section",
+"want": "Late fees",
+"say": "Go to Late fees",
+"heard": "go to Lake Peace.",
+"count": 2
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "section",
+"want": "Late fees",
+"say": "Go to Late fees",
+"heard": "Go to Leg Fees",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "section",
+"want": "Late fees",
+"say": "Go to Late fees",
+"heard": "Go to Lake Feast.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "absent",
+"want": null,
+"say": "Click the Upload photo button",
+"heard": "Click the upload photo button.",
+"count": 9
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "absent",
+"want": null,
+"say": "Click the Upload photo button",
+"heard": "Click the Apload photo button.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "absent",
+"want": null,
+"say": "Click the Upload photo button",
+"heard": "Weak the upload so to our gothens.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "absent",
+"want": null,
+"say": "Click the Upload photo button",
+"heard": "Click the upload social button.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "absent",
+"want": null,
+"say": "Go to Careers",
+"heard": "Go to Curies.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "absent",
+"want": null,
+"say": "Go to Careers",
+"heard": "Go to Curry.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "absent",
+"want": null,
+"say": "Go to Careers",
+"heard": "go to carriers.",
+"count": 2
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "absent",
+"want": null,
+"say": "Go to Careers",
+"heard": "Go to careers.",
+"count": 5
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "absent",
+"want": null,
+"say": "Go to Careers",
+"heard": "built at the rear.",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "absent",
+"want": null,
+"say": "Go to Careers",
+"heard": "Culture careers",
+"count": 1
+},
+{
+"p": "library",
+"split": "hold",
+"kind": "absent",
+"want": null,
+"say": "Go to Careers",
+"heard": "Culture career.",
+"count": 1
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "button",
+"want": "Check availability",
+"say": "Click the Check availability button",
+"heard": "Click the check-up availability button.",
+"count": 1
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "button",
+"want": "Check availability",
+"say": "Click the Check availability button",
+"heard": "Click the check of A-Lability button.",
+"count": 2
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "button",
+"want": "Check availability",
+"say": "Click the Check availability button",
+"heard": "Click the check of availability button.",
+"count": 1
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "button",
+"want": "Check availability",
+"say": "Click the Check availability button",
+"heard": "Click the check of Ailla Bill as you button.",
+"count": 1
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "button",
+"want": "Change booking",
+"say": "Click the Change booking button",
+"heard": "click the change book in button",
+"count": 4
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "button",
+"want": "Change booking",
+"say": "Click the Change booking button",
+"heard": "click the change looking button.",
+"count": 2
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "button",
+"want": "Cancel booking",
+"say": "Click the Cancel booking button",
+"heard": "Click the cancelled booking button.",
+"count": 1
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "button",
+"want": "Cancel booking",
+"say": "Click the Cancel booking button",
+"heard": "click the cancelled book in button.",
+"count": 1
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "button",
+"want": "Cancel booking",
+"say": "Click the Cancel booking button",
+"heard": "click the cancel book in button.",
+"count": 1
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "button",
+"want": "Cancel booking",
+"say": "Click the Cancel booking button",
+"heard": "Click with pencil booking button.",
+"count": 1
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "button",
+"want": "Track ferry",
+"say": "Click the Track ferry button",
+"heard": "Click the track fairy button.",
+"count": 6
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "button",
+"want": "Track ferry",
+"say": "Click the Track ferry button",
+"heard": "click the track very button",
+"count": 1
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "button",
+"want": "Track ferry",
+"say": "Click the Track ferry button",
+"heard": "click the track, carry button.",
+"count": 1
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "button",
+"want": "Track ferry",
+"say": "Click the Track ferry button",
+"heard": "to the track very button.",
+"count": 1
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "button",
+"want": "Track ferry",
+"say": "Click the Track ferry button",
+"heard": "Click the track, Perry Button.",
+"count": 1
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "button",
+"want": "Track ferry",
+"say": "Click the Track ferry button",
+"heard": "with the track theory button.",
+"count": 1
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "section",
+"want": "Timetable",
+"say": "Go to Timetable",
+"heard": "Go to time table.",
+"count": 11
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "section",
+"want": "Fares",
+"say": "Go to Fares",
+"heard": "Go to Faze.",
+"count": 1
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "section",
+"want": "Fares",
+"say": "Go to Fares",
+"heard": "Go to fam.",
+"count": 1
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "section",
+"want": "Fares",
+"say": "Go to Fares",
+"heard": "go to phase.",
+"count": 1
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "section",
+"want": "Fares",
+"say": "Go to Fares",
+"heard": "Go to fans.",
+"count": 1
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "section",
+"want": "Fares",
+"say": "Go to Fares",
+"heard": "Go to FERS.",
+"count": 1
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "section",
+"want": "Fares",
+"say": "Go to Fares",
+"heard": "built a fence.",
+"count": 1
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "section",
+"want": "Fares",
+"say": "Go to Fares",
+"heard": "Go to Fairs",
+"count": 3
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "section",
+"want": "Fares",
+"say": "Go to Fares",
+"heard": "Go to Paris.",
+"count": 1
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "section",
+"want": "Fares",
+"say": "Go to Fares",
+"heard": "Go to Ferris.",
+"count": 2
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "section",
+"want": "Luggage",
+"say": "Go to Luggage",
+"heard": "Go to La Gets.",
+"count": 1
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "section",
+"want": "Luggage",
+"say": "Go to Luggage",
+"heard": "Go to love it.",
+"count": 2
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "section",
+"want": "Luggage",
+"say": "Go to Luggage",
+"heard": "Go to Love Edge.",
+"count": 1
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "section",
+"want": "Luggage",
+"say": "Go to Luggage",
+"heard": "Go to market.",
+"count": 1
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "section",
+"want": "Luggage",
+"say": "Go to Luggage",
+"heard": "Go to Loveage",
+"count": 1
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "section",
+"want": "Travel alerts",
+"say": "Go to Travel alerts",
+"heard": "Go to travel alert.",
+"count": 2
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "section",
+"want": "Travel alerts",
+"say": "Go to Travel alerts",
+"heard": "Go to travel allots.",
+"count": 1
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "section",
+"want": "Travel alerts",
+"say": "Go to Travel alerts",
+"heard": "Go to travel alone.",
+"count": 1
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "absent",
+"want": null,
+"say": "Click the Play video button",
+"heard": "click the play video button.",
+"count": 11
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "absent",
+"want": null,
+"say": "Click the Play video button",
+"heard": "click the free video button",
+"count": 1
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "absent",
+"want": null,
+"say": "Go to Recipes",
+"heard": "Go to recipes.",
+"count": 7
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "absent",
+"want": null,
+"say": "Go to Recipes",
+"heard": "book recipes.",
+"count": 1
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "absent",
+"want": null,
+"say": "Go to Recipes",
+"heard": "built a recipes.",
+"count": 1
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "absent",
+"want": null,
+"say": "Go to Recipes",
+"heard": "== Culture recipes ==",
+"count": 2
+},
+{
+"p": "ferry",
+"split": "hold",
+"kind": "absent",
+"want": null,
+"say": "Go to Recipes",
+"heard": "to rest the piece.",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "button",
+"want": "Start upload",
+"say": "Click the Start upload button",
+"heard": "Click the start of the load button.",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "button",
+"want": "Start upload",
+"say": "Click the Start upload button",
+"heard": "click the start of the loop button.",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "button",
+"want": "Start upload",
+"say": "Click the Start upload button",
+"heard": "Click the start-up load button.",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "button",
+"want": "Start upload",
+"say": "Click the Start upload button",
+"heard": "Click the Startup mode button.",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "button",
+"want": "Start upload",
+"say": "Click the Start upload button",
+"heard": "Click the Startup load button.",
+"count": 2
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "button",
+"want": "Start upload",
+"say": "Click the Start upload button",
+"heard": "Click the start of load button.",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "button",
+"want": "Crop image",
+"say": "Click the Crop image button",
+"heard": "click the prompt image button.",
+"count": 2
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "button",
+"want": "Crop image",
+"say": "Click the Crop image button",
+"heard": "Click the Crawf image button.",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "button",
+"want": "Undo changes",
+"say": "Click the Undo changes button",
+"heard": "Click the under changes button.",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "button",
+"want": "Undo changes",
+"say": "Click the Undo changes button",
+"heard": "click the on-loop changes button",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "button",
+"want": "Undo changes",
+"say": "Click the Undo changes button",
+"heard": "Click the Undo Change button.",
+"count": 3
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "button",
+"want": "Undo changes",
+"say": "Click the Undo changes button",
+"heard": "Click beyond due changes button.",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "button",
+"want": "Undo changes",
+"say": "Click the Undo changes button",
+"heard": "quickly on due changes button.",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "button",
+"want": "Apply sepia",
+"say": "Click the Apply sepia button",
+"heard": "Click the Apply CPA button.",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "button",
+"want": "Apply sepia",
+"say": "Click the Apply sepia button",
+"heard": "Click the Apply CT-A button.",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "button",
+"want": "Apply sepia",
+"say": "Click the Apply sepia button",
+"heard": "click the apply C-PA button.",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "button",
+"want": "Apply sepia",
+"say": "Click the Apply sepia button",
+"heard": "click the apply C-Pair button.",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "button",
+"want": "Apply sepia",
+"say": "Click the Apply sepia button",
+"heard": "Click the Apply Seapure button.",
+"count": 2
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "button",
+"want": "Apply sepia",
+"say": "Click the Apply sepia button",
+"heard": "Click the Apply Seek Your Button.",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "button",
+"want": "Apply sepia",
+"say": "Click the Apply sepia button",
+"heard": "Click the Apply CP button.",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "button",
+"want": "Apply sepia",
+"say": "Click the Apply sepia button",
+"heard": "Click the Apply CT above me.",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "button",
+"want": "Apply sepia",
+"say": "Click the Apply sepia button",
+"heard": "Click the Apply Safety Ab button.",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "button",
+"want": "Apply sepia",
+"say": "Click the Apply sepia button",
+"heard": "with the FLA CD of Dutcher.",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "button",
+"want": "Apply sepia",
+"say": "Click the Apply sepia button",
+"heard": "Click the Apply Seapy button.",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "section",
+"want": "Portfolio",
+"say": "Go to Portfolio",
+"heard": "Go to Park Tokyo.",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "section",
+"want": "Portfolio",
+"say": "Go to Portfolio",
+"heard": "beautiful story",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "section",
+"want": "Portfolio",
+"say": "Go to Portfolio",
+"heard": "Go to Portau now.",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "section",
+"want": "Price list",
+"say": "Go to Price list",
+"heard": "Go to Christ list.",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "section",
+"want": "Testimonials",
+"say": "Go to Testimonials",
+"heard": "I'm going to test the world's",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "section",
+"want": "Testimonials",
+"say": "Go to Testimonials",
+"heard": "go to testimonial.",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "absent",
+"want": null,
+"say": "Click the Join waitlist button",
+"heard": "Click the join wait list button.",
+"count": 5
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "absent",
+"want": null,
+"say": "Click the Join waitlist button",
+"heard": "Take the giant weightless button.",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "absent",
+"want": null,
+"say": "Click the Join waitlist button",
+"heard": "Click the Join Weight List button.",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "absent",
+"want": null,
+"say": "Click the Join waitlist button",
+"heard": "Click the Join Wageless button.",
+"count": 4
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "absent",
+"want": null,
+"say": "Click the Join waitlist button",
+"heard": "with the join-way glist button.",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "absent",
+"want": null,
+"say": "Go to Parking",
+"heard": "Go to Faking.",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "absent",
+"want": null,
+"say": "Go to Parking",
+"heard": "Go to fucking.",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "absent",
+"want": null,
+"say": "Go to Parking",
+"heard": "go to parking.",
+"count": 8
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "absent",
+"want": null,
+"say": "Go to Parking",
+"heard": "Boatupar King.",
+"count": 1
+},
+{
+"p": "studio",
+"split": "hold",
+"kind": "absent",
+"want": null,
+"say": "Go to Parking",
+"heard": "It builds a pocket.",
+"count": 1
+}
+]

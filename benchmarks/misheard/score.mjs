@@ -1,0 +1,8 @@
+// Matcher only, no browser. Usage: node --experimental-strip-types score.mjs <dev|hold> [askAt] [--show]
+import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url"; import { closestLabel, closestInSentence } from "../../frontend/src/lib/closestLabel.ts"; import { parseStep } from "../../frontend/src/lib/webTask/intents.ts";
+const here = path.dirname(fileURLToPath(import.meta.url)); const [, , set, at = "0.6"] = process.argv; const cases = JSON.parse(fs.readFileSync(`${here}/cases_${set}.json`, "utf8")); const n = {}; const show = process.argv.includes("--show");
+for (const c of cases) { const html = fs.readFileSync(`${here}/pages/${c.p}.html`, "utf8"); const btn = [...html.matchAll(/<button[^>]*?>([^<]+)<\/button>/g)].map(m => m[1].replace(/^.*">/, "")), sec = [...html.matchAll(/<h[12][^>]*>([^<]+)</g)].map(m => m[1]);
+  const st = parseStep(c.heard); const t = st?.kind === "click" || st?.kind === "navigate" ? st.target : c.heard; const r = st ? closestLabel(t, [...btn, ...sec], Number(at)) : closestInSentence(c.heard, [...btn, ...sec], Number(process.argv[4]) || 0.66); let o;
+  if (c.want === null) o = r.kind === "none" ? "ok-none" : r.kind === "ask" ? "needless-ask" : "WRONG-ACT"; else o = r.kind === "none" ? "missed" : r.options.includes(c.want) ? (r.kind === "same" ? "right" : "asked-right") : r.kind === "same" ? "WRONG-ACT" : "asked-wrong";
+  const k = c.want === null ? "absent" : "target"; n[k] ??= {}; n[k][o] = (n[k][o] || 0) + 1; if (show && !/^(right|asked-right|ok-none)$/.test(o)) console.log(o, "|", c.want, "|", c.heard, "|", r.options.join("/"), r.score.toFixed(2)); }
+console.log(set, at, JSON.stringify(n));

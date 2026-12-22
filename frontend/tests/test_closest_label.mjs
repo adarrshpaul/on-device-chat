@@ -1,0 +1,10 @@
+import assert from "node:assert/strict"; import test from "node:test"; import { closestInSentence, closestLabel, didYouMean } from "../src/lib/closestLabel.ts"; import { spokenDoneLine } from "../src/lib/spokenAnswer.ts";
+const L = ["Compare plans", "Save draft", "Share draft", "Class timetable", "Plan 2", "Plan 3", "Sign in"];
+test("same sound, different spacing: acts", () => assert.deepEqual(closestLabel("class time table", L), { kind: "same", options: ["Class timetable"], score: 1 }));
+test("close sound: asks, never acts", () => { const r = closestLabel("compare flines", L); assert.equal(r.kind, "ask"); assert.deepEqual(r.options, ["Compare plans"]); });
+test("two close labels: names both", () => { const r = closestLabel("shave draft", L); assert.equal(r.kind, "ask"); assert.ok(r.options.length <= 2 && r.options.includes("Save draft")); });
+test("digits must match", () => assert.ok(!closestLabel("plan 4", L).options.some((o) => /\d/.test(o))));
+test("a different word is not a match", () => assert.equal(closestLabel("delivery", L).kind, "none"));
+test("sign on is not the same as sign in", () => assert.notEqual(closestLabel("sign on", L).kind, "same"));
+test("a sentence with a wrong command word can only ask", () => { const r = closestInSentence("with the save draft button", L); assert.equal(r.kind, "ask"); });
+test("the question is spoken as it is", () => { const q = didYouMean(["Compare plans"]); assert.equal(q, 'Did you mean "Compare plans"?'); assert.equal(spokenDoneLine({ allOk: false, needsChoice: true, lastNote: q }), q); });

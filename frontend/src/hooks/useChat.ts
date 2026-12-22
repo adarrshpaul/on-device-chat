@@ -35,8 +35,9 @@ import { parseSpokenAnswer, spokenReply, toSpoken } from "../lib/spokenAnswer";
 import { socialKind, socialReply } from "../lib/speechNormalize.ts";
 import type { MicIssue } from "../lib/micPermission";
 import type { Gemma4Config } from "../main";
-import { runWebTask, pendingContinuation, shouldTake, planWithModel, type Continuation } from "../lib/webTask/planner";
-import type { Intent } from "../lib/webTask/intents";
+import { runWebTask, runGuess, takeGuess, guessFromSentence, pendingContinuation, shouldTake, planWithModel, type Continuation } from "../lib/webTask/planner";
+import { parseStep, type Intent } from "../lib/webTask/intents";
+import { closestLabel, didYouMean } from "../lib/closestLabel";
 import { hookBrowsing, recordCurrentPage } from "../lib/webTask/recorder";
 
 export interface PendingSafetyConfirmation {
@@ -777,6 +778,25 @@ export function useChat(config: Gemma4Config) {
         }
       }
 
+      // The agent asked "Did you mean X?" (misheard words). Yes, or the name of an option, runs it. Any other message is a new request.
+      const guess = resumeSnapshot ? null : takeGuess();
+      if (guess) {
+        const answer = parseSpokenAnswer(content);
+        const step = parseStep(content);
+        // "Don't compare plans" names the option too, but it is a no.
+        const refused = /^\W*(no|nope|nah|don.?t|do not|never|stop|wait)\b/i.test(content);
+        const named = closestLabel(step?.kind === "click" || step?.kind === "navigate" ? step.target : content, guess.options, 0.75);
+        const pick = answer === "yes" && guess.options.length === 1 ? guess.options[0] : !refused && named.options.length === 1 ? named.options[0] : null;
+        if (pick || answer === "yes" || answer === "no") {
+          const id = `asst_${Date.now()}`;
+          setMessages((prev) => [...prev, { id: `user_${Date.now()}`, role: "user" as const, content }, { id, role: "assistant" as const, content: "" }]);
+          const reply = pick ? (await runGuess(pick, guess.rest)).note : answer === "no" ? "Okay. What would you like instead?" : `Which one? ${didYouMean(guess.options)}`;
+          setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, content: reply } : m)));
+          if (pick && guess.rest.length) return runPlannerGoal(guess.rest.join(" then "), { goal: guess.rest.join(" then "), remaining: guess.rest, log: [], hops: 0, ts: Date.now() });
+          return reply;
+        }
+      }
+
       // Short social messages ("Ah, hello.", "okay thanks", "how are you") get a short reply. They never reach the agent loop,
       // so they cannot become a click or a 70 second run.
       const social = !resumeSnapshot ? socialKind(content) : null;
@@ -1010,6 +1030,8 @@ export function useChat(config: Gemma4Config) {
         );
 
         offerRef.current = harnessResult.offer ?? null;
+        // No rule or model understood the sentence. If it sounds like something on this page, ask about that instead.
+        if (/^I didn't catch that\./.test(harnessResult.final)) harnessResult.final = guessFromSentence(content) ?? harnessResult.final;
         const decisionTrace = harnessResult.decision || escalationManagerRef.current.lastDecisionTrace || undefined;
         const managerSpecs = escalationManagerRef.current.lastUiSpecs;
         let generatedUiSpecs: UISpec[] | undefined = managerSpecs && managerSpecs.length > 0 ? UISpecEngine.bindOrDrop(managerSpecs) : undefined;

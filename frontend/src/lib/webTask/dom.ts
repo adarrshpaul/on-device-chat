@@ -294,3 +294,21 @@ export function visibleLabels(max = 40): string[] {
   }
   return out;
 }
+
+/** What a person can name on this page: visible controls and headings. Used to repair misheard words (closestLabel.ts). */
+export function nameableLabels(max = 400): string[] {
+  const out = new Set<string>();
+  for (const el of deepQuerySelectorAll<HTMLElement>(`${CLICKABLE}, h1, h2, h3, h4`)) {
+    if (out.size >= max) break;
+    if (!visible(el)) continue;
+    const l = labelOf(el).replace(/\s+/g, " ").trim();
+    if (l.length >= 3 && l.length <= 60) out.add(l);
+  }
+  return Array.from(out);
+}
+
+/** The visible heading with exactly this text. */
+export function findHeading(label: string): HTMLElement | null {
+  const n = label.toLowerCase().trim();
+  return deepQuerySelectorAll<HTMLElement>("h1, h2, h3, h4").find((h) => visible(h) && labelOf(h).replace(/\s+/g, " ").trim().toLowerCase() === n) ?? null;
+}

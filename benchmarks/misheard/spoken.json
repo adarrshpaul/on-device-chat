@@ -1,0 +1,352 @@
+[
+{
+"p": "gym",
+"split": "dev",
+"say": "Click the Join now button",
+"want": "Join now",
+"kind": "button"
+},
+{
+"p": "gym",
+"split": "dev",
+"say": "Click the Book a class button",
+"want": "Book a class",
+"kind": "button"
+},
+{
+"p": "gym",
+"split": "dev",
+"say": "Click the Freeze membership button",
+"want": "Freeze membership",
+"kind": "button"
+},
+{
+"p": "gym",
+"split": "dev",
+"say": "Click the Contact trainer button",
+"want": "Contact trainer",
+"kind": "button"
+},
+{
+"p": "gym",
+"split": "dev",
+"say": "Go to Class timetable",
+"want": "Class timetable",
+"kind": "section"
+},
+{
+"p": "gym",
+"split": "dev",
+"say": "Go to Membership",
+"want": "Membership",
+"kind": "section"
+},
+{
+"p": "gym",
+"split": "dev",
+"say": "Go to Personal training",
+"want": "Personal training",
+"kind": "section"
+},
+{
+"p": "gym",
+"split": "dev",
+"say": "Go to Opening times",
+"want": "Opening times",
+"kind": "section"
+},
+{
+"p": "gym",
+"split": "dev",
+"say": "Click the Print receipt button",
+"want": null,
+"kind": "absent"
+},
+{
+"p": "gym",
+"split": "dev",
+"say": "Go to Delivery",
+"want": null,
+"kind": "absent"
+},
+{
+"p": "notes",
+"split": "dev",
+"say": "Click the Save draft button",
+"want": "Save draft",
+"kind": "button"
+},
+{
+"p": "notes",
+"split": "dev",
+"say": "Click the Share draft button",
+"want": "Share draft",
+"kind": "button"
+},
+{
+"p": "notes",
+"split": "dev",
+"say": "Click the New notebook button",
+"want": "New notebook",
+"kind": "button"
+},
+{
+"p": "notes",
+"split": "dev",
+"say": "Click the Export as PDF button",
+"want": "Export as PDF",
+"kind": "button"
+},
+{
+"p": "notes",
+"split": "dev",
+"say": "Click the Clear filters button",
+"want": "Clear filters",
+"kind": "button"
+},
+{
+"p": "notes",
+"split": "dev",
+"say": "Go to Recent notes",
+"want": "Recent notes",
+"kind": "section"
+},
+{
+"p": "notes",
+"split": "dev",
+"say": "Go to Shared folders",
+"want": "Shared folders",
+"kind": "section"
+},
+{
+"p": "notes",
+"split": "dev",
+"say": "Go to Settings",
+"want": "Settings",
+"kind": "section"
+},
+{
+"p": "notes",
+"split": "dev",
+"say": "Click the Start timer button",
+"want": null,
+"kind": "absent"
+},
+{
+"p": "notes",
+"split": "dev",
+"say": "Go to Weather",
+"want": null,
+"kind": "absent"
+},
+{
+"p": "library",
+"split": "hold",
+"say": "Click the Renew loan button",
+"want": "Renew loan",
+"kind": "button"
+},
+{
+"p": "library",
+"split": "hold",
+"say": "Click the Reserve a book button",
+"want": "Reserve a book",
+"kind": "button"
+},
+{
+"p": "library",
+"split": "hold",
+"say": "Click the Find a branch button",
+"want": "Find a branch",
+"kind": "button"
+},
+{
+"p": "library",
+"split": "hold",
+"say": "Click the Print card button",
+"want": "Print card",
+"kind": "button"
+},
+{
+"p": "library",
+"split": "hold",
+"say": "Go to New arrivals",
+"want": "New arrivals",
+"kind": "section"
+},
+{
+"p": "library",
+"split": "hold",
+"say": "Go to Reading groups",
+"want": "Reading groups",
+"kind": "section"
+},
+{
+"p": "library",
+"split": "hold",
+"say": "Go to Study rooms",
+"want": "Study rooms",
+"kind": "section"
+},
+{
+"p": "library",
+"split": "hold",
+"say": "Go to Late fees",
+"want": "Late fees",
+"kind": "section"
+},
+{
+"p": "library",
+"split": "hold",
+"say": "Click the Upload photo button",
+"want": null,
+"kind": "absent"
+},
+{
+"p": "library",
+"split": "hold",
+"say": "Go to Careers",
+"want": null,
+"kind": "absent"
+},
+{
+"p": "ferry",
+"split": "hold",
+"say": "Click the Check availability button",
+"want": "Check availability",
+"kind": "button"
+},
+{
+"p": "ferry",
+"split": "hold",
+"say": "Click the Change booking button",
+"want": "Change booking",
+"kind": "button"
+},
+{
+"p": "ferry",
+"split": "hold",
+"say": "Click the Cancel booking button",
+"want": "Cancel booking",
+"kind": "button"
+},
+{
+"p": "ferry",
+"split": "hold",
+"say": "Click the Track ferry button",
+"want": "Track ferry",
+"kind": "button"
+},
+{
+"p": "ferry",
+"split": "hold",
+"say": "Go to Timetable",
+"want": "Timetable",
+"kind": "section"
+},
+{
+"p": "ferry",
+"split": "hold",
+"say": "Go to Fares",
+"want": "Fares",
+"kind": "section"
+},
+{
+"p": "ferry",
+"split": "hold",
+"say": "Go to Luggage",
+"want": "Luggage",
+"kind": "section"
+},
+{
+"p": "ferry",
+"split": "hold",
+"say": "Go to Travel alerts",
+"want": "Travel alerts",
+"kind": "section"
+},
+{
+"p": "ferry",
+"split": "hold",
+"say": "Click the Play video button",
+"want": null,
+"kind": "absent"
+},
+{
+"p": "ferry",
+"split": "hold",
+"say": "Go to Recipes",
+"want": null,
+"kind": "absent"
+},
+{
+"p": "studio",
+"split": "hold",
+"say": "Click the Start upload button",
+"want": "Start upload",
+"kind": "button"
+},
+{
+"p": "studio",
+"split": "hold",
+"say": "Click the Crop image button",
+"want": "Crop image",
+"kind": "button"
+},
+{
+"p": "studio",
+"split": "hold",
+"say": "Click the Undo changes button",
+"want": "Undo changes",
+"kind": "button"
+},
+{
+"p": "studio",
+"split": "hold",
+"say": "Click the Apply sepia button",
+"want": "Apply sepia",
+"kind": "button"
+},
+{
+"p": "studio",
+"split": "hold",
+"say": "Click the Download album button",
+"want": "Download album",
+"kind": "button"
+},
+{
+"p": "studio",
+"split": "hold",
+"say": "Go to Portfolio",
+"want": "Portfolio",
+"kind": "section"
+},
+{
+"p": "studio",
+"split": "hold",
+"say": "Go to Price list",
+"want": "Price list",
+"kind": "section"
+},
+{
+"p": "studio",
+"split": "hold",
+"say": "Go to Testimonials",
+"want": "Testimonials",
+"kind": "section"
+},
+{
+"p": "studio",
+"split": "hold",
+"say": "Click the Join waitlist button",
+"want": null,
+"kind": "absent"
+},
+{
+"p": "studio",
+"split": "hold",
+"say": "Go to Parking",
+"want": null,
+"kind": "absent"
+}
+]

@@ -14,8 +14,9 @@ import { tokens } from "../memory/graphCore";
 import { parseGoal, toText, describe, type Intent } from "./intents";
 import {
   addButtons, cartCountText, clickEl, coverOf, describeCover, findClickable, findRevealToggle, findSearchInput, highlight, isOtherPageLink, isSecretField, labelOf,
-  matchScore, observe, pageKey, printOf, priceOf, productContainer, productLinks, refind, sameTarget, setNativeValue, visible, visibleLabels, waitForClickable,
+  findHeading, matchScore, nameableLabels, observe, pageKey, printOf, priceOf, productContainer, productLinks, refind, sameTarget, setNativeValue, visible, visibleLabels, waitForClickable,
 } from "./dom";
+import { closestInSentence, closestLabel, didYouMean, type Closest } from "../closestLabel";
 import { smartMode } from "../smart/smartMode";
 import { liquidPick, LIQUID_NAME } from "../smart/liquidHelper";
 import { recallPage } from "../memory/semanticRecall";
@@ -189,6 +190,46 @@ async function clickAndVerify(picked: HTMLElement, what: string): Promise<StepRe
   if (noHash(location.href) !== noHash(o.urlBefore)) return { ok: true, note: `Clicked "${labelOf(el)}"; now on "${document.title}".` };
   if (o.changed) return { ok: true, note: `Clicked "${labelOf(el)}"; the page changed.` };
   return { ok: false, note: `Clicked "${labelOf(el)}" but nothing on the page changed.` };
+}
+
+// ---------- misheard words ----------
+
+/** A question that waits for an answer: "Did you mean X?". One at a time, on this page only. */
+export interface Guess { options: string[]; rest: string[]; ts: number }
+let pendingGuess: Guess | null = null;
+/** Returns the waiting question and clears it. Older than two minutes: gone. */
+export function takeGuess(): Guess | null {
+  const g = pendingGuess; pendingGuess = null;
+  return g && Date.now() - g.ts < 120_000 ? g : null;
+}
+function askGuess(c: Closest, rest: string[]): StepResult {
+  pendingGuess = { options: c.options, rest, ts: Date.now() };
+  return { ok: false, needsChoice: true, note: didYouMean(c.options) };
+}
+/** For a sentence no rule understood. Returns the question to ask, or null when nothing on the page is close. */
+export function guessFromSentence(text: string): string | null {
+  const c = closestInSentence(text, nameableLabels());
+  return c.kind === "none" ? null : askGuess(c, []).note;
+}
+/** Goes to something named exactly as on the page: clicks a control (through the safety gate) or scrolls to a heading. */
+async function goToLabel(label: string, c: Continuation, rest: string[]): Promise<StepResult> {
+  const hit = findClickable(label);
+  if (hit && hit.score >= 0.85) {
+    const other = isOtherPageLink(hit.el);
+    if (other) saveContinuation({ ...c, remaining: rest, expectKey: other, hops: c.hops + 1 });
+    return clickAndVerify(hit.el, hit.label);
+  }
+  const h = findHeading(label);
+  if (!h) return { ok: false, note: `"${label}" is no longer on this page.` };
+  h.scrollIntoView({ block: "start" }); highlight(h, label); await sleep(400);
+  const r = h.getBoundingClientRect();
+  return r.bottom > 0 && r.top < innerHeight ? { ok: true, note: `Here is "${label}".` } : { ok: false, note: `I could not scroll to "${label}".` };
+}
+/** Runs the option the user confirmed. */
+export async function runGuess(label: string, rest: string[]): Promise<StepResult> {
+  const r = await goToLabel(label, { goal: label, remaining: [], log: [], hops: 0, ts: Date.now() }, rest);
+  if (r.ok) await recordCurrentPage().catch(() => undefined);
+  return r;
 }
 
 // ---------- step executors ----------
@@ -385,6 +426,10 @@ async function doNavigate(target: string, c: Continuation, rest: string[]): Prom
     const sp = await smartPick(target);
     if (sp) { hit = { el: sp.el, score: 1, label: sp.label }; viaModel = `${sp.by} matched "${target}" to "${sp.label}". `; modelBy = sp.engine; }
   }
+  // Misheard words: the same sound is acted on, a close sound is asked about. Weaker matches wait until the site was searched.
+  const heard = !(hit && hit.score >= 0.85) && sectionMissing(target) ? closestLabel(target, nameableLabels()) : null;
+  if (heard?.kind === "same") return { handled: true, ...(await goToLabel(heard.options[0], c, rest)) };
+  if (heard?.kind === "ask" && heard.score >= 0.75) return { handled: true, ...askGuess(heard, rest) };
   if (hit && hit.score >= 0.85) {
     const other = isOtherPageLink(hit.el);
     const href = hit.el.closest("a")?.getAttribute("href") || "";
@@ -398,6 +443,7 @@ async function doNavigate(target: string, c: Continuation, rest: string[]): Prom
   }
   // Not on this page: ask graph memory for a known page and the shortest click path to it.
   const prof = await profileStore.active();
+  if (!prof.prefs.graphMemory && heard?.kind === "ask") return { handled: true, ...askGuess(heard, rest) };
   if (!prof.prefs.graphMemory) return { handled: sectionMissing(target), ok: false, note: `"${target}" is not on this page, and graph memory is off in your profile.` };
   let note = ""; let meaningBy = "";
   try {
@@ -438,6 +484,7 @@ async function doNavigate(target: string, c: Continuation, rest: string[]): Prom
     return { handled: true, ok: false, note: `"${target}" is not on this page. Graph memory unavailable: ${(e as Error).message || e}` };
   }
   if (!sectionMissing(target)) return { handled: false, ok: false, note: "" };
+  if (heard?.kind === "ask") return { handled: true, ...askGuess(heard, rest) };
   return { handled: true, ok: false, note: `${note}I can't find "${target}" on this page or on any page of this site that I have seen.` };
 }
 /** true when no heading/section/id on the page matches (so the old in-page scroll gate has nothing to do). */
@@ -579,10 +626,13 @@ async function doClick(target: string, c: Continuation, rest: string[]): Promise
   let viaModel = ""; let modelBy = "";
   // A page may draw or enable the control a moment later. Wait briefly before asking a model or giving up.
   if (!hit || hit.score < 0.85) hit = (await waitForClickable(target, 1500)) ?? hit;
+  const heard = !hit || hit.score < 0.85 ? closestLabel(target, nameableLabels()) : null;
+  if (heard?.kind === "same") return goToLabel(heard.options[0], c, rest);
   if (!hit || hit.score < 0.85) {
     const sp = await smartPick(target);
     if (sp) { hit = { el: sp.el, score: 1, label: sp.label }; viaModel = `${sp.by} matched "${target}" to "${sp.label}". `; modelBy = sp.engine; }
   }
+  if ((!hit || hit.score < 0.85) && heard?.kind === "ask") return askGuess(heard, rest);
   if (!hit || hit.score < 0.85) return { ok: false, note: `I can't find "${target}" on this page.` };
   const other = isOtherPageLink(hit.el);
   if (other) saveContinuation({ ...c, remaining: rest, expectKey: other, hops: c.hops + 1, ...(modelBy ? { viaModel: true, modelBy: joinBy(c.modelBy, modelBy) } : {}) });

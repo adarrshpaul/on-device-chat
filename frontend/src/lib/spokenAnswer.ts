@@ -82,6 +82,7 @@ export interface DoneInfo {
 
 export function spokenDoneLine(i: DoneInfo): string {
   const note = toSpoken(i.lastNote ?? "");
+  if (/^Did you mean /.test(note)) return note;
   if (i.needsChoice) return note ? `I need you to choose. ${note}` : "I need you to choose.";
   if (i.allOk) return note || "Done.";
   return note ? `I stopped. ${note}` : "I stopped before I finished.";

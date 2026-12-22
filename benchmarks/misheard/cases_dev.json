@@ -1,0 +1,515 @@
+[
+{
+"p": "gym",
+"split": "dev",
+"kind": "button",
+"want": "Book a class",
+"say": "Click the Book a class button",
+"heard": "click the book in the class button.",
+"count": 1
+},
+{
+"p": "gym",
+"split": "dev",
+"kind": "button",
+"want": "Book a class",
+"say": "Click the Book a class button",
+"heard": "click the book or class button.",
+"count": 1
+},
+{
+"p": "gym",
+"split": "dev",
+"kind": "button",
+"want": "Book a class",
+"say": "Click the Book a class button",
+"heard": "Click the Book at Class button.",
+"count": 1
+},
+{
+"p": "gym",
+"split": "dev",
+"kind": "button",
+"want": "Book a class",
+"say": "Click the Book a class button",
+"heard": "click the book at last button",
+"count": 1
+},
+{
+"p": "gym",
+"split": "dev",
+"kind": "button",
+"want": "Book a class",
+"say": "Click the Book a class button",
+"heard": "Click the Book of Class button.",
+"count": 2
+},
+{
+"p": "gym",
+"split": "dev",
+"kind": "button",
+"want": "Book a class",
+"say": "Click the Book a class button",
+"heard": "Click the Book of Class Budget.",
+"count": 1
+},
+{
+"p": "gym",
+"split": "dev",
+"kind": "button",
+"want": "Book a class",
+"say": "Click the Book a class button",
+"heard": "click the boot at last button.",
+"count": 1
+},
+{
+"p": "gym",
+"split": "dev",
+"kind": "button",
+"want": "Freeze membership",
+"say": "Click the Freeze membership button",
+"heard": "Click the Peas membership button.",
+"count": 1
+},
+{
+"p": "gym",
+"split": "dev",
+"kind": "button",
+"want": "Freeze membership",
+"say": "Click the Freeze membership button",
+"heard": "the phrase membership button.",
+"count": 1
+},
+{
+"p": "gym",
+"split": "dev",
+"kind": "button",
+"want": "Contact trainer",
+"say": "Click the Contact trainer button",
+"heard": "click the contact train button",
+"count": 1
+},
+{
+"p": "gym",
+"split": "dev",
+"kind": "section",
+"want": "Class timetable",
+"say": "Go to Class timetable",
+"heard": "Go to class time table.",
+"count": 8
+},
+{
+"p": "gym",
+"split": "dev",
+"kind": "section",
+"want": "Class timetable",
+"say": "Go to Class timetable",
+"heard": "to class time table.",
+"count": 2
+},
+{
+"p": "gym",
+"split": "dev",
+"kind": "section",
+"want": "Class timetable",
+"say": "Go to Class timetable",
+"heard": "Go to classtime table.",
+"count": 1
+},
+{
+"p": "gym",
+"split": "dev",
+"kind": "section",
+"want": "Class timetable",
+"say": "Go to Class timetable",
+"heard": "go to class to untangle.",
+"count": 1
+},
+{
+"p": "gym",
+"split": "dev",
+"kind": "section",
+"want": "Opening times",
+"say": "Go to Opening times",
+"heard": "Go to opening time.",
+"count": 2
+},
+{
+"p": "gym",
+"split": "dev",
+"kind": "section",
+"want": "Opening times",
+"say": "Go to Opening times",
+"heard": "to work in times.",
+"count": 1
+},
+{
+"p": "gym",
+"split": "dev",
+"kind": "absent",
+"want": null,
+"say": "Click the Print receipt button",
+"heard": "Click the print receipt button.",
+"count": 11
+},
+{
+"p": "gym",
+"split": "dev",
+"kind": "absent",
+"want": null,
+"say": "Click the Print receipt button",
+"heard": "Click the free free C button.",
+"count": 1
+},
+{
+"p": "gym",
+"split": "dev",
+"kind": "absent",
+"want": null,
+"say": "Go to Delivery",
+"heard": "Go to delivery.",
+"count": 8
+},
+{
+"p": "gym",
+"split": "dev",
+"kind": "absent",
+"want": null,
+"say": "Go to Delivery",
+"heard": "Go to dinner.",
+"count": 1
+},
+{
+"p": "gym",
+"split": "dev",
+"kind": "absent",
+"want": null,
+"say": "Go to Delivery",
+"heard": "Call to delivery",
+"count": 1
+},
+{
+"p": "gym",
+"split": "dev",
+"kind": "absent",
+"want": null,
+"say": "Go to Delivery",
+"heard": "to delivery.",
+"count": 2
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "button",
+"want": "Save draft",
+"say": "Click the Save draft button",
+"heard": "Click the save drop button.",
+"count": 2
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "button",
+"want": "Save draft",
+"say": "Click the Save draft button",
+"heard": "click the same graph button.",
+"count": 1
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "button",
+"want": "Save draft",
+"say": "Click the Save draft button",
+"heard": "Click the Save Drift button.",
+"count": 1
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "button",
+"want": "Save draft",
+"say": "Click the Save draft button",
+"heard": "Click the Save Drowft button.",
+"count": 1
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "button",
+"want": "Share draft",
+"say": "Click the Share draft button",
+"heard": "Click the shared draft button.",
+"count": 1
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "button",
+"want": "Share draft",
+"say": "Click the Share draft button",
+"heard": "Click the share drop button.",
+"count": 2
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "button",
+"want": "Share draft",
+"say": "Click the Share draft button",
+"heard": "click the share graph button.",
+"count": 1
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "button",
+"want": "Share draft",
+"say": "Click the Share draft button",
+"heard": "with the shade drop button.",
+"count": 1
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "button",
+"want": "Share draft",
+"say": "Click the Share draft button",
+"heard": "Click the Share Drift button.",
+"count": 1
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "button",
+"want": "Share draft",
+"say": "Click the Share draft button",
+"heard": "Click the Share Drowft button.",
+"count": 1
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "button",
+"want": "Export as PDF",
+"say": "Click the Export as PDF button",
+"heard": "Click the export ASVDF button.",
+"count": 1
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "button",
+"want": "Export as PDF",
+"say": "Click the Export as PDF button",
+"heard": "Click the Export ES to the As button.",
+"count": 1
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "button",
+"want": "Export as PDF",
+"say": "Click the Export as PDF button",
+"heard": "click the export of PDF button.",
+"count": 1
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "button",
+"want": "Export as PDF",
+"say": "Click the Export as PDF button",
+"heard": "click the X4 to speedy at fortune.",
+"count": 1
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "button",
+"want": "Export as PDF",
+"say": "Click the Export as PDF button",
+"heard": "Click the export us PDF button.",
+"count": 2
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "button",
+"want": "Clear filters",
+"say": "Click the Clear filters button",
+"heard": "click the here filters button",
+"count": 1
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "button",
+"want": "Clear filters",
+"say": "Click the Clear filters button",
+"heard": "quickly a field is gotten.",
+"count": 1
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "button",
+"want": "Clear filters",
+"say": "Click the Clear filters button",
+"heard": "Click the key or fail-tours button.",
+"count": 1
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "section",
+"want": "Recent notes",
+"say": "Go to Recent notes",
+"heard": "to recent laws.",
+"count": 1
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "section",
+"want": "Recent notes",
+"say": "Go to Recent notes",
+"heard": "Build a recent note.",
+"count": 1
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "section",
+"want": "Recent notes",
+"say": "Go to Recent notes",
+"heard": "to reach the note.",
+"count": 1
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "section",
+"want": "Shared folders",
+"say": "Go to Shared folders",
+"heard": "go to Sheldt Folder.",
+"count": 1
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "section",
+"want": "Shared folders",
+"say": "Go to Shared folders",
+"heard": "Go to share folders.",
+"count": 1
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "section",
+"want": "Shared folders",
+"say": "Go to Shared folders",
+"heard": "build to share with holders.",
+"count": 1
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "section",
+"want": "Shared folders",
+"say": "Go to Shared folders",
+"heard": "to share it folders.",
+"count": 1
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "section",
+"want": "Shared folders",
+"say": "Go to Shared folders",
+"heard": "Go to shape folders.",
+"count": 1
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "section",
+"want": "Settings",
+"say": "Go to Settings",
+"heard": "built a center.",
+"count": 1
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "section",
+"want": "Settings",
+"say": "Go to Settings",
+"heard": "coach is setting.",
+"count": 1
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "absent",
+"want": null,
+"say": "Click the Start timer button",
+"heard": "Click the star timer button.",
+"count": 8
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "absent",
+"want": null,
+"say": "Click the Start timer button",
+"heard": "Click the Start timer button.",
+"count": 2
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "absent",
+"want": null,
+"say": "Click the Start timer button",
+"heard": "Click the start time button.",
+"count": 1
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "absent",
+"want": null,
+"say": "Click the Start timer button",
+"heard": "Click the stop time of button.",
+"count": 1
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "absent",
+"want": null,
+"say": "Go to Weather",
+"heard": "Go to weather.",
+"count": 10
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "absent",
+"want": null,
+"say": "Go to Weather",
+"heard": "go to where now.",
+"count": 1
+},
+{
+"p": "notes",
+"split": "dev",
+"kind": "absent",
+"want": null,
+"say": "Go to Weather",
+"heard": "Go to Wenner.",
+"count": 1
+}
+]
