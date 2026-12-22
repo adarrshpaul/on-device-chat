@@ -35,7 +35,7 @@ Rules act. Models suggest. The planner checks each step on the page. A model out
 | End of turn | Smart Turn v3 q4, 8 MB | accepts 220 of 300 finished and 170 of 300 unfinished turns | do not use |
 | Audio to audio | LFM2.5-Audio-1.5B q4, about 1.7 GB | first audio frame about 0.7 s, 41 ms per 80 ms frame (real time). Several replies invent facts ("Two dollars" for a ten dollar plan) | do not let it answer |
 | Listen | the same model | 60 of 80 clean, 22 of 80 noisy | do not use |
-| Read pixels | Florence-2-base-ft, about 340 MB | finds 12 of 13 buttons at a correct click position, about 1.1 s per screen | use for position |
+| Read pixels | Florence-2-base-ft, about 340 MB | finds 12 of 13 buttons at a right click position, about 1.1 s per screen | use for position |
 | Read pixels | the same model, small crops | 0.607 word recall. Tesseract 0.959 and PaddleOCR 0.893 on the same 12 crops | use Tesseract for text |
 | Answer | LFM3-1.7B, clean Markdown | 29 of 42 correct, 1 wrong, 12 "not found", 10 of 10 no-answer cases, 1.9 s to the first word | second opinion |
 | Answer | LFM3-1.7B, plain page text | 26 of 42 correct, 10 of 10 no-answer cases, 2.9 s to the first word | do not use |
