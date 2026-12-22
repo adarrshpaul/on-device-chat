@@ -1,0 +1,706 @@
+{
+ "talk": [
+  {
+   "i": 1,
+   "v": "Rishi",
+   "text": "$4.",
+   "firstTextMs": 1798,
+   "firstFrameMs": 2239,
+   "frames": 16,
+   "msPerFrame": 41,
+   "decMs": 277
+  },
+  {
+   "i": 1,
+   "v": "Samantha",
+   "text": "Four dollars.",
+   "firstTextMs": 616,
+   "firstFrameMs": 702,
+   "frames": 21,
+   "msPerFrame": 37,
+   "decMs": 94
+  },
+  {
+   "i": 2,
+   "v": "Rishi",
+   "text": "Yes, I can help with returning items. Could you tell me the item and the return condition?",
+   "firstTextMs": 565,
+   "firstFrameMs": 682,
+   "frames": 91,
+   "msPerFrame": 41,
+   "decMs": 285
+  },
+  {
+   "i": 2,
+   "v": "Samantha",
+   "text": "Yes, you can return an item if it’s still in good condition and arrived unused.",
+   "firstTextMs": 590,
+   "firstFrameMs": 726,
+   "frames": 72,
+   "msPerFrame": 41,
+   "decMs": 219
+  },
+  {
+   "i": 3,
+   "v": "Rishi",
+   "text": "There’s a plan with ten dollars a month plus four dollars for shipping, returning within thirty days, and no size limits.",
+   "firstTextMs": 564,
+   "firstFrameMs": 688,
+   "frames": 111,
+   "msPerFrame": 45,
+   "decMs": 362
+  },
+  {
+   "i": 3,
+   "v": "Samantha",
+   "text": "The page talks about plans and payment details.",
+   "firstTextMs": 596,
+   "firstFrameMs": 721,
+   "frames": 46,
+   "msPerFrame": 41,
+   "decMs": 152
+  },
+  {
+   "i": 4,
+   "v": "Rishi",
+   "text": "Two dollars.",
+   "firstTextMs": 576,
+   "firstFrameMs": 672,
+   "frames": 25,
+   "msPerFrame": 39,
+   "decMs": 75
+  },
+  {
+   "i": 4,
+   "v": "Samantha",
+   "text": "A typical plan runs about ten dollars, and there may be additional fees like shipping or other charges, so it's best to check the specific terms or give them a call for the exact cost.",
+   "firstTextMs": 547,
+   "firstFrameMs": 661,
+   "frames": 157,
+   "msPerFrame": 45,
+   "decMs": 596
+  },
+  {
+   "i": 5,
+   "v": "Rishi",
+   "text": "I don't have that info, so I can't tell you who won. Need help locating the winning team?",
+   "firstTextMs": 786,
+   "firstFrameMs": 966,
+   "frames": 98,
+   "msPerFrame": 46,
+   "decMs": 355
+  },
+  {
+   "i": 5,
+   "v": "Samantha",
+   "text": "I’m not aware of a winner yet, but I’d suggest checking the shop’s site for the latest results. Have you checked any of the listing pages yet?",
+   "firstTextMs": 653,
+   "firstFrameMs": 793,
+   "frames": 111,
+   "msPerFrame": 47,
+   "decMs": 365
+  },
+  {
+   "i": 6,
+   "v": "Rishi",
+   "text": "Hello! How can I help you today?",
+   "firstTextMs": 607,
+   "firstFrameMs": 743,
+   "frames": 57,
+   "msPerFrame": 39,
+   "decMs": 191
+  },
+  {
+   "i": 6,
+   "v": "Samantha",
+   "text": "Hello! I'm doing well, just glad to hear you're browsing plans. Would you like to see the monthly costs or any discounts for this purchase?",
+   "firstTextMs": 600,
+   "firstFrameMs": 968,
+   "frames": 60,
+   "msPerFrame": 44,
+   "decMs": 204
+  },
+  {
+   "i": 7,
+   "v": "Rishi",
+   "text": "Out of stock",
+   "firstTextMs": 600,
+   "firstFrameMs": 691,
+   "frames": 19,
+   "msPerFrame": 37,
+   "decMs": 57
+  },
+  {
+   "i": 7,
+   "v": "Samantha",
+   "text": "Compare the price range before you decide.",
+   "firstTextMs": 634,
+   "firstFrameMs": 774,
+   "frames": 39,
+   "msPerFrame": 51,
+   "decMs": 156
+  }
+ ],
+ "asr": [
+  {
+   "i": 0,
+   "v": "Aman",
+   "clean": "Click the join now button.",
+   "noisy": "Make the join now button.",
+   "ms": 373
+  },
+  {
+   "i": 0,
+   "v": "Samantha",
+   "clean": "Click the Join Now button.",
+   "noisy": "Like the join now button.",
+   "ms": 355
+  },
+  {
+   "i": 1,
+   "v": "Aman",
+   "clean": "Click the book a class button.",
+   "noisy": "Make the book in class button.",
+   "ms": 438
+  },
+  {
+   "i": 1,
+   "v": "Samantha",
+   "clean": "Click the book a class button.",
+   "noisy": "Like the vocal class popping.",
+   "ms": 456
+  },
+  {
+   "i": 2,
+   "v": "Aman",
+   "clean": "Click the freeze membership button.",
+   "noisy": "Make the fees membership money.",
+   "ms": 486
+  },
+  {
+   "i": 2,
+   "v": "Samantha",
+   "clean": "Click the phrase Membership button.",
+   "noisy": "Like the phrase membership button.",
+   "ms": 474
+  },
+  {
+   "i": 3,
+   "v": "Aman",
+   "clean": "Click the contact trainer button.",
+   "noisy": "Make the contact screen on my",
+   "ms": 411
+  },
+  {
+   "i": 3,
+   "v": "Samantha",
+   "clean": "Click the contact trainer button.",
+   "noisy": "Click the contact trainer button.",
+   "ms": 459
+  },
+  {
+   "i": 4,
+   "v": "Aman",
+   "clean": "Go to class time table.",
+   "noisy": "Last time they were.",
+   "ms": 396
+  },
+  {
+   "i": 4,
+   "v": "Samantha",
+   "clean": "Go to class timetable.",
+   "noisy": "Class timetable.",
+   "ms": 508
+  },
+  {
+   "i": 5,
+   "v": "Aman",
+   "clean": "Go to membership.",
+   "noisy": "Voter registration.",
+   "ms": 389
+  },
+  {
+   "i": 5,
+   "v": "Samantha",
+   "clean": "Go to membership.",
+   "noisy": "To membership.",
+   "ms": 365
+  },
+  {
+   "i": 6,
+   "v": "Aman",
+   "clean": "Go to personal training.",
+   "noisy": "Go to personal training.",
+   "ms": 382
+  },
+  {
+   "i": 6,
+   "v": "Samantha",
+   "clean": "Go to personal training.",
+   "noisy": "Personal training.",
+   "ms": 419
+  },
+  {
+   "i": 7,
+   "v": "Aman",
+   "clean": "Go to opening dines.",
+   "noisy": "No, no, I'm not.",
+   "ms": 424
+  },
+  {
+   "i": 7,
+   "v": "Samantha",
+   "clean": "Guljo opening times",
+   "noisy": "Cultural opening time.",
+   "ms": 424
+  },
+  {
+   "i": 10,
+   "v": "Aman",
+   "clean": "Click the save draft button.",
+   "noisy": "Make the same jump button.",
+   "ms": 470
+  },
+  {
+   "i": 10,
+   "v": "Samantha",
+   "clean": "Click the Save Draft button.",
+   "noisy": "Like the same breath button.",
+   "ms": 451
+  },
+  {
+   "i": 11,
+   "v": "Aman",
+   "clean": "Click the share draft button.",
+   "noisy": "Make the shandong button.",
+   "ms": 593
+  },
+  {
+   "i": 11,
+   "v": "Samantha",
+   "clean": "Click the Share Draft button.",
+   "noisy": "Like the share draft button.",
+   "ms": 465
+  },
+  {
+   "i": 12,
+   "v": "Aman",
+   "clean": "Click the new notebook button.",
+   "noisy": "Make the new one more money.",
+   "ms": 508
+  },
+  {
+   "i": 12,
+   "v": "Samantha",
+   "clean": "Click the new notebook button.",
+   "noisy": "Like when you're not happy.",
+   "ms": 549
+  },
+  {
+   "i": 13,
+   "v": "Aman",
+   "clean": "Click the export DSVDS button.",
+   "noisy": "The next one he asked me if money.",
+   "ms": 574
+  },
+  {
+   "i": 13,
+   "v": "Samantha",
+   "clean": "Click the export as PDF button.",
+   "noisy": "Like the X4 and a BAF copy.",
+   "ms": 612
+  },
+  {
+   "i": 14,
+   "v": "Aman",
+   "clean": "Click the Clear Filters button.",
+   "noisy": "Make them here and then go back.",
+   "ms": 525
+  },
+  {
+   "i": 14,
+   "v": "Samantha",
+   "clean": "Click the Clear Filters button.",
+   "noisy": "Like the clear filters fucking",
+   "ms": 555
+  },
+  {
+   "i": 15,
+   "v": "Aman",
+   "clean": "Goda reasoned, not.",
+   "noisy": "Not a reason.",
+   "ms": 542
+  },
+  {
+   "i": 15,
+   "v": "Samantha",
+   "clean": "Go to Jason Notes.",
+   "noisy": "Call to raise some knowledge.",
+   "ms": 503
+  },
+  {
+   "i": 16,
+   "v": "Aman",
+   "clean": "Go to Shant Folders.",
+   "noisy": "Go to shame molding.",
+   "ms": 543
+  },
+  {
+   "i": 16,
+   "v": "Samantha",
+   "clean": "Go to Share and Folders.",
+   "noisy": "Call to sharon melders.",
+   "ms": 567
+  },
+  {
+   "i": 17,
+   "v": "Aman",
+   "clean": "Go to settings.",
+   "noisy": "No descending.",
+   "ms": 387
+  },
+  {
+   "i": 17,
+   "v": "Samantha",
+   "clean": "Go to Settings.",
+   "noisy": "Just settings.",
+   "ms": 454
+  },
+  {
+   "i": 20,
+   "v": "Aman",
+   "clean": "Click the Renew Loan button.",
+   "noisy": "Make that in your own money.",
+   "ms": 592
+  },
+  {
+   "i": 20,
+   "v": "Samantha",
+   "clean": "Click the Renew Alone button.",
+   "noisy": "The ring of love.",
+   "ms": 621
+  },
+  {
+   "i": 21,
+   "v": "Aman",
+   "clean": "Click the reserve a book button.",
+   "noisy": "Think that is how many more money.",
+   "ms": 588
+  },
+  {
+   "i": 21,
+   "v": "Samantha",
+   "clean": "Click the Reserve a Book button.",
+   "noisy": "The reserve and look on me.",
+   "ms": 614
+  },
+  {
+   "i": 22,
+   "v": "Aman",
+   "clean": "Click the Find a Branch button.",
+   "noisy": "Make a fine name, ranch button.",
+   "ms": 589
+  },
+  {
+   "i": 22,
+   "v": "Samantha",
+   "clean": "Click the Find a Branch button.",
+   "noisy": "Find a branch, lock it.",
+   "ms": 661
+  },
+  {
+   "i": 23,
+   "v": "Aman",
+   "clean": "Click the Print Card button.",
+   "noisy": "Make the green card button.",
+   "ms": 594
+  },
+  {
+   "i": 23,
+   "v": "Samantha",
+   "clean": "Click the print card button.",
+   "noisy": "Like the ring card button.",
+   "ms": 605
+  },
+  {
+   "i": 24,
+   "v": "Aman",
+   "clean": "Go to new arrivals.",
+   "noisy": "Or do you know what I'm looking for?",
+   "ms": 527
+  },
+  {
+   "i": 24,
+   "v": "Samantha",
+   "clean": "Go to New Arrivals.",
+   "noisy": "Belgian arrival.",
+   "ms": 606
+  },
+  {
+   "i": 25,
+   "v": "Aman",
+   "clean": "Go to reading groups.",
+   "noisy": "No, no, no, no, no.",
+   "ms": 506
+  },
+  {
+   "i": 25,
+   "v": "Samantha",
+   "clean": "Gaugerate in grooves.",
+   "noisy": "Go to reading groups.",
+   "ms": 603
+  },
+  {
+   "i": 26,
+   "v": "Aman",
+   "clean": "Go to study rooms.",
+   "noisy": "Go to stun you.",
+   "ms": 490
+  },
+  {
+   "i": 26,
+   "v": "Samantha",
+   "clean": "Go just study rooms.",
+   "noisy": "Just study rules.",
+   "ms": 541
+  },
+  {
+   "i": 27,
+   "v": "Aman",
+   "clean": "Go to late fees.",
+   "noisy": "Don't believe me.",
+   "ms": 421
+  },
+  {
+   "i": 27,
+   "v": "Samantha",
+   "clean": "Gongulate phase",
+   "noisy": "Gotcha, like face.",
+   "ms": 460
+  },
+  {
+   "i": 30,
+   "v": "Aman",
+   "clean": "Click the check availability button.",
+   "noisy": "Make the jack o' man a mini bunny.",
+   "ms": 649
+  },
+  {
+   "i": 30,
+   "v": "Samantha",
+   "clean": "Click the Check Availability button.",
+   "noisy": "Like the check availability button.",
+   "ms": 658
+  },
+  {
+   "i": 31,
+   "v": "Aman",
+   "clean": "Click the Change Booking button.",
+   "noisy": "Make the change, look in my",
+   "ms": 587
+  },
+  {
+   "i": 31,
+   "v": "Samantha",
+   "clean": "Click the Change Booking button.",
+   "noisy": "Like the change looking button.",
+   "ms": 634
+  },
+  {
+   "i": 32,
+   "v": "Aman",
+   "clean": "Click the cancel booking button.",
+   "noisy": "Make the cancer looking button.",
+   "ms": 597
+  },
+  {
+   "i": 32,
+   "v": "Samantha",
+   "clean": "Click the Cancel Booking button.",
+   "noisy": "Like the cancel button.",
+   "ms": 722
+  },
+  {
+   "i": 33,
+   "v": "Aman",
+   "clean": "Shake the track, Fanny Button.",
+   "noisy": "Make the track anyone.",
+   "ms": 692
+  },
+  {
+   "i": 33,
+   "v": "Samantha",
+   "clean": "Click the drag fairy button.",
+   "noisy": "Like the track very button.",
+   "ms": 611
+  },
+  {
+   "i": 34,
+   "v": "Aman",
+   "clean": "Go to a time table.",
+   "noisy": "Motor nine table.",
+   "ms": 515
+  },
+  {
+   "i": 34,
+   "v": "Samantha",
+   "clean": "Go to Timetable.",
+   "noisy": "On to time table.",
+   "ms": 531
+  },
+  {
+   "i": 35,
+   "v": "Aman",
+   "clean": "Go to face.",
+   "noisy": "No defense.",
+   "ms": 406
+  },
+  {
+   "i": 35,
+   "v": "Samantha",
+   "clean": "Go to fairs.",
+   "noisy": "Gulch affairs.",
+   "ms": 521
+  },
+  {
+   "i": 36,
+   "v": "Aman",
+   "clean": "Go to luggage.",
+   "noisy": "The luggage.",
+   "ms": 451
+  },
+  {
+   "i": 36,
+   "v": "Samantha",
+   "clean": "Go to Luggage.",
+   "noisy": "Gotcha, Mark.",
+   "ms": 536
+  },
+  {
+   "i": 37,
+   "v": "Aman",
+   "clean": "Go to travel allots.",
+   "noisy": "Going to travel on that.",
+   "ms": 531
+  },
+  {
+   "i": 37,
+   "v": "Samantha",
+   "clean": "Go to travel alerts.",
+   "noisy": "Go to travel alerts.",
+   "ms": 495
+  },
+  {
+   "i": 40,
+   "v": "Aman",
+   "clean": "Click the Start Upload button.",
+   "noisy": "Make this card on the road button.",
+   "ms": 611
+  },
+  {
+   "i": 40,
+   "v": "Samantha",
+   "clean": "Click the star download button.",
+   "noisy": "Like the star down low button.",
+   "ms": 551
+  },
+  {
+   "i": 41,
+   "v": "Aman",
+   "clean": "Click the crop image button.",
+   "noisy": "Make them come in much",
+   "ms": 517
+  },
+  {
+   "i": 41,
+   "v": "Samantha",
+   "clean": "Click the crop image button.",
+   "noisy": "Like the crop image on here.",
+   "ms": 555
+  },
+  {
+   "i": 42,
+   "v": "Aman",
+   "clean": "Click the Undo Changes button.",
+   "noisy": "Make the under changes button.",
+   "ms": 569
+  },
+  {
+   "i": 42,
+   "v": "Samantha",
+   "clean": "Click the undo changes button.",
+   "noisy": "The undo changes button.",
+   "ms": 639
+  },
+  {
+   "i": 43,
+   "v": "Aman",
+   "clean": "Clicking the apply CBM button.",
+   "noisy": "Make me a nice video button.",
+   "ms": 612
+  },
+  {
+   "i": 43,
+   "v": "Samantha",
+   "clean": "Click the Apply CPA button.",
+   "noisy": "Like me and my same name, my name.",
+   "ms": 577
+  },
+  {
+   "i": 44,
+   "v": "Aman",
+   "clean": "Click the download album button.",
+   "noisy": "Make a download album button.",
+   "ms": 547
+  },
+  {
+   "i": 44,
+   "v": "Samantha",
+   "clean": "Click the Download album button.",
+   "noisy": "The download album button.",
+   "ms": 598
+  },
+  {
+   "i": 45,
+   "v": "Aman",
+   "clean": "Go to portfolio.",
+   "noisy": "Photo montage.",
+   "ms": 411
+  },
+  {
+   "i": 45,
+   "v": "Samantha",
+   "clean": "Go to portfolio.",
+   "noisy": "Gulch of more folly on.",
+   "ms": 459
+  },
+  {
+   "i": 46,
+   "v": "Aman",
+   "clean": "Go to Price List.",
+   "noisy": "Go to price list.",
+   "ms": 439
+  },
+  {
+   "i": 46,
+   "v": "Samantha",
+   "clean": "Go to Price List.",
+   "noisy": "Gaucho price list.",
+   "ms": 485
+  },
+  {
+   "i": 47,
+   "v": "Aman",
+   "clean": "Go to testimonials.",
+   "noisy": "Vote of testimonials.",
+   "ms": 505
+  },
+  {
+   "i": 47,
+   "v": "Samantha",
+   "clean": "Go to testimonials.",
+   "noisy": "Culture testimonial.",
+   "ms": 518
+  }
+ ]
+}

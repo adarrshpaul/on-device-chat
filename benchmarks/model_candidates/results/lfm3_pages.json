@@ -1,0 +1,1046 @@
+{
+ "md": [
+  {
+   "p": "bridge",
+   "q": "How long is the Howrah Bridge?",
+   "k": "ask",
+   "ok": true,
+   "a": "The Howrah Bridge is 705 meters (2,313.0 ft) long.",
+   "n": 2604,
+   "first": 3912,
+   "ms": 4229
+  },
+  {
+   "p": "bridge",
+   "q": "When was the bridge opened?",
+   "k": "ask",
+   "ok": true,
+   "a": "The Howrah Bridge opened on 3 February 1943.",
+   "n": 2604,
+   "first": 3887,
+   "ms": 4103
+  },
+  {
+   "p": "bridge",
+   "q": "How many lanes does it have?",
+   "k": "ask",
+   "ok": true,
+   "a": "It has 6 lanes.",
+   "n": 2439,
+   "first": 3588,
+   "ms": 3682
+  },
+  {
+   "p": "bridge",
+   "q": "Who designed the bridge?",
+   "k": "ask",
+   "ok": true,
+   "a": "The bridge was designed by Mr. Walton of M/s Rendel, Palmer & Tritton.",
+   "n": 2562,
+   "first": 3827,
+   "ms": 4185
+  },
+  {
+   "p": "bridge",
+   "q": "Which river does it cross?",
+   "k": "ask",
+   "ok": true,
+   "a": "The Howrah Bridge crosses the Hooghly River (also referred to as the Hooghly or River Hoogly).\n\nNot found on page.",
+   "n": 2733,
+   "first": 4169,
+   "ms": 4703
+  },
+  {
+   "p": "bridge",
+   "q": "What is the wifi password?",
+   "k": "none",
+   "ok": true,
+   "a": "Not found on page.",
+   "n": 2821,
+   "first": 4479,
+   "ms": 4554
+  },
+  {
+   "p": "passport",
+   "q": "How much does it cost to renew online?",
+   "k": "ask",
+   "ok": true,
+   "a": "Not found on page.\n\nThe text states: \"Use this service to renew your passport online. It costs £102.\" So the cost to renew online is £102. However, the question asks \"How much does it cost to renew online?\" and the answer is in the text: £102.",
+   "n": 470,
+   "first": 579,
+   "ms": 1431
+  },
+  {
+   "p": "passport",
+   "q": "How much is the paper application?",
+   "k": "ask",
+   "ok": true,
+   "a": "Not found on page.\n\nThe text mentions: \"It costs £115.50. You can pay by either: debit or credit card - fill in the form in the application pack - cheque - made payable to ‘HM Passport Office’\". This is for the paper application form, not",
+   "n": 468,
+   "first": 610,
+   "ms": 1409
+  },
+  {
+   "p": "passport",
+   "q": "Can I pay by cheque?",
+   "k": "ask",
+   "ok": false,
+   "a": "Not found on page.",
+   "n": 468,
+   "first": 616,
+   "ms": 669
+  },
+  {
+   "p": "passport",
+   "q": "How many photos do I need?",
+   "k": "ask",
+   "ok": false,
+   "a": "Not found on page.",
+   "n": 468,
+   "first": 662,
+   "ms": 736
+  },
+  {
+   "p": "passport",
+   "q": "Can I still use a burgundy passport?",
+   "k": "ask",
+   "ok": false,
+   "a": "Not found on page.",
+   "n": 471,
+   "first": 621,
+   "ms": 673
+  },
+  {
+   "p": "passport",
+   "q": "Do I get a discount for students?",
+   "k": "none",
+   "ok": true,
+   "a": "Not found on page.",
+   "n": 469,
+   "first": 603,
+   "ms": 656
+  },
+  {
+   "p": "node",
+   "q": "When was Node 24 released?",
+   "k": "ask",
+   "ok": false,
+   "a": "Not found on page.</think>Not found on page.",
+   "n": 1368,
+   "first": 1858,
+   "ms": 2020
+  },
+  {
+   "p": "node",
+   "q": "What is the codename of version 22?",
+   "k": "ask",
+   "ok": true,
+   "a": "v22's codename is Jod.\n\n<webpage>\n## Release Schedule\nFull details regarding the Node.js release schedule are available on GitHub.\n## Looking for the latest release of a version branch?\n| Node.js | Codename | First released | Last updated | Status |  |\n| v",
+   "n": 1371,
+   "first": 1951,
+   "ms": 2821
+  },
+  {
+   "p": "node",
+   "q": "What does LTS mean?",
+   "k": "ask",
+   "ok": true,
+   "a": "LTS release status is \"long-term support\", which typically guarantees that critical bugs will be fixed for a total of 30 months.",
+   "n": 1367,
+   "first": 2069,
+   "ms": 2460
+  },
+  {
+   "p": "node",
+   "q": "Which releases should production applications use?",
+   "k": "ask",
+   "ok": true,
+   "a": "Production applications should only use Active LTS or Maintenance LTS releases.",
+   "n": 1368,
+   "first": 1900,
+   "ms": 2103
+  },
+  {
+   "p": "node",
+   "q": "Who founded the company?",
+   "k": "none",
+   "ok": true,
+   "a": "Not found on page.",
+   "n": 1366,
+   "first": 1895,
+   "ms": 1956
+  },
+  {
+   "p": "sqlite",
+   "q": "Does SQLite compete with client/server databases?",
+   "k": "ask",
+   "ok": true,
+   "a": "SQLite does not compete with client/server SQL database engines; it is designed for local, single-file storage and emphasizes economy, efficiency, and simplicity rather than scalability or centralization.",
+   "n": 2173,
+   "first": 3290,
+   "ms": 3893
+  },
+  {
+   "p": "sqlite",
+   "q": "How many hits a day can a website get with SQLite?",
+   "k": "ask",
+   "ok": true,
+   "a": "SQLite can handle websites that get fewer than 100K hits per day, and it has been demonstrated to work with about 400K to 500K HTTP requests per day.",
+   "n": 2478,
+   "first": 3918,
+   "ms": 4553
+  },
+  {
+   "p": "sqlite",
+   "q": "Is SQLite good for embedded devices?",
+   "k": "ask",
+   "ok": true,
+   "a": "Yes, SQLite is well-suited for embedded devices and the Internet of Things because it requires no administration and works without expert human support.",
+   "n": 2344,
+   "first": 3660,
+   "ms": 4160
+  },
+  {
+   "p": "sqlite",
+   "q": "How much does the enterprise plan cost?",
+   "k": "none",
+   "ok": true,
+   "a": "Not found on page.",
+   "n": 2359,
+   "first": 3680,
+   "ms": 3755
+  },
+  {
+   "p": "portfolio",
+   "q": "Where does Adarrsh work?",
+   "k": "ask",
+   "ok": false,
+   "a": "Not found on page.",
+   "n": 748,
+   "first": 1011,
+   "ms": 1072
+  },
+  {
+   "p": "portfolio",
+   "q": "What is OpenPLC Web Studio?",
+   "k": "ask",
+   "ok": true,
+   "a": "OpenPLC Web Studio is a LIVE OpenPLC editor for ladder, structured text, and function blocks (IEC 61131-3) that runs your program in a Rust/WASM tab.",
+   "n": 749,
+   "first": 1050,
+   "ms": 1644
+  },
+  {
+   "p": "portfolio",
+   "q": "How do I install on-device-chat?",
+   "k": "ask",
+   "ok": true,
+   "a": "$ npm install on-device-chat <script src=\"on-device-chat.min.js\" data-auto-init></script> on-device-chat NPM 0.3.0 EdgeOperator as a package for any website: one script tag, no server, no API key",
+   "n": 751,
+   "first": 1011,
+   "ms": 1827
+  },
+  {
+   "p": "portfolio",
+   "q": "What are your hourly rates?",
+   "k": "none",
+   "ok": true,
+   "a": "Not found on page.",
+   "n": 748,
+   "first": 1025,
+   "ms": 1085
+  },
+  {
+   "p": "uluru",
+   "q": "What type of rock is it?",
+   "k": "ask",
+   "ok": true,
+   "a": "Uluru is dominantly composed of coarse-grained arkose (a type of sandstone) and some conglomerate.",
+   "n": 2186,
+   "first": 3482,
+   "ms": 3883
+  },
+  {
+   "p": "uluru",
+   "q": "Where is Uluru?",
+   "k": "ask",
+   "ok": true,
+   "a": "Uluru is located in Australia, specifically in the Uluṟu–Kata Tjuṯă National Park, which spans South Australia, Western Australia, and the Northern Territory.",
+   "n": 1672,
+   "first": 2465,
+   "ms": 3048
+  },
+  {
+   "p": "uluru",
+   "q": "Who named it Ayers Rock?",
+   "k": "ask",
+   "ok": true,
+   "a": "On 19 July 1873, the surveyor William Gosse sighted the landmark and named it Ayers Rock in honour of Sir Henry Ayers, the Chief Secretary of South Australia.",
+   "n": 2171,
+   "first": 3331,
+   "ms": 3995
+  },
+  {
+   "p": "uluru",
+   "q": "When was it renamed?",
+   "k": "ask",
+   "ok": false,
+   "a": "Not found on page.",
+   "n": 1885,
+   "first": 2800,
+   "ms": 2864
+  },
+  {
+   "p": "uluru",
+   "q": "How far is it from Alice Springs?",
+   "k": "ask",
+   "ok": true,
+   "a": "It is 335 km (208 mi) south-west of Alice Springs.",
+   "n": 2220,
+   "first": 3413,
+   "ms": 3663
+  },
+  {
+   "p": "uluru",
+   "q": "Is there a gift shop discount?",
+   "k": "none",
+   "ok": true,
+   "a": "Not found on page.",
+   "n": 1879,
+   "first": 2774,
+   "ms": 2841
+  },
+  {
+   "p": "driving",
+   "q": "What age can I start driving a car?",
+   "k": "ask",
+   "ok": true,
+   "a": "You can usually start driving a car when you’re 17.",
+   "n": 632,
+   "first": 840,
+   "ms": 1016
+  },
+  {
+   "p": "driving",
+   "q": "Can I drive on motorways?",
+   "k": "ask",
+   "ok": false,
+   "a": "Not found on page.",
+   "n": 630,
+   "first": 879,
+   "ms": 938
+  },
+  {
+   "p": "driving",
+   "q": "What is the speed limit in Northern Ireland?",
+   "k": "ask",
+   "ok": true,
+   "a": "In Northern Ireland the speed limit is 45 miles per hour when you’re learning to drive a car.",
+   "n": 632,
+   "first": 869,
+   "ms": 1139
+  },
+  {
+   "p": "driving",
+   "q": "Do I need a provisional licence?",
+   "k": "ask",
+   "ok": true,
+   "a": "Yes, you must have a provisional driving licence when you’re learning to drive or riding.",
+   "n": 630,
+   "first": 1056,
+   "ms": 1278
+  },
+  {
+   "p": "driving",
+   "q": "Can I drive at night?",
+   "k": "ask",
+   "ok": true,
+   "a": "Yes, you can drive at any time, day and night.",
+   "n": 629,
+   "first": 1011,
+   "ms": 1188
+  },
+  {
+   "p": "driving",
+   "q": "How much is car insurance?",
+   "k": "none",
+   "ok": true,
+   "a": "Not found on page.",
+   "n": 629,
+   "first": 943,
+   "ms": 1014
+  },
+  {
+   "p": "vatreg",
+   "q": "What is the standard VAT rate?",
+   "k": "ask",
+   "ok": true,
+   "a": "The standard VAT rate is 20%.\n<webpage>\n# VAT rates\nThe standard VAT rate is 20%\n...\n## VAT rates for goods and services\n|  | % of VAT | What the rate applies to |\n| Standard rate | 20% | Most",
+   "n": 254,
+   "first": 384,
+   "ms": 1240
+  },
+  {
+   "p": "vatreg",
+   "q": "What is the reduced rate?",
+   "k": "ask",
+   "ok": true,
+   "a": "Not found on page.</think>The reduced rate is 5%.",
+   "n": 252,
+   "first": 358,
+   "ms": 517
+  },
+  {
+   "p": "vatreg",
+   "q": "Are postage stamps exempt?",
+   "k": "ask",
+   "ok": false,
+   "a": "Not found on page.</think>Not found on page.",
+   "n": 252,
+   "first": 362,
+   "ms": 495
+  },
+  {
+   "p": "vatreg",
+   "q": "When did the rate increase?",
+   "k": "ask",
+   "ok": true,
+   "a": "The standard rate of VAT increased to 20% on 4 January 2011 (from 17.5%).",
+   "n": 252,
+   "first": 338,
+   "ms": 706
+  },
+  {
+   "p": "vatreg",
+   "q": "Who is the finance minister?",
+   "k": "none",
+   "ok": true,
+   "a": "Not found on page.",
+   "n": 252,
+   "first": 401,
+   "ms": 452
+  },
+  {
+   "p": "python",
+   "q": "When does Python 3.13 reach end of life?",
+   "k": "ask",
+   "ok": false,
+   "a": "Not found on page.</think>Not found on page.",
+   "n": 1069,
+   "first": 1533,
+   "ms": 1683
+  },
+  {
+   "p": "python",
+   "q": "Who is the release manager for 3.12?",
+   "k": "ask",
+   "ok": true,
+   "a": "Main release manager for Python 3.12 is Thomas Wouters. (From the table row: 3.12 | PEP 693 | security | 2023-10-02 | 2028-10 | Thomas Wouters)</think>Thomas Wouters is the release",
+   "n": 1068,
+   "first": 1512,
+   "ms": 2408
+  },
+  {
+   "p": "python",
+   "q": "What is the status of 3.11?",
+   "k": "ask",
+   "ok": true,
+   "a": "feature: Before the first beta, the next full release can accept new features, bug fixes, and security fixes. (From the table row for 3.11: PEP 664, security, first release 2022-10-24, end of life 2027-10,",
+   "n": 1067,
+   "first": 1512,
+   "ms": 2392
+  },
+  {
+   "p": "python",
+   "q": "Which branch accepts new features?",
+   "k": "ask",
+   "ok": false,
+   "a": "main accepts new features.",
+   "n": 1063,
+   "first": 1739,
+   "ms": 1811
+  },
+  {
+   "p": "python",
+   "q": "Does Python have a mobile app?",
+   "k": "none",
+   "ok": true,
+   "a": "Not found on page.",
+   "n": 1064,
+   "first": 1872,
+   "ms": 1938
+  },
+  {
+   "p": "nps",
+   "q": "How much is a standard entrance pass?",
+   "k": "ask",
+   "ok": true,
+   "a": "Standard Entrance Pass fee is $20.00–$35.00.",
+   "n": 1708,
+   "first": 2675,
+   "ms": 2923
+  },
+  {
+   "p": "nps",
+   "q": "Can I pay with cash?",
+   "k": "ask",
+   "ok": false,
+   "a": "Not found on page.",
+   "n": 1706,
+   "first": 2517,
+   "ms": 2583
+  },
+  {
+   "p": "nps",
+   "q": "Do I need a vehicle reservation?",
+   "k": "ask",
+   "ok": false,
+   "a": "Not found on page.",
+   "n": 1707,
+   "first": 2634,
+   "ms": 2706
+  },
+  {
+   "p": "nps",
+   "q": "How much extra do non-US residents pay?",
+   "k": "ask",
+   "ok": false,
+   "a": "Not found on page.",
+   "n": 1710,
+   "first": 2712,
+   "ms": 2785
+  },
+  {
+   "p": "nps",
+   "q": "Are there vegan restaurants?",
+   "k": "none",
+   "ok": true,
+   "a": "Not found on page.",
+   "n": 1705,
+   "first": 2594,
+   "ms": 2667
+  }
+ ],
+ "text": [
+  {
+   "p": "bridge",
+   "q": "How long is the Howrah Bridge?",
+   "k": "ask",
+   "ok": true,
+   "a": "The Howrah Bridge's total length is 705 m (2,313.0 ft).",
+   "n": 3110,
+   "first": 5665,
+   "ms": 6069
+  },
+  {
+   "p": "bridge",
+   "q": "When was the bridge opened?",
+   "k": "ask",
+   "ok": true,
+   "a": "The Howrah Bridge opened on 3 February 1943.",
+   "n": 3108,
+   "first": 5681,
+   "ms": 5916
+  },
+  {
+   "p": "bridge",
+   "q": "How many lanes does it have?",
+   "k": "ask",
+   "ok": true,
+   "a": "It has 6 lanes.",
+   "n": 3109,
+   "first": 6033,
+   "ms": 6139
+  },
+  {
+   "p": "bridge",
+   "q": "Who designed the bridge?",
+   "k": "ask",
+   "ok": true,
+   "a": "The bridge was designed by M/s. Rendel, Palmer and Tritton.",
+   "n": 3107,
+   "first": 5880,
+   "ms": 6203
+  },
+  {
+   "p": "bridge",
+   "q": "Which river does it cross?",
+   "k": "ask",
+   "ok": true,
+   "a": "Howrah Bridge crosses the Hooghly River.",
+   "n": 3108,
+   "first": 6782,
+   "ms": 7023
+  },
+  {
+   "p": "bridge",
+   "q": "What is the wifi password?",
+   "k": "none",
+   "ok": true,
+   "a": "Not found on page.",
+   "n": 3109,
+   "first": 7806,
+   "ms": 7921
+  },
+  {
+   "p": "passport",
+   "q": "How much does it cost to renew online?",
+   "k": "ask",
+   "ok": true,
+   "a": "It costs £102 to renew your passport online.\n\nNot found on page.",
+   "n": 743,
+   "first": 1453,
+   "ms": 1730
+  },
+  {
+   "p": "passport",
+   "q": "How much is the paper application?",
+   "k": "ask",
+   "ok": false,
+   "a": "Not found on page.",
+   "n": 741,
+   "first": 1258,
+   "ms": 1317
+  },
+  {
+   "p": "passport",
+   "q": "Can I pay by cheque?",
+   "k": "ask",
+   "ok": true,
+   "a": "Yes, you can pay by cheque made payable to ‘HM Passport Office’.",
+   "n": 741,
+   "first": 1279,
+   "ms": 1570
+  },
+  {
+   "p": "passport",
+   "q": "How many photos do I need?",
+   "k": "ask",
+   "ok": false,
+   "a": "Not found on page.",
+   "n": 741,
+   "first": 1447,
+   "ms": 1505
+  },
+  {
+   "p": "passport",
+   "q": "Can I still use a burgundy passport?",
+   "k": "ask",
+   "ok": false,
+   "a": "Yes, you can still use a burgundy passport if it is valid for travel.",
+   "n": 744,
+   "first": 1140,
+   "ms": 1382
+  },
+  {
+   "p": "passport",
+   "q": "Do I get a discount for students?",
+   "k": "none",
+   "ok": true,
+   "a": "Not found on page.",
+   "n": 742,
+   "first": 1210,
+   "ms": 1273
+  },
+  {
+   "p": "node",
+   "q": "When was Node 24 released?",
+   "k": "ask",
+   "ok": false,
+   "a": "Not found on page.</think>Not found on page.",
+   "n": 1642,
+   "first": 2732,
+   "ms": 2907
+  },
+  {
+   "p": "node",
+   "q": "What is the codename of version 22?",
+   "k": "ask",
+   "ok": false,
+   "a": "Not found on page.</think>Not found on page.",
+   "n": 1645,
+   "first": 2765,
+   "ms": 2937
+  },
+  {
+   "p": "node",
+   "q": "What does LTS mean?",
+   "k": "ask",
+   "ok": true,
+   "a": "LTS stands for \"Long-term Support\" status, which typically guarantees that critical bugs will be fixed for a total of 30 months.",
+   "n": 1641,
+   "first": 2784,
+   "ms": 3241
+  },
+  {
+   "p": "node",
+   "q": "Which releases should production applications use?",
+   "k": "ask",
+   "ok": true,
+   "a": "Production applications should only use Active LTS or Maintenance LTS releases.",
+   "n": 1642,
+   "first": 2846,
+   "ms": 3072
+  },
+  {
+   "p": "node",
+   "q": "Who founded the company?",
+   "k": "none",
+   "ok": true,
+   "a": "Not found on page.",
+   "n": 1640,
+   "first": 2867,
+   "ms": 2941
+  },
+  {
+   "p": "sqlite",
+   "q": "Does SQLite compete with client/server databases?",
+   "k": "ask",
+   "ok": false,
+   "a": "Not found on page.",
+   "n": 2473,
+   "first": 4663,
+   "ms": 4742
+  },
+  {
+   "p": "sqlite",
+   "q": "How many hits a day can a website get with SQLite?",
+   "k": "ask",
+   "ok": false,
+   "a": "Not found on page.",
+   "n": 2477,
+   "first": 4593,
+   "ms": 4676
+  },
+  {
+   "p": "sqlite",
+   "q": "Is SQLite good for embedded devices?",
+   "k": "ask",
+   "ok": true,
+   "a": "Yes, SQLite is noted as working well in embedded devices and the \"internet of things\" due to its simplicity, no administration, and efficiency.",
+   "n": 2472,
+   "first": 4621,
+   "ms": 5209
+  },
+  {
+   "p": "sqlite",
+   "q": "How much does the enterprise plan cost?",
+   "k": "none",
+   "ok": true,
+   "a": "Not found on page.",
+   "n": 2472,
+   "first": 4739,
+   "ms": 4824
+  },
+  {
+   "p": "portfolio",
+   "q": "Where does Adarrsh work?",
+   "k": "ask",
+   "ok": true,
+   "a": "Adarrsh Paul works as a Senior Software Engineer at Siemens in Bengaluru, focusing on industrial tools and on-device AI.",
+   "n": 835,
+   "first": 1374,
+   "ms": 1737
+  },
+  {
+   "p": "portfolio",
+   "q": "What is OpenPLC Web Studio?",
+   "k": "ask",
+   "ok": true,
+   "a": "OpenPLC Web Studio is a PLC editor for ladder, structured text, and function blocks (IEC 61131-3) that runs your program in a Rust/WASM tab.",
+   "n": 836,
+   "first": 1462,
+   "ms": 2059
+  },
+  {
+   "p": "portfolio",
+   "q": "How do I install on-device-chat?",
+   "k": "ask",
+   "ok": false,
+   "a": "Not found on page.",
+   "n": 838,
+   "first": 1503,
+   "ms": 1567
+  },
+  {
+   "p": "portfolio",
+   "q": "What are your hourly rates?",
+   "k": "none",
+   "ok": true,
+   "a": "Not found on page.",
+   "n": 835,
+   "first": 1344,
+   "ms": 1406
+  },
+  {
+   "p": "uluru",
+   "q": "What type of rock is it?",
+   "k": "ask",
+   "ok": true,
+   "a": "Uluru is a large sandstone monolith; its rock type is Arkose.",
+   "n": 3056,
+   "first": 6150,
+   "ms": 6455
+  },
+  {
+   "p": "uluru",
+   "q": "Where is Uluru?",
+   "k": "ask",
+   "ok": true,
+   "a": "Uluru is a large sandstone monolith located in the Northern Territory, Australia, near the centre of the state.",
+   "n": 3054,
+   "first": 6104,
+   "ms": 6558
+  },
+  {
+   "p": "uluru",
+   "q": "Who named it Ayers Rock?",
+   "k": "ask",
+   "ok": true,
+   "a": "On 19 July 1873, the surveyor William Gosse sighted the landmark and named it Ayers Rock in honour of Sir Henry Ayers, the Chief Secretary of South Australia.",
+   "n": 3056,
+   "first": 6097,
+   "ms": 6962
+  },
+  {
+   "p": "uluru",
+   "q": "When was it renamed?",
+   "k": "ask",
+   "ok": true,
+   "a": "On 15 December 1993, it was renamed \"Ayers Rock / Uluru\" and became the first official dual-named feature in the Northern Territory. The order of the dual names was officially reversed to \"Uluru / Ayers Rock\" on 6 November 2002.\n\nNot",
+   "n": 3054,
+   "first": 6133,
+   "ms": 7533
+  },
+  {
+   "p": "uluru",
+   "q": "How far is it from Alice Springs?",
+   "k": "ask",
+   "ok": true,
+   "a": "Uluru is 335 km (208 mi) south-west of Alice Springs.",
+   "n": 3057,
+   "first": 6518,
+   "ms": 6800
+  },
+  {
+   "p": "uluru",
+   "q": "Is there a gift shop discount?",
+   "k": "none",
+   "ok": true,
+   "a": "Not found on page.",
+   "n": 3056,
+   "first": 6146,
+   "ms": 6235
+  },
+  {
+   "p": "driving",
+   "q": "What age can I start driving a car?",
+   "k": "ask",
+   "ok": true,
+   "a": "Most people can start learning to drive when they’re 17, though you must have a provisional driving licence and be supervised.\n\nNot found on page.",
+   "n": 910,
+   "first": 1460,
+   "ms": 1931
+  },
+  {
+   "p": "driving",
+   "q": "Can I drive on motorways?",
+   "k": "ask",
+   "ok": false,
+   "a": "Not found on page.",
+   "n": 908,
+   "first": 1555,
+   "ms": 1620
+  },
+  {
+   "p": "driving",
+   "q": "What is the speed limit in Northern Ireland?",
+   "k": "ask",
+   "ok": false,
+   "a": "Not found on page.",
+   "n": 910,
+   "first": 1443,
+   "ms": 1507
+  },
+  {
+   "p": "driving",
+   "q": "Do I need a provisional licence?",
+   "k": "ask",
+   "ok": true,
+   "a": "Yes, you must have a provisional driving licence when you’re learning to drive or ride.",
+   "n": 908,
+   "first": 1462,
+   "ms": 1723
+  },
+  {
+   "p": "driving",
+   "q": "Can I drive at night?",
+   "k": "ask",
+   "ok": true,
+   "a": "Yes, you can drive at any time, day and night.",
+   "n": 907,
+   "first": 1585,
+   "ms": 1753
+  },
+  {
+   "p": "driving",
+   "q": "How much is car insurance?",
+   "k": "none",
+   "ok": true,
+   "a": "Not found on page.",
+   "n": 907,
+   "first": 1459,
+   "ms": 1524
+  },
+  {
+   "p": "vatreg",
+   "q": "What is the standard VAT rate?",
+   "k": "ask",
+   "ok": true,
+   "a": "The standard VAT rate is 20%.\n\nNot found on page.",
+   "n": 477,
+   "first": 724,
+   "ms": 918
+  },
+  {
+   "p": "vatreg",
+   "q": "What is the reduced rate?",
+   "k": "ask",
+   "ok": true,
+   "a": "The reduced rate is 5%.\n\nNot found on page.",
+   "n": 475,
+   "first": 752,
+   "ms": 926
+  },
+  {
+   "p": "vatreg",
+   "q": "Are postage stamps exempt?",
+   "k": "ask",
+   "ok": true,
+   "a": "Not found on page. (The text mentions postage stamps are exempt, but the question asks \"Are postage stamps exempt?\" and the answer is yes, but we need to check if it's explicitly stated. The text says: \"Some things are exempt from VAT, such as postage",
+   "n": 475,
+   "first": 766,
+   "ms": 1697
+  },
+  {
+   "p": "vatreg",
+   "q": "When did the rate increase?",
+   "k": "ask",
+   "ok": true,
+   "a": "The standard VAT rate increased to 20% on 4 January 2011 (from 17.5%).\n\nNot found on page.",
+   "n": 475,
+   "first": 939,
+   "ms": 1444
+  },
+  {
+   "p": "vatreg",
+   "q": "Who is the finance minister?",
+   "k": "none",
+   "ok": true,
+   "a": "Not found on page.",
+   "n": 475,
+   "first": 800,
+   "ms": 863
+  },
+  {
+   "p": "python",
+   "q": "When does Python 3.13 reach end of life?",
+   "k": "ask",
+   "ok": false,
+   "a": "Not found on page.",
+   "n": 1723,
+   "first": 2982,
+   "ms": 3062
+  },
+  {
+   "p": "python",
+   "q": "Who is the release manager for 3.12?",
+   "k": "ask",
+   "ok": true,
+   "a": "The release manager for Python 3.12 is Thomas Wouters.",
+   "n": 1722,
+   "first": 2918,
+   "ms": 3173
+  },
+  {
+   "p": "python",
+   "q": "What is the status of 3.11?",
+   "k": "ask",
+   "ok": false,
+   "a": "Not found on page.",
+   "n": 1721,
+   "first": 2980,
+   "ms": 3054
+  },
+  {
+   "p": "python",
+   "q": "Which branch accepts new features?",
+   "k": "ask",
+   "ok": true,
+   "a": "main branch accepts new features.",
+   "n": 1717,
+   "first": 4056,
+   "ms": 4183
+  },
+  {
+   "p": "python",
+   "q": "Does Python have a mobile app?",
+   "k": "none",
+   "ok": true,
+   "a": "Not found on page.",
+   "n": 1718,
+   "first": 3434,
+   "ms": 3509
+  },
+  {
+   "p": "nps",
+   "q": "How much is a standard entrance pass?",
+   "k": "ask",
+   "ok": false,
+   "a": "Not found on page.</think>Not found on page.",
+   "n": 2054,
+   "first": 3979,
+   "ms": 4205
+  },
+  {
+   "p": "nps",
+   "q": "Can I pay with cash?",
+   "k": "ask",
+   "ok": false,
+   "a": "Not found on page.",
+   "n": 2052,
+   "first": 4057,
+   "ms": 4150
+  },
+  {
+   "p": "nps",
+   "q": "Do I need a vehicle reservation?",
+   "k": "ask",
+   "ok": false,
+   "a": "Not found on page.",
+   "n": 2053,
+   "first": 3799,
+   "ms": 3890
+  },
+  {
+   "p": "nps",
+   "q": "How much extra do non-US residents pay?",
+   "k": "ask",
+   "ok": false,
+   "a": "Not found on page.",
+   "n": 2056,
+   "first": 3881,
+   "ms": 3975
+  },
+  {
+   "p": "nps",
+   "q": "Are there vegan restaurants?",
+   "k": "none",
+   "ok": true,
+   "a": "Not found on page.",
+   "n": 2051,
+   "first": 4109,
+   "ms": 4201
+  }
+ ]
+}

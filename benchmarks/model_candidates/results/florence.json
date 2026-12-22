@@ -1,0 +1,211 @@
+{
+ "sum": {
+  "loadMs": 2339,
+  "realRecall": null,
+  "synthRecall": 0.607,
+  "ocrMedMs": 441,
+  "buttons": 13,
+  "read": 12,
+  "clickable": 12,
+  "pageMs": [
+   1204,
+   1103,
+   1007
+  ],
+  "caption": {
+   "<MORE_DETAILED_CAPTION>": "The image is a page that says Town Library. It has a list of things that are listed in a list. The first word is \"New arrivals\" and the second word is'reading groups'. The third word is called \"Study rooms\". The last word is labelled \"Late fees\". The background of the page is white. The last name of the book is \"Renew loan.\""
+  },
+  "capMs": 731
+ },
+ "ocr": [
+  {
+   "id": "S-bold-large",
+   "set": "S",
+   "ms": 459,
+   "h": 10,
+   "n": 13,
+   "o": "Industrial tools that run in a browser. Al that runson your device."
+  },
+  {
+   "id": "S-small-gray-ui",
+   "set": "S",
+   "ms": 387,
+   "h": 0,
+   "n": 13,
+   "o": "0"
+  },
+  {
+   "id": "S-low-contrast",
+   "set": "S",
+   "ms": 433,
+   "h": 9,
+   "n": 10,
+   "o": "Open the OpenPCl Web Studio and run the demo program"
+  },
+  {
+   "id": "S-rotated-4deg",
+   "set": "S",
+   "ms": 429,
+   "h": 8,
+   "n": 8,
+   "o": "Programmable logic controllers scan inputs and set outputs"
+  },
+  {
+   "id": "S-blur-noise",
+   "set": "S",
+   "ms": 441,
+   "h": 2,
+   "n": 8,
+   "o": "Doudid nome as Piforowie an oad"
+  },
+  {
+   "id": "S-gradient-photo-bg",
+   "set": "S",
+   "ms": 418,
+   "h": 8,
+   "n": 8,
+   "o": "Save 20 percent on all keyboards this week"
+  },
+  {
+   "id": "S-button",
+   "set": "S",
+   "ms": 401,
+   "h": 3,
+   "n": 3,
+   "o": "Download resume (PDF)"
+  },
+  {
+   "id": "S-italic-serif",
+   "set": "S",
+   "ms": 470,
+   "h": 0,
+   "n": 11,
+   "o": "Promude boc controllessanuts mle mon mon, oi se oiis"
+  },
+  {
+   "id": "S-monospace-code",
+   "set": "S",
+   "ms": 455,
+   "h": 2,
+   "n": 6,
+   "o": "const result - avat paser.pare(ofdives :"
+  },
+  {
+   "id": "S-three-line-paragraph",
+   "set": "S",
+   "ms": 533,
+   "h": 21,
+   "n": 26,
+   "o": "A router sends each text line to one of four recognized. Therecognizers read small crops of text. Results are merged into onepage of Markdown."
+  },
+  {
+   "id": "S-prices-numbers",
+   "set": "S",
+   "ms": 445,
+   "h": 4,
+   "n": 9,
+   "o": "To: $2450-Order +4213 -12 Dec 2026"
+  },
+  {
+   "id": "S-spaced-capitals",
+   "set": "S",
+   "ms": 425,
+   "h": 7,
+   "n": 7,
+   "o": "SAVE 20% ON ALL KEYBOARDS THIS WEEK"
+  }
+ ],
+ "find": [
+  {
+   "page": "library",
+   "t": "Renew loan",
+   "read": true,
+   "clickable": true,
+   "ms": 1204
+  },
+  {
+   "page": "library",
+   "t": "Reserve a book",
+   "read": true,
+   "clickable": true,
+   "ms": 1204
+  },
+  {
+   "page": "library",
+   "t": "Find a branch",
+   "read": true,
+   "clickable": true,
+   "ms": 1204
+  },
+  {
+   "page": "library",
+   "t": "Print card",
+   "read": true,
+   "clickable": true,
+   "ms": 1204
+  },
+  {
+   "page": "gym",
+   "t": "Join now",
+   "read": true,
+   "clickable": true,
+   "ms": 1103
+  },
+  {
+   "page": "gym",
+   "t": "Book a class",
+   "read": true,
+   "clickable": true,
+   "ms": 1103
+  },
+  {
+   "page": "gym",
+   "t": "Freeze membership",
+   "read": true,
+   "clickable": true,
+   "ms": 1103
+  },
+  {
+   "page": "gym",
+   "t": "Contact trainer",
+   "read": true,
+   "clickable": true,
+   "ms": 1103
+  },
+  {
+   "page": "studio",
+   "t": "Start upload",
+   "read": true,
+   "clickable": true,
+   "ms": 1007
+  },
+  {
+   "page": "studio",
+   "t": "Crop image",
+   "read": true,
+   "clickable": true,
+   "ms": 1007
+  },
+  {
+   "page": "studio",
+   "t": "Undo changes",
+   "read": true,
+   "clickable": true,
+   "ms": 1007
+  },
+  {
+   "page": "studio",
+   "t": "Apply sepia",
+   "read": false,
+   "clickable": false,
+   "ms": 1007
+  },
+  {
+   "page": "studio",
+   "t": "Download album",
+   "read": true,
+   "clickable": true,
+   "ms": 1007
+  }
+ ]
+}
