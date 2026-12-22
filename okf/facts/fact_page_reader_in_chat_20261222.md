@@ -4,7 +4,7 @@ title: Page reader in the chat (Qwen3.5-0.8B with page memory)
 author: claude-code
 layer: current
 valid_from: 2026-12-22
-status: built, committed locally, not deployed
+status: live on paulcreates.online since 2026-12-22 (widget 8cf2dd2f9368, Pages deployment 5aec9cfa), source not pushed
 ---
 
 # What it does
