@@ -38,13 +38,13 @@ Turn any web application, dashboard, or air-gapped internal interface into an au
 Add this script tag to any web page. It automatically injects the UI and mounts without external dependencies:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/on-device-chat@0.4.0/dist/edge-operator.min.js" data-auto-init></script>
+<script src="https://cdn.jsdelivr.net/npm/on-device-chat@0.3.0/dist/edge-operator.min.js" data-auto-init></script>
 ```
 
 Or initialize programmatically:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/on-device-chat@0.4.0/dist/edge-operator.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/on-device-chat@0.3.0/dist/edge-operator.min.js"></script>
 <script>
   EdgeOperator.init({
     mode: 'auto', // 'gemini-nano' | 'compact' | 'auto'
@@ -58,7 +58,7 @@ Or initialize programmatically:
 Encapsulated in Shadow DOM with strictly scoped CSS to prevent stylesheet bleeding:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/on-device-chat@0.4.0/dist/edge-operator.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/on-device-chat@0.3.0/dist/edge-operator.min.js"></script>
 <edge-operator default-open="true" tier="auto"></edge-operator>
 ```
 
