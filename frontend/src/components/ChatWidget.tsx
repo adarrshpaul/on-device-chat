@@ -17,6 +17,7 @@ import {
   ListTodo,
   CheckCircle2,
   AlertCircle,
+  Brain,
 } from "lucide-react";
 import { Gemma4Config } from "../main";
 import { useChat } from "../hooks/useChat";
@@ -205,6 +206,12 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
     createNewSession,
     switchSession,
     deleteSession,
+    // Local vector memory (EntityDB)
+    memoryStatus,
+    memoryBusy,
+    setMemoryEnabled,
+    clearMemory,
+    refreshMemoryStatus,
     executeDirectAction,
     runSavedWorkflow,
     executeBatchProposal,
@@ -219,6 +226,11 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
     approveSafetyAction,
     rejectSafetyAction,
   } = useChat(config);
+
+  // The panel's status can go stale (e.g. the user granted model permission after opening it).
+  useEffect(() => {
+    if (activeTab === "history") void refreshMemoryStatus();
+  }, [activeTab, refreshMemoryStatus]);
 
   const loadQuickWorkflows = async () => {
     const list = await workflowStore.getWorkflowsForOrigin();
@@ -1182,6 +1194,51 @@ export default function ChatWidget({ config = {} }: ChatWidgetProps) {
                   <Plus size={13} />
                   <span>New Chat</span>
                 </button>
+              </div>
+
+
+              {/* Local vector memory (EntityDB / IndexedDB), opt-in */}
+              <div className="mb-3 p-2.5 rounded-xl bg-white/5 border border-white/10" data-eo-memory-panel="true">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="font-semibold text-white text-xs flex items-center gap-1.5">
+                      <Brain size={13} className="text-emerald-400 shrink-0" />
+                      <span>Local vector memory</span>
+                    </div>
+                    <p className="text-[10px] text-gray-400 mt-0.5">
+                      Recalls earlier chat turns that are close in meaning. Stored with EntityDB in this browser's IndexedDB. Off by default.
+                    </p>
+                  </div>
+                  <button
+                    role="switch"
+                    aria-checked={memoryStatus.enabled}
+                    aria-label="Local vector memory"
+                    disabled={memoryBusy}
+                    onClick={() => setMemoryEnabled(!memoryStatus.enabled)}
+                    className={`shrink-0 px-2.5 py-1 rounded-md text-[10px] font-bold cursor-pointer transition-colors disabled:opacity-50 ${
+                      memoryStatus.enabled ? "bg-emerald-500 text-black" : "bg-white/10 text-gray-300 hover:bg-white/15"
+                    }`}
+                  >
+                    {memoryBusy ? "Working…" : memoryStatus.enabled ? "On" : "Off"}
+                  </button>
+                </div>
+                {memoryStatus.enabled && (
+                  <div className="mt-2 flex items-center justify-between gap-2 text-[10px]">
+                    <span className={memoryStatus.active ? "text-emerald-300" : "text-amber-300"}>
+                      {memoryStatus.active
+                        ? `Active · ${memoryStatus.count ?? 0} ${memoryStatus.count === 1 ? "turn" : "turns"} stored`
+                        : memoryStatus.reason || "Not active"}
+                    </span>
+                    <button
+                      onClick={() => clearMemory()}
+                      disabled={memoryBusy}
+                      className="text-gray-400 hover:text-rose-400 px-1.5 py-1 rounded cursor-pointer disabled:opacity-50"
+                      title="Delete every vector-memory record this widget stored on this site"
+                    >
+                      Clear memory
+                    </button>
+                  </div>
+                )}
               </div>
 
               {sessionsList.length === 0 ? (

@@ -130,6 +130,36 @@ export class EscalationManager {
   }
 
   /**
+   * The MiniLM embedder, only if it is already loaded. Never starts a download.
+   * Used by local vector memory (vectorMemory.ts).
+   */
+  getEmbedder(): CompactEngine | undefined {
+    return this.compactEngine?.isExtractorReady ? this.compactEngine : undefined;
+  }
+
+  /**
+   * Load the MiniLM embedder for vector memory when the user already granted on-device model
+   * permission (same gate as tier setup and background prefetch). Returns false, without any
+   * network request, when permission is missing or air-gap mode is on.
+   */
+  async ensureEmbedder(onProgress?: (info: { text: string; progress: number }) => void): Promise<boolean> {
+    if (this.compactEngine?.isExtractorReady) return true;
+    if (typeof window === "undefined" || (window as any).EO_AIRGAP) return false;
+    let granted = false;
+    try {
+      granted =
+        localStorage.getItem("eo_ondevice_model_permission") === "granted" ||
+        localStorage.getItem("g4_ondevice_model_permission") === "granted";
+    } catch {
+      /* storage blocked */
+    }
+    if (!granted) return false;
+    if (!this.compactEngine) this.compactEngine = new CompactEngine();
+    await this.compactEngine.initEmbedder(onProgress);
+    return true;
+  }
+
+  /**
    * Initialize starting tier.
    * Checks Chrome Gemini Nano first. If not enabled in chrome://flags,
    * stores diagnostic and uses Tier 1 MiniLM Router (~15MB).

@@ -58,6 +58,8 @@ export { parseHarnessDecision } from './lib/harnessDecisionParser';
 export type { HarnessToolCall } from './lib/harnessDecisionParser';
 export { ProbabilisticHarnessEngine } from './lib/probabilisticHarness';
 export { personalDictionary } from './lib/personalDictionary';
+export { VectorMemory, vectorMemory } from './lib/vectorMemory';
+export type { MemoryEmbedder, VectorBackend, RecalledMemory, MemoryStatus, VectorMemoryOptions } from './lib/vectorMemory';
 export { TelemetryTracker, telemetryTracker } from './lib/telemetryTracker';
 export type { UIContextSnapshot, UserActionPattern, DOMFocusState, TelemetryListener } from './lib/telemetryTracker';
 export { VegaEdgeBridge, vegaEdgeBridge } from './lib/vegaEdgeBridge';

@@ -14,6 +14,7 @@ import { expertJudge, EvalMetrics, EvalTrace, AgentStepTrace } from "../lib/expe
 import { recipeStore, SiteMacroRecipe } from "../lib/recipeStore";
 import { pageActionInferer, PageAnalysisResult } from "../lib/pageActionInferer";
 import { sessionStore, ChatSession } from "../lib/sessionStore";
+import { vectorMemory, VectorMemory, type RecalledMemory, type MemoryStatus } from "../lib/vectorMemory";
 import type { DecisionTrace, ActionExecutionOutput, WebWorkflow, BatchProposal, UISpec } from "../lib/types";
 import { workflowRunner } from "../lib/workflowRunner";
 import { workflowStore } from "../lib/workflowStore";
@@ -58,6 +59,8 @@ export interface DisplayMessage {
   plan?: PlanState;
   thinking?: string;
   tokensSavedPct?: number;
+  /** Earlier turns recalled from local vector memory (EntityDB/IndexedDB) for this answer. */
+  memoryRecall?: RecalledMemory[];
 }
 
 export type EngineStatus = "idle" | "loading" | "ready" | "generating" | "error";
@@ -90,6 +93,8 @@ export function useChat(config: Gemma4Config) {
     plan: PlanState;
     resolve: (approved: boolean) => void;
   } | null>(null);
+  const [memoryStatus, setMemoryStatus] = useState<MemoryStatus>({ enabled: false, active: false, reason: null, count: null });
+  const [memoryBusy, setMemoryBusy] = useState(false);
 
   useEffect(() => {
     const unsub = globalTodoManager.onPlanChange((plan) => {
@@ -194,6 +199,51 @@ export function useChat(config: Gemma4Config) {
     }
   }, [currentSessionId, createNewSession, refreshSessions]);
 
+  /** Switch local vector memory on or off. Switching on loads MiniLM only if on-device model permission was already granted. */
+  const setMemoryEnabled = useCallback(async (on: boolean) => {
+    setMemoryBusy(true);
+    try {
+      vectorMemory.setEnabled(on);
+      if (on) {
+        try {
+          await escalationManagerRef.current?.ensureEmbedder((info) =>
+            setModelLoadingProgress({
+              active: info.progress < 1,
+              tier: escalationManagerRef.current!.currentTier,
+              modelName: "MiniLM embedder (vector memory)",
+              size: "~15 MB",
+              text: info.text,
+              percent: Math.round(info.progress * 100),
+            })
+          );
+        } catch (e) {
+          console.warn("[VectorMemory] embedder failed to load:", e);
+        }
+      }
+      setMemoryStatus(await vectorMemory.status());
+    } finally {
+      setMemoryBusy(false);
+    }
+  }, []);
+
+  /** Re-read memory status (e.g. when the panel opens: the user may have granted model permission since). */
+  const refreshMemoryStatus = useCallback(async () => {
+    setMemoryStatus(await vectorMemory.status());
+  }, []);
+
+  /** Delete every vector-memory record this library stored on this origin. */
+  const clearMemory = useCallback(async () => {
+    setMemoryBusy(true);
+    try {
+      await vectorMemory.clear();
+    } catch (e) {
+      console.warn("[VectorMemory] clear failed:", e);
+    } finally {
+      setMemoryStatus(await vectorMemory.status());
+      setMemoryBusy(false);
+    }
+  }, []);
+
   const reanalyzePage = useCallback(() => {
     return pageActionInferer.analyzePage(config.tools || []);
   }, [config.tools]);
@@ -272,6 +322,9 @@ export function useChat(config: Gemma4Config) {
     });
 
     escalationManagerRef.current = manager;
+    // Local vector memory only reads the MiniLM embedder if it is already loaded; it never loads one itself.
+    vectorMemory.attachEmbedder(() => manager.getEmbedder());
+    void vectorMemory.status().then(setMemoryStatus);
     // System 1 (DOM navigation, site tour, page summary, and BM25 extractive search)
     // is instantly ready without waiting for 15MB neural weight downloads.
     setEngineStatus("ready");
@@ -284,6 +337,16 @@ export function useChat(config: Gemma4Config) {
         setCurrentTierInfo(manager.currentTierInfo);
         setNanoSupported(manager.nanoSupported);
         setNanoDiagnostic(manager.nanoDiagnostic);
+        // Memory was switched on in an earlier visit: load the embedder again (only if model permission is granted).
+        // Without this, a Nano-first setup would stay inactive after every reload.
+        if (vectorMemory.isEnabled()) {
+          manager
+            .ensureEmbedder()
+            .catch((e) => console.warn("[VectorMemory] embedder failed to load:", e))
+            .finally(() => {
+              void vectorMemory.status().then(setMemoryStatus);
+            });
+        }
       })
       .catch((err) => {
         console.warn("Background model initialization notice:", err);
@@ -799,6 +862,16 @@ export function useChat(config: Gemma4Config) {
           content: m.content || "",
         }));
 
+        // Local vector memory (opt-in): earlier turns on this device that are close in meaning to this goal.
+        // Best effort: a recall failure never blocks the answer.
+        let recalledMemory: RecalledMemory[] = [];
+        try {
+          recalledMemory = await vectorMemory.recall(content);
+        } catch {
+          recalledMemory = [];
+        }
+        const recalledContext = recalledMemory.length > 0 ? VectorMemory.formatForPrompt(recalledMemory) : undefined;
+
         // Run the universal harness loop wrapping the text function
         const harnessResult = await harnessRef.current.runLoop(
           content,
@@ -808,7 +881,8 @@ export function useChat(config: Gemma4Config) {
           },
           activeTier,
           conversationHistory,
-          resumeSnapshot
+          resumeSnapshot,
+          recalledContext
         );
 
         const decisionTrace = harnessResult.decision || escalationManagerRef.current.lastDecisionTrace || undefined;
@@ -852,6 +926,7 @@ export function useChat(config: Gemma4Config) {
           plan: harnessResult.plan || currentPlan || undefined,
           thinking: harnessResult.thinking,
           tokensSavedPct: harnessResult.tokensSavedPct,
+          memoryRecall: recalledMemory.length > 0 ? recalledMemory : undefined,
         };
 
         const updatedMessages = userMsg ? [...messages, userMsg, assistantMsg] : [...messages, assistantMsg];
@@ -870,6 +945,13 @@ export function useChat(config: Gemma4Config) {
           messages: updatedMessages,
         });
         await refreshSessions();
+
+        // Remember the finished turn (opt-in, needs the loaded embedder; false = nothing stored).
+        void vectorMemory
+          .remember({ question: userMsg?.content || content, answer: harnessResult.final || "", sessionId: currentSessionId })
+          .then(() => vectorMemory.status())
+          .then(setMemoryStatus)
+          .catch(() => {});
       } catch (err: unknown) {
         const msg = err instanceof Error ? err.message : "Failed to execute request";
         console.error("[useChat] Error executing harness loop:", err);
@@ -1072,5 +1154,10 @@ export function useChat(config: Gemma4Config) {
     pendingSafetyConfirmation,
     approveSafetyAction,
     rejectSafetyAction,
+    memoryStatus,
+    memoryBusy,
+    setMemoryEnabled,
+    clearMemory,
+    refreshMemoryStatus,
   };
 }
